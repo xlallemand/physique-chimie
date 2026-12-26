@@ -106,7 +106,7 @@
           { id: 's', nom: 'l\'écart-type', tag: 'écart-type', diag: { som: 'SOMME additionne toutes les mesures.', max: 'MAX donne la plus grande mesure.', min: 'MIN donne la plus petite mesure.', n: 'NB compte les mesures.' } },
           { id: 'n', nom: 'le nombre de mesures', tag: 'nombre de mesures', diag: { som: 'SOMME additionne les mesures, elle ne les compte pas.', max: 'MAX donne la plus grande mesure.', min: 'MIN donne la plus petite mesure.' } }],
         solution: `<p>Moyenne : ${fmt(S.moy, 2)} °C</p><p>Écart-type : ${cs(S.s, 3)} °C</p><p>Nombre de mesures : ${S.n}</p>` }))] },
-      { titre: 'Range les formules', enonce: `<p>Les huit températures sont dans les cellules A2 à A9. Dans quelle case faut-il écrire chaque formule ? Une étiquette ne sert à rien.</p>`, parties: [versCours(INC.partieGlisser({
+      { titre: 'Range les formules', enonce: `<p>Les huit températures sont dans les cellules A2 à A9. Glisser les formules dans les cases ci-dessous pour calculer les grandeurs demandées. Une formule ne sert à rien.</p>`, parties: [versCours(INC.partieGlisser({
         html: `<div class="inc-ranger">${[['m', 'Moyenne'], ['s', 'Écart-type'], ['c', 'Nombre de fois où 12,5 °C a été trouvé']].map(x => `<div><span>${x[1]}</span>${INC.laCase(x[0], x[1])}</div>`).join('')}</div>`,
         chips: [{ id: 'm', h: `=MOYENNE(${P})` }, { id: 's', h: `=ECARTYPE.STANDARD(${P})` }, { id: 'c', h: `=NB.SI(${P};12,5)` }, { id: 'x', h: `=SOMME(${P})` }],
         bonnes: { m: 'm', s: 's', c: 'c' },
@@ -121,7 +121,7 @@
   const tolU = u => Math.pow(10, -decimales(u)) * .51 + u * .01;
   const evaluer = (t, P) => c => {
     const k = c.carte(t), E = P.ex, A = P.at, u = E.s / Math.sqrt(E.n), ua = A.s / Math.sqrt(A.n), et = P.typeA ? SIG : 'écart-type', r = Math.sqrt(E.n);
-    c.ajouter(k, `<div class="cours-bloc"><p>${P.typeA ? '<b>Évaluation de type A</b> (approche statistique) : on' : 'On'} réalise une <b>série de mesures</b> de la même grandeur, dans les mêmes conditions. L'écart-type vu précédemment dit de combien les mesures varient.</p>
+    c.ajouter(k, `<div class="cours-bloc"><p>${P.typeA ? '<b>Évaluation de type A</b> (approche statistique) : on' : 'On'} réalise une <b>série de mesures</b> de la même grandeur, dans les mêmes conditions. L'écart-type vu précédemment est l'écart typique d'une mesure à la moyenne.</p>
         <div class="cle"><p><b class="cle-titre">Une mesure</b></p><p>L'incertitude-type d'<b>une</b> mesure est l'écart-type de la série.</p><p class="ph-formule">u(x) = ${et}</p></div>
         <p>La moyenne x̄ varie moins qu'une mesure seule : les valeurs trop grandes et les valeurs trop petites se compensent. <b>Plus on fait de mesures, plus la moyenne est précise.</b></p>
         <div class="cle"><p><b class="cle-titre">La moyenne de n mesures</b></p><p>L'incertitude-type de la <b>moyenne</b> est l'écart-type divisé par ${rac('n')}.</p><p class="ph-formule">u(x̄) = ${fr(et, rac('n'))}</p>${P.exo ? '<p>Cette formule est toujours donnée dans l\'énoncé.</p>' : ''}</div>

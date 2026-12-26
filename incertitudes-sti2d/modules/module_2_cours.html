@@ -51,7 +51,7 @@ function etape1(c_) {
       <p>On mesure n fois la même grandeur x et on obtient x<sub>1</sub>, x<sub>2</sub>, …, x<sub>n</sub>.</p>
       <div class="cle"><p><b class="cle-titre">Moyenne</b> : la meilleure estimation de x. Elle se note x̄, ou x<sub>moy</sub>.</p>
         <p class="ph-formule">x̄ = ${fr('1', 'n')} Σ x<sub>i</sub></p>
-        <p><b class="cle-titre">Écart-type</b> ${SIG} : la dispersion des mesures autour de la moyenne.</p>
+        <p><b class="cle-titre">Écart-type</b> ${SIG} : l'écart typique d'une mesure à la moyenne. Il chiffre la dispersion des mesures.</p>
         <p class="ph-formule">${SIG} = ${rac(`${fr('1', 'n − 1')} Σ (x<sub>i</sub> − x̄)<sup>2</sup>`)}</p></div>
       <p>Tu n'as pas à faire ces calculs à la main : la calculatrice donne les deux, en mode statistiques.</p>
       <div class="cle"><p><b class="cle-titre">Attention : deux écarts-types s'affichent.</b> Pour des mesures, on prend celui qui divise par n − 1. Selon la calculatrice il s'appelle <b>s</b>, <b>sx</b> ou <b>Sx</b>. C'est toujours <b>le plus grand des deux</b> ; l'autre se note σ ou σx.</p></div>
@@ -72,7 +72,7 @@ const etape2 = INC.ETAPES.evaluer('2. Comment obtenir l\'incertitude-type ?', {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Type A : beaucoup de mesures. La calculatrice donne la moyenne x̄ et l'écart-type ${SIG} (noté s, sx ou Sx : le plus grand des deux).</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Type A : beaucoup de mesures. La calculatrice donne la moyenne x̄ et l'écart-type ${SIG} (noté s, sx ou Sx : le plus grand des deux).</p><p>L'écart-type est l'écart typique d'une mesure à la moyenne.</p></div>
     <div class="cle"><p>Incertitude-type d'<b>une mesure</b> :</p><p class="ph-formule">u(x) = ${SIG}</p><p>Incertitude-type de la <b>moyenne</b> de n mesures :</p><p class="ph-formule">u(x̄) = ${fr(SIG, rac('n'))}</p></div>
     <div class="cle"><p>Vérifie toujours <b>n</b> sur la calculatrice : c'est le nombre de mesures.</p></div>
     ${INC.infographie({ fait: 'Tu sais reconnaître la moyenne et le bon écart-type sur un écran.', cartes: [{ href: 'module_2_calculatrice.html', image: 'calculatrice', titre: 'Ma calculatrice', liste: ['taper une série de mesures', 'lire la moyenne et l\'écart-type', 'calculer l\'incertitude-type'] }] })}
