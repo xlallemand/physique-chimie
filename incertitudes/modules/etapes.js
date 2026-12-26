@@ -59,7 +59,7 @@
   /* ---------- Écart-type ---------- */
   const ecartType = (t, P) => c => {
     const k = c.carte(t), s = q => cs(stats(etaler(P.vals, q[1])).s, 2), s2 = q => cs(stats(etaler(P.p2.vals, q[1])).s, 2), Q = P.p2;
-    c.ajouter(k, `<div class="cours-bloc"><p>L'<b>écart-type</b> mesure la dispersion par un nombre, dans la même unité que les mesures.</p>
+    c.ajouter(k, `<div class="cours-bloc"><p>L'<b>écart-type</b> est l'<b>écart typique entre deux mesures</b> de la série. Il chiffre la dispersion, dans la même unité que les mesures.</p>
         <div class="cle"><p>Petit écart-type : mesures <b>resserrées</b> autour de la moyenne.</p><p>Grand écart-type : mesures <b>étalées</b>.</p></div></div>
       ${exemple(`${deux(P)}<p>À gauche : écart-type ${s(P.a)} ${P.unite}.</p><p>À droite : écart-type ${s(P.b)} ${P.unite}. Les mesures sont plus dispersées.</p>`)}`);
     c.aToi(k, [{ titre: 'Associe', enonce: `<p>${P.txt2}</p>${deux(Q)}`, parties: [
