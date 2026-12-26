@@ -121,7 +121,7 @@
   const tolU = u => Math.pow(10, -decimales(u)) * .51 + u * .01;
   const evaluer = (t, P) => c => {
     const k = c.carte(t), E = P.ex, A = P.at, u = E.s / Math.sqrt(E.n), ua = A.s / Math.sqrt(A.n), et = P.typeA ? SIG : 'écart-type', r = Math.sqrt(E.n);
-    c.ajouter(k, `<div class="cours-bloc"><p>${P.typeA ? '<b>Évaluation de type A</b> (approche statistique) : on' : 'On'} réalise une <b>série de mesures</b> de la même grandeur, dans les mêmes conditions. L'écart-type vu précédemment est l'écart typique entre deux mesures.</p>
+    c.ajouter(k, `<div class="cours-bloc"><p>${P.typeA ? '<b>Évaluation de type A</b> (approche statistique) : on' : 'On'} réalise une <b>série de mesures</b> de la même grandeur, dans les mêmes conditions. L'écart-type vu précédemment est l'écart typique d'une mesure à la moyenne.</p>
         <div class="cle"><p><b class="cle-titre">Une mesure</b></p><p>L'incertitude-type d'<b>une</b> mesure est l'écart-type de la série.</p><p class="ph-formule">u(x) = ${et}</p></div>
         <p>La moyenne x̄ varie moins qu'une mesure seule : les valeurs trop grandes et les valeurs trop petites se compensent. <b>Plus on fait de mesures, plus la moyenne est précise.</b></p>
         <div class="cle"><p><b class="cle-titre">La moyenne de n mesures</b></p><p>L'incertitude-type de la <b>moyenne</b> est l'écart-type divisé par ${rac('n')}.</p><p class="ph-formule">u(x̄) = ${fr(et, rac('n'))}</p>${P.exo ? '<p>Cette formule est toujours donnée dans l\'énoncé.</p>' : ''}</div>
