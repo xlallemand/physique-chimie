@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : exercices — Titrage</title>
+<meta name="description" content="Trois titrages complets, du schéma à la concentration inconnue, puis une question complexe : aspirine 500 ou 1000 ?">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/molecules.css">
+<link rel="stylesheet" href="../../oxydoreduction-spe/modules/ox.css">
+<link rel="stylesheet" href="../../assets/titrage.css">
+<link rel="stylesheet" href="../../titrages/modules/ti.css">
+<link rel="stylesheet" href="ti1.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/molecules.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../oxydoreduction-spe/modules/ox.js"></script>
+<script src="../../oxydoreduction-spe/modules/demi.js"></script>
+<script src="../../oxydoreduction-spe/modules/reaction.js"></script>
+<script src="../../titrages/modules/ti.js"></script>
+<script src="ti1.js"></script>
+<script src="../../assets/titrage.js"></script>
+<script src="../../titrages/modules/graphes.js"></script>
+<script src="../../titrages/modules/atelier.js"></script>
+<script src="outils1.js"></script>
+<script src="../../assets/exercices-feuille.js"></script>
+<script src="exercices.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Exercices : liste, énoncés, reprise à la question où l'on s'est arrêté et scores
+   (assets/exercices-feuille.js) ; contenu dans exercices.js.
+   Résultats gardés dans le navigateur (clé titrages-1re-exercices).
+   ============================================================ */
+FEUILLE.init({
+  app: document.getElementById('app'), moteur: TI, cle: 'titrages-1re-exercices', badge: 'MODULE 3', titre: 'Exercices',
+  badgeEx: e => (e.id === '4' ? 'EXERCICE 4 · QUESTION COMPLEXE' : `EXERCICE ${e.id}`),
+  intro: 'Trois titrages à traiter en entier, du schéma à la concentration inconnue, puis une <b>question complexe</b>, comme on t\'en posera en terminale. La <b>correction détaillée</b> de chaque question est toujours disponible. Garde ta calculatrice et une feuille à portée de main.',
+});
+TI.menu('module_3');
+</script>
+</body>
+</html>

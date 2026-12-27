@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : cours, titrage colorimétrique — Titrage</title>
+<meta name="description" content="Repérer l'équivalence à un changement de couleur : espèce colorée (permanganate), empois d'amidon avec le diiode, indicateur coloré.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/molecules.css">
+<link rel="stylesheet" href="../../oxydoreduction-spe/modules/ox.css">
+<link rel="stylesheet" href="../../assets/titrage.css">
+<link rel="stylesheet" href="../../titrages/modules/ti.css">
+<link rel="stylesheet" href="ti1.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/molecules.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../oxydoreduction-spe/modules/ox.js"></script>
+<script src="../../oxydoreduction-spe/modules/demi.js"></script>
+<script src="../../oxydoreduction-spe/modules/reaction.js"></script>
+<script src="../../titrages/modules/ti.js"></script>
+<script src="ti1.js"></script>
+<script src="../../assets/titrage.js"></script>
+<script src="../../titrages/modules/graphes.js"></script>
+<script src="../../titrages/modules/atelier.js"></script>
+<script src="outils1.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS</span>
+    <h2 class="er-titre">Titrage colorimétrique</h2>
+    <p class="er-contexte">On repère l'équivalence à un <b>changement de couleur</b> de la solution du bécher : celle d'une espèce colorée qui réagit, d'un indicateur de fin de réaction ou d'un indicateur coloré.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2 : titrage colorimétrique (repris du cours de terminale, titrages/modules/module_2a_cours.html).
+   1. Une espèce colorée réagit : permanganate (violet) titrant l'eau oxygénée (incolore).
+   2. Indicateur de fin de réaction : diiode titré par le thiosulfate, empois d'amidon.
+   3. Indicateur coloré : couleurs des formes acide et basique ; l'indicateur est donné par l'énoncé
+      (le choix par le saut de pH est au programme de terminale).
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { demo, NB, equation, modele, INDIC, becher } = TI;
+const MP = modele('peroxyde-permanganate');
+const { bleu, couleurIndic } = T1;
+
+function etape1(c_) {
+  const carte = c_.carte('1. Une espèce colorée réagit');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Si l'une des espèces est <b>colorée</b>, la couleur de la solution du bécher change à l'équivalence.</p></div>
+      <p>Les ions permanganate MnO<sub>4</sub><sup>−</sup> (violets) titrent l'eau oxygénée H<sub>2</sub>O<sub>2</sub> (incolore) :</p>
+      <p class="crs-formule">${equation([[2, 'MnO4^-'], [6, 'H^+'], [5, 'H2O2']], [[2, 'Mn^2+'], [8, 'H2O'], [5, 'O2']])}</p>
+      <div class="ti-bechers">${becher(MP.couleur(0), { txt: 'au départ' })}${becher(MP.couleur(6), { txt: 'avant l\'équivalence' })}${becher(MP.couleur(12.05), { txt: 'équivalence' })}${becher(MP.couleur(13), { txt: 'après' })}</div>
+      <p>Avant l'équivalence, chaque MnO<sub>4</sub><sup>−</sup> versé est consommé par H<sub>2</sub>O<sub>2</sub> : la solution reste <b>incolore</b> (Mn<sup>2+</sup> est incolore). À l'équivalence, il n'y a plus de H<sub>2</sub>O<sub>2</sub> : la goutte suivante n'est plus consommée et la solution prend une <b>teinte rose pâle qui persiste</b>.</p>
+    </div>
+    ${exemple(`<p>Comment repérer l'équivalence de ce titrage ?</p>${demo(['> on verse goutte à goutte en agitant', 'l\'équivalence est atteinte quand la teinte rose (violet très dilué) persiste', 'V<sub>éq</sub> = volume lu sur la burette à ce moment'])}`)}`);
+  c_.aToi(carte, [{ titre: 'Couleur du bécher', parties: [
+    { type: 'choix', q: 'Avant l\'équivalence, de quelle couleur est la solution du bécher ?', options: [{ id: 'v', label: 'violette' }, { id: 'i', label: 'incolore' }, { id: 'r', label: 'rose pâle' }], bonne: 'i',
+      indices: { v: 'Le permanganate versé est aussitôt consommé par l\'eau oxygénée : il ne reste pas dans le bécher.', r: 'Le rose pâle apparaît quand MnO<sub>4</sub><sup>−</sup> n\'est plus consommé : c\'est après l\'équivalence.' },
+      solution: '<p>Incolore : MnO<sub>4</sub><sup>−</sup> est consommé dès qu\'il est versé, et les produits sont incolores.</p>' },
+    { type: 'choix', q: 'Que fait le permanganate versé juste après l\'équivalence ?', options: [{ id: 'r', label: 'il réagit avec Mn<sup>2+</sup>' }, { id: 'd', label: 'il se décolore' }, { id: 'ok', label: 'il reste dans le bécher et le colore' }], bonne: 'ok',
+      indices: { r: 'La réaction de titrage consomme MnO<sub>4</sub><sup>−</sup> avec H<sub>2</sub>O<sub>2</sub> : à l\'équivalence, H<sub>2</sub>O<sub>2</sub> a disparu.', d: 'Il ne se décolore que s\'il réagit : or il n\'y a plus d\'eau oxygénée.' },
+      solution: '<p>Il n\'y a plus de H<sub>2</sub>O<sub>2</sub> : MnO<sub>4</sub><sup>−</sup> s\'accumule, la teinte rose persiste.</p>' }].map(TI.versCours) }]);
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. Un indicateur de fin de réaction');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Quand le changement de couleur est peu visible, on ajoute un <b>indicateur de fin de réaction</b>, qui colore fortement l'une des espèces.</p></div>
+      <p>Le diiode I<sub>2</sub> (bécher, jaune-brun) est titré par les ions thiosulfate S<sub>2</sub>O<sub>3</sub><sup>2−</sup> (burette) :</p>
+      <p class="crs-formule">${equation([[1, 'I2'], [2, 'S2O3^2-']], [[2, 'I^-'], [1, 'S4O6^2-']])}</p>
+      <p>Quelques gouttes d'<b>empois d'amidon</b> colorent la solution en <b>bleu foncé</b> tant qu'il reste du diiode.</p>
+      <div class="ti-bechers">${becher(bleu, { txt: 'avant l\'équivalence' })}${becher(null, { txt: 'à l\'équivalence' })}</div>
+      <p>À l'équivalence, tout le diiode a été consommé : la couleur bleue <b>disparaît</b>.</p>
+    </div>
+    ${exemple(`<p>Pourquoi ajouter l'empois d'amidon ?</p>${demo(['> sans indicateur, la solution passe du jaune très pâle à l\'incolore : difficile à voir', 'avec l\'empois d\'amidon, elle passe du bleu foncé à l\'incolore : changement net'])}`)}`);
+  c_.aToi(carte, [{ titre: 'Empois d\'amidon', parties: [
+    { type: 'choix', q: 'Qu\'observe-t-on à l\'équivalence ?', options: [{ id: 'a', label: 'la solution devient bleue' }, { id: 'ok', label: 'la couleur bleue disparaît' }, { id: 'p', label: 'un précipité se forme' }], bonne: 'ok',
+      indices: { a: 'Le bleu est dû au diiode : or le diiode est consommé, il a disparu à l\'équivalence.', p: 'Tous les produits sont dissous (ions I<sup>−</sup> et S<sub>4</sub>O<sub>6</sub><sup>2−</sup>).' },
+      solution: '<p>Le dernier I<sub>2</sub> est consommé : le bleu disparaît.</p>' }].map(TI.versCours) }]);
+  return carte;
+}
+
+function etape3(c_) {
+  const carte = c_.carte('3. Un indicateur coloré (titrage acide-base)');
+  const B = INDIC.BBT || Object.values(INDIC).find(i => /BBT/.test(i.court));
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Un <b>indicateur coloré</b> est une espèce dont la couleur est différente en milieu <b>acide</b> et en milieu <b>basique</b>. L'énoncé donne l'indicateur adapté au titrage : il change de couleur <b>à l'équivalence</b>.</p></div>
+      ${TI.bandesIndicateurs()}
+      <p class="ti-petit">Ces couleurs ne sont pas à connaître : elles sont données par l'énoncé.</p>
+    </div>
+    ${exemple(`<p>On titre l'acide chlorhydrique (bécher) par la soude (burette), avec quelques gouttes de BBT. Quel changement de couleur repère l'équivalence ?</p>
+      <div class="ti-bechers">${becher(couleurIndic(B, true), { txt: 'avant l\'équivalence' })}${becher(couleurIndic(B, false), { txt: 'après l\'équivalence' })}</div>
+      ${demo(['> avant l\'équivalence, il reste de l\'acide dans le bécher', 'le BBT est jaune', '> après l\'équivalence, la soude versée est en excès : la solution est basique', 'le BBT est bleu', '> on arrête de verser', 'quand la solution passe du jaune au bleu'])}`)}`);
+  // « À toi » : phénolphtaléine ou hélianthine, acide titré par une base ou l'inverse
+  const q = T1.virage(hasard([['phenolphtaleine', true], ['heliantine', false]]));
+  c_.aToi(carte, [{ titre: 'Prévoir le changement de couleur', enonce: q.enonce, parties: q.parties.map(TI.versCours) }]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Espèce colorée : l'équivalence est repérée quand la couleur de l'espèce titrante persiste (permanganate) ou quand celle de l'espèce titrée disparaît.</p></div>
+    <div class="cle"><p>Indicateur de fin de réaction : empois d'amidon, bleu foncé tant qu'il reste du diiode.</p></div>
+    <div class="cle"><p>Indicateur coloré : il n'a pas la même couleur en milieu acide et en milieu basique ; il change de couleur à l'équivalence.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_simulation.html">Simulateur : titrages colorimétriques →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_2_questions.html">Questions</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#couleur">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+TI.menu('module_2_cours');
+</script>
+</body>
+</html>

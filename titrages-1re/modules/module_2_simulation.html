@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : simulateur, titrages colorimétriques — Titrage</title>
+<meta name="description" content="Lien vers le simulateur de titrages, avec les consignes : titrages colorimétriques seulement (suivi « Couleur »).">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/titrage.css">
+<link rel="stylesheet" href="../../titrages/modules/ti.css">
+<link rel="stylesheet" href="ti1.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../titrages/modules/ti.js"></script>
+<script src="ti1.js"></script>
+<script src="../../assets/titrage.js"></script>
+<script src="../../titrages/modules/graphes.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · SIMULATEUR</span>
+    <h2 class="er-titre">Simulateur : titrages colorimétriques</h2>
+    <p class="er-contexte">Verse goutte à goutte et repère l'équivalence au <b>changement de couleur</b>. Le simulateur est celui de terminale : il s'ouvre dans un nouvel onglet.</p>
+    <a class="t1-lien" id="lien" href="../../titrages/modules/module_2_simulation.html" target="_blank" rel="noopener">
+      <span class="t1-lien-fig" id="fig" aria-hidden="true"></span>
+      <span><b>Simulateur de titrages</b><small>Burette, bécher, gouttes et couleurs, comme au labo.</small><span class="btn-primary">Ouvrir le simulateur ↗</span></span>
+    </a>
+  </div>
+
+  <div class="er-card t1-consignes">
+    <h3 class="cours-titre">Ce que tu dois faire</h3>
+    <div class="cle"><p><b class="cle-titre">Reste sur « Couleur ».</b> Seuls les titrages colorimétriques sont au programme de première. Les suivis « pH » et « Conductivité » sont au programme de terminale : n'y va pas.</p></div>
+    <p><b>1. Eau oxygénée titrée par le permanganate</b> (déjà choisi à l'ouverture)</p>
+    <ul class="er-liste">
+      <li>Verse avec « + 1 mL » et observe : chaque ajout se décolore.</li>
+      <li>Dès que tu approches de l'équivalence, verse avec « + 1 goutte ».</li>
+      <li>Quand la teinte rose persiste, appuie sur « C'est l'équivalence ! » : le simulateur te dit si V<sub>éq</sub> est juste.</li>
+      <li>Trop versé ? « Recommencer (nouvelle prise d'essai) ».</li></ul>
+    <p><b>2. Diiode titré par les ions thiosulfate</b> (dans la liste des titrages)</p>
+    <ul class="er-liste"><li>Même travail : cette fois, c'est la couleur bleue de l'empois d'amidon qui disparaît.</li></ul>
+    <p><b>3. Acide éthanoïque titré par la soude</b></p>
+    <ul class="er-liste">
+      <li>Choisis l'indicateur coloré « phénolphtaléine », puis verse jusqu'à ce que la solution devienne rose.</li>
+      <li>Recommence avec l'hélianthine : elle change de couleur bien avant l'équivalence, elle n'est pas adaptée.</li></ul>
+    <p><b>4. Onglet « Défis »</b> : fais seulement les <b>défis 1 et 2</b> (« Couleur »). <span class="t1-non">Les défis 3 à 6 (pH et conductivité) sont pour la terminale.</span></p>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Ensuite : questions →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Revoir le cours</a></div>
+  </div>
+</div>
+
+<script>
+/* Page d'accès au simulateur de terminale : le dessin du montage (TITRAGE.montage) sert de bouton */
+const M = TITRAGE.montage(document.getElementById('fig'), { style: 'realiste', appareil: null });
+M.maj({ V: 12.1, couleur: { r: 214, g: 60, b: 150, a: .45 } });
+// cadrage sur la potence, la burette et le bécher (pas de texte ni d'appareil à droite)
+M.el.querySelector('svg').setAttribute('viewBox', '0 0 208 380');
+document.getElementById('lien').addEventListener('click', () => SOM.marquer({ fait: true }));
+TI.menu('module_2_simulation');
+</script>
+</body>
+</html>

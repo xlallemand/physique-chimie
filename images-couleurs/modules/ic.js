@@ -1,5 +1,5 @@
 /* ============================================================
-   Application « Images et couleurs » (Première spécialité, chapitre 8).
+   Application « Image par une lentille convergente » (Première spécialité, chapitre 10).
    Partie faite : les lentilles minces convergentes.
 
    Le moteur (nombres, questions, séries, écritures, figures sur quadrillage, grandeurs
@@ -36,7 +36,7 @@
     { n: 5, titre: 'L\'œil', desc: 'À savoir faire : expliquer comment l\'œil accommode, reconnaître un œil myope ou hypermétrope et choisir la lentille qui corrige sa vision',
       parties: [{ nom: 'Voir net : accommoder, corriger', externe: { app: 'modele-oeil', page: 'module_2_simulation', nom: 'Simulateur : accommodation et correction de la vision', appNom: 'Modèle de l\'œil' } }] },
   ];
-  window.SOM.init({ nom: 'Images et couleurs', id: 'images-couleurs', plan: PLAN });
+  window.SOM.init({ nom: 'Image par une lentille convergente', id: 'images-couleurs', plan: PLAN });
 
   const LA = window.LA, B = {};
   if (LA) {

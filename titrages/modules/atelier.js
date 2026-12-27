@@ -19,7 +19,10 @@
      api = { erreur(diag), reussi(), effacer(), fini() } (celle des parties de TI.question)
    TI.atelier.parties(S, etapes)               parties de question pour TI.question
      etapes : liste parmi 'schema', 'equation', 'phrase', 'relation', 'cv', 'isoler', 'valeur'
-   TI.atelier.page(zone)                       page « Atelier : schéma du titrage » (un écran)
+   TI.atelier.page(zone, o)                    page « Atelier : schéma du titrage » (un écran)
+     o (facultatif ; Première, titrages-1re/) : { cle (localStorage), situations, hasard() (situation au hasard),
+       parties(S, etapes) à la place de TI.atelier.parties, donnee(S) → HTML si la réaction est donnée
+       (elle n'est pas demandée), introEquation(S), methode (HTML de l'étape « Réaction » du bilan) }
    ============================================================ */
 (function () {
   'use strict';
@@ -344,7 +347,7 @@
         return;
       }
       api.effacer();
-      faits.add(s); slot.innerHTML = ch.h; slot.classList.add('ok');
+      faits.add(s); slot.innerHTML = `<span>${ch.h}</span>`; slot.classList.add('ok');
       c.classList.add('posee'); c.disabled = true;
       if (faits.size === 2) { fini = true; api.reussi(); }
     }
@@ -368,7 +371,7 @@
     });
     return {
       montrer() {
-        ['T', 'B'].forEach(s => { const sl = zone.querySelector(`[data-s="${s}"]`); sl.innerHTML = chips.find(x => x.id === s).h; sl.classList.add('ok'); });
+        ['T', 'B'].forEach(s => { const sl = zone.querySelector(`[data-s="${s}"]`); sl.innerHTML = `<span>${chips.find(x => x.id === s).h}</span>`; sl.classList.add('ok'); });
         zone.querySelectorAll('.ti-chip').forEach(c => { c.disabled = true; if (c.dataset.id === 'T' || c.dataset.id === 'B') c.classList.add('posee'); });
         fini = true;
       },
@@ -462,12 +465,14 @@
      figure : le schéma et la copie (ce qui est déjà écrit) ; panneau : situations
      (pastilles), onglets Énoncé, Équation, Relation, Calcul, Bilan.
      ============================================================ */
-  function page(zone) {
-    const CLE = 'titrages-atelier';
+  function page(zone, o) {
+    o = o || {};
+    const CLE = o.cle || 'titrages-atelier', LISTE_S = o.situations || SITUATIONS, lesParties = o.parties || parties;
+    const donnee = S => (o.donnee ? o.donnee(S) : '');               // HTML de la réaction donnée ('' : à écrire)
     let reussies = {};
     try { reussies = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { reussies = {}; }
     const enregistrer = () => { try { localStorage.setItem(CLE, JSON.stringify(reussies)); } catch (e) { /* sans stockage */ } };
-    const LISTE = SITUATIONS.concat([{ id: 'hasard', nom: 'Au hasard' }]);
+    const LISTE = LISTE_S.concat([{ id: 'hasard', nom: 'Au hasard' }]);
     const ONGLETS = [{ id: 'enonce', nom: 'Énoncé' }, { id: 'equation', nom: 'Équation' }, { id: 'relation', nom: 'Relation' }, { id: 'calcul', nom: 'Calcul' }, { id: 'bilan', nom: 'Bilan' }];
     const K = T.cadre(zone, {
       badge: 'MODULE 1 · ATELIER', titre: 'Atelier : schéma du titrage',
@@ -502,14 +507,14 @@
       if (faits.schema && faits.equation && faits.relation && faits.calcul) {
         reussies[S.id] = true; enregistrer(); majPuces(courant);
         K.message(`<b>Situation réussie${NB}!</b> Schéma, réaction, relation et calcul${NB}: c'est la rédaction attendue sur ta copie. Choisis une autre situation.`, 'ok');
-        if (SITUATIONS.every(s => reussies[s.id])) window.SOM.marquer({ fait: true });
+        if (LISTE_S.every(s => reussies[s.id])) window.SOM.marquer({ fait: true });
       }
     }
     // une suite de parties (TI.question) dans un onglet ; fin → étape faite
     function bloc(id, etapes, intro) {
       const z = Z(id);
       z.innerHTML = `${intro || ''}<div class="ti-q"></div>`;
-      T.question(z.querySelector('.ti-q'), { parties: parties(S, etapes) }, {
+      T.question(z.querySelector('.ti-q'), { parties: lesParties(S, etapes) }, {
         fin() {
           faits[id] = true; copie(); verifierFin();
           const suite = { equation: 'relation', relation: 'calcul' }[id];
@@ -521,8 +526,9 @@
     let courant = 0;
     function choisir(i) {
       courant = i;
-      S = LISTE[i].id === 'hasard' ? situationHasard() : LISTE[i];
-      faits = {};
+      S = LISTE[i].id === 'hasard' ? (o.hasard || situationHasard)() : LISTE[i];
+      const connue = donnee(S);
+      faits = connue ? { equation: true } : {};
       majPuces(i);
       K.message('');
       // énoncé et schéma : l'étape « placer les données »
@@ -534,13 +540,14 @@
         erreur: h => { K.message(`<b>Étiquette refusée.</b> ${h}`, 'refus'); ret.innerHTML = `<div class="callout-danger er-retour"><p><b class="er-ko">Ce n'est pas ça.</b> ${h}</p></div>`; },
         reussi: () => {
           faits.schema = true;
-          ret.innerHTML = `<div class="callout-success er-retour"><p><b class="er-ok">Schéma complet${NB}!</b> Écris maintenant la réaction de titrage.</p><div class="er-actions"><button type="button" class="btn-primary" data-go>Équation →</button></div></div>`;
-          ret.querySelector('[data-go]').onclick = () => K.onglet('equation');
+          ret.innerHTML = `<div class="callout-success er-retour"><p><b class="er-ok">Schéma complet${NB}!</b> ${connue ? 'La réaction est donnée${NB}: écris maintenant la relation à l\'équivalence.'.replace('${NB}', NB) : 'Écris maintenant la réaction de titrage.'}</p><div class="er-actions"><button type="button" class="btn-primary" data-go>${connue ? 'Relation' : 'Équation'} →</button></div></div>`;
+          ret.querySelector('[data-go]').onclick = () => K.onglet(connue ? 'relation' : 'equation');
           K.message('');
           verifierFin();
         },
       });
-      bloc('equation', ['equation'], `<p class="ti-petit">${S.nature === 'ab' ? 'Réaction acide-base${NB}: l\'acide donne un H<sup>+</sup> à la base.' : S.nature === 'precip' ? 'Réaction de précipitation.' : 'Réaction d\'oxydoréduction${NB}: combine les deux demi-équations pour que les électrons se compensent.'}</p>`.replace('${NB}', NB));
+      if (connue) Z('equation').innerHTML = connue;
+      else bloc('equation', ['equation'], o.introEquation ? o.introEquation(S) : `<p class="ti-petit">${S.nature === 'ab' ? 'Réaction acide-base${NB}: l\'acide donne un H<sup>+</sup> à la base.' : S.nature === 'precip' ? 'Réaction de précipitation.' : 'Réaction d\'oxydoréduction${NB}: combine les deux demi-équations pour que les électrons se compensent.'}</p>`.replace('${NB}', NB));
       bloc('relation', ['phrase', 'relation', 'cv']);
       bloc('calcul', inconnue(S) == null ? ['isoler'] : ['isoler', 'valeur', 'masse'],
         inconnue(S) == null ? `<p class="ti-petit">Protocole sans valeurs numériques${NB}: on isole seulement la grandeur cherchée.</p>` : '');
@@ -550,7 +557,7 @@
     }
     const BILAN = `<div class="cle"><p><b class="cle-titre">Méthode.</b></p><ol class="ti-etapes">
         <li><b>Schéma</b>${NB}: burette = solution de concentration <b>connue</b> (espèce titrante, c, V<sub>éq</sub>)${NB}; bécher = solution <b>titrée</b>, prélevée à la pipette (espèce titrée, c${NB}?, V).</li>
-        <li><b>Réaction</b> entre les deux espèces du schéma (pas d'ion spectateur${NB}; «${NB}acide…${NB}» donne H<sup>+</sup> à l'autre réactif).</li>
+        <li>${o.methode || `<b>Réaction</b> entre les deux espèces du schéma (pas d'ion spectateur${NB}; «${NB}acide…${NB}» donne H<sup>+</sup> à l'autre réactif).`}</li>
         <li>«${NB}${PHRASE}${NB}»${NB}: ${fr('n<sub>A</sub>', 'a')} = ${fr('n<sub>B</sub>', 'b')}</li>
         <li>On remplace chaque n par le c${NB}×${NB}V du schéma, puis on isole la grandeur cherchée.</li></ol></div>`;
     puces.forEach((p, i) => { p.onclick = () => choisir(i); });

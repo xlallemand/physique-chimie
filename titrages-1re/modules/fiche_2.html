@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Titrage</title>
+<meta name="description" content="Titrage colorimétrique : espèce colorée, empois d'amidon, indicateur coloré.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/molecules.css">
+<link rel="stylesheet" href="../../oxydoreduction-spe/modules/ox.css">
+<link rel="stylesheet" href="../../assets/titrage.css">
+<link rel="stylesheet" href="../../titrages/modules/ti.css">
+<link rel="stylesheet" href="ti1.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/molecules.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../oxydoreduction-spe/modules/ox.js"></script>
+<script src="../../oxydoreduction-spe/modules/demi.js"></script>
+<script src="../../oxydoreduction-spe/modules/reaction.js"></script>
+<script src="../../titrages/modules/ti.js"></script>
+<script src="ti1.js"></script>
+<script src="../../assets/titrage.js"></script>
+<script src="../../titrages/modules/graphes.js"></script>
+<script src="../../titrages/modules/atelier.js"></script>
+<script src="outils1.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 : une section par sous-module de cours (ancres du PLAN) */
+const { equation, becher, modele } = TI, MP = modele('peroxyde-permanganate');
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Repérer l'équivalence</h2></div>
+
+  <section class="er-card" id="couleur">
+    <h3 class="cours-titre">Titrage colorimétrique</h3>
+    <div class="cle"><p>L'équivalence est repérée par un <b>changement de couleur</b> de la solution du bécher ; V<sub>éq</sub> est le volume lu sur la burette à ce moment.</p></div>
+    <div class="cle"><p><b>Espèce colorée</b> : permanganate (violet) titrant l'eau oxygénée. Solution incolore avant l'équivalence, teinte rose qui <b>persiste</b> à l'équivalence, car MnO<sub>4</sub><sup>−</sup> n'est plus consommé.</p></div>
+    <div class="ti-bechers">${becher(MP.couleur(6), { txt: 'avant l\'équivalence' })}${becher(MP.couleur(12.05), { txt: 'équivalence' })}${becher(MP.couleur(13), { txt: 'après' })}</div>
+    <div class="cle"><p><b>Indicateur de fin de réaction</b> : empois d'amidon, bleu foncé tant qu'il reste du diiode. Diiode titré par les ions thiosulfate : le bleu <b>disparaît</b> à l'équivalence.</p></div>
+    <div class="ti-bechers">${becher(T1.bleu, { txt: 'avant l\'équivalence' })}${becher(null, { txt: 'à l\'équivalence' })}</div>
+    <div class="cle"><p><b>Indicateur coloré</b> (titrage acide-base) : sa couleur est différente en milieu acide et en milieu basique. Couleurs données par l'énoncé.</p></div>
+    ${TI.bandesIndicateurs()}
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_2_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" href="module_2_simulation.html">Simulateur</a>
+    <a class="btn-primary" href="module_2_questions.html">Questions : repérer l'équivalence →</a>
+  </div>`;
+TI.menu('fiche_2');
+</script>
+</body>
+</html>

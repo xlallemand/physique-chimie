@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : cours, écrire la réaction de titrage — Titrage</title>
+<meta name="description" content="Écrire l'équation d'une réaction de titrage d'oxydoréduction : les deux demi-équations, le même nombre d'électrons, puis l'addition.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/molecules.css">
+<link rel="stylesheet" href="../../oxydoreduction-spe/modules/ox.css">
+<link rel="stylesheet" href="../../titrages/modules/ti.css">
+<link rel="stylesheet" href="ti1.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/molecules.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../oxydoreduction-spe/modules/ox.js"></script>
+<script src="../../oxydoreduction-spe/modules/demi.js"></script>
+<script src="../../oxydoreduction-spe/modules/reaction.js"></script>
+<script src="../../titrages/modules/ti.js"></script>
+<script src="ti1.js"></script>
+<script src="../../titrages/modules/atelier.js"></script>
+<script src="outils1.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 2 / 2</span>
+    <h2 class="er-titre">Écrire la réaction de titrage</h2>
+    <p class="er-contexte">En première, tu écris les réactions de titrage d'<b>oxydoréduction</b> à partir des deux couples. Les autres réactions (acide-base, précipitation) sont <b>données par l'énoncé</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1b : écrire la réaction de titrage (oxydoréduction seulement).
+   1. Les deux demi-équations échangent autant d'électrons.
+   2. Il faut les multiplier.
+   « À toi » : l'outil guidé de l'application « Oxydoréduction » (REAC.partie).
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { F, NB, equation, demo, esp } = TI;
+const C = OX.COUPLES;
+const LIEN = `<div class="callout ph-lien-app"><p>Revois les demi-équations : <a href="../../oxydoreduction-spe/index.html" target="_blank" rel="noopener">Oxydoréduction ↗</a></p></div>`;
+const guide = S => T1.partieRedox(S, { guide: true, aideEtapes: true });
+const demi = T1.demi;
+
+function etape1(c_) {
+  const carte = c_.carte('1. Combiner deux demi-équations');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Les deux réactifs sont les espèces du schéma : celle de la <b>burette</b> et celle du <b>bécher</b>. L'une est un oxydant, l'autre un réducteur.</p>
+      <div class="cle"><p><b class="cle-titre">Méthode.</b></p><ol class="er-liste">
+        <li>Repère chaque réactif dans son couple Ox${NB}/${NB}Red.</li>
+        <li>Écris les deux demi-équations avec le <b>réactif à gauche</b> : l'oxydant capte des électrons, le réducteur en cède.</li>
+        <li>Multiplie-les, si besoin, pour échanger le <b>même nombre d'électrons</b>.</li>
+        <li>Additionne : les électrons <b>n'apparaissent plus</b> dans l'équation.</li></ol></div>
+      ${LIEN}
+    </div>
+    ${exemple(`<p>Ions thiosulfate S<sub>2</sub>O<sub>3</sub><sup>2−</sup> (bécher) titrés par le diiode I<sub>2</sub> (burette). Couples : ${T1.couple(C.I2)} et ${T1.couple(C.S4O6)}.</p>
+      ${demo([demi(C.I2), demi(C.S4O6, true), '> 2 électrons captés, 2 électrons cédés : on additionne', `<b>${equation([[1, 'I2'], [2, 'S2O3^2-']], [[2, 'I^-'], [1, 'S4O6^2-']])}</b>`])}`)}`);
+  const s = T1.situation(null, 'diiode-so2');
+  c_.aToi(carte, [{ titre: 'Dioxyde de soufre et diiode', enonce: `<p>On titre une solution de ${esp('dioxyde de soufre')} (bécher) par une solution de ${esp('diiode')} (burette). Couples : ${T1.couple(C.I2)} et ${T1.couple(C.SO4)}.</p>`, parties: [guide(s)] }]);
+  return carte;
+}
+
+function etape2(c_) {
+  const carte = c_.carte('2. Égaliser les électrons');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Le plus souvent, les deux demi-équations n'échangent pas le même nombre d'électrons. On multiplie <b>toute</b> la demi-équation : ces multiplicateurs donnent les coefficients a et b de la relation à l'équivalence.</p>
+    </div>
+    ${exemple(`<p>Ions fer(II) Fe<sup>2+</sup> (bécher) titrés par les ions permanganate MnO<sub>4</sub><sup>−</sup> (burette). Couples : ${T1.couple(C.MnO4)} et ${T1.couple(C.Fe3)}.</p>
+      ${demo([demi(C.MnO4), demi(C.Fe3, true, 5), '> 5 électrons captés, 5 × 1 électron cédé : on additionne', `<b>${equation([[1, 'MnO4^-'], [8, 'H^+'], [5, 'Fe^2+']], [[1, 'Mn^2+'], [4, 'H2O'], [5, 'Fe^3+']])}</b>`, '> à l\'équivalence, on aura donc a = 1 (MnO<sub>4</sub><sup>−</sup>) et b = 5 (Fe<sup>2+</sup>)'])}`)}`);
+  const s = T1.situation(null, hasard(['mn-peroxyde', 'mn-oxalique'])), k = TI.coefs(s);
+  c_.aToi(carte, [{ titre: 'Un titrage par le permanganate', enonce: `<p>On titre une solution ${TI.de(esp(s.bec.sol))} (bécher) par une solution de ${esp(s.bur.sol)} (burette). Couples : ${T1.couple(C[s.redox[0]])} et ${T1.couple(C[s.redox[1]])}.</p>`,
+    parties: [guide(s), Object.assign(T1.parties(s, ['relation'])[0], { q: 'Quelle relation écris-tu alors à l\'équivalence ?' })].map((p, i) => (i ? TI.versCours(p) : p)) }]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Réactifs : l'espèce de la burette et l'espèce du bécher (jamais un ion spectateur).</p></div>
+    <div class="cle"><p>Oxydoréduction : deux demi-équations, le réactif à gauche, multipliées pour échanger le même nombre d'électrons, puis additionnées. Vérifie toujours les atomes et les charges.</p></div>
+    <div class="cle"><p>Autres réactions (acide-base, précipitation) : l'équation est donnée, on y lit les coefficients a et b.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_simulation.html">Atelier : schéma du titrage →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_1_questions.html">Questions</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#reaction">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+TI.menu('module_1b_cours');
+</script>
+</body>
+</html>

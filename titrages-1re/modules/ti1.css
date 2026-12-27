@@ -1,0 +1,108 @@
+/* ============================================================
+   Styles propres à l'application « Titrage » (Première spécialité).
+   Complète titrages/modules/ti.css (à charger après lui).
+   ============================================================ */
+
+/* petit téléphone : une équation longue passe à la ligne */
+@media (max-width: 420px) { .crs-formule .ti-eq, .ph-enonce .ti-eq, .crs-atoi .ti-eq, .t1-fen .ti-eq { white-space: normal; } }
+
+/* ---------- Étiquettes à poser (relation à l'équivalence) ---------- */
+.t1-eti { display: flex; flex-direction: column; gap: 8px; }
+.t1-tab { width: 100%; }
+.t1-tab small { font-weight: 600; color: var(--ink-2); }
+.t1-tab .t1-trou { min-width: 110px; }
+/* téléphone : l'avancement est écrit sous l'état, les deux colonnes de réactifs tiennent dans l'écran */
+.t1-av { display: none; }
+@media (max-width: 560px) {
+  .t1-tab th:nth-child(2), .t1-tab td:nth-child(2) { display: none; }
+  .t1-tab .t1-av { display: block; }
+  .t1-tab th, .t1-tab td { padding: 5px 3px; font-size: .86rem; }
+  .t1-tab .t1-trou { min-width: 96px; padding: 2px 4px; font-size: .84rem; }
+}
+.t1-trou > span { white-space: nowrap; }
+.t1-trou { font-variant-numeric: tabular-nums; }
+.t1-trou.ok { cursor: default; }
+.t1-lignes { display: flex; flex-direction: column; gap: 8px; }
+.t1-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0; padding: 8px 10px; border-radius: 14px; background: var(--paper); font-weight: 700; font-variant-numeric: tabular-nums; }
+.t1-ligne > span { white-space: nowrap; }
+.t1-ssi { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---------- Aire « à trouver » de l'atelier : ouvre la fenêtre volante ---------- */
+.t1-aire {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 96px; padding: 12px;
+  border: 2px dashed var(--accent); border-radius: 16px; background: var(--cle-bg); color: var(--ink); font: inherit; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.t1-aire:hover { background: var(--cle-line); }
+.t1-aire:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.t1-aire.hidden { display: none; }
+.t1-aire-eq { font-size: 1.15rem; font-weight: 800; }
+.t1-aire-t { font-size: .92rem; font-weight: 700; color: var(--accent-ink); }
+
+/* ---------- Fenêtre volante ---------- */
+.t1-fen {
+  position: fixed; z-index: 1500; width: min(660px, calc(100vw - 16px)); max-height: calc(100vh - 24px); display: flex; flex-direction: column;
+  background: var(--sheet); border-radius: 20px; box-shadow: 0 18px 60px rgba(22, 24, 29, .32), 0 0 0 1.5px var(--line-strong); outline: none;
+}
+.t1-fen[hidden] { display: none; }
+.t1-fen p { margin: 0; }
+.t1-fen button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.t1-fen-b { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 18px; border-bottom: 1px solid var(--line); cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; }
+.t1-fen-x { width: 44px; height: 44px; flex-shrink: 0; border: none; border-radius: 50%; background: var(--paper); color: var(--ink); font: 700 1.5rem/1 var(--font-sans); cursor: pointer; }
+.t1-fen-x:hover { background: var(--paper-2); }
+.t1-fen-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.t1-fen-c { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 12px 14px 16px; }
+.t1-fen-i { font-size: .95rem; line-height: 1.5; margin-bottom: 10px !important; }
+.t1-fen-eq { margin-top: 6px !important; font-weight: 800; font-size: 1.05rem; line-height: 1.7; }
+/* téléphone : tout l'écran, la page ne défile plus derrière */
+@media (max-width: 700px) {
+  .t1-fen { inset: 0; width: 100%; max-height: none; border-radius: 0; box-shadow: none; }
+  .t1-fen-b { cursor: default; padding-top: max(8px, env(safe-area-inset-top)); }
+  .t1-fen-c { flex: 1; padding: 10px 8px calc(16px + env(safe-area-inset-bottom)); }
+  html.t1-fen-ouverte { overflow: hidden; }
+}
+
+/* réserve d'espèces (outil d'oxydoréduction) : elle reste visible pendant qu'on écrit les équations plus bas */
+.ox-rxo:not(.ox-rxo-fini) .ox-rxo-res:not(.ox-rxo-off) { position: sticky; top: 8px; z-index: 3; box-shadow: 0 0 0 1.5px var(--line-strong), 0 8px 18px -10px rgba(22, 24, 29, .35); }
+.t1-fen .ox-rxo:not(.ox-rxo-fini) .ox-rxo-res:not(.ox-rxo-off) { top: -4px; }
+@media (max-width: 899px) { .er-page .ox-rxo:not(.ox-rxo-fini) .ox-rxo-res:not(.ox-rxo-off) { top: 64px; } }
+
+/* démonstration de la fiche : les deux réactifs côte à côte (aussi à l'impression) */
+.t1-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .t1-2col { grid-template-columns: 1fr; } }
+
+/* ---------- Page « Simulateur » : lien vers le simulateur de terminale ---------- */
+.t1-lien {
+  display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); align-items: center; gap: 8px 22px; padding: 14px 22px 14px 14px; border-radius: 24px;
+  background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); color: var(--ink); text-decoration: none; transition: background .15s;
+}
+.t1-lien:hover { background: var(--cle-line); }
+.t1-lien:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.t1-lien-fig { display: flex; height: 330px; border-radius: 16px; background: var(--sheet); overflow: hidden; pointer-events: none; }
+.t1-lien-fig .ttr-montage { flex: 1; width: 100%; height: 100%; }
+.t1-lien b { display: block; font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.2; }
+.t1-lien small { display: block; margin-top: 8px; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.t1-lien .btn-primary { display: inline-block; margin-top: 16px; }
+@media (max-width: 560px) {
+  .t1-lien { grid-template-columns: 1fr; padding: 12px 12px 16px; text-align: center; }
+  .t1-lien-fig { height: 260px; }
+}
+/* consignes : une étape par paragraphe, bien séparées */
+.er-contexte + .t1-lien { margin-top: 14px; }
+.t1-consignes .cours-titre { margin-top: 0; }
+.t1-consignes > p { margin: 18px 0 4px; }
+.t1-consignes .er-actions { margin-top: 18px; }
+.t1-non { color: var(--ink-2); }
+
+/* ---------- Question complexe ---------- */
+/* tant que les étapes sont ouvertes, une seule « Voir la correction » : celle de l'étape en cours */
+.ph-partie:has(> .ph-partie-zone .ti-complexe-etapes:not([hidden])) > .ph-partie-aide { display: none; }
+.ti-complexe-etapes .cle + .ph-msg { margin: 10px 0 16px; }
+.ph-contexte .er-contexte + .er-contexte { margin-top: 10px; }
+.t1-papier { margin-top: 14px; }
+.t1-papier { display: flex; gap: 12px; align-items: flex-start; }
+.t1-papier svg { flex: 0 0 34px; width: 34px; height: 34px; color: var(--accent); }
+
+/* onglets de l'atelier : largeur selon le mot, « Équation » ne sort plus de sa pastille */
+.ti-sim-onglets button[role="tab"] { flex: 1 1 auto; padding-left: 4px; padding-right: 4px; }
+@media (max-width: 360px) { .ti-sim-onglets button[role="tab"] { font-size: .7rem; padding-left: 1px; padding-right: 1px; } }

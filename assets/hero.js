@@ -49,7 +49,8 @@
      oeil       œil en coupe (cornée, iris, cristallin, rétine, nerf optique) et faisceau de rayons parallèles
                 qui converge sur la rétine (modèle de l'œil)
      titrage    burette graduée au-dessus d'un bécher, courbe de titrage pH = f(V) en S décroissante avec ses deux
-                tangentes parallèles, la parallèle du milieu et le volume équivalent (titrage pH-métrique)
+                tangentes parallèles, la parallèle du milieu et le volume équivalent (titrage pH-métrique) ;
+                titrage:couleur : trois béchers (avant, à, après l'équivalence) à la place de la courbe (première)
      atome      noyau au centre (protons et neutrons), trois couches en pointillés avec leurs électrons (la couche
                 externe entourée) et, à droite, les cases 1s 2s 2p 3s 3p remplies le long d'une flèche « Énergie »
                 (atome et ions, classification périodique)
@@ -1345,7 +1346,7 @@
 
     // Titrage : burette graduée au-dessus d'un bécher, courbe de titrage pH = f(V) en S décroissante
     // avec ses deux tangentes parallèles, la parallèle du milieu et le volume équivalent
-    titrage(ctx, w, h, c) {
+    titrage(ctx, w, h, c, rnd, option) {
       const hb = h / (1 + (reduit ? 0 : F));          // hauteur visible de l'en-tête
       const p = 26;
       ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 1;
@@ -1374,7 +1375,18 @@
         ctx.globalAlpha = .3; ctx.strokeRect(bx - wb / 2 - 14, yb + hbk + 2, wb + 28, 14);
       }
       // ---- courbe de titrage en S décroissante, tangentes parallèles ----
-      if (!etroit) {
+      if (!etroit && option === 'couleur') {
+        // titrage colorimétrique : la teinte apparaît à l'équivalence
+        const L = Math.min(92, w * .072), H = L * 1.1, y = hb * .36;
+        [['avant', 0], ['équivalence', .2], ['après', .5]].forEach(([nom, teinte], i) => {
+          const x = w * .69 + i * L * 1.35;
+          ctx.globalAlpha = .06 + teinte; ctx.fillRect(x + 2, y + H * .4, L - 4, H * .6 - 2);
+          ctx.globalAlpha = .5; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(x - 4, y - 3); ctx.lineTo(x, y); ctx.lineTo(x, y + H); ctx.lineTo(x + L, y + H); ctx.lineTo(x + L, y); ctx.lineTo(x + L + 4, y - 3); ctx.stroke();
+          ctx.globalAlpha = .55; ctx.font = `700 13px ${police()}`; ctx.textAlign = 'center';
+          ctx.fillText(nom, x + L / 2, y + H + 20); ctx.textAlign = 'start';
+        });
+      } else if (!etroit) {
         const x0 = w * .69, x1 = w * .97, y0 = hb * .1, y1 = hb * .86;
         ctx.globalAlpha = .45; ctx.lineWidth = 1.5;
         trait(ctx, x0, y1, x1, y1); trait(ctx, x0, y1, x0, y0);
@@ -1401,9 +1413,9 @@
       }
       // formules en filigrane
       ctx.font = `600 18px ${police()}`; ctx.globalAlpha = .18;
-      ctx.fillText('H₃O⁺ + HO⁻ → 2 H₂O', w * .06, h * .46);
+      ctx.fillText(option === 'couleur' ? 'I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻' : 'H₃O⁺ + HO⁻ → 2 H₂O', w * .06, h * .46);
       ctx.font = `500 15px ${police()}`; ctx.globalAlpha = .14;
-      ctx.fillText('pH = − log [H₃O⁺]', w * .3, h * .52);
+      ctx.fillText(option === 'couleur' ? 'n = c × V' : 'pH = − log [H₃O⁺]', w * .3, h * .52);
     },
 
     // Méthodes physiques d'analyse : droite d'étalonnage (points, lecture d'une inconnue) et spectre IR en traits fins

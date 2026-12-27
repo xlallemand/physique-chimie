@@ -1,6 +1,6 @@
 /* ============================================================
    Constructions de l'image A′B′ d'un objet AB par une lentille convergente
-   (application « Images et couleurs »), sur les outils de « Lunette astronomique » :
+   (application « Image par une lentille convergente »), sur les outils de « Lunette astronomique » :
    LA.grille, LA.tracer (construction.js), LA.sitAlg, LA.objetImage (algebrique.js).
    Coordonnées en carreaux, centre optique O en (0, 0), la lumière va de gauche à droite.
 

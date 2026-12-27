@@ -1,6 +1,6 @@
 /* ============================================================
    Grandeurs algébriques d'une lentille : OA, OA′, OF, OF′, AB, A′B′ (barre au-dessus)
-   Outil partagé par « Lunette astronomique » (cours 1) et « Images et couleurs » (images-couleurs/).
+   Outil partagé par « Lunette astronomique » (cours 1) et « Image par une lentille convergente » (images-couleurs/).
    À charger après la.js et construction.js.
 
    Situation (en carreaux, toutes les valeurs sont algébriques) :
@@ -8,7 +8,7 @@
                                  → { f, a, h, ap (OA′), hp (A′B′), g (grandissement), ech }
    LA.SIT_REELLES, LA.SIT_LOUPES situations lisibles sur le quadrillage (images réelles, images virtuelles) ;
                                  loupes : jamais A au milieu de [FO] (OA = −f′ / 2 mettrait l'image exactement en F) ;
-                                 SIT_LOUPES et LA.thales servent seulement à « Images et couleurs » : la lunette n'a ni loupe ni image virtuelle
+                                 SIT_LOUPES et LA.thales servent seulement à « Image par une lentille convergente » : la lunette n'a ni loupe ni image virtuelle
 
    Textes
    LA.signe(v)                   nombre écrit avec son signe : +3 ; −1,5

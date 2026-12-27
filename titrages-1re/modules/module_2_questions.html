@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions, repérer l'équivalence — Titrage</title>
+<meta name="description" content="Dix questions : couleur de la solution avant et après l'équivalence, empois d'amidon, indicateur coloré, réactif limitant, volume à l'équivalence et concentration.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/molecules.css">
+<link rel="stylesheet" href="../../oxydoreduction-spe/modules/ox.css">
+<link rel="stylesheet" href="../../assets/titrage.css">
+<link rel="stylesheet" href="../../titrages/modules/ti.css">
+<link rel="stylesheet" href="ti1.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/molecules.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../oxydoreduction-spe/modules/ox.js"></script>
+<script src="../../oxydoreduction-spe/modules/demi.js"></script>
+<script src="../../oxydoreduction-spe/modules/reaction.js"></script>
+<script src="../../titrages/modules/ti.js"></script>
+<script src="ti1.js"></script>
+<script src="../../assets/titrage.js"></script>
+<script src="../../titrages/modules/graphes.js"></script>
+<script src="../../titrages/modules/atelier.js"></script>
+<script src="outils1.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app">
+</div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions, titrages colorimétriques seulement (tirées au hasard à chaque série).
+   1. couleur du bécher avant ou juste après l'équivalence    2. changement de couleur à l'équivalence
+   3. quel bécher est à l'équivalence ?                        4. pourquoi la couleur change
+   5. rôle de l'empois d'amidon                                6. réactif limitant avant ou après l'équivalence
+   7. et 8. indicateur coloré                                  9. V_éq d'après les observations
+   10. concentration inconnue à partir de ces observations
+   ============================================================ */
+const { o, fq, fmt, sci, hasard, melanger, entre, F, NB, MOLL, esp, becher } = TI;
+const MN = ['mn-fer', 'mn-peroxyde', 'mn-oxalique'], IODE = ['thio-diiode', 'diiode-so2'];
+const violet = { r: 190, g: 50, b: 170, a: .55 };
+const COUL = { incolore: null, 'bleu foncé': T1.bleu, 'rose-violet': violet };
+const intro = S => `<p>On titre une solution ${TI.de(esp(S.bec.sol))} (bécher) par une solution ${TI.de(esp(S.bur.sol))} (burette). ${T1.COULEURS[S.k].ajout}</p><p>Réaction de titrage : ${TI.equation(S.r, S.p)}</p>`;
+const S_ = L => T1.situation(null, hasard(L));
+
+// 1. couleur avant ou juste après l'équivalence
+function couleur(L) {
+  const S = S_(L), c = T1.COULEURS[S.k], quand = hasard(['avant', 'apres']);
+  const ind = {}, opts = melanger(['incolore', 'rose-violet', 'bleu foncé']).map(x => o(x, x));
+  opts.forEach(x => { if (x.id !== c[quand]) ind[x.id] = x.id === c[quand === 'avant' ? 'apres' : 'avant'] ? `C'est la couleur ${quand === 'avant' ? 'après' : 'avant'} l'équivalence. Cherche quelle espèce est encore présente.` : `${c.ajout} Cherche quelle espèce colorée est présente à ce moment.`; });
+  return { theme: 'Couleur de la solution', enonce: intro(S), parties: [fq.choix(`De quelle couleur est la solution du bécher ${quand === 'avant' ? 'avant' : 'juste après'} l'équivalence ?`, opts, c[quand], { indices: ind, solution: `<p>${c.pourquoi}</p>` })] };
+}
+// 2. changement de couleur
+function changement(L) { const S = S_(L); return { theme: 'Changement de couleur', enonce: intro(S).replace(T1.COULEURS[S.k].ajout, ''), parties: [T1.partieCouleur(S)] }; }
+// 3. le bécher à l'équivalence, parmi trois
+function bechers() {
+  const S = S_(MN.concat(IODE)), c = T1.COULEURS[S.k], L = ['incolore', 'rose-violet', 'bleu foncé'], ind = {};
+  // teinte pâle : la première goutte de permanganate en excès
+  const dessin = x => becher(x === 'rose-violet' ? { r: 214, g: 60, b: 150, a: .28 } : COUL[x], { txt: x === 'rose-violet' ? 'rose pâle' : x, l: 78 });
+  L.forEach(x => { if (x !== c.apres) ind[x] = x === c.avant ? 'C\'est l\'aspect de la solution pendant tout le début du titrage : l\'équivalence n\'est pas atteinte.' : `Aucune espèce de ce titrage ne donne cette couleur. ${c.ajout}`; });
+  return { theme: 'Repérer l\'équivalence', enonce: intro(S), parties: [fq.choix('À quel bécher arrêtes-tu de verser ?', melanger(L).map(x => o(x, dessin(x))), c.apres, { indices: ind, solution: `<p>${c.pourquoi}</p>` })] };
+}
+// 4. pourquoi la couleur change
+function pourquoi() {
+  const S = S_(MN), T = F(S.bur.esp), B = F(S.bec.esp), P = F('Mn^2+');
+  return { theme: 'Expliquer le changement de couleur', enonce: `<p>On titre une solution ${TI.de(esp(S.bec.sol))} (bécher) par une solution de ${esp(S.bur.sol)}. À l'équivalence, la solution devient rose.</p><p>Réaction de titrage : ${TI.equation(S.r, S.p)}</p>`,
+    parties: [fq.choix('Pourquoi la teinte rose persiste-t-elle ?', melanger([o('ok', `Il n'y a plus de ${B} : ${T} n'est plus consommé`), o('p', `Le produit ${P} est rose et s'accumule`), o('b', `${B} devient rose quand il est en excès`)]), 'ok', { colonne: true,
+      indices: { p: `${P} se forme dès la première goutte : s'il colorait la solution, elle serait rose dès le début.`, b: `${B} est incolore, et il a entièrement réagi à l'équivalence.` }, solution: `<p>${T1.COULEURS[S.k].pourquoi}</p>` })] };
+}
+// 5. empois d'amidon
+function amidon() {
+  return hasard([
+    () => ({ theme: 'Empois d\'amidon', enonce: '<p>On titre une solution de diiode par une solution d\'ions thiosulfate, en présence d\'empois d\'amidon.</p>',
+      parties: [fq.choix('À quoi sert l\'empois d\'amidon ?', melanger([o('ok', 'à rendre bien visible la disparition du diiode'), o('r', 'à faire réagir le diiode plus complètement'), o('t', 'à remplacer les ions thiosulfate')]), 'ok', { colonne: true,
+        indices: { r: 'Il ne participe pas à la réaction de titrage : il est seulement là pour la couleur.', t: 'Le réactif titrant reste l\'ion thiosulfate ; l\'empois d\'amidon n\'est qu\'un indicateur.' },
+        solution: '<p>L\'empois d\'amidon est un indicateur de fin de réaction : bleu foncé tant qu\'il reste du diiode. Sans lui, le passage du jaune très pâle à l\'incolore serait difficile à voir.</p>' })] }),
+    () => ({ theme: 'Empois d\'amidon', enonce: '<p>On titre une solution de diiode par une solution d\'ions thiosulfate, en présence d\'empois d\'amidon. La solution du bécher est encore bleu foncé.</p>',
+      parties: [fq.choix('Que peux-tu en conclure ?', melanger([o('ok', 'il reste du diiode : l\'équivalence n\'est pas atteinte'), o('a', 'l\'équivalence est dépassée'), o('e', 'on est exactement à l\'équivalence')]), 'ok', { colonne: true,
+        indices: { a: 'Après l\'équivalence, il n\'y a plus de diiode : la solution est incolore.', e: 'À l\'équivalence, tout le diiode a réagi : le bleu a disparu.' },
+        solution: '<p>Bleu foncé : il reste du diiode dans le bécher, l\'équivalence n\'est pas atteinte. Il faut continuer à verser.</p>' })] })])();
+}
+// 6. réactif limitant
+function limitant() {
+  const S = T1.situation(S => S.nature === 'redox'), c = T1.COULEURS[S.k], av = hasard([true, false]), T = F(S.bur.esp), B = F(S.bec.esp);
+  return { theme: 'Réactif limitant', enonce: intro(S) + `<p>${av ? 'On vient de commencer à verser' : 'On a versé plus que le volume équivalent'} : la solution du bécher est ${av ? c.avant : c.apres}.</p>`,
+    parties: [fq.choix('Quel est le réactif limitant ?', melanger([o('T', T), o('B', B)]), av ? 'T' : 'B', { indices: { T: `Après l'équivalence, ${T} est versé en excès : ce n'est pas lui qui manque.`, B: `Avant l'équivalence, il reste encore ${TI.de(B)} dans le bécher.` },
+      solution: `<p>${av ? `Avant l'équivalence, ${T} est entièrement consommé dès qu'il est versé : il est limitant.` : `Après l'équivalence, ${B} a entièrement disparu : c'était le réactif limitant, et ${T} est en excès.`}</p>` })] };
+}
+// 9. et 10. V_éq d'après les observations, puis la concentration
+function observations(calcul) {
+  const S = S_(MN.concat(IODE)), c = T1.COULEURS[S.k], v = S.bur.V.v;
+  // la dernière ligne avant, puis la première goutte (0,1 mL) qui fait changer la couleur de façon durable
+  const L = [[v - 2, c.avant], [v - 1, c.avant], [v - .1, c.avant], [v, c.apres === 'rose-violet' ? 'rose pâle' : c.apres], [v + 1, c.apres]];
+  const nom = S.bur.sol, tab = `<div class="crs-defile"><table class="crs-tab"><thead><tr><th>Volume versé (mL)</th>${L.map(x => `<td>${fmt(x[0], 1)}</td>`).join('')}</tr></thead><tbody><tr><th>Couleur (après agitation)</th>${L.map(x => `<td>${x[1]}</td>`).join('')}</tr></tbody></table></div>`;
+  const base = intro(S) + tab;
+  if (!calcul) return { theme: 'Volume à l\'équivalence', enonce: base, parties: [{ type: 'nombre', q: 'Quel est le volume versé à l\'équivalence ?', label: 'V<sub>éq</sub> =', unite: 'mL', valeur: v, rel: .001, signe: false, affiche: fmt(v, 1),
+    diag: x => (TI.proche(x, v + 1, .001) ? 'La couleur avait déjà changé avant : prends le premier volume pour lequel la nouvelle couleur persiste.' : x < v ? 'À ce volume, la couleur n\'a pas encore changé.' : 'Cherche dans le tableau le premier volume pour lequel la couleur a changé.'),
+    solution: `<p>La solution reste ${c.avant} jusqu'à ${fmt(v - .1, 1)} mL et change de couleur à ${fmt(v, 1)} mL : V<sub>éq</sub> = ${fmt(v, 1)} mL.</p>` }] };
+  return { theme: 'Du changement de couleur à la concentration', enonce: base + `<p>${S.bur.c.s} = ${S.bur.c.t} (${nom}) ; volume prélevé V<sub>0</sub> = ${S.bec.V.t}.</p>`,
+    parties: [Object.assign(T1.parties(S, ['valeur'])[0], { q: `Lis V<sub>éq</sub> dans le tableau, puis calcule la concentration ${S.bec.c.s} ${TI.de(F(S.bec.esp))}.` })] };
+}
+
+TI.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'Repérer l\'équivalence',
+  intro: '<p class="er-contexte">Couleur de la solution avant et après l\'équivalence, empois d\'amidon, indicateur coloré, volume à l\'équivalence et concentration. Les titrages changent à chaque série.</p>',
+  questions: () => {
+    const ind = melanger([['phenolphtaleine', true], ['BBT', hasard([true, false])], ['heliantine', false]]);
+    return [couleur(MN), changement(IODE), bechers(), pourquoi(), amidon(), limitant(), T1.virage(ind[0]), T1.virage(ind[1]), observations(false), observations(true)];
+  },
+  revoir: { href: 'module_2_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_3.html', label: 'Module 3 : exercices →' },
+});
+TI.menu('module_2_questions');
+</script>
+</body>
+</html>

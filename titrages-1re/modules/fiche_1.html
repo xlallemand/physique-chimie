@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Titrage</title>
+<meta name="description" content="Titrage : schéma, équivalence, relation à l'équivalence et sa démonstration, réaction d'oxydoréduction.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/molecules.css">
+<link rel="stylesheet" href="../../oxydoreduction-spe/modules/ox.css">
+<link rel="stylesheet" href="../../titrages/modules/ti.css">
+<link rel="stylesheet" href="ti1.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/molecules.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../oxydoreduction-spe/modules/ox.js"></script>
+<script src="../../oxydoreduction-spe/modules/demi.js"></script>
+<script src="../../oxydoreduction-spe/modules/reaction.js"></script>
+<script src="../../titrages/modules/ti.js"></script>
+<script src="ti1.js"></script>
+<script src="../../titrages/modules/atelier.js"></script>
+<script src="outils1.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, demo, F, NB, equation, schema } = TI;
+const C = OX.COUPLES;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Schéma et équation du titrage</h2></div>
+
+  <section class="er-card" id="principe">
+    <h3 class="cours-titre">Principe du titrage et équivalence</h3>
+    <div class="cle"><p>On détermine la quantité de matière d'une espèce <b>titrée</b> B (bécher, c<sub>B</sub> inconnue, V<sub>B</sub> prélevé à la pipette jaugée) en la faisant réagir avec une espèce <b>titrante</b> A (burette, c<sub>A</sub> connue). La réaction de titrage est <b>totale et rapide</b>.</p>
+      <p><b>Équivalence</b> : toute l'espèce titrée a réagi ; les réactifs ont été introduits dans les proportions stœchiométriques. <b>V<sub>éq</sub></b> : volume de solution titrante versé à l'équivalence.</p></div>
+    ${schema({ bur: ['espèce titrante A', 'c<sub>A</sub> connue', 'V<sub>éq</sub>'], bec: ['espèce titrée B', 'c<sub>B</sub> ?', 'V<sub>B</sub> (pipette jaugée)'], petit: true })}
+    <div class="cle"><p>Pour a${NB}A + b${NB}B → … : « À l'équivalence, les réactifs ont été introduits dans les proportions stœchiométriques : »</p>
+      ${demo([`${fr('n<sub>A</sub>', 'a')} = ${fr('n<sub>B</sub>', 'b')}`, `⟺ ${fr(`c<sub>A</sub>${NB}×${NB}V<sub>éq</sub>`, 'a')} = ${fr(`c<sub>B</sub>${NB}×${NB}V<sub>B</sub>`, 'b')}`, `⟺ c<sub>B</sub> = ${fr(`b${NB}c<sub>A</sub>${NB}V<sub>éq</sub>`, `a${NB}V<sub>B</sub>`)}`])}</div>
+    <div class="cle"><p><b>Établir la relation</b> (à savoir refaire) : à l'état final du tableau d'avancement, les deux réactifs ont disparu.</p>
+      <div class="t1-2col">${demo([`c<sub>A</sub>V<sub>éq</sub> − a${NB}x<sub>max</sub> = 0`, `⟺ x<sub>max</sub> = ${fr('c<sub>A</sub>V<sub>éq</sub>', 'a')}`])}${demo([`c<sub>B</sub>V<sub>B</sub> − b${NB}x<sub>max</sub> = 0`, `⟺ x<sub>max</sub> = ${fr('c<sub>B</sub>V<sub>B</sub>', 'b')}`])}</div>
+      ${demo(['> x<sub>max</sub> a une seule valeur, donc :', `${fr('c<sub>A</sub>V<sub>éq</sub>', 'a')} = ${fr('c<sub>B</sub>V<sub>B</sub>', 'b')}`])}</div>
+    <div class="cle"><p><b>Méthode</b> :</p><ol class="er-liste"><li>schéma avec les grandeurs (burette : espèce, c, V<sub>éq</sub> ; bécher : espèce, c ?, V<sub>pipette</sub>) ;</li><li>équation de la réaction ;</li><li>phrase et relation à l'équivalence ;</li><li>n remplacés par c × V ;</li><li>grandeur cherchée isolée, puis valeur.</li></ol></div>
+  </section>
+
+  <section class="er-card" id="reaction">
+    <h3 class="cours-titre">Écrire la réaction de titrage</h3>
+    <div class="cle"><p><b>Oxydoréduction</b> : deux demi-équations (réactif à gauche), multipliées pour échanger le même nombre d'électrons, puis additionnées. Exemple : ${T1.couple(C.MnO4)} et ${T1.couple(C.Fe3)}.</p>
+      <div class="t1-2col">${demo([T1.demi(C.MnO4)])}${demo([T1.demi(C.Fe3, true, 5)])}</div>
+      ${demo(['> 5 électrons échangés de chaque côté, on additionne', equation([[1, 'MnO4^-'], [8, 'H^+'], [5, 'Fe^2+']], [[1, 'Mn^2+'], [4, 'H2O'], [5, 'Fe^3+']])])}</div>
+    <div class="cle"><p><b>Autres réactions</b> (acide-base, précipitation) : l'équation est donnée ; on y lit les coefficients a et b.</p>
+      <p>Toujours vérifier la conservation des atomes et des charges, et ne jamais écrire d'ion spectateur.</p></div>
+    <div class="callout ph-lien-app"><p><b>Revoir la méthode</b>, dans l'application « Oxydoréduction » :</p>
+      <ul class="er-liste">
+        <li><a href="../../oxydoreduction-spe/modules/module_2a_cours.html" target="_blank" rel="noopener">La méthode en 4 étapes (demi-équations) ↗</a></li>
+        <li><a href="../../oxydoreduction-spe/modules/module_3_cours.html" target="_blank" rel="noopener">Écrire l'équation d'une réaction ↗</a></li></ul></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_1a_cours.html">Revoir les cours</a>
+    <a class="btn-secondary" href="module_1_simulation.html">Atelier : schéma du titrage</a>
+    <a class="btn-primary" href="module_1_questions.html">Questions sur le schéma et l'équation →</a>
+  </div>`;
+TI.menu('fiche_1');
+</script>
+</body>
+</html>
