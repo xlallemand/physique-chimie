@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions, schéma et équation du titrage — Titrage</title>
+<meta name="description" content="Dix questions : placer les données, écrire la réaction d'oxydoréduction, établir la relation à l'équivalence, calculer une concentration, une quantité de matière ou une masse.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/molecules.css">
+<link rel="stylesheet" href="../../oxydoreduction-spe/modules/ox.css">
+<link rel="stylesheet" href="../../titrages/modules/ti.css">
+<link rel="stylesheet" href="ti1.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/molecules.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="../../oxydoreduction-spe/modules/ox.js"></script>
+<script src="../../oxydoreduction-spe/modules/demi.js"></script>
+<script src="../../oxydoreduction-spe/modules/reaction.js"></script>
+<script src="../../titrages/modules/ti.js"></script>
+<script src="ti1.js"></script>
+<script src="../../titrages/modules/atelier.js"></script>
+<script src="outils1.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app">
+</div>
+
+<script>
+/* ============================================================
+   Série du module 1 : 10 questions (situations tirées au hasard à chaque série), reprise de la terminale.
+   1. placer une donnée de l'énoncé (burette, bécher ou nulle part)
+   2. espèce titrante / espèce titrée
+   3. équation d'oxydoréduction, autant d'électrons       4. équation d'oxydoréduction à multiplier
+   5. établir la relation à l'équivalence (toujours présente)
+   6. relation à l'équivalence (coefficients différents)
+   7. remplacer les n par les c × V du schéma             8. isoler et calculer la concentration inconnue
+   9. quantité de matière titrée                          10. masse avec dissolution dans une fiole jaugée
+   Les réactions acide-base et de précipitation sont toujours données.
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, melanger, F, NB, MOLL, esp } = TI;
+const tirer = T1.situation, texte = T1.texte;
+const inegaux = S => TI.coefs(S).a !== TI.coefs(S).b;
+
+// 1. où placer cette donnée ?
+function placer() {
+  const S = tirer();
+  const e = hasard(TI.atelier.etiquettes(S).filter(x => x.ou || x.esp));
+  const opts = [o('bur', 'Sur la burette'), o('bec', 'Sur le bécher'), o('rien', 'Nulle part')];
+  const bonne = e.ou || 'rien', ind = {};
+  opts.forEach(x => { if (x.id !== bonne) ind[x.id] = e.diag; });
+  return { theme: 'Placer une donnée', enonce: texte(S),
+    parties: [fq.choix(`Sur le schéma du titrage, où écris-tu « ${e.html} » ?`, opts, bonne, { indices: ind, colonne: true, melanger: false,
+      solution: `<p>${e.ou ? `${e.ou === 'bur' ? 'Burette' : 'Bécher'} : ${e.place}. ` : ''}${e.diag}</p>` })] };
+}
+// 2. espèce titrante, espèce titrée
+function titrant() {
+  const S = tirer(), qui = hasard(['bur', 'bec']);
+  const f = S[qui].esp, autre = S[qui === 'bur' ? 'bec' : 'bur'].esp, P = S.pieges.slice(0, 2);
+  const ind = { autre: qui === 'bur' ? `${F(autre)} est dans le bécher : c'est l'espèce titrée, celle dont on cherche la concentration.` : `${F(autre)} est dans la burette (concentration connue) : c'est l'espèce titrante.` };
+  P.forEach((p, i) => { ind['p' + i] = p.diag; });
+  return { theme: 'Titrant ou titré', enonce: texte(S),
+    parties: [fq.choix(`Quelle est l'espèce ${qui === 'bur' ? 'titrante' : 'titrée'} ?`, [o('ok', F(f)), o('autre', F(autre))].concat(P.map((p, i) => o('p' + i, F(p.f)))), 'ok', { indices: ind,
+      solution: `<p>Espèce titrante (burette, concentration connue) : ${F(S.bur.esp)}.<br>Espèce titrée (bécher, concentration inconnue) : ${F(S.bec.esp)}.</p>` })] };
+}
+// 3 et 4. écrire l'équation d'oxydoréduction
+function redox(k, theme) {
+  const S = tirer(null, k);
+  return { theme, enonce: texte(S), parties: T1.parties(S, ['equation'], { serie: true, ordre: hasard(['ab', 'ba']) }) };
+}
+// 5. établir la relation à l'équivalence
+function etablir() {
+  const S = tirer(inegaux);
+  return { theme: 'Établir la relation à l\'équivalence', enonce: texte(S, true) + '<p>Démontre la relation à l\'équivalence de ce titrage.</p>', parties: T1.etablir(S) };
+}
+// 6. relation à l'équivalence, coefficients différents
+function relation() {
+  const S = tirer(inegaux);
+  return { theme: 'Relation à l\'équivalence', enonce: texte(S, true), parties: T1.parties(S, ['relation']) };
+}
+// 7. remplacer les n par c × V
+function cv() {
+  const S = tirer();
+  return { theme: 'Remplacer n par c × V', enonce: texte(S, true) + `<p>À l'équivalence : ${TI.atelier.relationHTML(S)}</p>`, parties: T1.parties(S, ['cv']) };
+}
+// 8. isoler puis calculer la concentration inconnue
+function calcul() {
+  const S = tirer();
+  return { theme: 'Concentration inconnue', enonce: texte(S, true), parties: T1.parties(S, ['isoler', 'valeur']) };
+}
+// 9. quantité de matière d'espèce titrée dans le bécher
+function quantite() {
+  const S = tirer(), { a, b } = TI.coefs(S);
+  const nA = S.bur.c.v * S.bur.V.v * 1e-3, n = b / a * nA;
+  const k = (x, h) => (x === 1 ? '' : x + NB) + h, kn = (x, h) => (x === 1 ? '' : `${x}${NB}×${NB}`) + h;   // kn : devant un nombre
+  return { theme: 'Quantité de matière', enonce: texte(S, true),
+    parties: [{ type: 'sci', q: `Calcule la quantité de matière de ${F(S.bec.esp)} dans le bécher.`, label: `n<sub>${F(S.bec.esp)}</sub> =`, valeur: n, cs: 2, rel: .02, unite: 'mol', calc: true,
+      diag: v => (proche(v, n * 1000, .03) ? 'V<sub>éq</sub> doit être en L : 1 mL = 10<sup>−3</sup> L.'
+        : a !== b && proche(v, nA, .03) ? `Tu as oublié les coefficients : n<sub>${F(S.bec.esp)}</sub> = ${fr(b, a)} × n<sub>${F(S.bur.esp)}</sub>.`
+        : a !== b && proche(v, a / b * nA, .03) ? 'Les coefficients sont inversés.'
+        : proche(v, S.bur.c.v * S.bec.V.v * 1e-3 * b / a, .03) ? 'C\'est V<sub>éq</sub> (volume versé par la burette) qu\'il faut utiliser.' : 'Vérifie ton calcul.'),
+      solution: demo([`${fr(`n<sub>${F(S.bur.esp)}</sub>`, a)} = ${fr(`n<sub>${F(S.bec.esp)}</sub>`, b)}`,
+        `⟺ n<sub>${F(S.bec.esp)}</sub> = ${fr(k(b, `${S.bur.c.s}${NB}×${NB}${S.bur.V.s}`), a)}`,
+        `= ${fr(kn(b, `${sci(S.bur.c.v, 2)} × ${sci(S.bur.V.v * 1e-3, 3)}`), a)}`, `≈ <span class="c">${sci(n, 2)} mol</span>`]) }] };
+}
+// 10. masse dans un comprimé ou un sachet de vitamine C, dissous dans une fiole jaugée
+function masse() {
+  const M = 176, Vf = hasard([100.0, 200.0]), Vp = hasard([10.0, 20.0]), mvis = hasard([0.250, 0.500, 1.000]);
+  // concentration titrante choisie pour que V_éq soit entre 8 et 20 mL
+  const cb = [1.00e-2, 2.00e-2, 5.00e-2, 5.00e-3, 1.00e-1].find(c => { const v = mvis / M / (Vf * 1e-3) * Vp / c; return v >= 8 && v <= 20; }) || 1.00e-2;
+  const Veq = Math.round(mvis / M / (Vf * 1e-3) * Vp / cb * 10) / 10;   // mL, arrondi au dixième
+  const ca = cb * Veq / Vp, m = ca * Vf * 1e-3 * M;
+  return { theme: 'Masse dans un comprimé', enonce: `<p>On dissout un comprimé de ${esp('vitamine C')} dans une fiole jaugée de ${fmt(Vf, 1)} mL (solution S). On prélève ${fmt(Vp, 1)} mL de S, qu'on titre par une solution de ${esp('soude')} de concentration c<sub>b</sub> = ${sci(cb, 3)} ${MOLL}. Le volume versé à l'équivalence est ${fmt(Veq, 1)} mL.</p><p>Réaction de titrage : ${TI.equation([[1, 'C6H8O6'], [1, 'HO^-']], [[1, 'C6H7O6^-'], [1, 'H2O']])} ; M = ${M} g·mol<sup>−1</sup>.</p>`,
+    parties: [{ type: 'nombre', q: 'Calcule la masse de vitamine C dans le comprimé, en mg.', label: 'm =', valeur: m * 1000, rel: .02, unite: 'mg', calc: true, signe: false, affiche: cs(m * 1000, 3),
+      diag: v => (proche(v, m * 1000 * Vp / Vf, .03) ? `Ceci est la masse dans les ${fmt(Vp, 1)} mL prélevés : le comprimé est dans toute la fiole (${fmt(Vf, 1)} mL).`
+        : proche(v, m, .03) ? `Tu as la masse en g : 1 g = 1${NB}000 mg.`
+        : proche(v, ca * Vf * 1e-3 * 1000, .03) || proche(v, ca * Vf * 1e-3, .03) ? 'Ceci est une quantité de matière : multiplie par M.' : 'Commence par la concentration de S, puis la quantité de matière dans la fiole, puis la masse.'),
+      solution: demo(['> la concentration d\'abord :', `c<sub>a</sub> = ${fr(`c<sub>b</sub>${NB}×${NB}V<sub>éq</sub>`, 'V<sub>prélevé</sub>')}`, `= ${fr(`${sci(cb, 3)} × ${fmt(Veq, 1)}`, fmt(Vp, 1))}`, `≈ ${sci(ca, 3)} ${MOLL}`,
+        '> dans toute la fiole :', 'n = c<sub>a</sub> × V<sub>fiole</sub>', `= ${sci(ca, 3)} × ${fmt(Vf * 1e-3, 4)}`, `≈ ${sci(ca * Vf * 1e-3, 3)} mol`,
+        'm = n × M', `= ${sci(ca * Vf * 1e-3, 3)} × ${M}`, `≈ ${cs(m, 3)} g`, `= <span class="c">${cs(m * 1000, 3)} mg</span>`]) }] };
+}
+
+TI.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 1 · QUESTIONS', titre: 'Schéma et équation du titrage',
+  intro: '<p class="er-contexte">Placer les données sur le schéma, écrire une réaction d\'oxydoréduction, <b>établir la relation à l\'équivalence</b>, calculer une concentration, une quantité de matière ou une masse. Les situations changent à chaque série. Garde ta calculatrice et une feuille à portée de main.</p>',
+  questions: () => {
+    const lents = melanger(['mn-fer', 'mn-peroxyde', 'mn-oxalique']);
+    return [placer(), titrant(), redox(hasard(['thio-diiode', 'diiode-so2']), 'Réaction d\'oxydoréduction'), redox(lents[0], 'Réaction d\'oxydoréduction : égaliser les électrons'), etablir(), relation(), cv(), calcul(), quantite(), masse()];
+  },
+  revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_2_cours.html', label: 'Module 2 : repérer l\'équivalence →' },
+});
+TI.menu('module_1_questions');
+</script>
+</body>
+</html>

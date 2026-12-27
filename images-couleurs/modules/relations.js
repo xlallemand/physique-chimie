@@ -1,5 +1,5 @@
 /* ============================================================
-   Questions de calcul sur les relations des lentilles (application « Images et couleurs ») :
+   Questions de calcul sur les relations des lentilles (application « Image par une lentille convergente ») :
    grandissement et relation de conjugaison. Utilisées par les cours (LA.versCours) et les séries.
    Toutes les longueurs sont en cm ; f, a (OA), ap (OA′), h (AB), hp (A′B′) sont des valeurs algébriques.
 
