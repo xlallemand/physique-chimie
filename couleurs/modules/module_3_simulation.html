@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : simulateur de couleurs — Couleurs</title>
+<meta name="description" content="Simulateur : projecteurs colorés, filtres, mélange de peintures, objet éclairé en lumière colorée, avec les cercles chromatiques en aide.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="cou.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/plein-ecran.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="cou.js"></script>
+<script src="figures.js"></script>
+<script src="fabriques.js"></script>
+<script src="simulateur.js"></script>
+<script src="../../assets/plein-ecran.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <div class="cou-tete"><div><span class="er-badge">MODULE 3 · SIMULATEUR</span>
+      <h2 class="er-titre">Simulateur de couleurs</h2></div><span data-plein></span></div>
+    <p class="er-contexte">Choisis une situation. <b>Observe</b> d'abord ce que devient la lumière, puis <b>prévois</b> la couleur : la situation est tirée au hasard et le résultat est caché. Le module est fait (✓) quand tu as prévu juste au moins une fois dans chacune des quatre situations.</p>
+  </div>
+  <div class="er-card" id="simu">
+    <div class="cou-onglets" role="tablist" aria-label="Situations"></div>
+    <div class="cou-barre"><div class="cou-modes" role="group" aria-label="Mode"><button type="button" data-mode="obs">Observer</button><button type="button" data-mode="prev">Prévoir</button></div><span id="aide"></span></div>
+    <p class="er-contexte" id="legende"></p>
+    <div id="outil"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Page du simulateur : quatre situations (onglets), deux modes (Observer, Prévoir).
+   Les outils sont dans simulateur.js. Les situations déjà réussies sont gardées dans le
+   navigateur (clé couleurs-simulateur) ; les quatre réussies : module fait.
+   Adresse : #projecteurs, #filtres, #peintures ou #objets ouvre l'onglet voulu.
+   ============================================================ */
+const SITU = [
+  { id: 'projecteurs', nom: 'Projecteurs', l: 'Des lumières colorées se superposent sur un écran blanc : <b>synthèse additive</b>.' },
+  { id: 'filtres', nom: 'Filtres', l: 'La lumière d\'une lampe traverse un ou deux filtres : <b>synthèse soustractive</b>.' },
+  { id: 'peintures', nom: 'Peintures', l: 'Des peintures mélangées, éclairées en lumière blanche : <b>synthèse soustractive</b>.' },
+  { id: 'objets', nom: 'Objet éclairé', l: 'Un objet opaque est éclairé par une lampe colorée : il <b>diffuse</b> une partie de la lumière et <b>absorbe</b> le reste.' },
+];
+const CLE = 'couleurs-simulateur', $ = s => document.querySelector(s);
+let onglet = SITU.some(s => '#' + s.id === location.hash) ? location.hash.slice(1) : 'projecteurs', mode = 'obs', reussis = {};
+try { reussis = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { /* stockage indisponible */ }
+
+function entetes() {
+  $('#simu .cou-onglets').innerHTML = SITU.map(s => `<button type="button" role="tab" data-id="${s.id}" aria-selected="${s.id === onglet}">${s.nom}${reussis[s.id] ? ' <span aria-label="réussi">✓</span>' : ''}</button>`).join('');
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+}
+function reussi() {
+  if (reussis[onglet]) return;
+  reussis[onglet] = true;
+  try { localStorage.setItem(CLE, JSON.stringify(reussis)); } catch (e) { /* stockage indisponible */ }
+  entetes();
+  if (SITU.every(s => reussis[s.id])) SOM.marquer({ fait: true });
+}
+function afficher() {
+  entetes();
+  $('#legende').innerHTML = SITU.find(s => s.id === onglet).l;
+  const z = document.createElement('div');            // un élément neuf : aucun écouteur de l'outil précédent
+  $('#outil').innerHTML = ''; $('#outil').appendChild(z);
+  if (mode === 'obs') COU.outil[onglet](z); else COU.prevoir(z, onglet, reussi);
+}
+$('#aide').innerHTML = COU.boutonAide();
+$('#simu .cou-onglets').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-id]');
+  if (!b || b.dataset.id === onglet) return;
+  onglet = b.dataset.id;
+  try { history.replaceState(null, '', '#' + onglet); } catch (e) { /* adresse non modifiable */ }
+  afficher();
+});
+document.querySelectorAll('[data-mode]').forEach(b => { b.onclick = () => { if (mode !== b.dataset.mode) { mode = b.dataset.mode; afficher(); } }; });
+COU.menu('module_3_simulation');
+PLEIN.bouton();
+afficher();
+</script>
+</body>
+</html>

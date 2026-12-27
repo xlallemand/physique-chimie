@@ -46,6 +46,8 @@
                 avec un arc d'angle, et un petit prisme qui étale un pinceau en éventail (réfraction, lentilles)
      loupe      lentille convergente (symbole) sur son axe optique avec ses foyers, construction de l'image A′B′
                 d'un objet AB, et une loupe qui fait converger un faisceau de rayons parallèles en un point (lentilles)
+     couleurs   trois faisceaux de projecteurs qui se croisent sur un écran : trois disques qui se chevauchent, de plus
+                en plus foncés dans les zones communes, avec leurs lettres R, V, B (couleurs)
      oeil       œil en coupe (cornée, iris, cristallin, rétine, nerf optique) et faisceau de rayons parallèles
                 qui converge sur la rétine (modèle de l'œil)
      titrage    burette graduée au-dessus d'un bécher, courbe de titrage pH = f(V) en S décroissante avec ses deux
@@ -1068,6 +1070,34 @@
       // relation de conjugaison en filigrane
       ctx.font = `600 18px ${police()}`; ctx.globalAlpha = .18;
       ctx.fillText('1/OA′ − 1/OA = 1/OF′', w * .06, hb * .92);
+      if (etroit) voile(ctx, w, h, .5);
+    },
+
+    // Couleurs : trois projecteurs dont les faisceaux forment trois disques qui se chevauchent (une seule couleur,
+    // celle de la matière : les zones communes sont plus foncées), lettres R, V, B dans les disques, C, M, J dans les zones communes
+    couleurs(ctx, w, h, c) {
+      const hb = h / (1 + (reduit ? 0 : F)), etroit = w < 700;          // hauteur visible de l'en-tête
+      ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 1;
+      for (let x = 0, i = 0; x <= w; x += 24, i++) { ctx.globalAlpha = i % 5 ? .04 : .09; trait(ctx, x, 0, x, h); }
+      for (let y = 0, i = 0; y <= h; y += 24, i++) { ctx.globalAlpha = i % 5 ? .04 : .09; trait(ctx, 0, y, w, y); }
+      const r = Math.min(hb * .23, w * (etroit ? .2 : .09)), cx = w * (etroit ? .74 : .82), cy = hb * .5, d = r * .6;
+      const D = [[-90, 'R'], [150, 'V'], [30, 'B']].map(([a, t]) => ({ a: a * Math.PI / 180, t, x: cx + d * Math.cos(a * Math.PI / 180), y: cy + d * Math.sin(a * Math.PI / 180) }));
+      // faisceaux : du projecteur (petit rectangle, à gauche) aux bords haut et bas du disque
+      const px = cx - r * (etroit ? 2.9 : 3.9);
+      D.forEach((k, i) => {
+        const py = cy + (i === 0 ? -1.45 : i === 1 ? 1.45 : 0) * r;
+        ctx.globalAlpha = .07; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(k.x, k.y - r); ctx.lineTo(k.x, k.y + r); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha = .25; trait(ctx, px, py, k.x, k.y - r); trait(ctx, px, py, k.x, k.y + r);
+        const an = Math.atan2(k.y - py, k.x - px);
+        ctx.save(); ctx.translate(px, py); ctx.rotate(an); ctx.globalAlpha = .55; ctx.fillRect(-20, -8, 20, 16); ctx.globalAlpha = .35; ctx.fillRect(0, -11, 5, 22); ctx.restore();
+      });
+      // disques : les zones communes se foncent par superposition
+      D.forEach(k => { ctx.globalAlpha = .17; ctx.beginPath(); ctx.arc(k.x, k.y, r, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = .6; ctx.lineWidth = 1.6; ctx.stroke(); });
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      D.forEach(k => { ctx.globalAlpha = .75; ctx.font = `700 ${Math.round(r * .3)}px ${police()}`; ctx.fillText(k.t, k.x + r * .42 * Math.cos(k.a), k.y + r * .42 * Math.sin(k.a)); });
+      [[210, 'J'], [-30, 'M'], [90, 'C']].forEach(([a, t]) => { const b = a * Math.PI / 180; ctx.globalAlpha = .6; ctx.font = `600 ${Math.round(r * .2)}px ${police()}`; ctx.fillText(t, cx + r * .8 * Math.cos(b), cy + r * .8 * Math.sin(b)); });
+      ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+      ctx.font = `600 18px ${police()}`; ctx.globalAlpha = .18; ctx.fillText('rouge + vert = jaune', w * .06, hb * .92);
       if (etroit) voile(ctx, w, h, .5);
     },
 

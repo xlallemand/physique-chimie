@@ -231,6 +231,8 @@
       'module_1a_cours', 'module_1b_cours', 'module_1_questions', 'module_2_manip',
       'module_3a_cours', 'module_3b_cours', 'module_3_questions', 'module_4_cours', 'module_4_questions',
       'module_5a_cours', 'module_5b_cours', 'module_5_questions', 'module_6a_cours', 'module_6b_cours', 'module_6c_cours', 'module_6_questions'] },
+    'couleurs': { ex: 6, pages: [
+      'module_1a_cours', 'module_1b_cours', 'module_1_questions', 'module_2_cours', 'module_2_questions', 'module_3_simulation'] },
     'titrages-1re': { ex: 4, pages: [
       'module_1a_cours', 'module_1b_cours', 'module_1_simulation', 'module_1_questions',
       'module_2_cours', 'module_2_simulation', 'module_2_questions'] },

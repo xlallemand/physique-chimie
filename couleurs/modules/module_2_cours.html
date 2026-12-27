@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : cours, couleur des objets — Couleurs</title>
+<meta name="description" content="Absorption, diffusion, transmission ; couleur perçue d'un objet selon la lumière qui l'éclaire.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="cou.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="cou.js"></script>
+<script src="figures.js"></script>
+<script src="fabriques.js"></script>
+<script src="simulateur.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS</span>
+    <h2 class="er-titre">Couleur des objets</h2>
+    <p class="er-contexte">Une tomate est-elle toujours rouge ? Sa couleur dépend de l'objet, mais aussi de la <b>lumière qui l'éclaire</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2 : couleur des objets.
+   1. Absorption, diffusion, transmission
+   2. Couleur en lumière blanche
+   3. Couleur en lumière colorée (simulateur : huit objets sous une lampe)
+   ============================================================ */
+const { Q, versCours, past, cal, OBJETS, svgPhenomenes } = COU, { fig, outil, demo, melanger } = LA, exemple = COURS.exemple;
+const ob = id => OBJETS.find(x => x.id === id);
+
+function etape1(c) {
+  const carte = c.carte('1. Que devient la lumière qui arrive sur un objet ?');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cou-figs3">
+        <div>${fig(W => svgPhenomenes(W, 'absorption'))}<p><b>Absorption</b> : la lumière reste dans la matière, qu'elle échauffe.</p></div>
+        <div>${fig(W => svgPhenomenes(W, 'diffusion'))}<p><b>Diffusion</b> : la lumière est renvoyée dans toutes les directions.</p></div>
+        <div>${fig(W => svgPhenomenes(W, 'transmission'))}<p><b>Transmission</b> : la lumière traverse la matière.</p></div></div>
+      <div class="cle"><p>L'œil voit la couleur de la lumière qu'il <b>reçoit</b> :</p>
+        <ul class="er-liste"><li>objet <b>opaque</b> (tomate) : la lumière <b>diffusée</b> ;</li><li>objet <b>transparent</b> (filtre, sirop) : la lumière <b>transmise</b>.</li></ul>
+        <p>La lumière absorbée n'arrive jamais à l'œil.</p></div>
+    </div>
+    ${exemple(`<p>Un sirop de menthe paraît vert.</p>${demo(['> il transmet la lumière verte, que l\'œil reçoit ;', '> il absorbe les lumières rouge et bleue.'])}`)}`);
+  c.aToi(carte, [versCours(Q.phenomenes())]);
+  return carte;
+}
+
+function etape2(c) {
+  const carte = c.carte('2. Objet éclairé en lumière blanche');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Couleur d'un objet.</b> C'est sa couleur en <b>lumière blanche</b>. L'objet diffuse les lumières de sa couleur et absorbe les autres.</p></div>
+      ${COU.figSurface(7, 3, 'citron')}
+      <ul class="er-liste"><li>Objet <b>blanc</b> : il diffuse toutes les lumières.</li><li>Objet <b>noir</b> : il absorbe toutes les lumières.</li></ul>
+    </div>
+    ${exemple(`<p>Le citron est jaune. Que diffuse-t-il ?</p>${demo(['jaune = rouge + vert', '> donc il diffuse le rouge et le vert,', '> et il absorbe le bleu.'])}`)}`);
+  c.aToi(carte, [Q.diffuse(ob(melanger(['poivron', 'maillot'])[0])), Q.diffuse(ob(melanger(['fleur', 'seau'])[0])), Q.diffuse(ob(melanger(['tasse', 'chapeau'])[0]))].map(versCours));
+  return carte;
+}
+
+function etape3(c) {
+  const carte = c.carte('3. Objet éclairé en lumière colorée');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Méthode.</b> Un objet ne peut diffuser que ce qu'il <b>reçoit</b>. Cherche les lumières primaires <b>communes</b> à la lampe et à l'objet :</p>
+        <ul class="er-liste"><li>ce que la lampe <b>émet</b> ;</li><li>ce que l'objet <b>peut diffuser</b> ;</li><li>ce qui est <b>commun aux deux</b> : c'est la couleur perçue (rien en commun : noir).</li></ul></div>
+      <p>Change la lampe et l'objet :</p>
+      ${outil(COU.outil.objets)}
+    </div>
+    ${exemple(`<p>Un citron jaune est éclairé par une lumière magenta.</p>
+      ${demo(['> la lampe émet : rouge + bleu', '> le citron peut diffuser : rouge + vert', 'commun aux deux : rouge', `le citron paraît ${cal('rouge')}`])}`)}`);
+  const L = [[ob('tomate'), melanger([2, 4, 6])[0]], [ob('fleur'), melanger([6, 3])[0]], [ob('tasse'), melanger([1, 2, 4])[0]]];
+  c.aToi(carte, L.map(([x, l]) => versCours(Q.objet(x, l))));
+  return carte;
+}
+
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p><b>Absorption</b> : la lumière reste dans la matière. <b>Diffusion</b> : elle est renvoyée dans toutes les directions. <b>Transmission</b> : elle traverse.</p></div>
+    <div class="cle"><p>En <b>lumière blanche</b>, un objet opaque diffuse les lumières de sa couleur et absorbe les autres. Blanc : il diffuse tout. Noir : il absorbe tout.</p></div>
+    <div class="cle"><p>En <b>lumière colorée</b>, la couleur perçue est faite des lumières <b>communes</b> à la lampe et à l'objet. Rien en commun : l'objet paraît <b>noir</b>.</p></div>
+    <div class="er-actions"><a class="btn-secondary" style="text-decoration:none" href="fiche_2.html">Fiche récapitulative</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_3_simulation.html">Simulateur de couleurs</a>
+      <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions du module 2 →</a></div>`);
+  return carte;
+}
+
+COU.menu('module_2_cours');
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+</script>
+</body>
+</html>
