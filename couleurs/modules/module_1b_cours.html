@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : cours, synthèse soustractive — Couleurs</title>
+<meta name="description" content="Filtres colorés, filtres superposés, mélanges de peintures et d'encres, choix entre synthèse additive et synthèse soustractive.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="cou.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="cou.js"></script>
+<script src="figures.js"></script>
+<script src="fabriques.js"></script>
+<script src="simulateur.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 2 / 2</span>
+    <h2 class="er-titre">Synthèse soustractive : absorber des lumières</h2>
+    <p class="er-contexte">Un filtre, une encre ou une peinture n'émet pas de lumière : il en <b>absorbe</b> une partie. La couleur vient de ce qui <b>reste</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1b : synthèse soustractive.
+   1. Filtres : ce qui est transmis, ce qui est absorbé ; plusieurs filtres
+   2. Mélange de peintures et d'encres (cyan, magenta, jaune), cercle soustractif
+   3. Choisir la synthèse
+   ============================================================ */
+const { Q, versCours, past, cal, NOM } = COU, { outil, demo, melanger } = LA, exemple = COURS.exemple;
+
+function etape1(c) {
+  const carte = c.carte('1. Les filtres colorés');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Filtre coloré.</b> Il <b>transmet</b> les lumières de sa couleur et <b>absorbe</b> les autres. Il n'ajoute jamais de lumière.</p></div>
+      <div class="crs-defile"><table class="crs-tab cou-tab"><thead><tr><th>Filtre</th><th>transmet</th><th>absorbe</th></tr></thead><tbody>
+        ${[1, 2, 4, 6, 5, 3].map(m => `<tr><td>${past(m)}</td><td>${COU.et(m)}</td><td>${COU.et(7 - m)}</td></tr>`).join('')}</tbody></table></div>
+      <p>Un filtre cyan, magenta ou jaune n'absorbe qu'une seule lumière primaire : sa <b>couleur complémentaire</b>.</p>
+      <p>Change la lampe et les filtres :</p>
+      ${outil(COU.outil.filtres)}
+    </div>
+    ${exemple(`<p>Une lampe blanche éclaire un filtre magenta puis un filtre jaune. Couleur de l'écran ?</p>
+      ${demo(['> lampe blanche : rouge + vert + bleu', '> filtre magenta : absorbe le vert ; il reste rouge + bleu', '> filtre jaune : absorbe le bleu ; il reste le rouge', `écran : ${cal('rouge')}`])}
+      <p>L'ordre des filtres ne change pas le résultat.</p>`)}`);
+  c.aToi(carte, [Q.transmet(melanger([6, 3])[0]), Q.filtres(6, [melanger([3, 5])[0]]), Q.filtres(7, melanger([[6, 5], [6, 3]])[0])].map(versCours));
+  return carte;
+}
+
+function etape2(c) {
+  const carte = c.carte('2. Mélanger des peintures ou des encres');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Éclairée en lumière blanche, une peinture absorbe une partie de la lumière et renvoie le reste. Dans un mélange, <b>chaque</b> peinture continue d'absorber : il reste moins de lumière, le mélange est plus foncé.</p>
+      <div class="cle"><p><b class="cle-titre">Synthèse soustractive.</b> Chaque filtre, encre ou peinture <b>retire</b> une partie de la lumière blanche. Les trois primaires sont le <b>cyan</b>, le <b>magenta</b> et le <b>jaune</b>.</p></div>
+      ${outil(COU.outil.peintures)}
+      <p>Le <b>cercle chromatique soustractif</b> résume les mélanges. Touche une couleur :</p>
+      ${outil(z => COU.cercleActif(z, 'sous'))}
+      <p>Une imprimante utilise ces trois encres, plus une encre noire : le mélange réel des trois donne un brun très foncé plutôt qu'un vrai noir.</p>
+    </div>
+    ${exemple(`<p>On mélange de la peinture cyan et de la peinture jaune.</p>
+      ${demo(['> le cyan absorbe le rouge ;', '> le jaune absorbe le bleu ;', `il reste : ${cal('vert')}`])}`)}`);
+  c.aToi(carte, [Q.peintures(melanger([[6, 5], [5, 3]])[0]), Q.encres(melanger([1, 2, 4])[0]), Q.peintures([6, 5, 3])].map(versCours));
+  return carte;
+}
+
+function etape3(c) {
+  const carte = c.carte('3. Quelle synthèse choisir ?');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b>Des sources émettent des lumières qui arrivent ensemble dans l'œil</b> : synthèse <b>additive</b>. On part du noir, on ajoute.</p></div>
+      <div class="cle"><p><b>De la matière absorbe une partie de la lumière</b> : synthèse <b>soustractive</b>. On part du blanc, on retire.</p></div>
+    </div>
+    ${exemple(`<p>Rouge et vert, deux situations, deux résultats :</p>
+      <div class="crs-defile"><table class="crs-tab cou-tab"><thead><tr><th>Situation</th><th>Synthèse</th><th>Résultat</th></tr></thead><tbody>
+        <tr><td>projecteur rouge + projecteur vert</td><td>additive</td><td>${past(3)}</td></tr>
+        <tr><td>filtre rouge puis filtre vert</td><td>soustractive</td><td>${past(0)}</td></tr></tbody></table></div>`)}`);
+  c.aToi(carte, [versCours(Q.synthese(melanger([['tel', 'impr', 'scene', 'filtre'], ['del', 'peint', 'sirop', 'tel']])[0])), versCours(Q.superposer([4, 1])), versCours(Q.filtres(7, [4, 1]))]);
+  return carte;
+}
+
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p>Un <b>filtre</b> transmet les lumières de sa couleur et absorbe les autres. Plusieurs filtres : seules passent les lumières transmises par tous.</p></div>
+    <div class="cle"><p><b>Synthèse soustractive</b> : de la matière absorbe (filtres, encres, peintures). Primaires : cyan, magenta, jaune ; chacune absorbe sa complémentaire.</p>
+      <p>cyan + magenta = bleu</p><p>cyan + jaune = vert</p><p>magenta + jaune = rouge</p><p>les trois = noir</p></div>
+    <div class="cle"><p>Lumières qui s'ajoutent : <b>additive</b>. Matière qui absorbe : <b>soustractive</b>.</p></div>
+    <div class="er-actions"><a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#soustractive">Fiche récapitulative</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Cours suivant : couleur des objets</a>
+      <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1 →</a></div>`);
+  return carte;
+}
+
+COU.menu('module_1b_cours');
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+</script>
+</body>
+</html>

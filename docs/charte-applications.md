@@ -92,6 +92,8 @@ Tout vient de `assets/theme.css`. N'écris **aucune couleur en dur** dans les CS
 
 **Exception : avancement d'un chapitre** (tableau Progression du portail). Pas commencé : gris `--ink-3` ; commencé : orange `--encours` `#c2570c` (`--encours-bg`, `--encours-text`) ; terminé : `--success` (avec ✓). Le nombre x/y est toujours écrit.
 
+**Exception : couleurs de la lumière** (`couleurs/`). Les couleurs y sont le sujet étudié : celles des lumières, filtres, peintures, objets et pastilles sont les constantes `COU.HEX` et `COU.RAYON` de `couleurs/modules/cou.js`, jamais écrites dans les CSS. Le nom de la couleur est toujours écrit à côté.
+
 ### Forme et typographie
 
 - Police : `var(--font-sans)` (Hanken Grotesk, poids 400 à 800). Titres : `letter-spacing: -.02em`. Les nombres des tableaux et calculs : `font-variant-numeric: tabular-nums`.

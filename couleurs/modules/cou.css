@@ -1,0 +1,121 @@
+/* ============================================================
+   Styles propres à l'application « Couleurs » (Première spécialité).
+   Le reste vient de lunette-astronomique/modules/la.css (questions, écritures, fenêtre),
+   assets/cours.css et assets/sommaire.css.
+   Les couleurs du chapitre (rouge, vert, bleu, cyan, magenta, jaune) sont des données :
+   elles sont dans cou.js (COU.HEX), jamais ici.
+   ============================================================ */
+
+/* ---------- pastille de couleur suivie de son nom ---------- */
+.cou-past { white-space: nowrap; font-weight: 700; }
+.cou-past i, .cou-puce i { display: inline-block; flex: none; width: 1em; height: 1em; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--ink-3); }
+.cou-past i { margin-right: .36em; vertical-align: -.14em; }
+.ph-choix button .cou-past i, .crs-choix button .cou-past i { width: 1.25em; height: 1.25em; vertical-align: -.25em; }
+.la-grille-b .cou-past { font-weight: inherit; }
+.la-demo-com .cou-past { font-weight: 600; }
+
+/* ---------- figures ---------- */
+.cou-svg { display: block; margin: 0 auto; max-width: 100%; height: auto; touch-action: pan-y; font-family: var(--font-sans); }
+.la-fig.cou-fig { margin: 12px auto; }
+.cou-objet { display: block; width: 100%; height: auto; }
+.cou-drapeau { display: inline-block; margin: 4px 0; }
+.er-page p.cou-centre { text-align: center; margin: 8px 0; }
+.cou-disque { cursor: grab; touch-action: none; outline: none; }
+.cou-disque:active { cursor: grabbing; }
+.cou-disque:focus-visible { stroke: var(--sheet); stroke-width: 2; stroke-dasharray: 5 4; }
+.cou-zone { cursor: pointer; outline: none; }
+.cou-zone:focus-visible { stroke: var(--ink); stroke-width: 3; }
+.cou-figs3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.cou-figs3 > div { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+.cou-figs3 .la-fig { margin: 0 0 8px; }
+.cou-figs3 p { font-size: .95rem; }
+.cou-figs2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.cou-figs2 { align-items: center; }
+.cou-figs2 .cle { margin: 0; }
+@media (max-width: 640px) { .cou-figs3, .cou-figs2 { grid-template-columns: 1fr; } }
+
+/* ---------- outils du simulateur ---------- */
+.cou-outil { scroll-margin-top: 12px; }
+.cours-bloc .cou-outil, .er-etape .la-outil .cou-outil { background: var(--sheet); border-radius: 14px; padding: 12px; margin: 12px 0; }
+.cou-vue-2 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: center; }
+/* téléphone : l'objet est déjà dessiné, éclairé, sur l'étagère ; le schéma et l'étagère tiennent ensemble à l'écran */
+@media (max-width: 700px) { .cou-vue-2 { grid-template-columns: 1fr; } .cou-vue-2 > :first-child { display: none; } }
+.cou-cmd { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.er-page .cou-rang-t { font-size: .88rem; font-weight: 700; color: var(--ink-2); margin: 0 0 6px; }
+.cou-puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.cou-puce {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 6px 14px; border: none; border-radius: 999px;
+  background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--paper-3); color: var(--ink); font: 600 .95rem var(--font-sans); cursor: pointer; transition: box-shadow .15s, background .15s;
+}
+.cou-puce:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.cou-puce[aria-pressed="true"] { background: var(--ink); color: var(--sheet); box-shadow: none; }
+.cou-puce[aria-pressed="true"] i { box-shadow: 0 0 0 1.5px var(--sheet); }
+.cou-puce:focus-visible, .cou-obj:focus-visible, .cou-aide-b:focus-visible, .cou-onglets button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cou-pot { padding: 6px 16px 6px 10px; }
+.cou-pot svg { width: 44px; height: 40px; }
+/* projecteurs : bouton, réglage de l'intensité, valeur */
+.cou-proj { display: grid; grid-template-columns: 104px minmax(0, 1fr) 58px; align-items: center; gap: 12px; }
+.cou-proj output { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.cou-proj input { width: 100%; height: 42px; margin: 0; accent-color: var(--accent); cursor: pointer; touch-action: pan-y; }
+.er-page .cou-aide-l { font-size: .92rem; color: var(--ink-2); line-height: 1.6; }
+.cou-aide-l .btn-small { margin-left: 4px; }
+.cou-bilan { margin-top: 12px; padding: 10px 16px; background: var(--cle-bg); border-radius: 14px; line-height: 1.7; }
+.er-page .cou-bilan p + p { margin-top: 2px; }
+/* objets */
+.cou-etagere { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 1100px) { .cou-etagere { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cou-obj { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px 8px; border: none; border-radius: 14px; background: var(--paper); color: var(--ink); font: 600 .82rem/1.25 var(--font-sans); cursor: pointer; }
+.cou-obj-d { display: block; width: 100%; max-width: 76px; padding: 6px; border-radius: 10px; background: var(--ink); }
+.cou-obj[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--accent); background: var(--cle-bg); }
+
+/* ---------- page du simulateur : onglets et modes ---------- */
+.cou-onglets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.cou-onglets button { flex: 1 1 auto; min-height: 44px; padding: 6px 14px; border: none; border-radius: 999px; background: var(--paper); color: var(--ink); font: 700 .95rem var(--font-sans); cursor: pointer; }
+.cou-onglets button[aria-selected="true"] { background: var(--ink); color: var(--sheet); }
+.cou-barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; }
+.cou-modes { display: inline-flex; border-radius: 999px; background: var(--paper); padding: 4px; }
+.cou-modes button { min-height: 40px; padding: 4px 18px; border: none; border-radius: 999px; background: none; color: var(--ink-2); font: 700 .95rem var(--font-sans); cursor: pointer; }
+.cou-modes button[aria-pressed="true"] { background: var(--sheet); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--cle-line); }
+#legende { margin-bottom: 10px; }
+.cou-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.cou-prev-tete { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.cou-prev-e { line-height: 1.7; }
+@media (max-width: 480px) { .cou-onglets button { flex: 1 1 44%; font-size: .9rem; padding: 6px 8px; } }
+
+/* ---------- cercles chromatiques et bouton d'aide ---------- */
+.cou-aide-b { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; }
+.cou-aide-b svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.er-page p.cou-aide-p { margin-top: 10px; }
+.er-q-nom:has(.cou-aide-b) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.er-q-nom .cou-aide-b { text-transform: none; letter-spacing: 0; }
+.cou-cercle-t { text-align: center; line-height: 1.7; min-height: 3.4em; }
+.cou-cercle-t p { margin: 0 !important; }
+.cou-fen { width: min(440px, calc(100vw - 24px)); }
+
+/* ---------- fiches imprimées ---------- */
+@media print {
+  .som-fiche .cou-figs3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .som-fiche .cou-figs2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .som-fiche .cou-figs2 .cou-svg { max-width: 210px; }
+  .som-fiche .la-fig.cou-fig .cou-svg { max-width: 420px; }
+  /* une page A4 par fiche */
+  .som-fiche .cle { padding: 7px 16px !important; margin: 7px 0 !important; }
+  .som-fiche .cours-titre { margin: 9px 0 7px !important; padding-bottom: 4px !important; }
+  .som-fiche .cou-fig { margin: 6px 0 !important; }
+  .som-fiche .cou-fig .cou-svg { max-height: 150px; width: auto; }
+  .som-fiche .cou-figs2 { gap: 6px 20px; }
+  .som-fiche .cou-figs2 .cou-svg { max-height: 155px; width: auto; }
+  .som-fiche .cou-figs2 .cle p { margin: 0; }
+}
+
+/* nom posé sur le pointillé des couleurs complémentaires : contour de la couleur de la zone */
+.cou-nom text { paint-order: stroke; stroke: var(--halo); stroke-width: 5px; stroke-linejoin: round; }
+/* somme de lumières ou d'encres : jamais coupée */
+.cou-nc { white-space: nowrap; }
+.cou-egal { list-style: none; padding: 0 !important; margin: 0; }
+.som-tab.cou-tab { margin-left: auto; margin-right: auto; }
+@media (max-width: 379px) { .cou-nc { white-space: normal; } }
+@media (max-width: 520px) {
+  .cou-tab th, .cou-tab td { padding: 6px 5px !important; font-size: .86rem; white-space: normal !important; }
+  .cou-tab-p .cou-past i { display: block; margin: 0 auto 3px; }
+}

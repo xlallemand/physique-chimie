@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : cours, synthèse additive — Couleurs</title>
+<meta name="description" content="Lumière blanche, vision trichromatique, superposition de lumières colorées, couleurs complémentaires.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="cou.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="cou.js"></script>
+<script src="figures.js"></script>
+<script src="fabriques.js"></script>
+<script src="simulateur.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 1 / 2</span>
+    <h2 class="er-titre">Synthèse additive : ajouter des lumières</h2>
+    <p class="er-contexte">Que voit-on quand plusieurs <b>lumières colorées</b> arrivent au même endroit ? C'est le principe des projecteurs et de tous les <b>écrans</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1a : synthèse additive.
+   1. Lumière blanche, trois types de cônes (trichromie)
+   2. Superposer des lumières (projecteurs réglables)
+   3. Couleurs complémentaires (cercle chromatique additif à toucher)
+   ============================================================ */
+const { Q, versCours, past, cal, tirage, svgBlanche } = COU, { fig, outil, demo, melanger, o } = LA, exemple = COURS.exemple;
+
+function etape1(c) {
+  const carte = c.carte('1. Lumière blanche et vision des couleurs');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>La lumière du Soleil est <b>blanche</b> : elle contient toutes les lumières colorées, du violet au rouge. On les voit séparées dans un arc-en-ciel.</p>
+      <p>Au fond de l'œil, la rétine porte <b>trois types de cônes</b>. Chacun est surtout sensible à une partie de ces lumières : le rouge, le vert ou le bleu.</p>
+      <div class="cle"><p><b class="cle-titre">Vision trichromatique.</b> Le cerveau construit toutes les couleurs à partir de <b>trois</b> informations : ce que reçoivent les cônes sensibles au <b>rouge</b>, au <b>vert</b> et au <b>bleu</b>.</p>
+        <p>Dans ce chapitre, on considère donc que <span class="cou-nc">lumière blanche</span> = <span class="cou-nc">rouge + vert + bleu</span>.</p></div>
+      ${fig(svgBlanche, 'cou-fig')}
+    </div>
+    ${exemple(`<p>Un écran affiche des millions de couleurs. Pourtant, chaque pixel ne contient que trois sources de lumière.</p>
+      ${demo(['> l\'œil n\'a que trois types de cônes ;', '> il suffit donc de trois lumières, réglables séparément :', cal('une rouge, une verte, une bleue')])}`)}`);
+  c.aToi(carte, [
+    { titre: 'Les cônes de la rétine', enonce: '<p>Une lumière ne stimule que les cônes sensibles au bleu.</p>',
+      parties: [COU.choixCouleur('Quelle couleur vois-tu ?', 4, { couleurs: [1, 2, 4, 7, 0], diag: m => (m === 7 ? 'Pour voir du blanc, il faut stimuler les trois types de cônes.' : m === 0 ? 'Le noir correspond à des cônes qui ne reçoivent rien.' : `Pour voir du ${COU.NOM[m]}, il faudrait stimuler les cônes sensibles au ${COU.NOM[m]}.`), solution: '<p>Seuls les cônes sensibles au bleu réagissent : on voit du bleu.</p>' })] },
+    { titre: 'Lumière blanche', enonce: '',
+      parties: [{ type: 'choix', q: 'Pourquoi une feuille éclairée par le Soleil paraît-elle blanche ?', bonne: 'ok', colonne: true,
+        options: [o('ok', 'Les trois types de cônes sont stimulés'), o('un', 'Un quatrième type de cônes, sensible au blanc, est stimulé'), o('rien', 'Aucun cône n\'est stimulé')],
+        indices: { un: 'Il n\'existe que trois types de cônes : aucun n\'est réservé au blanc.', rien: 'Sans aucun cône stimulé, on voit du noir.' }, solution: '<p>Rouge, vert et bleu arrivent ensemble dans l\'œil : le cerveau construit du blanc.</p>' }] },
+  ]);
+  return carte;
+}
+
+function etape2(c) {
+  const carte = c.carte('2. Superposer des lumières');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Synthèse additive.</b> Superposer des lumières colorées, c'est les <b>ajouter</b> : l'œil reçoit toutes ces lumières en même temps. Les trois lumières primaires sont le <b>rouge</b>, le <b>vert</b> et le <b>bleu</b>.</p></div>
+      <p>Allume et règle les projecteurs :</p>
+      ${outil(COU.outil.projecteurs)}
+      <div class="cle"><ul class="cou-egal"><li>${past(1)} + ${past(2)}<span class="cou-nc"> = ${past(3)}</span></li><li>${past(2)} + ${past(4)}<span class="cou-nc"> = ${past(6)}</span></li><li>${past(4)} + ${past(1)}<span class="cou-nc"> = ${past(5)}</span></li><li>${past(1)} + ${past(2)} + ${past(4)}<span class="cou-nc"> = ${past(7)}</span></li></ul>
+        <p>Aucune lumière : noir.</p></div>
+    </div>
+    ${exemple(`<p>On superpose une lumière jaune et une lumière bleue.</p>${demo(['> on écrit chaque lumière avec les primaires :', 'jaune = rouge + vert', '> donc :', 'jaune + bleu = rouge + vert + bleu', `= ${cal('blanc')}`])}`)}`);
+  const L = melanger([[1, 2], [2, 4], [4, 1]]).slice(0, 2).concat([melanger([[1, 6], [2, 5]])[0]]);
+  c.aToi(carte, L.map(M => versCours(Q.superposer(M))).concat([versCours(Q.obtenir(melanger([5, 6, 3])[0]))]));
+  return carte;
+}
+
+function etape3(c) {
+  const carte = c.carte('3. Couleurs complémentaires');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Définition.</b> Deux couleurs sont <b>complémentaires</b> si leurs lumières superposées donnent du <b>blanc</b>.</p></div>
+      <p>Le <b>cercle chromatique additif</b> résume tout : dans une zone commune, on lit le mélange ; deux couleurs <b>opposées</b> par rapport au centre sont complémentaires. Touche une couleur :</p>
+      ${outil(z => COU.cercleActif(z, 'add'))}
+      <p>Tu dois savoir le redessiner : trois disques, rouge, vert, bleu, qui se chevauchent.</p>
+    </div>
+    ${exemple(`<p>Quelle est la couleur complémentaire du rouge ?</p>${demo(['> pour obtenir du blanc, il manque au rouge :', 'vert + bleu', `= ${cal('cyan')}`])}`)}`);
+  c.aToi(carte, melanger([2, 4, 6, 5, 3]).slice(0, 3).map(m => versCours(Q.complementaire(m))));
+  return carte;
+}
+
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p>Lumière blanche = <span class="cou-nc">rouge + vert + bleu</span> ; l'œil a trois types de cônes.</p></div>
+    <div class="cle"><p><b>Synthèse additive</b> : des lumières s'ajoutent (projecteurs, écrans). Primaires : rouge, vert, bleu.</p>
+      <p>rouge + vert = jaune</p><p>vert + bleu = cyan</p><p>bleu + rouge = magenta</p><p>les trois = blanc</p></div>
+    <div class="cle"><p><b>Complémentaires</b> (somme : blanc) : rouge et cyan ; vert et magenta ; bleu et jaune.</p></div>
+    <div class="er-actions"><a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#additive">Fiche récapitulative</a>
+      <a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours suivant : synthèse soustractive →</a></div>`);
+  return carte;
+}
+
+COU.menu('module_1a_cours');
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+</script>
+</body>
+</html>

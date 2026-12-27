@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions, couleur des objets — Couleurs</title>
+<meta name="description" content="Dix questions : absorption, diffusion, transmission, couleur d'un objet en lumière blanche, en lumière colorée ou à travers un filtre.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="cou.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="cou.js"></script>
+<script src="figures.js"></script>
+<script src="fabriques.js"></script>
+<script src="simulateur.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions (tirées au hasard à chaque série, chaque objet au plus deux fois).
+   1. absorption, diffusion, transmission    2. et 3. lumières diffusées en lumière blanche
+   4. objet primaire, lumière colorée        5. objet blanc ou noir, lumière colorée
+   6. et 7. objet secondaire, lumière colorée   8. faire paraître un objet noir
+   9. objet vu à travers un filtre           10. drapeau en lumière colorée
+   ============================================================ */
+const { Q, avecAide, OBJETS, DRAPEAUX } = COU, { hasard, melanger } = LA;
+const parmi = (...ids) => melanger(ids).map(id => OBJETS.find(x => x.id === id));
+LA.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'Couleur des objets',
+  intro: '<p class="er-contexte">Absorption, diffusion, transmission, puis couleur d\'un objet selon la lumière qui l\'éclaire. Le bouton « Cercles chromatiques » t\'aide à chaque question : essaie d\'abord sans. Les questions changent à chaque série.</p>',
+  questions: () => {
+    const P = parmi('tomate', 'poivron', 'maillot'), S = parmi('citron', 'fleur', 'seau'), N = parmi('tasse', 'chapeau');
+    // une lampe secondaire différente de la couleur de l'objet : une seule lumière en commun
+    const autre = x => hasard([3, 5, 6].filter(l => l !== x.m)), prim = [1, 2, 4];
+    return [
+      Q.phenomenes(), Q.diffuse(P[0]), Q.diffuse(S[0]),
+      Q.objet(P[1], hasard([1, 2, 4, 3, 5, 6].filter(l => l !== P[1].m))),
+      Q.objet(N[0], hasard([1, 2, 4, 3, 5, 6])),
+      Q.objet(S[1], autre(S[1])), Q.objet(S[2], hasard(prim)),
+      Q.eteindre(hasard([P[2], S[0]])),
+      Q.atravers(hasard([S[1], P[0]]), hasard([1, 2, 4, 6, 5, 3])),
+      Q.drapeau(hasard(DRAPEAUX), hasard(prim)),
+    ].map(avecAide);
+  },
+  revoir: { href: 'module_2_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_3_simulation.html', label: 'Module 3 : simulateur →' },
+});
+COU.menu('module_2_questions');
+</script>
+</body>
+</html>

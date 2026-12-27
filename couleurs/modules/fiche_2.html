@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Couleurs</title>
+<meta name="description" content="Absorption, diffusion, transmission ; couleur perçue d'un objet.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="cou.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="cou.js"></script>
+<script src="figures.js"></script>
+<script src="fabriques.js"></script>
+<script src="simulateur.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 */
+const { svgPhenomenes, figSurface, past } = COU, { fig, demo, cap } = LA, OB = [['tomate', 1], ['citron', 3], ['tasse', 7], ['chapeau', 0]];
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Couleur des objets</h2></div>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Absorption, diffusion, transmission</h3>
+    <div class="cou-figs3">
+      <div>${fig(W => svgPhenomenes(W, 'absorption'))}<p><b>Absorption</b> : la lumière reste dans la matière.</p></div>
+      <div>${fig(W => svgPhenomenes(W, 'diffusion'))}<p><b>Diffusion</b> : elle est renvoyée dans toutes les directions.</p></div>
+      <div>${fig(W => svgPhenomenes(W, 'transmission'))}<p><b>Transmission</b> : elle traverse la matière.</p></div></div>
+    <div class="cle"><p>Objet opaque : on voit la lumière <b>diffusée</b>. Objet transparent : on voit la lumière <b>transmise</b>.</p></div>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">En lumière blanche</h3>
+    <div class="cle"><p>Un objet diffuse les lumières de sa couleur et absorbe les autres. <b>Blanc</b> : il diffuse tout. <b>Noir</b> : il absorbe tout.</p></div>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">En lumière colorée</h3>
+    <div class="cle"><p>Couleur perçue : lumières primaires <b>communes</b> à la lampe et à l'objet. Rien en commun : <b>noir</b>.</p></div>
+    ${figSurface(5, 3, 'citron')}
+    <div class="som-defile"><table class="som-tab cou-tab cou-tab-p"><thead><tr><th>Lampe</th>${OB.map(([n, m]) => `<th>${n} ${COU.adj(COU.OBJETS.find(x => x.id === n), m)}</th>`).join('')}</tr></thead><tbody>
+      ${[1, 2, 4, 6, 5, 3].map(l => `<tr><th>${COU.FEM[l]}</th>${OB.map(([, m]) => `<td>${past(m & l)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Revoir le cours</a>
+    <a class="btn-secondary" style="text-decoration:none" href="module_3_simulation.html#objets">Simulateur</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur la couleur des objets</a></div>`;
+COU.menu('fiche_2');
+</script>
+</body>
+</html>

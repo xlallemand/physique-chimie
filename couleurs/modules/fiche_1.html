@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Couleurs</title>
+<meta name="description" content="Synthèse additive, couleurs complémentaires, filtres, synthèse soustractive, choix de la synthèse.">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="cou.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="cou.js"></script>
+<script src="figures.js"></script>
+<script src="fabriques.js"></script>
+<script src="simulateur.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 : une section par sous-module de cours (ancres du PLAN) */
+const { past, svgCercle, figFiltres } = COU, { fig } = LA;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Synthèse additive et synthèse soustractive</h2></div>
+
+  <section class="er-card" id="additive">
+    <h3 class="cours-titre">Synthèse additive : des lumières s'ajoutent</h3>
+    <div class="cle"><p>Lumière blanche = rouge + vert + bleu. L'œil a <b>trois types de cônes</b>, sensibles au rouge, au vert et au bleu : vision trichromatique.</p></div>
+    <div class="cou-figs2"><div>${fig(W => svgCercle(Math.min(W, 260), 'add'))}</div>
+      <div class="cle"><p>Projecteurs, écrans.</p><p>Primaires : <b>rouge, vert, bleu</b>.</p><p>rouge + vert = jaune</p><p>vert + bleu = cyan</p><p>bleu + rouge = magenta</p><p>rouge + vert + bleu = blanc</p></div></div>
+    <div class="cle"><p><b class="cle-titre">Couleurs complémentaires.</b> Leurs lumières superposées donnent du blanc ; elles sont opposées sur le cercle : rouge et cyan, vert et magenta, bleu et jaune.</p></div>
+  </section>
+
+  <section class="er-card" id="soustractive">
+    <h3 class="cours-titre">Synthèse soustractive : de la matière absorbe</h3>
+    <div class="cou-figs2"><div>${fig(W => svgCercle(Math.min(W, 260), 'sous'))}</div>
+      <div class="cle"><p>Filtres, encres, peintures.</p><p>Primaires : <b>cyan, magenta, jaune</b>.</p><p>cyan + jaune = vert</p><p>cyan + magenta = bleu</p><p>magenta + jaune = rouge</p><p>cyan + magenta + jaune = noir</p></div></div>
+    <div class="cle"><p><b class="cle-titre">Filtre.</b> Il transmet les lumières de sa couleur et absorbe les autres. Cyan, magenta et jaune absorbent chacun une seule primaire : leur complémentaire.</p></div>
+    ${figFiltres(7, [5, 3])}
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Choisir la synthèse</h3>
+    <div class="cle"><p>Des lumières émises arrivent ensemble dans l'œil : <b>additive</b> (on part du noir).</p><p>De la matière absorbe une partie de la lumière : <b>soustractive</b> (on part du blanc).</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1a_cours.html">Revoir la synthèse additive</a>
+    <a class="btn-secondary" style="text-decoration:none" href="module_1b_cours.html">Revoir la synthèse soustractive</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur les synthèses</a></div>`;
+COU.menu('fiche_1');
+</script>
+</body>
+</html>
