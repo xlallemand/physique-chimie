@@ -14,6 +14,7 @@
 <script src="../../lunette-astronomique/modules/la.js"></script>
 <script src="cou.js"></script>
 <script src="figures.js"></script>
+<script src="raisonner.js"></script>
 <script src="fabriques.js"></script>
 <script src="simulateur.js"></script>
 </head>
@@ -25,24 +26,24 @@
 /* ============================================================
    Série du module 1 : 10 questions (tirées au hasard à chaque série).
    1. deux lumières primaires       2. primaire et secondaire, ou trois primaires   3. pixel d'un écran
-   4. couleur complémentaire        5. rôle d'un filtre                             6. un filtre, lampe colorée
-   7. deux filtres, lampe blanche   8. mélange de peintures                         9. encres d'une imprimante
+   4. couleur complémentaire        5. rôle d'un filtre                             6. un filtre rouge, vert ou bleu
+   7. deux filtres (plus difficile) 8. mélange de peintures                         9. encres d'une imprimante
    10. additive ou soustractive ?
    ============================================================ */
 const { Q, avecAide } = COU, { hasard, melanger } = LA;
 LA.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 1 · QUESTIONS', titre: 'Synthèse additive et synthèse soustractive',
-  intro: '<p class="er-contexte">Lumières superposées, filtres, peintures et encres. Le bouton « Cercles chromatiques » t\'aide à chaque question : essaie d\'abord sans. Les questions changent à chaque série.</p>',
+  intro: '<p class="er-contexte">Lumières superposées, filtres, peintures et encres. Deux boutons t\'aident, « Raisonner étape par étape » et « Cercles chromatiques » : essaie d\'abord sans. Les questions changent à chaque série.</p>',
   questions: () => [
     Q.superposer(hasard([[1, 2], [2, 4], [4, 1]])),
     Q.superposer(hasard([[1, 6], [2, 5], [4, 3], [1, 2, 4]])),
     Q.obtenir(hasard([3, 5, 6, 7, 0])),
     Q.complementaire(hasard([1, 2, 4, 6, 5, 3])),
-    Q.transmet(hasard([1, 2, 4, 6, 5, 3])),
-    // lampe secondaire, filtre différent : une seule lumière passe, ou deux si le filtre est complémentaire d'une absente
-    Q.filtres(...hasard([[3, [6]], [3, [5]], [5, [6]], [5, [3]], [6, [3]], [6, [5]], [3, [1]], [6, [2]], [5, [4]], [1, [6]], [2, [5]], [1, [3]]])),
-    Q.filtres(7, melanger(hasard([[6, 5], [6, 3], [5, 3], [1, 3], [4, 6], [2, 5], [1, 2]]))),
+    Q.transmet(hasard([1, 2, 4])),
+    // lampe colorée, filtre primaire : sa lumière passe, ou rien si la lampe ne l'émet pas
+    Q.filtres(...hasard([[3, [1]], [3, [2]], [6, [2]], [6, [4]], [5, [1]], [5, [4]], [1, [2]], [2, [4]], [4, [1]]])),
+    Q.filtres(7, melanger(hasard([[6, 5], [6, 3], [5, 3], [1, 3], [4, 6]]))),
     Q.peintures(melanger(hasard([[6, 5], [6, 3], [5, 3]]))),
     Q.encres(hasard([1, 2, 4])),
     Q.synthese(),
