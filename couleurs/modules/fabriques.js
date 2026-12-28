@@ -3,6 +3,7 @@
    Chaque fabrique renvoie { theme, enonce (HTML), parties: [p] } : la même question sert dans
    les cours (« À toi », assets/cours.js), dans les séries (LA.serie), dans les exercices et
    dans le mode « Prévoir » du simulateur.
+   q.rais : raisonnement étape par étape proposé en aide (raisonner.js), quand la question s'y prête.
 
    COU.Q.superposer([m, …])     lumières superposées sur un écran blanc (synthèse additive)
    COU.Q.obtenir(m)             sous-pixels à allumer sur un écran
@@ -18,14 +19,15 @@
    COU.Q.atravers(x, f)         objet regardé à travers un filtre
    COU.Q.drapeau(d, l)          drapeau à trois bandes sous une lumière colorée (grille)
    COU.choixCouleur(q, bonne, opts)   partie « choix » parmi les huit couleurs
-   COU.versCours(q), COU.avecAide(q)  question avec le bouton d'aide « Cercles chromatiques », pour un cours, une série
+   COU.versCours(q), COU.avecAide(q)  question avec ses boutons d'aide (« Raisonner étape par étape », « Cercles
+                                chromatiques »), pour un cours, une série
    COU.tirage(liste)            tirage sans remise : une fonction qui donne l'élément suivant
    ============================================================ */
 (function () {
   'use strict';
   const COU = window.COU, LA = window.LA;
   const { NOM, FEM, ORDRE, prim, lier, somme, etF, lesLum, leset, past, cal, OBJETS, adj } = COU;
-  const { fig, demo, o, hasard, melanger } = LA;
+  const { fig, demo, o, hasard, melanger } = LA, { ET } = COU;
   const Maj = LA.cap;
 
   // tirage sans remise (la liste est mélangée de nouveau quand elle est épuisée)
@@ -36,7 +38,7 @@
     opts = opts || {};
     const indices = {}, L = opts.couleurs || ORDRE;
     L.forEach(m => { if (m !== bonne && opts.diag) indices[m] = opts.diag(m); });
-    return { type: 'choix', q, options: L.map(m => o(String(m), past(m))), bonne: String(bonne), melanger: false, colonne: false, indices, solution: opts.solution };
+    return { type: 'choix', q, options: L.map(m => o(String(m), past(m))), bonne: String(bonne), melanger: false, colonne: false, indices, solution: opts.solution, figure: opts.figure };
   }
   // choix d'un ensemble de lumières : « rouge et verte »
   const choixLumieres = (q, L, bonne, opts) => Object.assign({ type: 'choix', q, options: L.map(m => o(String(m), m ? Maj(etF(m)) : 'Aucune')), bonne: String(bonne), colonne: false }, opts);
@@ -100,7 +102,7 @@
   function transmet(f) {
     const L = prim(f).length > 1 ? [f, 7 - f, 7, hasard([3, 5, 6].filter(k => k !== f))] : [f, 7 - f, 7, hasard([1, 2, 4].filter(k => k !== f))];
     return {
-      theme: 'Rôle d\'un filtre', enonce: `<p>On éclaire un filtre ${past(f)} avec de la lumière blanche.</p>`,
+      theme: 'Rôle d\'un filtre', rais: { E: [ET.blanche(), ET.filtre(f)], fin: 'celle de la lumière transmise' }, enonce: `<p>On éclaire un filtre ${past(f)} avec de la lumière blanche.</p>`,
       parties: [choixLumieres('Quelles lumières primaires traversent le filtre ?', L, f, {
         indices: Object.fromEntries(L.filter(k => k !== f).map(k => [k, k === 7 ? 'Si tout passait, la lumière resterait blanche : le filtre serait incolore.' : k === 7 - f ? `Ce sont les lumières que le filtre absorbe. Il transmet celles de sa propre couleur.` : `La lumière transmise serait ${FEM[k]} : ce serait un filtre ${NOM[k]}.`])),
         solution: `<p>Un filtre ${NOM[f]} transmet ${lesLum(f)} et absorbe ${lesLum(7 - f)}.</p>` + figFiltres(7, [f]) })],
@@ -110,7 +112,7 @@
   function filtres(src, F) {
     const res = F.reduce((a, b) => a & b, src);
     return {
-      theme: F.length > 1 ? 'Deux filtres' : 'Un filtre',
+      theme: F.length > 1 ? 'Deux filtres' : 'Un filtre', rais: { E: [ET.lampe(src), ...F.map(ET.filtre)], fin: 'celle de l\'écran' },
       enonce: `<p>Une lampe émet une lumière ${past(src, FEM[src])}. Devant elle, on place ${F.length > 1 ? `un filtre ${past(F[0])} puis un filtre ${past(F[1])}` : `un filtre ${past(F[0])}`}.</p>${figFiltres(src, F, true)}`,
       parties: [choixCouleur('Quelle couleur vois-tu sur l\'écran blanc ?', res, {
         diag: m => {
@@ -130,13 +132,13 @@
   function peintures(M) {
     const res = M.reduce((a, b) => a & b, 7);
     return {
-      theme: 'Mélange de peintures', enonce: `<p>On mélange des peintures ${lier(M.map(m => past(m)))}, puis on regarde le mélange en lumière blanche.</p>`,
+      theme: 'Mélange de peintures', rais: { E: [ET.blanche(), ...M.map(ET.peinture)], fin: 'celle du mélange' }, enonce: `<p>On mélange des peintures ${lier(M.map(m => past(m)))}, puis on regarde le mélange en lumière blanche.</p>`,
       parties: [choixCouleur('Quelle est la couleur du mélange ?', res, {
         diag: m => (m === 7 ? 'Tu as additionné des lumières. Ici, chaque peinture absorbe une partie de la lumière : le mélange est plus foncé.'
           : M.includes(m) ? `Le mélange absorbe aussi ce qu'${M.length > 2 ? 'absorbent les autres peintures' : 'absorbe l\'autre peinture'} : il n'est plus ${NOM[m]}.`
             : m === 0 ? `Il reste de la lumière : ${lesLum(res)} n'est absorbée par aucune des deux peintures.`
               : `Le mélange absorbe tout ce qu'absorbe chaque peinture : ${lier(M.map(k => `la peinture ${NOM[k]} absorbe ${leset(7 - k)}`))}.`),
-        solution: demo(['> lumière blanche : rouge + vert + bleu', ...M.map(m => `> la peinture ${NOM[m]} absorbe ${leset(7 - m)}`), `reste : ${cal(res ? NOM[res] : 'rien, donc noir')}`]) + figSurface(7, res, 'mélange') })],
+        solution: demo(['> lumière blanche : rouge + vert + bleu', ...M.map((m, k) => { const r = M.slice(0, k + 1).reduce((a, b) => a & b, 7); return `> peinture ${NOM[m]} : absorbe ${leset(7 - m)} ; ${r ? `il reste ${leset(r)}` : 'il ne reste rien'}`; }), `mélange : ${cal(NOM[res])}`]) + figSurface(7, res, 'mélange') })],
     };
   }
 
@@ -203,7 +205,7 @@
     const L = [...new Set(prim(x.m).length > 1 ? [x.m, 7 - x.m, 7, hasard([3, 5, 6].filter(k => k !== x.m))] : [x.m, 7 - x.m, 7, hasard([1, 2, 4].filter(k => k !== x.m))])].filter(k => k || x.m === 0);
     if (x.m === 0 || x.m === 7) L.splice(0, L.length, 7, 0, 1, 6);
     return {
-      theme: 'Lumières diffusées', enonce: `<p>${Maj(x.un)} est éclairé${x.f ? 'e' : ''} en lumière blanche.</p>`,
+      theme: 'Lumières diffusées', rais: { E: [ET.blanche(), ET.objet(x)], fin: 'celle ' + x.du }, enonce: `<p>${Maj(x.un)} est éclairé${x.f ? 'e' : ''} en lumière blanche.</p>`,
       parties: [choixLumieres(`Quelles lumières primaires ${x.le} diffuse-t-${x.f ? 'elle' : 'il'} ?`, L, x.m, {
         indices: Object.fromEntries(L.filter(k => k !== x.m).map(k => [k, k === 7 - x.m && x.m && x.m !== 7 ? 'Ce sont les lumières absorbées : elles n\'arrivent pas à ton œil.' : k ? `L'œil recevrait ${lesLum(k)} : ${x.le} paraîtrait ${adj(x, k)}.` : `Sans lumière diffusée, ${x.le} paraîtrait ${adj(x, 0)}.`])),
         solution: `<p>${Maj(x.le)} ${x.m ? 'diffuse' : 'ne diffuse'} ${lesLum(x.m)} et ${x.m === 7 ? 'n\'absorbe' : 'absorbe'} ${lesLum(7 - x.m)}.</p>` + figSurface(7, x.m, x.nom) })],
@@ -213,7 +215,7 @@
   function objet(x, l) {
     const res = x.m & l;
     return {
-      theme: 'Objet éclairé en lumière colorée',
+      theme: 'Objet éclairé en lumière colorée', rais: { E: [ET.lampe(l), ET.objet(x)], fin: 'celle ' + x.du },
       enonce: `<p>${Maj(x.un)} est éclairé${x.f ? 'e' : ''} par une lumière ${past(l, FEM[l])}.</p>${figObjet(x, l, true)}`,
       parties: [choixCouleur(`De quelle couleur ${pron(x)} vois-tu ?`, res, {
         diag: m => (m === x.m ? `C'est sa couleur en lumière blanche. Ici, la lampe n'émet pas de lumière ${FEM[prim(x.m & ~l)[0]]} : ${x.le} ne peut pas en diffuser.`
@@ -240,7 +242,7 @@
   function atravers(x, f) {
     const res = x.m & f;
     return {
-      theme: 'Objet vu à travers un filtre', enonce: `<p>En lumière blanche, tu regardes ${x.un} à travers un filtre ${past(f)}.</p>`,
+      theme: 'Objet vu à travers un filtre', rais: { E: [ET.blanche(), ET.objet(x), ET.filtre(f)], fin: 'celle que tu vois' }, enonce: `<p>En lumière blanche, tu regardes ${x.un} à travers un filtre ${past(f)}.</p>`,
       parties: [choixCouleur(`De quelle couleur ${pron(x)} vois-tu ?`, res, {
         diag: m => (m === 0 ? `Une partie de la lumière diffusée traverse le filtre : ${lesLum(res)}.`
           : m === (x.m | f) && m !== x.m && m !== f ? 'Le filtre n\'ajoute pas sa couleur : il retire de la lumière.'
@@ -262,7 +264,7 @@
   function drapeau(d, l) {
     const opt = [1, 2, 4, 0].concat([l].filter(m => ![0, 1, 2, 4].includes(m)));
     return {
-      theme: 'Drapeau en lumière colorée',
+      theme: 'Drapeau en lumière colorée', rais: { L: d.b.map(m => ({ nom: `bande ${FEM[m]}`, E: [ET.lampe(l), ET.bande(m)], fin: 'celle de la bande' })) },
       enonce: `<p>Le drapeau ${d.nom} est éclairé par une lumière ${past(l, FEM[l])}. Le voici en lumière blanche :</p><p class="cou-centre">${svgDrapeau(d.b, 7)}</p>`,
       parties: [{ type: 'grille', q: 'De quelle couleur vois-tu chaque bande ?', options: opt.map(m => o(String(m), past(m))),
         lignes: d.b.map((m, k) => ({ id: 'b' + k, label: `Bande ${FEM[m]}`, bonne: String(m & l),
@@ -274,10 +276,10 @@
   }
 
   // dans un cours, les grilles deviennent un outil « perso » (assets/cours.js)
-  const versCours = q => Object.assign({}, q, { titre: q.theme, enonce: (q.enonce || '') + (q.sansAide ? '' : `<p class="cou-aide-p">${COU.boutonAide()}</p>`), parties: q.parties.map(p => (p.type === 'grille' ? LA.versCours(p) : p)) });
+  const versCours = q => Object.assign({}, q, { titre: q.theme, enonce: (q.enonce || '') + (q.sansAide ? '' : q.rais ? COU.boutonRais(q.rais, COU.boutonAide()) : `<p class="cou-aide-p">${COU.boutonAide()}</p>`), parties: q.parties.map(p => (p.type === 'grille' ? LA.versCours(p) : p)) });
 
-  // dans une série : le bouton des cercles chromatiques à côté du thème
-  const avecAide = q => q.sansAide ? q : Object.assign({}, q, { theme: `${q.theme} ${COU.boutonAide()}` });
+  // dans une série : le bouton des cercles chromatiques à côté du thème, le raisonnement sous l'énoncé
+  const avecAide = q => q.sansAide ? q : Object.assign({}, q, { theme: `${q.theme} ${COU.boutonAide()}`, enonce: (q.enonce || '') + (q.rais ? COU.boutonRais(q.rais) : '') });
 
   Object.assign(COU, { avecAide, tirage, choixCouleur, choixLumieres, figScene, figFiltres, figSurface, figObjet, svgDrapeau, DRAPEAUX, versCours,
     Q: { superposer, obtenir, complementaire, transmet, filtres, peintures, encres, synthese, phenomenes, diffuse, objet, eteindre, atravers, drapeau } });

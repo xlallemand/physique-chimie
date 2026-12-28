@@ -8,12 +8,14 @@
 (function () {
   'use strict';
   const COU = window.COU, LA = window.LA;
-  const { NOM, FEM, HEX, Q, choixCouleur, past, cal, figFiltres, svgDrapeau } = COU;
+  const { NOM, FEM, HEX, Q, ET, choixCouleur, past, cal, figFiltres, svgDrapeau } = COU;
   const { o, demo, fig, txt } = LA;
 
   const G = [{ id: 'add', titre: 'Synthèse additive' }, { id: 'sous', titre: 'Synthèse soustractive' }, { id: 'obj', titre: 'Couleur des objets' }];
+  // bouton « Raisonner étape par étape » sous l'intitulé d'une question
+  const aide = r => ({ figure: z => { z.innerHTML = COU.boutonRais(r); } });
   // une question d'une fabrique, avec un autre intitulé
-  const de = (q, texte) => Object.assign({}, q.parties[0], { q: texte });
+  const de = (q, texte) => Object.assign({}, q.parties[0], { q: texte }, q.rais ? aide(q.rais) : {});
   const ctx = h => `${h.replace(/<p>/g, '<p class="er-contexte">')}<p class="cou-aide-p">${COU.boutonAide()}</p>`;
 
   /* ---------- exercice 2 : la scène vue de dessus ---------- */
@@ -69,14 +71,14 @@
         choixCouleur('c. Et l\'ombre de la zone 1 ?', 1, { diag: m => (m === 2 ? 'Ici, c\'est la lumière verte qui est cachée.' : m === 0 ? 'Cette zone n\'est pas dans le noir : un projecteur l\'éclaire encore.' : 'Quelle lumière arrive encore dans cette zone ?'), solution: '<p>La comédienne cache le projecteur vert : seule la lumière rouge arrive, l\'ombre est <b>rouge</b>.</p>' }),
         choixCouleur('d. On ajoute un projecteur bleu. Couleur du mur là où les trois lumières arrivent ?', 7, { diag: m => (m === 0 ? 'Des lumières qui s\'ajoutent ne donnent pas du noir.' : 'Compte bien les trois lumières primaires.'), solution: demo(['rouge + vert + bleu', `= ${cal('blanc')}`]) }),
       ] },
-    { id: '3', groupe: 'sous', titre: 'Filtres devant une lampe', desc: 'Un, deux, puis trois filtres',
-      contexte: ctx('<p>Au labo, on dispose d\'une lampe blanche, d\'un écran blanc et de trois filtres : un cyan, un magenta et un jaune.</p>'),
+    { id: '3', groupe: 'sous', titre: 'Filtres devant une lampe', desc: 'Un filtre, puis deux filtres',
+      contexte: ctx('<p>Au labo, on dispose d\'une lampe blanche, d\'un écran blanc et de filtres rouge, vert, bleu, cyan et jaune.</p>'),
       parties: [
-        de(Q.transmet(6), 'a. On place le filtre cyan devant la lampe. Quelles lumières primaires le traversent ?'),
-        de(Q.filtres(7, [6, 3]), 'b. On ajoute le filtre jaune derrière le filtre cyan. Couleur de l\'écran ?'),
-        choixCouleur('c. On ajoute encore le filtre magenta. Couleur de l\'écran ?', 0, { diag: m => (m === 2 ? 'Le filtre magenta absorbe le vert.' : m === 7 ? 'Les filtres absorbent des lumières : le résultat ne peut pas redevenir blanc.' : 'Que restait-il après les deux premiers filtres ? Le filtre magenta le laisse-t-il passer ?'), solution: demo(['> après le cyan et le jaune, il ne reste que le vert ;', '> le filtre magenta absorbe le vert :', `plus aucune lumière, ${cal('noir')}`]) + figFiltres(7, [6, 3, 5]) }),
-        { type: 'choix', q: 'd. Avec quels filtres obtient-on un écran rouge ?', bonne: '1', colonne: false, options: [o('1', 'Magenta et jaune'), o('2', 'Cyan et jaune'), o('4', 'Cyan et magenta')],
-          indices: { 2: 'Le filtre cyan absorbe le rouge.', 4: 'Le filtre cyan absorbe le rouge.' }, solution: demo(['> il faut absorber le vert (filtre magenta)', '> et le bleu (filtre jaune) ;', `il reste : ${cal('rouge')}`]) },
+        de(Q.transmet(2), 'a. On place le filtre vert devant la lampe. Quelles lumières primaires le traversent ?'),
+        de(Q.filtres(7, [2, 1]), 'b. On ajoute le filtre rouge derrière le filtre vert. Couleur de l\'écran ?'),
+        { type: 'choix', q: 'c. On veut un écran rouge avec un seul filtre. Lequel ?', bonne: '1', melanger: false, colonne: false, options: [1, 2, 4, 6].map(m => o(String(m), past(m))),
+          indices: { 2: 'Le filtre vert absorbe le rouge.', 4: 'Le filtre bleu absorbe le rouge.', 6: 'Le filtre cyan transmet le vert et le bleu, et absorbe justement le rouge.' }, solution: demo(['> il faut garder le rouge, absorber le vert et le bleu :', `filtre ${cal('rouge')}`]) },
+        de(Q.filtres(7, [6, 3]), 'd. Plus difficile : on place le filtre cyan, puis le filtre jaune. Couleur de l\'écran ?'),
       ] },
     { id: '4', groupe: 'sous', titre: 'Imprimante', desc: 'Encres cyan, magenta, jaune et noire',
       contexte: ctx('<p>Une imprimante couleur utilise quatre cartouches : cyan, magenta, jaune et noir. Les encres sont déposées sur du papier blanc, que l\'on regarde en lumière blanche.</p>'),
@@ -103,8 +105,8 @@
     { id: '6', groupe: 'obj', titre: 'Lunettes 3D', desc: 'Un verre rouge, un verre cyan, deux dessins',
       contexte: ctx('<p>Pour donner une impression de relief, certaines images superposent un dessin rouge et un dessin cyan sur un fond blanc. On les regarde avec des lunettes : verre rouge devant l\'œil gauche, verre cyan devant l\'œil droit.</p>') + fig(lunettes, 'cou-fig'),
       parties: [
-        choixCouleur('a. De quelle couleur l\'œil gauche voit-il le fond blanc ?', 1, { diag: m => (m === 7 ? 'Le verre rouge absorbe une partie de la lumière du fond.' : m === 0 ? 'Le verre rouge laisse passer une lumière.' : 'Quelles lumières le verre rouge transmet-il ?'), solution: demo(['> le fond envoie : rouge + vert + bleu', `> le verre rouge ne transmet que le ${cal('rouge')}`]) }),
-        choixCouleur('b. De quelle couleur l\'œil gauche voit-il le disque cyan ?', 0, { diag: m => (m === 1 ? 'Le disque cyan n\'envoie pas de lumière rouge, et le verre n\'en ajoute pas.' : m === 6 ? 'Le verre rouge absorbe le vert et le bleu.' : 'Le disque envoie : vert + bleu. Que transmet le verre rouge ?'), solution: demo(['> le disque envoie : vert + bleu', '> le verre rouge absorbe les deux :', cal('noir')]) }),
+        choixCouleur('a. De quelle couleur l\'œil gauche voit-il le fond blanc ?', 1, { diag: m => (m === 7 ? 'Le verre rouge absorbe une partie de la lumière du fond.' : m === 0 ? 'Le verre rouge laisse passer une lumière.' : 'Quelles lumières le verre rouge transmet-il ?'), solution: demo(['> le fond envoie : rouge + vert + bleu', `> le verre rouge ne transmet que le ${cal('rouge')}`]), figure: aide({ E: [ET.blanche(), ET.verre(1)], fin: 'celle du fond' }).figure }),
+        choixCouleur('b. De quelle couleur l\'œil gauche voit-il le disque cyan ?', 0, { diag: m => (m === 1 ? 'Le disque cyan n\'envoie pas de lumière rouge, et le verre n\'en ajoute pas.' : m === 6 ? 'Le verre rouge absorbe le vert et le bleu.' : 'Le disque envoie : vert + bleu. Que transmet le verre rouge ?'), solution: demo(['> le disque envoie : vert + bleu', '> le verre rouge absorbe les deux :', cal('noir')]), figure: aide({ E: [Object.assign(ET.lampe(6), { nom: 'le disque cyan', col: 'disque cyan' }), ET.verre(1)], fin: 'celle du disque' }).figure }),
         { type: 'choix', q: 'c. Que voit l\'œil gauche à la place de l\'étoile rouge ?', bonne: 'inv', colonne: true, options: [o('inv', 'Rien : l\'étoile a la même couleur que le fond'), o('noir', 'Une étoile noire'), o('blanc', 'Une étoile blanche')],
           indices: { noir: 'L\'étoile envoie de la lumière rouge, que le verre rouge transmet.', blanc: 'Le verre rouge ne transmet que le rouge.' }, solution: '<p>À travers le verre rouge, l\'étoile et le fond sont rouges : on ne distingue pas l\'étoile.</p>' },
         { type: 'choix', q: 'd. Et l\'œil droit, derrière le verre cyan ?', bonne: 'ok', colonne: true, options: [o('ok', 'Il voit l\'étoile en noir, mais pas le disque'), o('inv', 'Il voit le disque en noir, mais pas l\'étoile'), o('deux', 'Il voit les deux dessins')],

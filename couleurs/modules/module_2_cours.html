@@ -15,6 +15,7 @@
 <script src="../../lunette-astronomique/modules/la.js"></script>
 <script src="cou.js"></script>
 <script src="figures.js"></script>
+<script src="raisonner.js"></script>
 <script src="fabriques.js"></script>
 <script src="simulateur.js"></script>
 <script src="../../assets/cours.js"></script>
@@ -37,7 +38,7 @@
    2. Couleur en lumière blanche
    3. Couleur en lumière colorée (simulateur : huit objets sous une lampe)
    ============================================================ */
-const { Q, versCours, past, cal, OBJETS, svgPhenomenes } = COU, { fig, outil, demo, melanger } = LA, exemple = COURS.exemple;
+const { Q, ET, versCours, past, cal, OBJETS, svgPhenomenes } = COU, { fig, outil, demo, melanger } = LA, exemple = COURS.exemple;
 const ob = id => OBJETS.find(x => x.id === id);
 
 function etape1(c) {
@@ -77,7 +78,8 @@ function etape3(c) {
       ${outil(COU.outil.objets)}
     </div>
     ${exemple(`<p>Un citron jaune est éclairé par une lumière magenta.</p>
-      ${demo(['> la lampe émet : rouge + bleu', '> le citron peut diffuser : rouge + vert', 'commun aux deux : rouge', `le citron paraît ${cal('rouge')}`])}`)}`);
+      ${demo(['> la lampe émet : rouge + bleu', '> le citron peut diffuser : rouge + vert', 'commun aux deux : rouge', `le citron paraît ${cal('rouge')}`])}
+      ${COU.boutonRais({ E: [ET.lampe(5), ET.objet(ob('citron'))], fin: 'celle du citron' })}`)}`);
   const L = [[ob('tomate'), melanger([2, 4, 6])[0]], [ob('fleur'), melanger([6, 3])[0]], [ob('tasse'), melanger([1, 2, 4])[0]]];
   c.aToi(carte, L.map(([x, l]) => versCours(Q.objet(x, l))));
   return carte;

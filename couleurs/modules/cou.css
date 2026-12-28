@@ -92,6 +92,37 @@
 .cou-cercle-t p { margin: 0 !important; }
 .cou-fen { width: min(440px, calc(100vw - 24px)); }
 
+/* ---------- aide « Raisonner étape par étape » (raisonner.js) ---------- */
+.ra-zone { margin: 12px 0 4px; }
+.er-page p.ra-boutons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.ra-b { min-height: 42px; }
+.ra-aide { background: var(--paper); border-radius: 14px; padding: 14px; margin: 12px 0; }
+.cours-bloc .ra-aide, .er-etape .la-outil .ra-aide { background: var(--sheet); }
+.er-page .ra-aide p { max-width: none; }
+.ra-choix { margin-bottom: 12px; }
+.ra-suivi { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.ra-col { background: var(--sheet); border-radius: 12px; padding: 8px 4px; text-align: center; box-shadow: inset 0 0 0 1.5px var(--paper-3); }
+.ra-col.ra-ici { box-shadow: inset 0 0 0 2.5px var(--accent); }
+.er-page .ra-col p { margin: 0; font-size: .88rem; font-weight: 600; line-height: 1.35; }
+.ra-pts { display: flex; justify-content: center; gap: 5px; margin: 6px 0; }
+.ra-pts span { flex: 0 1 26px; min-width: 0; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font: 800 .82rem var(--font-sans); color: var(--ink-2); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.ra-pts .ra-non { text-decoration: line-through; text-decoration-thickness: 2px; background: var(--paper-2); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.ra-corps { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 18px; align-items: center; scroll-margin: 4px 0 12px; }
+.ra-svg { width: 100%; max-width: 340px; user-select: none; -webkit-user-select: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ra-disque { outline: none; }
+.ra-disque:focus-visible { stroke: #ffffff; stroke-width: 3; }
+.er-page .ra-texte p { margin: 0 0 6px; line-height: 1.55; }
+.er-page .ra-texte .ra-titre { font-weight: 800; font-size: 1.08rem; }
+.ra-cons { margin-bottom: 12px; }
+.ra-msg { border-radius: 12px; padding: 9px 14px; margin-bottom: 12px; }
+.er-page .ra-msg p:last-child { margin: 0; }
+.ra-juste { background: var(--success-bg); color: var(--success-text); }
+.ra-faux { background: var(--danger-bg); color: var(--danger-text); }
+.ra-fin { font-weight: 700; }
+@media (max-width: 700px) { .ra-corps { grid-template-columns: 1fr; gap: 12px; } .ra-aide { padding: 10px; } .ra-svg { max-width: 300px; } }
+@media (max-width: 420px) { .ra-suivi { gap: 5px; } .ra-pts { gap: 3px; } }
+@media (max-width: 379px) { .ra-svg { max-width: 224px; } .er-page .ra-texte p { font-size: .94rem; line-height: 1.45; } }
+
 /* ---------- fiches imprimées ---------- */
 @media print {
   .som-fiche .cou-figs3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -102,9 +133,9 @@
   .som-fiche .cle { padding: 7px 16px !important; margin: 7px 0 !important; }
   .som-fiche .cours-titre { margin: 9px 0 7px !important; padding-bottom: 4px !important; }
   .som-fiche .cou-fig { margin: 6px 0 !important; }
-  .som-fiche .cou-fig .cou-svg { max-height: 150px; width: auto; }
+  .som-fiche .cou-fig .cou-svg { max-height: 135px; width: auto; }
   .som-fiche .cou-figs2 { gap: 6px 20px; }
-  .som-fiche .cou-figs2 .cou-svg { max-height: 155px; width: auto; }
+  .som-fiche .cou-figs2 .cou-svg { max-height: 135px; width: auto; }
   .som-fiche .cou-figs2 .cle p { margin: 0; }
 }
 

@@ -178,14 +178,18 @@
   const paires = L => L.flatMap((a, i) => L.slice(i + 1).map(b => [a, b]));
   const TIRAGES = {
     projecteurs: () => [[1, 2], [2, 4], [4, 1], [1, 2, 4], [1, 6], [2, 5], [4, 3]].map(M => () => Q.superposer(M)),
-    // lampe blanche ou colorée, un ou deux filtres ; écran noir une fois sur quatre au plus
+    // surtout un seul filtre rouge, vert ou bleu ; une situation sur cinq avec des filtres cyan, magenta ou jaune
     filtres: () => {
-      const c = [1, 2, 4, 6, 5, 3], S = [];
-      [3, 5, 6].forEach(s => c.forEach(f => { if (s !== f) S.push([s, [f]]); }));
-      [1, 2, 4].forEach(s => S.push([s, [hasard([3, 5, 6])]]));
-      paires(c).forEach(p => S.push([7, Math.random() < .5 ? p : p.slice().reverse()]));
-      const noir = S.filter(([s, F]) => !F.reduce((a, b) => a & b, s));
-      return S.filter(x => !noir.includes(x)).concat(LA.melanger(noir).slice(0, 6)).map(([s, F]) => () => Q.filtres(s, F));
+      const S = [], P = [1, 2, 4], sec = [3, 5, 6];
+      P.forEach(f => { S.push([7, [f]]); sec.forEach(s => { if (s & f) S.push([s, [f]]); }); });
+      S.push([hasard(P), [hasard(sec)]]);
+      // écran noir : la lampe ou le premier filtre n'envoie rien que le (second) filtre transmette
+      const f = LA.melanger(P);
+      S.push([f[0], [f[1]]], [7, [f[1], f[2]]], [7 - f[0], [f[0]]]);
+      // deux filtres secondaires, ou un sur une lampe secondaire
+      LA.melanger(paires(sec).map(p => [7, LA.melanger(p)])).slice(0, 2).forEach(x => S.push(x));
+      S.push(hasard([[3, [6]], [5, [3]], [6, [5]]]));
+      return S.map(([s, F]) => () => Q.filtres(s, F));
     },
     peintures: () => [[6, 3], [6, 5], [5, 3], [6, 5, 3]].map(M => () => Q.peintures(M)),
     objets: () => {
@@ -201,7 +205,7 @@
       const q = tirer()();
       LA.questionEnCours = q;          // question en cours (utile pour vérifier l'application)
       zone.innerHTML = `<div class="cou-prev-tete"><p class="cou-rang-t">Prévois la couleur, puis vérifie</p><p class="cou-prev-s">${n ? `Du premier coup : <b>${ok} / ${n}</b>` : ''}</p></div>
-        <div class="cou-prev-e">${q.enonce}</div><div data-a="q"></div><div class="er-actions" data-a="s"></div>`;
+        <div class="cou-prev-e">${q.enonce}${q.rais ? COU.boutonRais(q.rais) : ''}</div><div data-a="q"></div><div class="er-actions" data-a="s"></div>`;
       LA.question(zone.querySelector('[data-a="q"]'), q, { fin(p) {
         n++; if (p === 2) ok++;
         zone.querySelector('.cou-prev-s').innerHTML = `Du premier coup : <b>${ok} / ${n}</b>`;

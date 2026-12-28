@@ -14,6 +14,7 @@
 <script src="../../lunette-astronomique/modules/la.js"></script>
 <script src="cou.js"></script>
 <script src="figures.js"></script>
+<script src="raisonner.js"></script>
 <script src="fabriques.js"></script>
 <script src="simulateur.js"></script>
 </head>
@@ -40,6 +41,7 @@ document.getElementById('fiche').innerHTML = `
     <div class="cou-figs2"><div>${fig(W => svgCercle(Math.min(W, 260), 'sous'))}</div>
       <div class="cle"><p>Filtres, encres, peintures.</p><p>Primaires : <b>cyan, magenta, jaune</b>.</p><p>cyan + jaune = vert</p><p>cyan + magenta = bleu</p><p>magenta + jaune = rouge</p><p>cyan + magenta + jaune = noir</p></div></div>
     <div class="cle"><p><b class="cle-titre">Filtre.</b> Il transmet les lumières de sa couleur et absorbe les autres. Cyan, magenta et jaune absorbent chacun une seule primaire : leur complémentaire.</p></div>
+    <div class="cle"><p><b class="cle-titre">Méthode.</b> Sur le cercle additif, garde les lumières de la lampe, puis enlève à chaque filtre (ou peinture) celles qu'il absorbe. La couleur finale se lit au centre.</p></div>
     ${figFiltres(7, [5, 3])}
   </section>
 
