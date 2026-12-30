@@ -4,13 +4,14 @@ Une page par chapitre (`spe-14.html`), un fichier de données par chapitre (`don
 
 ## Changer les exercices
 
-Les exercices sont ceux de la feuille reprise dans l'application du chapitre (`<application>/modules/exercices.js`), avec les mêmes numéros. Tout est dans `donnees/<chapitre>.js`, liste `EXERCICES`, dans l'ordre de la feuille.
+Tle spé, chapitres 1 à 10 : feuille reprise dans l'application du chapitre (`<application>/modules/exercices.js`), avec les mêmes numéros. À partir du chapitre 11 : feuilles les plus récentes, `Exercices-TSpe4` du dépôt Cours-TSpe ; le fichier de données porte alors `feuille: 'Exercices-TSpe4'` à côté de `exercices`. Tout est dans `donnees/<chapitre>.js`, liste `EXERCICES`, dans l'ordre de la feuille.
 
 - Le numéro affiché est la place dans la liste. Un exercice ajouté, retiré ou déplacé dans la feuille se change de la même façon dans la liste : tous les numéros suivent.
-- Les compétences citent un exercice par son nom court : `ex: ['decharge:questions 1 et 2']`. Dans une question ou une réponse, `{defibrillateur}` écrit « exercice 17 ».
-- `ex: []` : la feuille n'a pas d'exercice sur cette compétence, l'élève est envoyé vers la question et la page du site.
+- Les compétences citent un exercice par son nom court : `ex: ['decharge:questions 1 et 2']`. Dans une question ou une réponse, `{defibrillateur}` écrit « exercice 21 ».
+- **Ne jamais retirer une compétence du bac faute d'exercice** : écrire `ex: []`, elle reste affichée et l'élève est envoyé vers la question et la page du site.
 - Un sujet hors numérotation (sujet de bac de l'application) a un quatrième élément, écrit à la place du numéro.
-- Contrôle : `python3 parcours/verifier.py` compare les listes avec les applications et signale les noms inconnus, les exercices jamais utilisés, les pages absentes et les prérequis mal placés.
+- Un exercice qui n'est pas dans la feuille peut porter ses PDF en cinquième élément : `['piscine', 'Le pH d\'une piscine', '', 'Sujet type bac 1', { enonce: 'feuilles/….pdf', correction: 'feuilles/….pdf' }]` (chemins depuis `parcours/`). Les liens « Énoncé (PDF) » et « Correction (PDF) » s'affichent à côté de l'exercice.
+- Contrôle : `python3 parcours/verifier.py CHEMIN/Cours-TSpe` compare les listes avec la feuille suivie et signale les compétences du bac absentes, les PDF absents, les noms inconnus, les exercices jamais utilisés, les pages absentes et les prérequis mal placés.
 
 ## Changer le classement, l'ordre ou les durées
 
