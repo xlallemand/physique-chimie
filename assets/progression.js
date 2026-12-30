@@ -105,6 +105,7 @@
     if (reste === 'exercices') return { dossier, type: 'exercices' };
     if (reste === 'flashcards') return { dossier, type: 'flashcards' };
     if (reste === 'succes') return { dossier, type: 'succes' };
+    if (reste === 'parcours') return { dossier, type: 'parcours' };       // parcours de travail (parcours/parcours.js)
     if (cle === 'combustions-exercices-faits') return { dossier, type: 'liste' };
     if (cle === 'principe-dynamique-atelier' || cle === 'bilan-forces-atelier') return { dossier, type: 'atelier' };
     if (cle === 'fractions-college-suivi' || cle === 'equations-college-suivi' || cle === 'equations-physique-mobile-suivi' || cle === 'calcul-numerique-suivi') return { dossier, type: 'suivi-competences' };
@@ -233,6 +234,18 @@
         }
         return r;
       }
+      // parcours de travail : { v: 1, e: { <compétence>: [état 1 à 3, date en ms] } }
+      case 'parcours': {
+        if (!ok(estObjet(v) && cles(v).every(k => k === 'v' || k === 'e'))) return undefined;
+        const r = { v: 1, e: {} };
+        if (propre(v, 'e') && ok(estObjet(v.e) && cles(v.e).length <= MAX_ENTREES)) {
+          cles(v.e).forEach(id => {
+            const x = v.e[id];
+            if (ok(nomOk(id) && Array.isArray(x) && x.length === 2 && [1, 2, 3].indexOf(x[0]) >= 0 && estNombre(x[1], 0, 1e14))) r.e[id] = [x[0], x[1]];
+          });
+        }
+        return r;
+      }
       // succès (assets/succes.js) : { v: 1, c: { <compteur>: entier }, j: ['AAAA-MM-JJ', …], e: { <ensemble>: [id, …] }, o: { <succès>: [t1, t2, t3, t4] } }
       case 'succes': {
         if (!ok(estObjet(v))) return undefined;
@@ -278,6 +291,7 @@
       case 'flashcards': return cles(v.ajouts).length > 0;          // au moins un paquet ajouté
       case 'reglages': return propre(v, 'parSeance');
       case 'suivi-competences': return cles(v.r).length > 0 || v.notes.length > 0;
+      case 'parcours': return cles(v.e).length > 0;
       case 'succes': return cles(v.c).length > 0 || v.j.length > 0 || cles(v.o).length > 0;
       case 'inconnue': return v !== '' && v !== false && !(Array.isArray(v) && !v.length) && !(estObjet(v) && !cles(v).length);
       default: return cles(v).length > 0;      // exercices, atelier
@@ -371,6 +385,14 @@
         };
         cles(b.r).forEach(id => { r.r[id] = reunir(r.r[id], b.r[id], 30); });
         r.notes = reunir(r.notes, b.notes, 100);
+        return r;
+      }
+      case 'parcours': {
+        // chaque compétence : l'état noté le plus récemment
+        const r = estObjet(a) ? copie(a) : {};
+        r.v = 1;
+        if (!estObjet(r.e)) r.e = {};
+        cles(b.e).forEach(id => { const x = r.e[id]; if (!(Array.isArray(x) && x[1] >= b.e[id][1])) r.e[id] = b.e[id].slice(); });
         return r;
       }
       case 'succes': {

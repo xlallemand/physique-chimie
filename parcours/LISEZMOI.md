@@ -1,0 +1,40 @@
+# Parcours de travail par chapitre
+
+Une page par chapitre (`spe-14.html`), un fichier de données par chapitre (`donnees/spe-14.js`), un moteur et des styles communs (`parcours.js`, `parcours.css`). Le lien se trouve sous le titre du chapitre, dans la progression du portail.
+
+## Changer les exercices
+
+Les exercices sont ceux de la feuille reprise dans l'application du chapitre (`<application>/modules/exercices.js`), avec les mêmes numéros. Tout est dans `donnees/<chapitre>.js`, liste `EXERCICES`, dans l'ordre de la feuille.
+
+- Le numéro affiché est la place dans la liste. Un exercice ajouté, retiré ou déplacé dans la feuille se change de la même façon dans la liste : tous les numéros suivent.
+- Les compétences citent un exercice par son nom court : `ex: ['decharge:questions 1 et 2']`. Dans une question ou une réponse, `{defibrillateur}` écrit « exercice 17 ».
+- `ex: []` : la feuille n'a pas d'exercice sur cette compétence, l'élève est envoyé vers la question et la page du site.
+- Un sujet hors numérotation (sujet de bac de l'application) a un quatrième élément, écrit à la place du numéro.
+- Contrôle : `python3 parcours/verifier.py` compare les listes avec les applications et signale les noms inconnus, les exercices jamais utilisés, les pages absentes et les prérequis mal placés.
+
+## Changer le classement, l'ordre ou les durées
+
+**Le classement suit les niveaux de `docs/competences-tspe/`** (niveau 1 : à savoir, 2 : à savoir faire, 3 : réussir au bac, 4 : aller plus loin). Changer un niveau là-bas change le parcours, sans toucher aux fichiers d'ici. Ce qu'il faut savoir avant une compétence monte au moins à son palier, même si son propre niveau est plus bas.
+
+La page de modification `docs/competences-tspe/index.html` (fichier `reglages.js`) agit aussi sur le parcours : niveau, énoncé, exercices, compétence retirée ou ajoutée. Une compétence ajoutée n'a ni pages de cours ni question « Vérifie-toi » tant qu'on ne l'écrit pas dans `donnees/`.
+
+Dans la liste `COMPETENCES` de `donnees/<chapitre>.js` :
+
+- `palier` (0 à 3) : pour les compétences sans `ref` ; avec un `ref`, ajouter `force: true` pour l'imposer ;
+- l'ordre de la liste est l'ordre de travail à l'intérieur d'un palier ;
+- `min` : durée en minutes (estimation) ;
+- `pq` : l'explication donnée après le tri. Si le niveau change, une explication générale la remplace jusqu'à ce que `pq` et `palier` soient mis à jour.
+
+Les `id` ne changent jamais : le suivi de l'élève y est attaché.
+
+## Règles d'écriture
+
+- La fréquence au bac n'est jamais visible d'emblée : un clic par compétence. Elle vient de `docs/competences-tspe/competences.js` (numéro `ref`), jamais recopiée ici.
+- Un nom de compétence, une question, un titre d'exercice affiché ou une explication ne montre jamais la formule à connaître : écrire « expression de … en fonction de … ».
+- Le cours et les exercices papier d'abord, une page du site en complément.
+
+## Ajouter un chapitre
+
+1. Copier `spe-14.html` et `donnees/spe-14.js` (`spe-NN`, `sti-NN`), adapter le titre, `data-matiere`, les scripts chargés, `numero` et `cle` (`<dossier de l'application>-parcours`).
+2. Dans `index.html` (racine), ajouter `parcours: 'spe-NN'` au chapitre de `PROGRESSIONS`.
+3. Lancer `verifier.py`, puis `docs/outils/typo.py --corriger parcours --egal`.
