@@ -1,0 +1,188 @@
+# Feuilles d'exercices suivies par les applications (Cours-TSTI2D, dossier de chaque chapitre)
+# @chap numéro | dossier de l'application | page des exercices (vide si l'application ne reprend pas la feuille)
+# numéro sur la feuille | titre | options : bac (sujet ou exercice type bac), hors (dans l'application, pas sur la feuille), id=… (id dans l'application s'il est différent)
+# Les exercices sont dans l'ordre de la feuille.
+@chap 1 | energie-puissance | modules/module_4.html
+11 | Calculer un rendement
+12 | Calculer une puissance utile
+13 | Calculer une puissance fournie
+14 | Rendement d'une ampoule
+9 | Calculer une puissance instantanée
+8 | Énergie cinétique d'un véhicule
+10 | Appareil électrique
+7 | Calcul de l'énergie
+15 | Installation de levage
+16 | Robot
+@chap 2 | piles-accumulateurs | modules/module_5.html
+7 | Énergie disponible
+10 | Batterie au plomb
+11 | Batterie lithium-ion
+14 | Batterie pour camping-car
+Activité 2 | Les accumulateurs | id=A2
+@chap 3 | puissance-active |
+7 | Bilan de puissance d'un moteur
+15 | Circuit et oscilloscope
+16 | Radiateur électrique
+17 | Appareils électriques branchés sur secteur
+18 | Installation électrique
+19 | Moteur
+20 | Treuil électrique
+21 | Ampoule basse consommation
+@chap 4 | transport-electricite | modules/module_4_exercices.html
+8 | Transport sous haute tension
+9 | Chaîne de distribution
+10 | Transformateur
+11 | Rapports de transformation
+12 | Four
+14 | Résistance du corps humain
+16 | Tableau électrique
+17 | Usage d'une multiprise
+A | Alimenter un radiateur | hors
+B | Un moteur sur le même réseau | hors
+C | Moteur avec rendement | hors
+D | Une usine pénalisée | hors
+E | Le schéma complet | hors
+F | Remonter à la puissance utile | hors
+@chap 5 | transferts-thermiques | modules/module_5.html
+6 | L'hôtel de glace
+7 | Trois flux
+8 | Flux et sens du transfert
+13 | Isoler un mur de béton
+14 | Le faux plafond
+15 | De quoi est faite la porte ?
+16 | La casserole des chefs
+17 | Verre ou Altuglas ?
+18 | Un mur en trois couches
+19 | Double ou triple vitrage
+@chap 6 | principe-dynamique | modules/module_5.html
+1 | Voiture de course
+2 | Balle de golf
+3 | Un avion démarre
+7 | Trois mouvements rectilignes
+9 | Vecteur accélération
+10 | La résultante des forces
+11 | Un bloc tiré
+5 | Démarrage au feu vert
+13 | Formule 1 contre avion de chasse
+14 | La boule de bowling et la plume
+19 | Boule de pétanque et parachute
+@chap 7 | energie-cinetique | modules/module_5.html
+18 | Un camion freine
+19 | Une pierre de curling
+1 | Le monte-charge
+2 | Le mouton de battage
+3 | L'avion au décollage
+4 | La patineuse
+5 | Le skieur | hors
+@chap 8 | mouvements-rotation | modules/module_5.html
+9 | Un manège
+8 | Un mouvement circulaire enregistré
+12 | Un lave-linge essore
+11 | Un tire-bouchon
+1 | Écrou de vélo et clé à bougie
+2 | Une roue crevée
+15 | Une barrière de parking
+16 | Un moteur à courant continu
+17 | Moteur asynchrone et pompe
+@chap 9 | statique-fluides | modules/module_5.html
+7 | Calculer une pression
+8 | Calculer une force pressante
+11 | Un couteau bien aiguisé
+14 | Une baie vitrée
+21 | Le cric hydraulique
+18 | Une piscine
+15 | Un réservoir à deux liquides
+22 | Le baromètre de Torricelli
+20 | L'eau d'un chalet
+@chap 10 | energie-lumiere | modules/module_5.html
+7 | Énergie et fréquence
+8 | Énergie et longueur d'onde
+14 | Un panneau solaire de piscine
+10 | Un chauffe-eau solaire
+15 | Une toiture photovoltaïque
+@chap 11 | changements-etat | modules/module_6.html
+13 | De l'eau en glace
+14 | De la glace pour le thé
+10 | Le diagramme d'état de l'eau
+15 | Le fluide frigorigène R22
+7 | La liaison hydrogène
+8 | Solide, liquide, gaz
+17 | Une pompe à chaleur
+Bac | Dégivrage | bac
+@chap 12 | radioactivite | modules/module_6.html
+7 | Compléter le tableau
+1 | Type de radioactivité
+2 | Particule émise
+10 | Activités en becquerels
+11 | Expression de A(t)
+6 | Le carbone 14
+16 | L'âge de la Terre
+Bac | Le cobalt 60 | bac
+17 | Médecine nucléaire
+18 | Radio-immuno-scintigraphie
+19 | Les déchets radioactifs
+@chap 13 | energie-nucleaire | modules/module_4.html
+1 | Compléter et classer des réactions
+2 | Défaut de masse d'une fission
+3 | Une fusion dans le Soleil (type bac) | bac
+4 | Fission dans une centrale
+5 | Le projet ITER
+6 | La bombe H
+7 | La sonde New Horizons
+@chap 14 | combustions | modules/module_7.html
+1 | Masse molaire du glucose
+2 | Quantités de matière
+3 | Combustion du pentane
+4 | Énergie libérée
+16 | Combustion du propane
+15 | Combustion de l'éthanol
+21 | Chaudière à condensation
+A | L'avion au kérosène | bac
+B | Le poêle à bois | bac
+@chap 15 | oxydoreduction-STI2D | modules/module_6.html
+1 | Cu²⁺ et Fe
+2 | Fe et Cu²⁺
+3 | Fe³⁺ et Cu
+4 | Cu et Fe³⁺
+5 | Dichromate de potassium et fer
+6 | Le calcium dans l'eau acide
+7 | Dismutation de l'eau oxygénée
+8 | La pile zinc-cuivre
+9 | La pile cuivre-argent
+10 | Stockage du combustible dans un véhicule électrique
+11 | Accumulateur nickel-cadmium
+@chap 16 | acides-bases | modules/module_5.html
+7 | Couples et demi-équations
+8 | Acides et bases conjugués
+10 | Réactions acide-base
+11 | Produits et couples d'une réaction
+13 | Les couples de l'eau
+9 | PH et disparition des espèces
+17 | Détartrer une cafetière (acide sulfamique)
+20 | Le pH d'un aquarium
+A | Traitement de milieux biologiques naturels | bac
+B | Enregistrement de l'environnement | bac
+@chap 17 | spectre-signal | modules/module_4.html
+9 | Spectre d'une tension
+6 | Signal et spectre
+11 | Transmettre des harmoniques
+12 | Guitare et orgue
+13 | Le son d'un moteur
+14 | Courant d'un ordinateur
+@chap 18 | ondes-sonores | modules/module_5.html
+6 | Le bruit de la Lexus LFA
+8 | Le glockenspiel
+10 | Calculer un niveau sonore
+11 | Calculer une intensité acoustique
+17 | Béton ou plâtre ?
+A | Audiogramme et bouchons d'oreilles
+16 | La même note, deux instruments
+Bac | Étude du son d'un violon | bac
+@chap 19 | ondes-electromagnetiques | modules/module_5.html
+9 | Les ondes radio
+10 | Le four à micro-ondes
+11 | Antennes demi-onde
+12 | Identifier les signaux
+17 | La téléphonie mobile
+Bac 1 | Carte RFID | bac id=bac1
+Bac 2 | Le talkie-walkie | bac id=bac2
