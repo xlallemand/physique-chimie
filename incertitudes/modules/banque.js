@@ -3,6 +3,7 @@
    question { theme, enonce, figure, parties } avec des valeurs tirées au hasard ; aucune ne se répète dans une série.
    Données du niveau (modules/donnees.js) : INC.HISTOS (contextes d'histogrammes), INC.SERIES_A (séries de mesures),
    INC.REFS (comparaisons), INC.RESULTATS (résultats à écrire : [nom, x, u, unité]).
+   Arrondir u, écrire un résultat, trouver l'erreur, lire l'écran : questions.js, à charger avant.
    INC.QB.melange()   nouveau tirage des situations (à appeler au début de chaque série)
    ============================================================ */
 (function () {
@@ -53,11 +54,6 @@
     if (k === 1) p.q = `Même série : ${p.q.charAt(0).toLowerCase()}${p.q.slice(1)}`;
     return { theme: ['Moyenne à la calculatrice', 'Écart-type à la calculatrice', 'Incertitude-type de la moyenne'][k], enonce: k < 2 ? `<p>${C.txt(S.L.length)}</p>${ecrireSerie(S.L, C.dec)}<p class="er-petit">Valeurs en ${C.unite}, n = ${S.L.length}.</p>` : `<p>${S.L.length} mesures ont donné un écart-type ${SIG} = ${cs(S.st.s, 4)} ${C.unite}.</p><p>Formule : u(${C.moy}) = ${fr(SIG, rac('n'))}</p>`, parties: [p] };
   }
-  function lireEcran() {
-    const m = INC.maCalculatrice() || INC.CALCULATRICES[0], st = S.st, a = v => String(+v.toPrecision(6)).replace('.', m.sep);
-    return { theme: 'Lire l\'écran', enonce: `<p>Une calculatrice ${m.nom} affiche, entre autres :</p>`, figure: z => { z.innerHTML = `<div class="inc-cal" style="max-width:420px"><div class="inc-ecran inc-ecran-fx inc-ecran-lu"><div class="corps">${[[m.nomMoy, a(st.moy)], [m.nomSig, a(st.sigma)], [m.nomS, a(st.s)], [m.nomN, st.n]].map(x => `<div class="inc-l"><span>${x[0]}</span><b>= ${x[1]}</b></div>`).join('')}</div></div></div>`; },
-      parties: [fq.choix('Quelle ligne donne l\'écart-type à garder ?', [o('sig', m.nomSig), o('ok', m.nomS), o('m', m.nomMoy)], 'ok', { indices: { sig: 'On prend le plus grand des deux écarts-types.', m: 'C\'est la moyenne.' }, solution: `<p>La ligne <b>${m.nomS}</b> : le plus grand des deux écarts-types.</p>` })] };
-  }
   let ordreT = [0, 1, 2];
   function tableur(k) {
     if (!k) ordreT = melanger([0, 1, 2]);
@@ -69,7 +65,7 @@
   /* ---------- Incertitude-type ---------- */
   function sensU() {
     return { theme: 'Incertitude-type', parties: [hasard([
-      fq.choix('Que t\'apprend l\'incertitude-type u(x) ?', [o('v', 'L\'étendue des valeurs que l\'on peut raisonnablement donner à x.'), o('f', 'Le nombre d\'erreurs faites pendant l\'expérience.'), o('r', 'L\'écart entre la mesure et la valeur de référence.')], 'v', { colonne: true, indices: { f: 'Une mesure bien faite a aussi une incertitude-type.', r: 'u(x) existe même sans valeur de référence.' }, solution: '<p>Plus u(x) est grande, plus l\'intervalle de valeurs possibles est large.</p>' }),
+      fq.choix('Que t\'apprend l\'incertitude-type u(x) ?', [o('v', 'Une idée de l\'étendue des valeurs que l\'on peut raisonnablement donner à x.'), o('f', 'Le nombre d\'erreurs faites pendant l\'expérience.'), o('r', 'L\'écart entre la mesure et la valeur de référence.')], 'v', { colonne: true, indices: { f: 'Une mesure bien faite a aussi une incertitude-type.', r: 'u(x) existe même sans valeur de référence.' }, solution: `<p>${INC.DEF_U}</p>` }),
       fq.choix(`On mesure x avec l'incertitude-type u(x). Quel intervalle a environ ${P95} de chances de contenir la vraie valeur ?`, [o('2', 'de x − 2 u(x) à x + 2 u(x)'), o('1', 'de x − u(x) à x + u(x)'), o('0', 'de 0 à x + u(x)')], '2', { colonne: true, indices: { 1: 'Il faut 2 u(x) de chaque côté.', 0: 'L\'intervalle est centré sur la mesure.' }, solution: '<p>2 u(x) de chaque côté de la mesure.</p>' }),
       fq.choix('Une masse est mesurée en grammes. Quelle est l\'unité de son incertitude-type ?', [o('g', 'le gramme'), o('p', 'le pourcentage'), o('n', 'aucune')], 'g', { indices: { p: 'u(m) est une masse.', n: 'u(m) est une masse, elle a une unité.' }, solution: '<p>u(x) a toujours la même unité que x.</p>' })])] };
   }
@@ -84,7 +80,7 @@
       fq.choix('Quel groupe a la mesure la moins précise ?', L.map((l, i) => o('g' + i, l.nom)), 'g' + g, { melanger: false, indice: 'Cherche la barre la plus longue.', solution: `<p>Le ${L[g].nom} : sa barre est la plus longue.</p>` })] };
   }
   function calculU(facile) {
-    const n = facile ? hasard([4, 9, 16, 25]) : hasard([5, 6, 8, 10, 12]), r = Math.sqrt(n), D = hasard(facile ? [{ g: 'V̄', q: 'd\'un volume', U: 'mL', u: .2 }, { g: 'm̄', q: 'd\'une masse', U: 'g', u: .015 }, { g: 'T̄', q: 'd\'une période', U: 's', u: .03 }] : [{ g: 'V̄', q: 'd\'un volume', U: 'mL', u: .083 }, { g: 'm̄', q: 'd\'une masse', U: 'g', u: .0126 }, { g: 'v̄', q: 'd\'une vitesse', U: INC.MS, u: 1.42 }]), s = +(D.u * r).toPrecision(facile ? 6 : 2), u = s / r;
+    const n = facile ? hasard([4, 9, 16, 25]) : hasard([5, 6, 8, 10, 12]), r = Math.sqrt(n), D = hasard(facile ? [{ g: 'V̄', q: 'd\'un volume', U: 'mL', u: .2 }, { g: 'm̄', q: 'd\'une masse', U: 'g', u: .015 }, { g: 'T̄', q: 'd\'une période', U: 's', u: .03 }] : [{ g: 'V̄', q: 'd\'un volume', U: 'mL', u: .083 }, { g: 'm̄', q: 'd\'une masse', U: 'g', u: .0126 }, { g: 'v̄', q: `d'une ${INC.CEL}`, U: INC.MS, u: 1.42 }]), s = +(D.u * r).toPrecision(facile ? 6 : 2), u = s / r;
     return { theme: 'Calculer u', enonce: `<p>${n} mesures ${D.q} donnent un écart-type ${facile ? '' : SIG + ' '}de ${fmt(s)} ${D.U}.</p><p>Formule : u(${D.g}) = ${fr(facile ? 'écart-type' : SIG, rac('n'))}</p>`, parties: [fq.nombre('Calcule l\'incertitude-type de la moyenne.', `u(${D.g}) =`, u, D.U, { signe: false, calc: true, tol: INC.tolU(u), affiche: ecrireU(u),
       diag: v => (proche(v, s / n, .02) ? `Tu as divisé par n. Divise par √${n}${facile ? `, qui vaut ${r}` : ''}.` : proche(v, s * r, .02) ? 'Il faut diviser par √n, pas multiplier.' : proche(v, s, .01) ? 'C\'est l\'écart-type, donc l\'incertitude-type d\'une seule mesure : divise-le par √n.' : ''), solution: demo([`u(${D.g}) = ${fr(fmt(s), rac(n))}`, facile ? `= ${fr(fmt(s), r)}` : '', `= ${ecrireU(u)} ${D.U}`]) })] };
   }
@@ -101,20 +97,8 @@
   }
 
   /* ---------- Écrire un résultat ---------- */
-  function arrondirU() {
-    const L = hasard([['0,0327', '0,033'], ['0,01964', '0,020'], ['0,2887', '0,29'], ['1,4142', '1,4'], ['0,0577', '0,058'], ['0,408', '0,41'], ['3,96', '4,0'], ['0,1249', '0,12']]), v = INC.lire(L[0]);
-    const faux = [cs(v, 1), cs(v, 3), fmt(v, 2), fmt(v, 1)].filter((x, i, a) => x !== L[1] && a.indexOf(x) === i).slice(0, 3);
-    return { theme: 'Arrondir l\'incertitude-type', parties: [fq.choix(`La calculatrice affiche u = ${L[0]}. Quelle écriture garder ?`, [o('ok', L[1])].concat(faux.map((x, i) => o('f' + i, x))), 'ok', { colonne: false, indice: 'Il faut 2 chiffres significatifs. Les zéros de gauche ne comptent pas, un zéro final compte.', solution: `<p>2 chiffres significatifs : u = ${L[1]}.</p>` })] };
-  }
-  function ecrire(k) {
-    const [n, x, u, U] = res[k], d = decimales(u);
-    return { theme: 'Écrire un résultat', enonce: `<p>${n} = ${fmt(x)} ${U} et u(${n}) = ${fmt(u)} ${U}.</p>`, parties: [{ type: 'resultat', q: 'Écris le résultat comme dans un compte rendu.', nom: n, x, u, unite: U, solution: demo(['> 2 chiffres significatifs :', `u(${n}) = ${ecrireU(u)} ${U}`, `> ${d ? `${d} décimale${d > 1 ? 's' : ''}` : 'Aucune décimale'} :`, `${n} = ${ecrireX(x, u)} ${U}`]) }] };
-  }
-  function erreur() {
-    const [n, x, u, U] = res[3], X = ecrireX(x, u), V = ecrireU(u), b = hasard(['ok', 'd', 'c', 'u']), T = (a, c, e) => `${n} = ${a} ${U} avec l'incertitude-type u(${n}) = ${c}${e ? '' : ' ' + U}`, d = decimales(u);
-    const q = b === 'ok' ? T(X, V) : b === 'd' ? T(d ? fmt(x, d - 1) : fmt(x, 1), V) : b === 'c' ? T(X, cs(u, 3)) : T(X, V, true);
-    return { theme: 'Trouver l\'erreur', enonce: `<p>Un élève écrit :</p><p class="inc-res">${q}</p>`, parties: [fq.choix('Que faut-il en penser ?', [o('ok', 'Tout est correct.'), o('d', 'La valeur n\'a pas la même dernière décimale que l\'incertitude-type.'), o('c', 'L\'incertitude-type n\'a pas 2 chiffres significatifs.'), o('u', 'Il manque une unité.')], b, { colonne: true, melanger: false, indice: 'Vérifie dans l\'ordre : unités, 2 chiffres significatifs pour u, même dernière décimale.', solution: `<p>Écriture correcte :</p><p class="inc-res">${T(X, V)}</p>` })] };
-  }
+  // écrire un résultat, trouver l'erreur : questions.js, avec les résultats tirés
+  const { arrondirU } = INC.QC, ecrire = k => INC.QC.ecrire(res[k]), erreur = () => INC.QC.erreur(res[3]), lireEcran = () => INC.QC.lireEcran(S.st);
 
   /* ---------- Comparer ---------- */
   function groupes() {
@@ -132,12 +116,12 @@
   const VARIE = ['Une mesure n\'est jamais exactement égale à la valeur de référence.', 'n', 'C\'est vrai, mais la barre tient déjà compte de cette variabilité.'];
   const POURQUOI = [
     { t: '', l: [['L\'appareil était mal réglé.', 'o', 'Un appareil mal réglé décale toutes les mesures.'], ['Le produit utilisé n\'était pas pur.', 'o', 'La valeur de référence est celle du produit pur.'], VARIE, ['L\'incertitude-type a été estimée trop petite.', 'o', 'Avec une barre trop courte, la valeur de référence peut se retrouver en dehors.']] },
-    { t: 'On a mesuré la vitesse du son dans l\'air. La valeur de référence est donnée à 20 °C.', l: [['Il faisait 5 °C pendant la mesure.', 'o', 'La vitesse du son dépend de la température : la valeur attendue n\'est plus la même.'], ['La distance entre les deux micros a été mal mesurée.', 'o', 'Une distance fausse décale tous les résultats.'], VARIE, ['On a répété la mesure 10 fois.', 'n', 'Répéter une mesure ne la décale pas.']] },
+    { t: 'On a mesuré la ' + INC.CEL + ' du son dans l\'air. La valeur de référence est donnée à 20 °C.', l: [['Il faisait 5 °C pendant la mesure.', 'o', 'La ' + INC.CEL + ' du son dépend de la température : la valeur attendue n\'est plus la même.'], ['La distance entre les deux micros a été mal mesurée.', 'o', 'Une distance fausse décale tous les résultats.'], VARIE, ['On a répété la mesure 10 fois.', 'n', 'Répéter une mesure ne la décale pas.']] },
     { t: 'On a préparé une solution sucrée, puis mesuré sa concentration.', l: [['La fiole jaugée a été remplie au-dessus du trait.', 'o', 'La solution est trop diluée : toutes les mesures sont décalées.'], ['Tout le sucre n\'était pas dissous.', 'o', 'La concentration de la solution est plus petite que prévu.'], VARIE, ['On a écrit u avec 2 chiffres significatifs.', 'n', 'L\'écriture du résultat ne décale pas la mesure.']] },
   ];
   function pourquoi() {
     const Q = hasard(POURQUOI);
-    return { theme: 'Mesure non compatible', enonce: `${Q.t ? `<p>${Q.t}</p>` : ''}<p>La valeur de référence est en dehors de la barre.</p>`, parties: [{ type: 'grille', q: 'Est-ce une explication possible ?', options: [o('o', 'oui'), o('n', 'non')], lignes: melanger(Q.l.map((x, i) => ({ id: i + 1, label: x[0], bonne: x[1], indice: x[2] }))), solution: '<p>On cherche ce qui décale toutes les mesures : un réglage, un produit, un protocole, des conditions différentes. Une incertitude-type estimée trop petite donne aussi ce résultat.</p>' }] };
+    return { theme: 'Mesure non compatible', enonce: `${Q.t ? `<p>${Q.t}</p>` : ''}<p>La valeur de référence est en dehors de la barre.</p>`, parties: [{ type: 'grille', q: 'Est-ce une explication possible ?', options: [o('o', 'oui'), o('n', 'non')], lignes: melanger(Q.l.map((x, i) => ({ id: i + 1, label: x[0], bonne: x[1], indice: x[2] }))), solution: '<p>Cherche ce qui décale toutes les mesures : un réglage, un produit, un protocole, des conditions différentes. Une incertitude-type estimée trop petite donne aussi ce résultat.</p>' }] };
   }
   // une barre longue contient plus facilement la valeur de référence, sans être une meilleure mesure
   function elargir() {
@@ -175,7 +159,7 @@
   const PROTO = [
     { t: 'On veut mesurer la période d\'un pendule, environ 1,4 s, avec un chronomètre à main.', b: 'Mesurer 10 périodes d\'un coup, puis diviser par 10.', f: ['Mesurer une seule période.', 'Utiliser une balle plus lourde.'], s: 'L\'erreur du déclenchement est partagée entre les 10 périodes.' },
     { t: 'On veut mesurer l\'épaisseur d\'une feuille de papier avec une règle.', b: 'Mesurer une pile de 100 feuilles, puis diviser par 100.', f: ['Mesurer une seule feuille en appuyant fort.', 'Mesurer la longueur de la feuille.'], s: 'L\'erreur de lecture est partagée entre les 100 feuilles.' },
-    { t: 'On mesure la vitesse du son en chronométrant un signal entre deux micros.', b: 'Éloigner les deux micros.', f: ['Rapprocher les deux micros.', 'Faire un son plus aigu.'], s: 'Sur une plus grande distance, la même erreur de lecture pèse moins lourd.' },
+    { t: 'On mesure la ' + INC.CEL + ' du son en chronométrant un signal entre deux micros.', b: 'Éloigner les deux micros.', f: ['Rapprocher les deux micros.', 'Faire un son plus aigu.'], s: 'Sur une plus grande distance, la même erreur de lecture pèse moins lourd.' },
     { t: 'On mesure la masse d\'une goutte d\'eau avec une balance.', b: 'Peser 50 gouttes, puis diviser par 50.', f: ['Peser une seule goutte.', 'Laisser la goutte s\'évaporer.'], s: 'L\'erreur de la balance est partagée entre les 50 gouttes.' }];
   let I = [], PR = [];
   const instrument = k => { if (!k) I = melanger(INSTR); const q = I[k]; return { theme: 'Choisir un instrument', parties: [fq.choix(`Quel instrument choisir pour ${q.q}, avec les mesures les moins dispersées ?`, [o('b', q.b), o('f0', q.f[0]), o('f1', q.f[1])], 'b', { colonne: true, indice: 'Compare la précision de chaque instrument à la grandeur à mesurer.', solution: `<p>${q.s}</p>` })] }; };

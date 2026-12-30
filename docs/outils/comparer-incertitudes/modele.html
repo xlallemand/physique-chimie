@@ -315,17 +315,16 @@ function commun(a, b) { const S = new Set(corpus[b]), n = l => l.reduce((s, x) =
 const teinte = p => `background:color-mix(in srgb, var(--accent) ${Math.round(p * .9)}%, var(--paper));color:var(--ink)`;
 $('#date').innerHTML = `Textes relevés dans les pages le ${D.date.split('-').reverse().join('/')}. À relancer après une modification : <code>node docs/outils/comparer-incertitudes/generer.js</code>`;
 $('#haut').innerHTML = `<div><h2>L'essentiel</h2><ul>
-  <li><b>Deux paires d'applications.</b> Tle spé et STI2D partagent leur trame, 1re et 2de aussi.</li>
-  <li><b>1re et 2de : bien mutualisées.</b> Les étapes de cours et les questions viennent des mêmes fichiers. Une modification passe dans les deux.</li>
-  <li><b>Spé et STI2D : recopiées.</b> Une modification du cours, des séries ou des fiches se fait deux fois. Des écarts apparaissent déjà.</li>
-  <li><b>Commun aux 4 :</b> l'étape « Obtenir u(x) », les calculatrices, la présentation, les séries sur 20, le critère de compatibilité à 2 u(x).</li>
-  <li><b>Mutualiser davantage : oui</b>, surtout entre la spé et la STI2D. Commence par la page d'exercices et « Ma calculatrice », écrites 3 fois.</li></ul></div>
+  <li><b>Commun aux 4 :</b> la définition de u(x), les étapes « Obtenir u(x) », « Écrire un résultat » et « Mesures décalées », les calculatrices, le simulateur « Répéter une mesure », la page d'exercices, le critère de compatibilité à 2 u(x).</li>
+  <li><b>Deux paires d'applications.</b> Tle spé et STI2D partagent leurs étapes et leurs questions, 1re et 2de aussi. Une modification passe dans les deux.</li>
+  <li><b>Écarts accordés.</b> Il ne reste que des différences voulues : elles suivent le programme de chaque niveau.</li>
+  <li><b>À reporter à la main :</b> les fiches, les cours « Conclure » et « Sources d'erreur » de Terminale.</li></ul></div>
   <div><h2>Texte commun, mot pour mot</h2><table class="mat"><thead><tr><td></td>${APPS.map(b => `<th scope="col">${NOM[b]}</th>`).join('')}</tr></thead><tbody>${APPS.map(a => `<tr><th scope="row">${NOM[a]}</th>${APPS.map(b => a === b ? '<td class="tiret">–</td>' : `<td style="${teinte(commun(a, b))}">${commun(a, b)} %</td>`).join('')}</tr>`).join('')}</tbody></table>
   <p class="doux" style="margin-top:8px;font-size:.9rem">Lecture : ${commun('spe', 'sti')} % du texte de la spé se retrouve à l'identique en STI2D. Cours, fiches, calculatrice et tableur ; sans les séries ni les exercices.</p></div>`;
 
 /* ---------- Écarts ---------- */
-const tabEcarts = n => `<div class="defile"><table class="tab egal cartes"><thead><tr><th scope="col">Sujet</th>${APPS.map(a => `<th scope="col">${NOM[a]}</th>`).join('')}<th scope="col">Proposition</th></tr></thead><tbody>${D.ECARTS.filter(x => x.n === n).map(x => `<tr><th scope="row">${x.t}</th>${APPS.map(a => `<td data-app="${NOM[a]}">${x[a]}</td>`).join('')}<td data-app="Proposition">${x.p}</td></tr>`).join('')}</tbody></table></div>`;
-$('#ec').innerHTML = `<h3>À accorder</h3>${tabEcarts('accorder')}<h3>À garder : adaptés au niveau</h3>${tabEcarts('garder')}`;
+const tabEcarts = n => `<div class="defile"><table class="tab egal cartes"><thead><tr><th scope="col">Sujet</th>${APPS.map(a => `<th scope="col">${NOM[a]}</th>`).join('')}<th scope="col">${n === 'fait' ? 'Où' : 'Avis'}</th></tr></thead><tbody>${D.ECARTS.filter(x => x.n === n).map(x => `<tr><th scope="row">${x.t}</th>${APPS.map(a => `<td data-app="${NOM[a]}">${x[a]}</td>`).join('')}<td data-app="${n === 'fait' ? 'Où' : 'Avis'}">${x.p}</td></tr>`).join('')}</tbody></table></div>`;
+$('#ec').innerHTML = `<h3>Accordés</h3>${tabEcarts('fait')}<h3>À garder : adaptés au niveau</h3>${tabEcarts('garder')}`;
 
 /* ---------- Reporter une modification ---------- */
 const partage = Object.entries(D.fichiers).filter(([f, o]) => /^incertitudes\/modules/.test(f) && Object.keys(o.n).length > 1).sort((x, y) => Object.keys(y[1].n).length - Object.keys(x[1].n).length);
@@ -334,10 +333,9 @@ $('#re').innerHTML = `<div class="defile"><table class="tab cartes"><thead><tr><
   <div class="defile"><table class="tab"><thead><tr><th scope="col">Fichier</th><th scope="col">Rôle</th>${APPS.map(a => `<th scope="col" class="n">${NOM[a]}</th>`).join('')}</tr></thead><tbody>${partage.map(([f, o]) => `<tr><th scope="row"><code>${f.split('/').pop()}</code></th><td>${D.ROLES[f] || ''}</td>${APPS.map(a => `<td class="n">${o.n[a] || '<span class="tiret">–</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 /* ---------- Mutualiser ---------- */
-const PRIO = { 1: 'En premier', 2: 'Ensuite', 3: 'Au passage' };
 const total = D.copies.reduce((s, c) => s + c.ko, 0);
-$('#mu').innerHTML = `<p><b>Oui, entre la spé et la STI2D.</b> Leurs pages contiennent ${Math.round(total)} Ko de code en double. Le modèle existe déjà : <code>etapes.js</code> et <code>banque.js</code> pour la 1re et la 2de.</p>
-  <h3>À mutualiser</h3><div class="defile"><table class="tab cartes"><thead><tr><th scope="col">Quoi</th><th scope="col">Quand</th><th scope="col">Travail</th><th scope="col">Constat</th><th scope="col">Comment</th></tr></thead><tbody>${D.MUTUALISER.filter(x => x.av !== 'non').map(x => `<tr><th scope="row">${x.t}</th><td class="prio">${x.av === 'option' ? 'Si tu le souhaites' : PRIO[x.a]}</td><td>${x.ef}</td><td>${x.d}</td><td>${x.f}</td></tr>`).join('')}</tbody></table></div>
+$('#mu').innerHTML = `<p><b>Tout ce qui pouvait être partagé l'est.</b> Il reste ${Math.round(total)} Ko de code identique entre les pages de la spé et de la STI2D : fiches, en-têtes et appels aux fichiers communs.</p>
+  <h3>Mutualisé</h3><div class="defile"><table class="tab cartes"><thead><tr><th scope="col">Quoi</th><th scope="col">Pour</th><th scope="col">Fichier</th><th scope="col">Remarque</th></tr></thead><tbody>${D.MUTUALISER.filter(x => x.av === 'fait').map(x => `<tr><th scope="row">${x.t}</th><td>${x.q}</td><td>${x.f}</td><td>${x.d || '–'}</td></tr>`).join('')}</tbody></table></div>
   <h3>À laisser séparé</h3><div class="defile"><table class="tab cartes"><thead><tr><th scope="col">Quoi</th><th scope="col">Constat</th><th scope="col">Avis</th></tr></thead><tbody>${D.MUTUALISER.filter(x => x.av === 'non').map(x => `<tr><th scope="row">${x.t}</th><td>${x.d}</td><td>${x.f}</td></tr>`).join('')}</tbody></table></div>
   <details class="plus"><summary>Code en double entre la spé et la STI2D, page par page</summary><div class="defile"><table class="tab"><thead><tr><th scope="col">Page de la spé</th><th scope="col">Page de la STI2D</th><th scope="col" class="n">Code identique</th><th scope="col" class="n">Part de la page</th></tr></thead><tbody>${D.copies.slice().sort((x, y) => y.pct - x.pct).map(c => `<tr><td>${lienPage('spe', c.a)}</td><td>${lienPage('sti', c.b)}</td><td class="n">${String(c.ko).replace('.', ',')} Ko</td><td class="n">${c.pct} %</td></tr>`).join('')}</tbody></table></div></details>`;
 dessiner();

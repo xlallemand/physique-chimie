@@ -16,6 +16,7 @@
       parties: [
         { nom: 'Incertitude de type A', slug: 'type-a', cours: 'module_2_cours', noms: { cours: 'Cours : incertitude de type A' } },
         { nom: 'Ma calculatrice', simulation: 'module_2_calculatrice', noms: { simulation: 'Ma calculatrice : mode d\'emploi et vérification' } },
+        { nom: 'Répéter une mesure', simulation: 'module_2_simulation', noms: { simulation: 'Simulateur : répéter une mesure' } },
         { nom: 'Incertitude de type A', questions: 'module_2_questions' }] },
     { n: 3, titre: 'Incertitude de type B : la notice d\'un appareil', desc: 'Une seule mesure : graduation, formule fournie, notice d\'un appareil avec un pourcentage et des digits', fiche: 'fiche_3',
       sousModules: true,

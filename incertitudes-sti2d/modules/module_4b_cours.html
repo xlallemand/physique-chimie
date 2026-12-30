@@ -47,9 +47,9 @@ const P = calcul('puissance'), Q = calcul('chaleur');
 function etape1(c_) {
   const carte = c_.carte('1. Quelle source pèse le plus ?');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>Je calcule l'<b>incertitude relative</b> ${fr('u(x)', 'x')} de chaque grandeur mesurée. La plus grande désigne la source d'erreur qui pèse le plus.</p></div>
-      <p>On ne compare pas directement les incertitudes-types : 0,053 V et 0,057 A n'ont pas la même unité.</p>
-      <p>Avec l'outil numérique, on peut le vérifier : on enlève une incertitude, on relance, et on regarde si u(P) baisse beaucoup.</p>
+      <div class="cle"><p>Calcule l'<b>incertitude relative</b> ${fr('u(x)', 'x')} de chaque grandeur mesurée. La plus grande désigne la source d'erreur qui pèse le plus.</p></div>
+      <p>Ne compare pas directement les incertitudes-types : 0,053 V et 0,057 A n'ont pas la même unité.</p>
+      <p>Vérifie avec l'outil numérique : enlève une incertitude, relance, et regarde si u(P) baisse beaucoup.</p>
     </div>
     ${exemple(`${donneesCalcul(P)}${demo([`${fr('u(U)', 'U')} = ${fr('0,053', '12,47')} = 0,43 %`, `${fr('u(I)', 'I')} = ${fr('0,057', '2,45')} = 2,3 %`])}
       ${figSources({ liste: [{ nom: 'U', r: 5.3 / 12.47 }, { nom: 'I', r: 5.7 / 2.45 }] })}<p>L'intensité est la source d'erreur qui pèse le plus.</p>`)}`);
@@ -64,12 +64,12 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Améliorer le protocole');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>On agit d'abord sur la source qui pèse le plus. Trois moyens :</p>
+      <div class="cle"><p>Agis d'abord sur la source qui pèse le plus. Trois moyens :</p>
         <p><b class="cle-titre">Un meilleur instrument</b>, ou un calibre plus adapté : la précision Δ est plus petite.</p>
         <p><b class="cle-titre">Une plus grande valeur mesurée</b> : u(x) reste la même, ${fr('u(x)', 'x')} diminue (chronométrer sur 200 m plutôt que sur 50 m).</p>
         <p><b class="cle-titre">Plusieurs mesures</b> : la moyenne de n mesures a une incertitude-type divisée par ${INC.rac('n')}.</p></div>
     </div>
-    ${exemple(`<p>Chauffage de l'eau : ΔT pèse le plus (2,8 %). On peut :</p>
+    ${exemple(`<p>Chauffage de l'eau : ΔT pèse le plus (2,8 %). Trois possibilités :</p>
       <ul class="inc-liste"><li>chauffer plus longtemps : ΔT est plus grand, avec la même incertitude-type ;</li><li>prendre un thermomètre plus précis ;</li><li>recommencer l'expérience plusieurs fois et faire la moyenne.</li></ul>
       <p>Changer de balance (0,34 %) ne servirait presque à rien.</p>`)}`);
   c_.aToi(carte, [{ titre: 'Puissance d\'un moteur', enonce: '<p>P = U × I. L\'intensité pèse le plus : 2,3 % contre 0,43 % pour la tension.</p>', parties: [
@@ -82,8 +82,8 @@ function etape2(c_) {
 }
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Je compare les incertitudes <b>relatives</b> : la plus grande désigne la source principale.</p></div>
-    <div class="cle"><p>J'améliore cette source : meilleur instrument, plus grande valeur mesurée, ou plusieurs mesures.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Compare les incertitudes <b>relatives</b> : la plus grande désigne la source principale.</p></div>
+    <div class="cle"><p>Améliore cette source : meilleur instrument, plus grande valeur mesurée, ou plusieurs mesures.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions du module 4 →</a><a class="btn-secondary" style="text-decoration:none" href="module_4_outil.html">Simulateur</a><a class="btn-secondary" style="text-decoration:none" href="fiche_4.html">Fiche récapitulative</a></div>`);
   return carte;
 }

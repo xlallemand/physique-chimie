@@ -31,10 +31,10 @@ document.getElementById('fiche').innerHTML = `
   <div class="er-card"><span class="er-badge">MODULE 5 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Comparer à une valeur de référence</h2></div>
   <section class="er-card" id="ecart"><h3 class="cours-titre">Écart en nombre d'incertitudes-types</h3>
     <div class="cle"><p class="ph-formule">${FZE}</p><p>z ≤ 2 : valeurs compatibles.</p><p>z > 2 : valeurs non compatibles.</p></div>
-    <p>${I.t}</p>${demoZC(I)}${figZC(I)}<p>z ≤ 2 : les deux valeurs sont compatibles.</p></section>
+    <p>${I.t}</p>${demoZC(I)}${figZC(I)}<p>z ≤ 2 : les deux valeurs sont compatibles.</p><div class="cle"><p>Valeurs non compatibles, cherche pourquoi : appareil mal réglé, erreur de manipulation, incertitude-type trop petite, conditions différentes.</p><p>Un appareil mal réglé décale toutes les mesures : elles peuvent être resserrées sans être justes.</p></div></section>
   <section class="er-card" id="enonces"><h3 class="cours-titre">Reconnaître la question</h3>
-    <div class="ph-defile"><table class="inc-tab"><thead><tr><th>Dans le sujet</th><th>Ce que je fais</th></tr></thead><tbody>
-      <tr><td>écart en nombre d'incertitudes-types, compatibles, conforme, accord entre modèle et mesure, validé</td><td>je calcule z et je le compare à 2</td></tr>
+    <div class="ph-defile"><table class="inc-tab"><thead><tr><th>Dans le sujet</th><th>Ce qu'il faut faire</th></tr></thead><tbody>
+      <tr><td>écart en nombre d'incertitudes-types, compatibles, conforme, accord entre modèle et mesure, validé</td><td>calcule z et compare-le à 2</td></tr>
       <tr><td>valeur du constructeur, de la notice, du modèle, du cahier des charges</td><td>c'est la valeur de référence</td></tr>
       <tr><td>déterminer u, évaluer l'incertitude-type</td><td>type A, ou notice de l'appareil</td></tr>
       <tr><td>écrire le résultat, donner la plage de valeurs</td><td>x et u(x) bien arrondis, avec l'unité</td></tr></tbody></table></div></section>

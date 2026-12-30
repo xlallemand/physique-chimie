@@ -19,6 +19,7 @@
 <script src="../../incertitudes/modules/bases.js"></script>
 <script src="donnees.js"></script>
 <script src="../../assets/cours.js"></script>
+<script src="../../incertitudes/modules/lecture.js"></script>
 <script src="../../incertitudes/modules/etapes.js"></script>
 </head>
 <body>
@@ -43,7 +44,7 @@ const res = b => `<p class="inc-res">${INC.resultat(b.gr, b.x, b.u, b.U)}</p>`;
 /* ---------- 1. Type A ou type B ---------- */
 function etape1(c) {
   const k = c.carte('1. Type A ou type B ?');
-  c.ajouter(k, `<div class="cours-bloc"><div class="cle"><p><b class="cle-titre">Type A</b> : plusieurs mesures. On utilise l'écart-type.</p><p><b class="cle-titre">Type B</b> : une seule mesure. On utilise les caractéristiques de l'instrument (graduation, notice).</p></div></div>`);
+  c.ajouter(k, `<div class="cours-bloc"><div class="cle"><p><b class="cle-titre">Type A</b> : plusieurs mesures. Utilise l'écart-type.</p><p><b class="cle-titre">Type B</b> : une seule mesure. Utilise les caractéristiques de l'instrument (graduation, notice).</p></div></div>`);
   c.aToi(k, [{ titre: 'Classe', parties: [versCours({ type: 'grille', q: 'Quelle évaluation faut-il faire ?', options: [o('a', 'type A'), o('b', 'type B')], lignes: [
     { id: 1, label: 'On lit une fois la température sur un thermomètre.', bonne: 'b', indice: 'Une seule lecture : pas d\'écart-type possible.' },
     { id: 2, label: 'Dix groupes mesurent la même distance focale.', bonne: 'a', indice: 'Plusieurs mesures : on peut calculer un écart-type.' },
@@ -65,7 +66,7 @@ function etape2(c) {
 /* ---------- 3. Tolérance, précision ---------- */
 function etape3(c) {
   const k = c.carte('3. Lire une notice'), b = B('pipette'), m = B('balance');
-  c.ajouter(k, `<div class="cours-bloc"><p>Sans graduation à lire, on utilise l'indication du fabricant.</p><div class="cle"><p>Verrerie jaugée, <b>tolérance t</b> :</p><p class="ph-formule">u(x) = ${fr('t', rac('3'))}</p><p>Appareil à affichage numérique, <b>précision Δ</b> :</p><p class="ph-formule">u(x) = ${fr('Δ', rac('3'))}</p></div><p>Ces formules sont données dans l'énoncé.</p></div>
+  c.ajouter(k, `<div class="cours-bloc"><p>Pas de graduation à lire ? Utilise l'indication du fabricant, annoncée par le signe <b>±</b>.</p><div class="cle"><p>Verrerie jaugée, <b>tolérance t</b> :</p><p class="ph-formule">u(x) = ${fr('t', rac('3'))}</p><p>Appareil à affichage numérique, <b>précision Δ</b> :</p><p class="ph-formule">u(x) = ${fr('Δ', rac('3'))}</p></div><p>Ces formules sont données dans l'énoncé.</p></div>
     ${exemple(`<p>Sur une pipette jaugée est écrit « 10 mL ± 0,04 mL ». La tolérance est t = 0,04 mL.</p>${calcul(b)}${res(b)}${figBarre({ x: b.x, u: .023, nom: 'V', unite: 'mL' })}`)}`);
   c.aToi(k, [{ titre: 'Une balance', enonce: `<p>Une balance affiche 2,25 g. Sa notice indique une précision Δ = 0,02 g.</p><p>Formule fournie : ${formuleB(m)}</p>`, parties: [
     versCours(partieB(m)), versCours({ type: 'resultat', q: 'Écris le résultat.', nom: 'm', x: m.x, u: m.u, unite: 'g', solution: res(m) })] }]);

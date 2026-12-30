@@ -31,15 +31,15 @@
    1. ce que veut dire z   2. et 6. reconnaître la question   3. placer les trois valeurs, calculer, conclure   4-5. énoncés complets
    7. lire un graphique   8. ce qui fait varier z   9. trouver l'erreur d'une copie   10. comparer deux mesures
    ============================================================ */
-const { o, fq, fr, demo, fmt, cs, hasard, melanger, entre, proche, XREF, XEXP, FZE, figIntervalle, PHRASES, COMPARER, zDe, demoZC, partieTrouver, partieZ, partieConclure, partieTrier } = INC;
+const { o, fq, fr, demo, fmt, cs, hasard, melanger, entre, proche, XREF, XEXP, FZE, figIntervalle, PHRASES, COMPARER, zDe, demoZC, partieTrouver, partieZ, partieConclureZ, partieTrier } = INC;
 let L, T;
 function sens() {
   const z = hasard(['1,4', '0,8', '2,6']);
   return { theme: 'Que veut dire z ?', enonce: `<p>En comparant une mesure à la valeur du constructeur, on trouve z = ${z}.</p>`, parties: [fq.choix('Que signifie ce nombre ?', [o('n', `L'écart entre les deux valeurs vaut ${z} incertitude${z === '2,6' ? 's' : ''}-type${z === '2,6' ? 's' : ''}.`), o('p', `L'écart entre les deux valeurs est de ${z} %.`), o('u', `L'incertitude-type vaut ${z}.`)], 'n', { colonne: true, indices: { p: 'On ne divise pas par la valeur de référence : ce n\'est pas un pourcentage.', u: 'z n\'est pas une incertitude-type : on a divisé l\'écart par elle.' }, solution: `<p>${FZE}</p>` })] };
 }
 const trier = k => ({ theme: 'Reconnaître la question', enonce: '<p>Questions de sujets de bac :</p>', parties: [partieTrier(T.slice(3 * k, 3 * k + 3))] });
-const placer = () => ({ theme: 'Trouver les trois valeurs', enonce: `<p>${L[0].t}</p>`, parties: [partieTrouver(L[0]), partieZ(L[0]), partieConclure(L[0])] });
-const complet = k => ({ theme: 'Répondre à la question', enonce: `<p>${L[k].t}</p><p>« ${L[k].dem} »</p>`, parties: [partieZ(L[k], 'Quel nombre faut-il calculer pour répondre ? Calcule-le.'), partieConclure(L[k])] });
+const placer = () => ({ theme: 'Trouver les trois valeurs', enonce: `<p>${L[0].t}</p>`, parties: [partieTrouver(L[0]), partieZ(L[0]), partieConclureZ(L[0])] });
+const complet = k => ({ theme: 'Répondre à la question', enonce: `<p>${L[k].t}</p><p>« ${L[k].dem} »</p>`, parties: [partieZ(L[k], 'Quel nombre faut-il calculer pour répondre ? Calcule-le.'), partieConclureZ(L[k])] });
 function copie() {
   const C = L[3], z = zDe(C), e = Math.abs(C.x - C.r), ok = z <= 2, F = hasard([
     { id: 'i', t: `z = ${cs(1 / z, 2)}` }, { id: 'r', t: `z = ${cs(e / C.r, 2)}` }, { id: 's', t: `z = ${cs(z, 2)}, donc ${ok ? 'les valeurs ne sont pas compatibles' : 'les valeurs sont compatibles'}` }]);

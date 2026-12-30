@@ -27,7 +27,7 @@
   /* ---------- Célérité du son : écarter les micros ---------- */
   const XSON = W => { const a = 62, b = W - 26; return { X: d => a + d / 3 * (b - a), D: x => (x - a) / (b - a) * 3 }; };
   const son = {
-    id: 'son', titre: 'Célérité du son', G: 'v', unite: MS, formule: `v = ${fr('d', 'Δt')}`, calc: v => v.d / v.dt,
+    id: 'son', titre: 'Célérité du son à 20 °C', G: 'v', unite: MS, formule: `v = ${fr('d', 'Δt')}`, calc: v => v.d / v.dt,
     but: 2, consigne: `Modifie le montage pour que u(v) passe sous 2 ${MS}.`, faible: 'dt',
     reg: [
       { id: 'd', type: 'curseur', nom: 'Distance entre les micros', min: 1.2, max: 3, pas: .05, val: 1.2, aff: v => `${fmt(v, 2)} m` },

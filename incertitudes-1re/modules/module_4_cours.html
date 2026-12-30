@@ -19,6 +19,7 @@
 <script src="../../incertitudes/modules/bases.js"></script>
 <script src="donnees.js"></script>
 <script src="../../assets/cours.js"></script>
+<script src="../../incertitudes/modules/lecture.js"></script>
 <script src="../../incertitudes/modules/etapes.js"></script>
 </head>
 <body>
@@ -33,16 +34,17 @@
 </div>
 
 <script>
-/* Cours du module 4 : comparer sur un graphique, expliquer un désaccord (étapes : incertitudes/modules/etapes.js) */
+/* Cours du module 4 : comparer sur un graphique, expliquer un désaccord, mesures décalées (étapes : etapes.js et lecture.js de incertitudes/modules/) */
 const E = INC.ETAPES, ref = id => INC.REFS.find(c => c.id === id);
 
 new COURS.Cours(document.getElementById('etapes'), [
   E.comparer('1. La valeur de référence est-elle dans la barre ?', ref('serum'), ref('aspirine'), [Object.assign({ titre: 'Un laser' }, ref('laser')), Object.assign({ titre: 'Une solution ancienne' }, ref('javel'))]),
-  E.interpreter('2. Expliquer un désaccord', { txt: 'Trois groupes mesurent la célérité du son dans l\'air. Valeur de référence : 340 ' + INC.MS + '.', nom: 'v', unite: INC.MS, ref: 340, lignes: [{ x: 337, u: 3, nom: 'groupe A' }, { x: 356, u: 4, nom: 'groupe B', com: 'il faut chercher pourquoi' }, { x: 350, u: 9, nom: 'groupe C', com: 'mais peu précis' }],
+  E.interpreter('2. Expliquer un désaccord', { txt: 'Trois groupes mesurent la célérité du son dans l\'air à 15 °C. Valeur de référence : 340 ' + INC.MS + '.', nom: 'v', unite: INC.MS, ref: 340, lignes: [{ x: 337, u: 3, nom: 'groupe A' }, { x: 356, u: 4, nom: 'groupe B', com: 'il faut chercher pourquoi' }, { x: 350, u: 9, nom: 'groupe C', com: 'mais peu précis' }],
     at: { txt: 'Trois groupes mesurent la distance focale de la même lentille. Valeur du fabricant : 12,5 cm.', nom: 'f \'', unite: 'cm', ref: 12.5, lignes: [{ x: 11.9, u: .1, nom: 'groupe A' }, { x: 12.4, u: .2, nom: 'groupe B' }, { x: 13, u: .4, nom: 'groupe C' }], fin: 'Le groupe A a la barre la plus courte : sa mesure est la plus précise. Elle est pourtant décalée, sans doute à cause d\'une erreur de lecture sur le banc d\'optique.' } }),
+  E.decalage('3. Resserrées, mais décalées'),
   E.retenir([
     '<p>Barre : 2 u(x) de chaque côté de la mesure.</p><p>Valeur de référence dans la barre : mesure <b>compatible</b>.</p><p>En dehors : mesure <b>non compatible</b>.</p>',
-    '<p>Non compatible : appareil mal réglé, erreur de manipulation, produit impur, conditions différentes…</p>',
+    '<p>Non compatible : appareil mal réglé, erreur de manipulation, produit impur, conditions différentes…</p><p>Un appareil mal réglé décale toutes les mesures : elles peuvent être resserrées sans être justes.</p>',
     '<p>Une barre longue contient plus facilement la valeur de référence, mais la mesure est moins précise.</p>',
   ], [['module_4_questions.html', 'Questions du module 4 →'], ['module_5.html', 'Exercices'], ['fiche_4.html', 'Fiche récapitulative']]),
 ]);

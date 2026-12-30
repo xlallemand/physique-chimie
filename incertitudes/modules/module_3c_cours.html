@@ -48,7 +48,7 @@ function etape1(c_) {
         <p>Multiplie ensuite par G pour obtenir u(G).</p></div>
     </div>
     ${exemple(`<p>On dissout m = 2,25 g dans une fiole de V = 0,1000 L.</p><p>u(m) = 0,0029 g et u(V) = 0,000058 L.</p>
-      ${demo([`c<sub>m</sub> = ${fr('m', 'V')} = ${fr('2,25', '0,1000')}`, `= 22,5 ${GL}`, '> Incertitude relative :', `${fr('u(c<sub>m</sub>)', 'c<sub>m</sub>')} = ${rac(`${carre('0,0029', '2,25')} + ${carre('0,000058', '0,1000')}`)}`, '= 0,00142', '> On multiplie par c<sub>m</sub> :', 'u(c<sub>m</sub>) = 0,00142 × 22,5', `= 0,032 ${GL}`])}
+      ${demo([`c<sub>m</sub> = ${fr('m', 'V')} = ${fr('2,25', '0,1000')}`, `= 22,5 ${GL}`, '> Incertitude relative :', `${fr('u(c<sub>m</sub>)', 'c<sub>m</sub>')} = ${rac(`${carre('0,0029', '2,25')} + ${carre('0,000058', '0,1000')}`)}`, '= 0,00142', '> Multiplie par c<sub>m</sub> :', 'u(c<sub>m</sub>) = 0,00142 × 22,5', `= 0,032 ${GL}`])}
       <p class="inc-res">c<sub>m</sub> = 22,500 ${GL} avec l'incertitude-type u(c<sub>m</sub>) = 0,032 ${GL}</p>`)}`);
   c_.aToi(carte, [{ titre: 'Un titrage', enonce: `<p>c<sub>A</sub> = ${fr('c<sub>B</sub> × V<sub>E</sub>', 'V<sub>A</sub>')} avec :</p>
       <p>c<sub>B</sub> = 0,100 ${MOLL} et u(c<sub>B</sub>) = 0,0005 ${MOLL}</p><p>V<sub>E</sub> = 12,4 mL et u(V<sub>E</sub>) = 0,10 mL</p><p>V<sub>A</sub> = 10,0 mL et u(V<sub>A</sub>) = 0,012 mL</p>
@@ -67,8 +67,8 @@ function etape2(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Principe.</b> Le programme simule un très grand nombre d'expériences. À chaque fois, il tire au hasard chaque grandeur mesurée autour de sa valeur, selon son incertitude-type, et calcule G.</p>
         <p>La <b>moyenne</b> de toutes les valeurs de G donne G. Leur <b>écart-type</b> donne <b>u(G)</b>.</p></div>
-      <p>Le programme est fourni. Tu complètes seulement :</p>
-      <ul class="inc-liste"><li>la valeur de chaque grandeur mesurée ;</li><li>son incertitude-type, ou sa <b>tolérance</b> : dans ce cas le programme calcule lui-même u = tolérance ÷ √3.</li></ul>
+      <p>Le programme est fourni. Complète seulement :</p>
+      <ul class="inc-liste"><li>la valeur de chaque grandeur mesurée ;</li><li>son incertitude-type, ou sa <b>tolérance</b> (ou <b>précision</b>) Δ, annoncée par ± sur l'appareil : dans ce cas le programme calcule lui-même u = Δ ÷ √3.</li></ul>
       <p>En Python, la virgule s'écrit avec un <b>point</b>.</p>
     </div>
     ${exemple(`<p>Même expérience : m = 2,25 g avec u(m) = 0,0029 g ; V = 0,1000 L, tolérance de la fiole 0,0001 L.</p>
@@ -81,13 +81,13 @@ function etape2(c_) {
     { titre: 'Complète le programme', enonce: '<p>On pèse 50 mL de liquide pour calculer sa masse volumique.</p><p>m = 39,45 g et u(m) = 0,003 g</p><p>V = 50 mL, tolérance de l\'éprouvette : 1 mL</p>', parties: [
       versCours(partieProgramme({ S: RHO, v: valeurs(RHO), u: { m: { u: .003 }, V: { tol: 1 } }, q: 'Complète les quatre valeurs.', solution: '<p>Valeurs : 39.45 et 50. Incertitude-type de m : 0.003. Tolérance de V : 1.</p>' })),
       versCours({ type: 'resultat', q: 'Le programme affiche « moyenne : 0.78911 » et « écart-type : 0.009122 ». Écris le résultat.', nom: 'ρ', x: .78911, u: .009122, unite: 'g·mL<sup>−1</sup>', solution: demo(['u(ρ) = 0,0091 g·mL<sup>−1</sup>', '> 4 décimales :', 'ρ = 0,7891 g·mL<sup>−1</sup>']) }) ] },
-    { titre: 'Le bon calcul', parties: [versCours({ type: 'choix', q: 'Pour obtenir u(G) avec la simulation, faut-il diviser l\'écart-type par √N ?', options: [o('n', 'Non'), o('o', 'Oui')], bonne: 'n', indices: { o: 'Chaque tirage représente <b>une</b> expérience entière. On cherche l\'incertitude sur une expérience : c\'est directement l\'écart-type.' }, solution: '<p>Non : l\'écart-type des résultats simulés est directement u(G).</p>' })] }]);
+    { titre: 'Le bon calcul', parties: [versCours({ type: 'choix', q: 'Pour obtenir u(G) avec la simulation, faut-il diviser l\'écart-type par √N ?', options: [o('n', 'Non'), o('o', 'Oui')], bonne: 'n', indices: { o: 'Chaque tirage représente <b>une</b> expérience entière. L\'incertitude cherchée porte sur une expérience : c\'est directement l\'écart-type.' }, solution: '<p>Non : l\'écart-type des résultats simulés est directement u(G).</p>' })] }]);
   return carte;
 }
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Formule fournie : je calcule l'incertitude relative, puis je multiplie par G.</p></div>
-    <div class="cle"><p>Monte-Carlo : je complète les valeurs et les incertitudes-types (ou les tolérances). Moyenne → G. Écart-type → u(G).</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Formule fournie : calcule l'incertitude relative, puis multiplie par G.</p></div>
+    <div class="cle"><p>Monte-Carlo : complète les valeurs et les incertitudes-types (ou les tolérances). Moyenne → G. Écart-type → u(G).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_simulation.html">Simulateur : Monte-Carlo →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a></div>`);

@@ -42,12 +42,12 @@ const C2 = { t: 'On obtient f \' = 12,6 cm avec l\'incertitude-type u(f \') 
 new COURS.Cours(document.getElementById('etapes'), [
   E.sens('1. Ce que veut dire l\'incertitude-type', C1, C2),
   E.evaluer('2. Comment obtenir l\'incertitude-type ?', { typeA: true, ex: { txt: `9 mesures de la célérité v du son donnent ${INC.SIG} = 5,2 ${INC.MS}.`, n: 9, s: 5.2, gr: 'v', moy: 'v̄', unite: INC.MS }, at: { txt: `12 mesures du volume V<sub>E</sub> donnent ${INC.SIG} = 0,17 mL.`, n: 12, s: .17, gr: 'V<sub>E</sub>', moy: 'V̄<sub>E</sub>', unite: 'mL' } }),
-  E.ecrire('3. Écrire le résultat', { ex: [['m', 5.18347, .01528, 'g'], ['V', 24.6371, .1836, 'mL']], at: [['Une période', 'T', 2.27312, .01183, 'ms'], ['Une célérité', 'v', 341.62, 2.361, INC.MS]] }),
+  E.ecrire('3. Écrire le résultat', { pm: true, ex: [['m', 5.18347, .01528, 'g'], ['V', 24.6371, .1836, 'mL']], at: [['Une période', 'T', 2.27312, .01183, 'ms'], ['Une célérité', 'v', 341.62, 2.361, INC.MS]] }),
   E.retenir([
-    '<p>u(x) : étendue des valeurs que l\'on peut raisonnablement donner à x. Même unité que x.</p>',
+    `<p>${INC.DEF_U}</p><p>Même unité que x.</p>`,
     `<p>Barre : 2 u(x) de chaque côté. Elle a environ ${INC.P95} de chances de contenir la vraie valeur.</p>`,
     `<p>Type A : une série de mesures.</p><p>Incertitude-type d'<b>une mesure</b> :</p><p class="ph-formule">u(x) = ${INC.SIG}</p><p>Incertitude-type de la <b>moyenne</b> de n mesures :</p><p class="ph-formule">u(x̄) = ${INC.fr(INC.SIG, INC.rac('n'))}</p>`,
-    '<p>u(x) avec 2 chiffres significatifs, x avec la même dernière décimale :</p><p class="inc-res">m = 5,183 g avec l\'incertitude-type u(m) = 0,015 g</p>',
+    '<p>u(x) avec 2 chiffres significatifs, x avec la même dernière décimale :</p><p class="inc-res">m = 5,183 g avec l\'incertitude-type u(m) = 0,015 g</p><p>Le signe ± annonce une tolérance (ou précision), jamais u(x).</p>',
   ], [['module_2_simulation.html', 'Simulateur : répéter une mesure →'], ['module_2_questions.html', 'Questions du module 2'], ['module_3_cours.html', 'Module 3 : type B'], ['fiche_2.html', 'Fiche récapitulative']]),
 ]);
 INC.menu('module_2_cours');

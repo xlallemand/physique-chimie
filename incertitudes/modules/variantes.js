@@ -9,8 +9,7 @@
 (function () {
   'use strict';
   const INC = window.INC;
-  const { o, fq, fmt, hasard, melanger, figIntervalle, XREF, XEXP } = INC;
-  const GML = 'g·mL<sup>−1</sup>', MS = 'm·s<sup>−1</sup>';
+  const { o, fq, fmt, hasard, melanger, figIntervalle, XREF, XEXP, GML, MS } = INC;
 
   /* ---------- Rôle de l'écart-type ---------- */
   const DISPERSION = [
@@ -30,7 +29,7 @@
      p : unité de tracé ; écarts à la référence et incertitudes-types comptés en p, axe de ref − 25 p à ref + 25 p */
   const GRANDEURS = {
     SPE: [{ g: 'V', q: 'le même volume', U: 'mL', ref: 12.5, p: .04, d: 1 }, { g: 'ρ', q: 'la même masse volumique', U: GML, ref: 2.7, p: .01, d: 2 },
-      { g: 'v', q: 'la même célérité du son', U: MS, ref: 340, p: 1, d: 0 }, { g: 'm', q: 'la même masse', U: 'g', ref: 5, p: .02, d: 1 }],
+      { g: 'v', q: 'à 15 °C la même célérité du son', U: MS, ref: 340, p: 1, d: 0 }, { g: 'm', q: 'la même masse', U: 'g', ref: 5, p: .02, d: 1 }],
     STI: [{ g: 'U', q: 'la même tension', U: 'V', ref: 12.5, p: .04, d: 1 }, { g: 'P', q: 'la même puissance', U: 'W', ref: 1500, p: 4, d: 0 },
       { g: 'T', q: 'la même température', U: '°C', ref: 21, p: .1, d: 1 }, { g: 'I', q: 'la même intensité', U: 'A', ref: 8, p: .04, d: 1 }],
   };
@@ -47,7 +46,7 @@
     return { theme: 'Lire un graphique', enonce: `<p>Trois groupes mesurent ${G.q} ${G.g}. Chaque barre va de ${G.g} − 2 u(${G.g}) à ${G.g} + 2 u(${G.g}).</p>`,
       figure: z => { z.innerHTML = figIntervalle({ k: 2, ref: G.ref, nom: G.g, unite: G.U, min: v(-25), max: v(25), pas: +(5 * G.p).toFixed(6), dec: G.d, lignes: Q.map(l => ({ x: l.x, u: l.u, nom: 'groupe ' + l.nom })) }); },
       parties: [fq.choix(F.oui ? 'Quel groupe a un résultat compatible avec la valeur de référence (z ≤ 2) ?' : 'Quel groupe a un résultat non compatible avec la valeur de référence (z > 2) ?', [o('A', 'A'), o('B', 'B'), o('C', 'C')], bon, { melanger: false,
-        indice: `z ${F.oui ? '≤ 2 veut dire que la valeur de référence est à l\'intérieur' : '> 2 veut dire que la valeur de référence est à l\'extérieur'} de la barre ± 2 u.`,
+        indice: `z ${F.oui ? '≤ 2 veut dire que la valeur de référence est à l\'intérieur' : '> 2 veut dire que la valeur de référence est à l\'extérieur'} de la barre, à moins de 2 u.`,
         solution: F.oui ? `<p>La valeur de référence n'est à l'intérieur que de la barre du groupe ${bon}.</p>` : `<p>La valeur de référence n'est à l'extérieur que de la barre du groupe ${bon}.</p>` })] };
   }
 

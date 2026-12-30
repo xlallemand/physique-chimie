@@ -4,10 +4,10 @@
    INC.zDe(C)            z = |mesure − référence| ÷ u
    INC.FZE               formule de l'écart en nombre d'incertitudes-types
    INC.partieTrouver(C)  glisser chaque valeur de l'énoncé à sa place dans la formule de z
-   INC.partieZ(C)        calculer z          INC.partieConclure(C)   choisir la phrase de conclusion
+   INC.partieZ(C)        calculer z          INC.partieConclureZ(C)  choisir la phrase de conclusion
    INC.partieTrier(L)    associer chaque question de bac à ce qu'il faut faire (INC.PHRASES)
    INC.demoZC(C)         calcul, une étape par ligne
-   INC.figZC(C)          mesure ± 2 u(x) et valeur de référence sur un axe
+   INC.figZC(C)          mesure, barre de 2 u(x) et valeur de référence sur un axe
    ============================================================ */
 (function () {
   'use strict';
@@ -37,7 +37,7 @@
     return fq.nombre(q || 'Calcule l\'écart en nombre d\'incertitudes-types.', 'z =', z, '', { signe: false, calc: true, rel: .05, affiche: cs(z, 2),
       diag: v => (proche(v, e, .02) ? 'C\'est l\'écart : divise-le par l\'incertitude-type.' : proche(v, 1 / z, .03) ? 'Tu as inversé la fraction.' : proche(v, e / C.r, .03) || proche(v, e / C.r * 100, .03) ? 'Divise par l\'incertitude-type, pas par la valeur de référence.' : v < 0 ? 'Un écart est toujours positif.' : ''), solution: demoZC(C) });
   };
-  const partieConclure = (C, q) => {
+  const partieConclureZ = (C, q) => {
     const z = zDe(C), ok = z <= 2, s = cs(z, 2);
     return fq.choix(q || 'Quelle conclusion écrire sur ta copie ?', [
       o('oui', ok ? `z = ${s} ≤ 2. ${C.oui}` : `z = ${s}, c'est un petit nombre. ${C.oui}`), o('non', ok ? `z = ${s} > 1. ${C.non}` : `z = ${s} > 2. ${C.non}`), o('dif', `Les deux valeurs ne sont pas égales. ${C.non}`)], ok ? 'oui' : 'non', { colonne: true,
@@ -51,7 +51,7 @@
   function figZC(C) {
     const e = Math.max(Math.abs(C.x - C.r), 2 * C.u) + 1.2 * C.u, m = (Math.min(C.x, C.r) + Math.max(C.x, C.r)) / 2, pas = [1, 2, 5, 10].map(k => k * Math.pow(10, Math.floor(Math.log10(e / 4)))).find(p => 2 * e / p <= 8), dec = Math.max(0, -Math.floor(Math.log10(pas) + 1e-9));
     const a = Math.floor((m - e) / pas) * pas, b = Math.ceil((m + e) / pas) * pas;
-    return figIntervalle({ k: 2, lignes: [{ x: C.x, u: C.u, nom: 'mesure ± 2 u' }], ref: C.r, nom: C.n.replace(/<sub>.*<\/sub>/, ''), unite: C.U, min: +a.toFixed(6), max: +b.toFixed(6), pas, dec });
+    return figIntervalle({ k: 2, lignes: [{ x: C.x, u: C.u, nom: 'mesure, à 2 u près' }], ref: C.r, nom: C.n.replace(/<sub>.*<\/sub>/, ''), unite: C.U, min: +a.toFixed(6), max: +b.toFixed(6), pas, dec });
   }
-  Object.assign(INC, { zDe, FZE, demoZC, partieTrouver, partieZ, partieConclure, partieTrier, figZC });
+  Object.assign(INC, { zDe, FZE, demoZC, partieTrouver, partieZ, partieConclureZ, partieTrier, figZC });
 })();

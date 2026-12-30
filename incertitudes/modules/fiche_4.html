@@ -26,11 +26,11 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="z-score"><h3 class="cours-titre">z-score</h3>
     <div class="cle"><p class="ph-formule grand">${FZ}</p><p>z ≤ 2 : valeurs compatibles.</p><p>z > 2 : valeurs non compatibles.</p></div>
     ${figIntervalle({ x: 9.6, u: .2, ref: 9.81, nom: 'g', unite: 'N·kg<sup>−1</sup>', min: 9.2, max: 10.2, pas: .1, dec: 1 })}
-    <p>Ici z = 1,1 : compatible.</p><p>z diminue si la mesure se rapproche de la référence, ou si u(x) est plus grande.</p></section>
+    <p>Ici z = 1,1 : compatible.</p><p>z diminue si la mesure se rapproche de la référence, ou si u(x) est plus grande.</p><div class="cle"><p>Valeurs non compatibles, cherche pourquoi : appareil mal réglé, erreur de manipulation, incertitude-type trop petite, conditions différentes.</p><p>Un appareil mal réglé décale toutes les mesures : elles peuvent être resserrées sans être justes.</p></div></section>
   <section class="er-card" id="sources"><h3 class="cours-titre">Sources d'erreur</h3>
-    <div class="cle"><p>Je calcule ${fr('u(x)', 'x')} pour chaque grandeur mesurée. La plus grande désigne la source qui pèse le plus.</p></div></section>
+    <div class="cle"><p>Calcule ${fr('u(x)', 'x')} pour chaque grandeur mesurée. La plus grande désigne la source qui pèse le plus.</p></div></section>
   <section class="er-card" id="protocole"><h3 class="cours-titre">Améliorer un protocole</h3>
-    <div class="cle"><p>J'agis sur la source principale :</p><ul class="inc-liste"><li>un instrument plus précis ;</li><li>une plus grande valeur mesurée ;</li><li>plusieurs mesures, puis la moyenne.</li></ul></div></section>
+    <div class="cle"><p>Agis sur la source principale :</p><ul class="inc-liste"><li>un instrument plus précis ;</li><li>une plus grande valeur mesurée ;</li><li>plusieurs mesures, puis la moyenne.</li></ul></div></section>
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_4a_cours.html">Revoir le cours</a>
     <a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions du module 4</a></div>`;
 INC.menu('fiche_4');

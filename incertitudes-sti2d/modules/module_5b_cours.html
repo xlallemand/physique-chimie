@@ -28,7 +28,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 5 · COURS</span>
     <h2 class="er-titre">S'adapter à l'énoncé</h2>
-    <p class="er-contexte">Au bac, la question n'est presque jamais « calcule z ». Il faut la <b>reconnaître</b>, trouver les trois valeurs, puis répondre <b>avec les mots du sujet</b>.</p>
+    <p class="er-contexte">Au bac, la question n'est presque jamais « calcule z ». Apprends à la <b>reconnaître</b>, trouve les trois valeurs, puis réponds <b>avec les mots du sujet</b>.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -39,7 +39,7 @@
    1. Des mots différents, le même calcul   2. Trouver les trois valeurs   3. Répondre avec les mots du sujet
    ============================================================ */
 const { exemple } = COURS;
-const { o, fr, demo, versCours, PHRASES, COMPARER, demoZC, partieTrouver, partieZ, partieConclure, partieTrier } = INC;
+const { o, fr, demo, versCours, PHRASES, COMPARER, demoZC, partieTrouver, partieZ, partieConclureZ, partieTrier } = INC;
 const C = id => COMPARER.find(c => c.id === id);
 
 function etape1(c_) {
@@ -47,7 +47,7 @@ function etape1(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Toutes ces questions demandent la même chose :</p>
       <ul class="inc-liste"><li>« Estimer l'écart <b>en nombre d'incertitudes-types</b>. »</li><li>« Ces deux valeurs sont-elles <b>compatibles</b> ? »</li><li>« Conclure sur la <b>conformité</b> de la batterie. »</li><li>« Discuter l'<b>accord</b> entre le modèle et la mesure. »</li><li>« La mesure est-elle <b>validée</b> ? »</li></ul>
-      <div class="cle"><p>Une mesure, une valeur attendue, une incertitude-type : je calcule <b>z</b> et je le compare à <b>2</b>.</p></div>
+      <div class="cle"><p>Une mesure, une valeur attendue, une incertitude-type : calcule <b>z</b>, puis compare-le à <b>2</b>.</p></div>
       <p>Attention à ne pas confondre avec les questions qui demandent seulement de calculer u, ou d'écrire le résultat.</p>
     </div>`);
   const T = q => PHRASES.filter(p => q.includes(PHRASES.indexOf(p)));
@@ -57,7 +57,7 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Trouver les trois valeurs'), M = C('modele'), P = C('poele');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>La <b>valeur de référence</b> n'est pas toujours appelée comme ça. C'est la valeur <b>attendue</b>, celle qu'on n'a pas mesurée :</p></div>
+      <div class="cle"><p>La <b>valeur de référence</b> n'est pas toujours appelée comme ça. C'est la valeur <b>attendue</b>, celle qui n'a pas été mesurée :</p></div>
       <div class="ph-defile"><table class="inc-tab"><thead><tr><th>Dans l'énoncé</th><th>Rôle</th></tr></thead><tbody>
         <tr><td>valeur du constructeur, du fabricant</td><td rowspan="4">valeur de référence</td></tr><tr><td>valeur de la notice, marquée sur l'appareil</td></tr><tr><td>valeur prévue par le modèle, la théorie</td></tr><tr><td>valeur du cahier des charges, de la norme</td></tr>
         <tr><td>valeur relevée, moyenne des mesures</td><td>valeur mesurée</td></tr></tbody></table></div>
@@ -77,7 +77,7 @@ function etape3(c_) {
     </div>
     ${exemple(`<p>${R.t}</p><p>« ${R.dem} »</p>${demoZC(R)}<p class="inc-res">z > 2 : la valeur marquée et la valeur mesurée ne sont pas compatibles.</p>`)}`);
   c_.aToi(carte, [
-    { titre: 'Un isolant', enonce: `<p>${L.t}</p><p>« ${L.dem} »</p>`, parties: [versCours(partieZ(L)), versCours(partieConclure(L))] },
+    { titre: 'Un isolant', enonce: `<p>${L.t}</p><p>« ${L.dem} »</p>`, parties: [versCours(partieZ(L)), versCours(partieConclureZ(L))] },
     { titre: 'Deux mesures', enonce: `<p>Deux élèves mesurent l'éclairement au même endroit : 786 ${INC.WM2} et 812 ${INC.WM2}. Dans les deux cas, u(E) = 28 ${INC.WM2}.</p><p>« Justifier que l'éclairement est le même pour les deux mesures. »</p>`, parties: [
       versCours({ type: 'nombre', q: 'Calcule l\'écart en nombre d\'incertitudes-types.', label: 'z =', valeur: 26 / 28, unite: '', signe: false, calc: true, rel: .05, affiche: '0,93', diag: v => (INC.proche(v, 26, .01) ? 'C\'est l\'écart : divise-le par l\'incertitude-type.' : ''), solution: demo([`z = ${fr('|812 − 786|', '28')}`, `= ${fr('26', '28')}`, '= 0,93']) }),
       versCours({ type: 'choix', q: 'Quelle réponse est complète ?', colonne: true, options: [o('b', 'z = 0,93 ≤ 2 : les deux mesures sont compatibles, l\'éclairement est le même.'), o('p', 'Les deux valeurs sont proches, donc l\'éclairement est le même.'), o('d', '786 ≠ 812, donc l\'éclairement n\'est pas le même.')], bonne: 'b', indices: { p: '« Proches » ne suffit pas : il faut comparer l\'écart à l\'incertitude-type.', d: 'Deux mesures ne donnent presque jamais exactement la même valeur.' }, solution: '<p>z, la comparaison à 2, puis la conclusion avec les mots du sujet.</p>' })] }]);
@@ -85,7 +85,7 @@ function etape3(c_) {
 }
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>« compatible », « conforme », « en accord », « validé », « écart en nombre d'incertitudes-types » : je calcule z.</p></div><div class="cle"><p>Constructeur, notice, modèle : valeur de référence.</p></div><div class="cle"><p>Je réponds : z = …, comparé à 2, puis la conclusion avec les mots du sujet.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>« compatible », « conforme », « en accord », « validé », « écart en nombre d'incertitudes-types » : calcule z.</p></div><div class="cle"><p>Constructeur, notice, modèle : valeur de référence.</p></div><div class="cle"><p>Réponds : z = …, comparé à 2, puis la conclusion avec les mots du sujet.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_5_questions.html">Questions du module 5 →</a><a class="btn-secondary" style="text-decoration:none" href="fiche_5.html">Fiche récapitulative</a><a class="btn-secondary" style="text-decoration:none" href="module_6.html">Exercices</a></div>`);
   return carte;
 }

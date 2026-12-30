@@ -12,16 +12,16 @@
 (function () {
   'use strict';
   const INC = window.INC;
-  const { fmt, cs, fr, rac, carre, stats, el, secouer, boutonValider } = INC;
+  const { fmt, cs, fr, rac, carre, stats, el, secouer, boutonValider, GL, MOLL, MS, GML } = INC;
 
   /* ---------- Mesures répétées (type A) ---------- */
   const SERIES_A = [
     { id: 've', gr: 'V<sub>E</sub>', moy: 'V̄<sub>E</sub>', unite: 'mL', mu: 12.4, s: .16, dec: 2, pas: .05, txt: n => `Lors d'un titrage, ${n} groupes d'une classe mesurent le volume à l'équivalence V<sub>E</sub> :` },
     { id: 't', gr: 'T', moy: 'T̄', unite: 's', mu: 1.42, s: .035, dec: 2, pas: .01, txt: n => `On mesure ${n} fois la période T d'un pendule avec un chronomètre :` },
     { id: 'f', gr: 'f \'', moy: 'f̄ \'', unite: 'cm', mu: 12.5, s: .25, dec: 1, pas: .1, txt: n => `${n} groupes mesurent la distance focale f ' de la même lentille :` },
-    { id: 'v', gr: 'v', moy: 'v̄', unite: 'm·s<sup>−1</sup>', mu: 342, s: 4.5, dec: 0, pas: 1, txt: n => `On mesure ${n} fois la célérité v du son dans l'air :` },
+    { id: 'v', gr: 'v', moy: 'v̄', unite: MS, mu: 342, s: 4.5, dec: 0, pas: 1, txt: n => `On mesure ${n} fois la célérité v du son dans l'air :` },
     { id: 'm', gr: 'm', moy: 'm̄', unite: 'g', mu: 5.18, s: .025, dec: 2, pas: .01, txt: n => `On pèse ${n} fois la même quantité de solide, prélevée avec la même dose :` },
-    { id: 'c', gr: 'c<sub>m</sub>', moy: 'c̄<sub>m</sub>', unite: 'g·L<sup>−1</sup>', mu: 47.6, s: .8, dec: 1, pas: .1, txt: n => `${n} groupes déterminent la concentration en masse c<sub>m</sub> d'un sérum :` },
+    { id: 'c', gr: 'c<sub>m</sub>', moy: 'c̄<sub>m</sub>', unite: GL, mu: 47.6, s: .8, dec: 1, pas: .1, txt: n => `${n} groupes déterminent la concentration en masse c<sub>m</sub> d'un sérum :` },
   ];
   function gauss() { let a = 0; while (!a) a = Math.random(); return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * Math.random()); }
   function tirerSerie(c, n) {
@@ -37,9 +37,9 @@
   /* ---------- Une seule mesure (type B) ---------- */
   const TYPE_B = [
     { id: 'pipette', nom: 'une pipette jaugée de 10,0 mL', gr: 'V', unite: 'mL', x: 10, tol: .04, fournie: true, donnee: 'tolérance t = 0,04 mL', formule: fr('t', rac('3')), h: '0,04', b: 3, u: .04 / Math.sqrt(3) },
-    { id: 'fiole', nom: 'une fiole jaugée de 250,0 mL', gr: 'V', unite: 'mL', x: 250, tol: .15, fournie: true, donnee: 'tolérance t = 0,15 mL', formule: fr('t', rac('3')), h: '0,15', b: 3, u: .15 / Math.sqrt(3) },
+    { id: 'fiole', nom: 'une fiole jaugée de 250,0 mL', gr: 'V', unite: 'mL', x: 250, tol: .15, fournie: true, donnee: 'tolérance Δ = 0,15 mL', formule: fr('Δ', rac('3')), h: '0,15', b: 3, u: .15 / Math.sqrt(3) },
     { id: 'regle', nom: 'une règle graduée au millimètre', gr: 'L', unite: 'mm', x: 143, grad: 1, fournie: true, donnee: '1 graduation = 1 mm (deux lectures : le zéro et l\'autre bout)', formule: fr('graduation', rac('6')), h: '1', b: 6, u: 1 / Math.sqrt(6) },
-    { id: 'balance', nom: 'une balance au centième de gramme', gr: 'm', unite: 'g', x: 2.25, grad: .01, fournie: true, donnee: 'précision d = 0,01 g', formule: fr('d', `2 × ${rac('3')}`), h: '0,01', b: 12, bh: `2 × ${rac('3')}`, u: .01 / (2 * Math.sqrt(3)) },
+    { id: 'balance', nom: 'une balance au centième de gramme', gr: 'm', unite: 'g', x: 2.25, grad: .01, fournie: true, donnee: 'd = 0,01 g est le plus petit écart affiché', formule: fr('d', `2 × ${rac('3')}`), h: '0,01', b: 12, bh: `2 × ${rac('3')}`, u: .01 / (2 * Math.sqrt(3)) },
     { id: 'thermometre', nom: 'un thermomètre gradué tous les 0,5 °C', gr: 'T', unite: '°C', x: 21.5, grad: .5, fournie: false, donnee: '1 graduation = 0,5 °C', formule: fr('graduation', rac('3')), h: '0,5', b: 3, u: .5 / Math.sqrt(3) },
     { id: 'eprouvette', nom: 'une éprouvette graduée tous les 1 mL', gr: 'V', unite: 'mL', x: 46, grad: 1, fournie: false, donnee: '1 graduation = 1 mL', formule: fr('graduation', rac('3')), h: '1', b: 3, u: 1 / Math.sqrt(3) },
     { id: 'burette', nom: 'une burette graduée tous les 0,1 mL', gr: 'V', unite: 'mL', x: 14.2, grad: .1, fournie: false, donnee: '1 graduation = 0,1 mL', formule: fr('graduation', rac('3')), h: '0,1', b: 3, u: .1 / Math.sqrt(3) },
@@ -47,7 +47,6 @@
   ];
 
   /* ---------- Grandeurs calculées ---------- */
-  const GL = 'g·L<sup>−1</sup>', MOLL = 'mol·L<sup>−1</sup>', MS = 'm·s<sup>−1</sup>';
   const COMPOSEES = [
     { id: 'cm', titre: 'Concentration en masse', G: 'c<sub>m</sub>', py: 'cm', unite: GL, uniteTxt: 'g/L', formule: `c<sub>m</sub> = ${fr('m', 'V')}`, pyf: 'm_sim / V_sim', calc: v => v.m / v.V,
       desc: 'On dissout une masse m dans une fiole de volume V.',
@@ -61,7 +60,7 @@
     { id: 'vitesse', titre: 'Célérité du son', G: 'v', py: 'v', unite: MS, uniteTxt: 'm/s', formule: `v = ${fr('d', 'Δt')}`, pyf: 'd_sim / dt_sim', calc: v => v.d / v.dt,
       desc: 'Le son parcourt la distance d entre deux micros pendant la durée Δt.',
       gr: [{ id: 'd', nom: 'd', unite: 'm', x: 1.2, u: .002, e: 1 }, { id: 'dt', nom: 'Δt', unite: 's', x: .0035, u: .00004, e: -1 }] },
-    { id: 'rho', titre: 'Masse volumique', G: 'ρ', py: 'rho', unite: 'g·mL<sup>−1</sup>', uniteTxt: 'g/mL', formule: `ρ = ${fr('m', 'V')}`, pyf: 'm_sim / V_sim', calc: v => v.m / v.V,
+    { id: 'rho', titre: 'Masse volumique', G: 'ρ', py: 'rho', unite: GML, uniteTxt: 'g/mL', formule: `ρ = ${fr('m', 'V')}`, pyf: 'm_sim / V_sim', calc: v => v.m / v.V,
       desc: 'On pèse un volume V de liquide mesuré à l\'éprouvette.',
       gr: [{ id: 'm', nom: 'm', unite: 'g', x: 39.45, u: .003, e: 1 }, { id: 'V', nom: 'V', unite: 'mL', x: 50, tol: 1, e: -1 }] },
   ];
@@ -86,7 +85,7 @@
   const py = v => String(+v.toPrecision(4)).replace(/e([-+]?\d+)/, 'e$1');
   function programme(S, v, saisie) {
     return ['import numpy as np', 'N = 100000   # nombre d\'expériences simulées', '', '# valeurs mesurées et incertitudes-types']
-      .concat(...S.gr.map(g => { const q = saisie ? saisie[g.id] : g; return [`${g.id} = ${py(v[g.id])}`, q.tol != null ? `u_${g.id} = ${py(q.tol)} / np.sqrt(3)   # tolérance` : `u_${g.id} = ${py(q.u)}`]; }))
+      .concat(...S.gr.map(g => { const q = saisie ? saisie[g.id] : g; return [`${g.id} = ${py(v[g.id])}`, q.tol != null ? `u_${g.id} = ${py(q.tol)} / np.sqrt(3)   # tolérance ou précision` : `u_${g.id} = ${py(q.u)}`]; }))
       .concat(['', '# N expériences simulées'], S.gr.map(g => `${g.id}_sim = np.random.normal(${g.id}, u_${g.id}, N)`), [`${S.py}_sim = ${S.pyf}`, '', `print("moyenne :", np.mean(${S.py}_sim))`, `print("écart-type :", np.std(${S.py}_sim, ddof=1))`]);
   }
   const echap = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -105,7 +104,7 @@
       S.gr.forEach((g, i) => {
         const q = o.u[g.id];
         L[i0 + 2 * i] = `${g.id} = ${num(o.v[g.id], 'valeur de', g.nom)}`;
-        L[i0 + 2 * i + 1] = `u_${g.id} = ${num(q.tol != null ? q.tol : q.u, q.tol != null ? 'tolérance de' : 'incertitude-type de', g.nom)}${q.tol != null ? ' / np.sqrt(3)   <span class="com"># tolérance</span>' : ''}`;
+        L[i0 + 2 * i + 1] = `u_${g.id} = ${num(q.tol != null ? q.tol : q.u, q.tol != null ? 'tolérance de' : 'incertitude-type de', g.nom)}${q.tol != null ? ' / np.sqrt(3)   <span class="com"># tolérance ou précision</span>' : ''}`;
       });
       const box = el('div', 'inc-prog', `<pre class="inc-code"><code>${L.join('\n')}</code></pre>`);
       zone.appendChild(box);
@@ -136,5 +135,5 @@
   const demoZ = (nom, x, ref, u, dx, du) => INC.demo([`z = ${fr(`|${nom}<sub>exp</sub> − ${nom}<sub>ref</sub>|`, `u(${nom})`)}`, `= ${fr(`|${fmt(x, dx)} − ${fmt(ref, dx)}|`, fmt(u, du))}`, `= ${cs(Z(x, ref, u), 2)}`]);
   const FZ = `z = ${fr('|x<sub>exp</sub> − x<sub>ref</sub>|', 'u(x)')}`;
 
-  Object.assign(INC, { SERIES_A, tirerSerie, ecrireSerie, TYPE_B, COMPOSEES, uDe, valeurs, incert, relatives, uComposee, formuleU, monteCarlo, gauss, programme, codeHtml, partieProgramme, Z, demoZ, FZ, GL, MOLL, MS });
+  Object.assign(INC, { SERIES_A, tirerSerie, ecrireSerie, TYPE_B, COMPOSEES, uDe, valeurs, incert, relatives, uComposee, formuleU, monteCarlo, gauss, programme, codeHtml, partieProgramme, Z, demoZ, FZ });
 })();

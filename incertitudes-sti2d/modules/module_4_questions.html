@@ -21,6 +21,8 @@
 <script src="../../incertitudes/modules/glisser.js"></script>
 <script src="comparer.js"></script>
 <script src="outil.js"></script>
+<script src="../../incertitudes/modules/questions.js"></script>
+<script src="../../incertitudes/modules/banque-tle.js"></script>
 </head>
 <body>
 <div id="app-nav"></div>
@@ -38,7 +40,7 @@ let S;
 function role() {
   return { theme: 'Outil numérique', parties: [hasard([
     fq.choix('Que fait l\'outil numérique ?', [o('s', 'Il simule un grand nombre d\'expériences, puis calcule la moyenne et l\'écart-type.'), o('m', 'Il refait les mesures à notre place, avec des capteurs.'), o('a', 'Il additionne les incertitudes-types.')], 's', { colonne: true, indices: { m: 'Il n\'y a aucun capteur : tout est tiré au hasard à partir de tes valeurs.', a: 'Il ne les additionne pas : elles n\'ont même pas toutes la même unité.' }, solution: '<p>Il tire au hasard les grandeurs mesurées, calcule le résultat à chaque fois, puis traite toutes les valeurs.</p>' }),
-    fq.choix('Tu relances la même simulation. Que constates-tu ?', [o('p', 'Des résultats très légèrement différents'), o('i', 'Exactement les mêmes chiffres'), o('d', 'Des résultats sans rapport')], 'p', { colonne: true, indices: { i: 'Les tirages sont faits au hasard : les derniers chiffres changent.', d: 'Avec un très grand nombre de tirages, la moyenne et l\'écart-type changent très peu.' }, solution: '<p>Les tirages changent, mais ils sont si nombreux que la moyenne et l\'écart-type varient très peu.</p>' })])] };
+    relancer()])] };
 }
 const outil = k => ({ theme: S[k].titre, enonce: donneesCalcul(S[k]), parties: partiesOutil(S[k]) });
 function uOuDelta() {
@@ -59,17 +61,10 @@ const PROT = [
   { t: 'Énergie consommée E = P × Δt', l: [['puissance P (wattmètre)', .8], ['durée Δt (chronomètre)', .1]], bon: 'Prendre un wattmètre plus précis.', faux: ['Prendre un chronomètre au centième de seconde.', 'Écrire E avec plus de chiffres.'] },
   { t: 'Vitesse d\'un tapis roulant', l: [['distance d (mètre ruban)', .12], ['durée Δt (chronomètre à main)', 7]], bon: 'Chronométrer sur une distance plus grande.', faux: ['Mesurer la distance au dixième de millimètre.', 'Chronométrer sur une distance plus petite.'] },
   { t: 'Rendement d\'un panneau solaire', l: [['puissance P (wattmètre)', 1.5], ['éclairement E (solarimètre)', 3.3], ['surface S (mètre ruban)', .4]], bon: 'Refaire plusieurs fois la mesure de l\'éclairement et prendre la moyenne.', faux: ['Mesurer la surface au millimètre.', 'Garder toutes les décimales de la calculatrice.'] }];
+const { barres, ameliorer, relancer } = INC.QT;
 let PR;
-function barres() {
-  const P = PR[0], b = P.l.reduce((a, c) => (c[1] > a[1] ? c : a));
-  return { theme: 'Poids des sources', enonce: `<p>${P.t}. Incertitude relative de chaque source :</p>`, figure: z => { z.innerHTML = figSources({ liste: P.l.map(x => ({ nom: x[0], r: x[1] })) }); }, parties: [fq.choix('Sur quoi agir en priorité ?', P.l.map((x, i) => o('s' + i, x[0])), 's' + P.l.indexOf(b), { colonne: true, melanger: false, indice: 'La barre la plus longue pèse le plus.', solution: `<p>${b[0]} : ${fmt(b[1])} %, la plus grande incertitude relative.</p>` })] };
-}
-function ameliorer() {
-  const P = PR[1];
-  return { theme: 'Améliorer le protocole', enonce: `<p>${P.t}.</p>${P.l.map(x => `<p>${x[0]} : ${fmt(x[1])} %</p>`).join('')}`, parties: [fq.choix('Quelle proposition améliore le plus la mesure ?', [o('b', P.bon), o('f1', P.faux[0]), o('f2', P.faux[1])], 'b', { colonne: true, indice: 'Agis sur la source qui a la plus grande incertitude relative.', solution: `<p>${P.bon}</p>` })] };
-}
 INC.serie({ app: document.getElementById('app'), badge: 'MODULE 4 · QUESTIONS', titre: 'Incertitude d\'une grandeur calculée', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
-  questions: () => { S = melanger(CALCULS); PR = melanger(PROT); return [role(), outil(0), outil(1), uOuDelta(), lire(), source(), poids(), barres(), ameliorer(), INC.VAR.trier(INC.VAR.STI)]; },
+  questions: () => { S = melanger(CALCULS); PR = melanger(PROT); return [role(), outil(0), outil(1), uOuDelta(), lire(), source(), poids(), barres(PR[0]), ameliorer(PR[1]), INC.VAR.trier(INC.VAR.STI)]; },
   revoir: { href: 'module_4a_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_5a_cours.html', label: 'Module 5 : comparer à une valeur de référence →' } });
 INC.menu('module_4_questions');
 </script>

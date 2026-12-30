@@ -397,7 +397,7 @@
       return 'Vérifie le nombre de valeurs n, puis relis toute la liste : une valeur est mal tapée, ou il reste une ancienne série.';
     }
     if (quoi === 's') {
-      if (pres(v, st.sigma, .012)) return `Tu as lu <b>${nSig}</b>, l'écart-type qui divise par n. Pour des mesures, on prend celui qui divise par n − 1 : <b>${nS}</b>, un peu plus grand.`;
+      if (pres(v, st.sigma, .012)) return `Tu as lu <b>${nSig}</b>, l'écart-type qui divise par n. Pour des mesures, prends celui qui divise par n − 1 : <b>${nS}</b>, un peu plus grand.`;
       if (pres(v, st.s * st.s, .02) || pres(v, st.sigma * st.sigma, .02)) return `Tu as lu une <b>variance</b> (le carré de l'écart-type). Il faut <b>${nS}</b>.`;
       if (pres(v, st.u, .02)) return `C'est l'incertitude-type u, déjà divisée par √n. On demande d'abord l'écart-type <b>${nS}</b>.`;
       for (let i = 0; i < st.n; i++) if (pres(v, sans(i).s, .004)) return `Tu obtiens l'écart-type sans la valeur ${fmt(st.L[i])} : elle manque dans ta liste.`;

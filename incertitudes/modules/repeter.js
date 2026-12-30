@@ -1,5 +1,5 @@
 /* ============================================================
-   Simulateur « Répéter une mesure » (2de et 1re spécialité), sur un écran (cadre INC.cadre, sim.js).
+   Simulateur « Répéter une mesure » (les quatre applications), sur un écran (cadre INC.cadre, sim.js).
    Chaque mesure est tirée au hasard (loi normale) ; l'histogramme se construit, la moyenne, l'écart-type et
    l'incertitude-type u = écart-type / √n sont recalculés ; sous l'axe, la moyenne et sa barre de 2 u de chaque côté.
    Les 95 % concernent les MOYENNES : si on refaisait toute la série, pas chaque mesure de l'histogramme.
@@ -15,7 +15,7 @@
       prot: [{ nom: 'Chronomètre à la main, 1 oscillation', s: .1 }, { nom: 'Chronomètre à la main, 10 oscillations puis ÷ 10', s: .02 }, { nom: 'Capteur électronique', s: .008 }] },
     { id: 'volume', nom: 'Volume prélevé', gr: 'V', moy: 'V̄', unite: 'mL', ref: 50, min: 44, max: 56, cl: .4, dec: 1, dx: 2, dm: 0, biais: 1.4, nb: 'Lecture toujours au-dessus du trait',
       prot: [{ nom: 'Bécher', s: 1.9 }, { nom: 'Éprouvette graduée', s: .6 }, { nom: 'Pipette jaugée', s: .15 }] },
-    { id: 'son', nom: 'Vitesse du son', gr: 'v', moy: 'v̄', unite: 'm·s<sup>−1</sup>', ref: 340, min: 300, max: 380, cl: 2.5, dec: 0, dx: 10, dm: 0, biais: 14, nb: 'Distance entre les micros mal mesurée',
+    { id: 'son', nom: `${INC.CEL.charAt(0).toUpperCase()}${INC.CEL.slice(1)} du son à 15 °C`, gr: 'v', moy: 'v̄', unite: INC.MS, ref: 340, min: 300, max: 380, cl: 2.5, dec: 0, dx: 10, dm: 0, biais: 14, nb: 'Distance entre les micros mal mesurée',
       prot: [{ nom: 'Micros distants de 0,50 m', s: 11 }, { nom: 'Micros distants de 1,50 m', s: 3.8 }] },
   ];
   // défis : depart (réglages), but, ok(e, st), fin (ce qu'il faut retenir)
@@ -23,7 +23,7 @@
     { t: 'Mesure 5 fois la période du pendule. Trouves-tu toujours la même valeur ?', p: 0, ok: (e, st) => e.n >= 5, fin: 'Les valeurs sont différentes alors que le pendule n\'a pas changé : c\'est la <b>variabilité</b> de la mesure.' },
     { t: 'Garde ce protocole : chronomètre à la main, 1 oscillation. Fais 1 000 mesures et regarde la forme de l\'histogramme.', p: 0, bloque: true, ok: e => e.p === 0 && e.n >= 1000, fin: 'L\'histogramme prend la forme d\'une cloche : beaucoup de mesures sont proches de la moyenne, peu en sont loin.' },
     { t: 'Change de protocole pour obtenir un écart-type inférieur à 0,03 s, avec au moins 20 mesures.', p: 0, ok: (e, st) => e.n >= 20 && st.s < .03, fin: 'Le protocole et l\'instrument changent la dispersion : les mesures sont plus resserrées.' },
-    { t: 'Garde ce protocole : 1 oscillation. Obtiens quand même une incertitude-type de la moyenne, u(T̄), inférieure à 0,012 s.', p: 0, bloque: true, ok: (e, st) => e.n >= 20 && st.u < .012, fin: 'Plus on fait de mesures, plus l\'incertitude-type de la moyenne est petite. L\'écart-type, lui, ne change presque pas.' },
+    { t: 'Garde ce protocole : 1 oscillation. Obtiens quand même une incertitude-type de la moyenne, u(T̄), inférieure à 0,012 s.', p: 0, bloque: true, ok: (e, st) => e.n >= 20 && st.u < .012, fin: 'Plus tu fais de mesures, plus l\'incertitude-type de la moyenne est petite. L\'écart-type, lui, ne change presque pas.' },
     { t: 'Coche « Chronomètre mal réglé ». Obtiens une valeur de référence <b>en dehors</b> de la barre, avec au moins 20 mesures.', p: 1, ok: (e, st) => e.biais && e.n >= 20 && dehors(st), fin: 'Les mesures sont resserrées, mais toutes décalées : le résultat n\'est pas compatible avec la valeur de référence.' },
     { t: 'Répare le chronomètre (décoche la case). Obtiens un résultat compatible, avec u(T̄) inférieure à 0,005 s.', p: 1, biais: true, ok: (e, st) => !e.biais && st.u < .005 && !dehors(st), fin: 'La valeur de référence est dans la barre, et la barre est courte : résultat compatible et précis.' },
   ];
@@ -93,10 +93,10 @@
       eff.forEach((n, i) => { if (n) c += `<rect x="${f1(X(S.min + i * S.cl) + .5)}" y="${f1(Y(n))}" width="${f1(X(S.min + S.cl) - X(S.min) - 1)}" height="${f1(base - Y(n))}" fill="${COUL.bande}" stroke="${COUL.x}" stroke-width="1.2"/>`; });
       c += fl(g, base, W - 4, base, ENCRE, { ep: 1.5 });
       const nx = Math.round((S.max - S.min) / S.dx), lx = (W - g - d) / nx, saut = Math.ceil(44 / lx);
-      for (let v = Math.ceil(S.min / S.dx - 1e-9), i = 0; v * S.dx <= S.max + 1e-9; v++, i++) { const x = X(v * S.dx); c += `<line x1="${f1(x)}" y1="${f1(base)}" x2="${f1(x)}" y2="${f1(base + 6)}" stroke="${ENCRE}" stroke-width="1.3"/>`; if (i % saut === 0) c += txt(x, base + 19, fmt(v * S.dx, S.dec > 1 ? 1 : 0), { t: 12, a: 'middle' }); }
-      c += txt(4, 13, 'Nombre de mesures', { t: 12, g: 700 }) + txt(W - 4, base + 34, svgTxt(`${S.gr} (${S.unite})`, 12), { t: 12, g: 700, a: 'end' });
+      for (let v = Math.ceil(S.min / S.dx - 1e-9), i = 0; v * S.dx <= S.max + 1e-9; v++, i++) { const x = X(v * S.dx); c += `<line x1="${f1(x)}" y1="${f1(base)}" x2="${f1(x)}" y2="${f1(base + 6)}" stroke="${ENCRE}" stroke-width="1.3"/>`; if (i % saut === 0) c += txt(x, base + 19, fmt(v * S.dx, S.dec > 1 ? 1 : 0), { t: 12, a: 'middle' }); }
+      c += txt(4, 13, 'Nombre de mesures', { t: 12, g: 700 }) + txt(W - 4, base + 34, svgTxt(`${S.gr} (${S.unite})`, 12), { t: 12, g: 700, a: 'end' });
       // valeur de référence
-      c += `<line x1="${f1(X(S.ref))}" y1="20" x2="${f1(X(S.ref))}" y2="${f1(barre ? H - 6 : base)}" stroke="${COUL.ref}" stroke-width="2.4" stroke-dasharray="6 4"/>` + halo(X(S.ref) + 6, 26, svgTxt(`${S.gr}<sub>ref</sub>`, 13), { t: 13, g: 800, c: COUL.ref });
+      c += `<line x1="${f1(X(S.ref))}" y1="20" x2="${f1(X(S.ref))}" y2="${f1(barre ? H - 6 : base)}" stroke="${COUL.ref}" stroke-width="2.4" stroke-dasharray="6 4"/>` + halo(X(S.ref) + 6, 26, svgTxt(`${S.gr}<sub>ref</sub>`, 13), { t: 13, g: 800, c: COUL.ref });
       // dernière mesure : seulement quand on mesure une par une (sinon on la prendrait pour la moyenne)
       if (e.dernier != null && e.n < 5) c += `<circle cx="${f1(X(e.dernier))}" cy="${f1(base)}" r="4.5" fill="${COUL.x}"/>`;
       if (barre) {
