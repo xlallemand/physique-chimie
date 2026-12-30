@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Compare les exercices des parcours avec la feuille suivie : celle de l'application du chapitre (modules/exercices.js),
 # ou la feuille papier du dépôt Cours-TSpe si les données ont un champ feuille (ex. 'Exercices-TSpe4').
+# STI2D (sti-NN) : les feuilles progressives, listées dans docs/competences-sti2d/feuilles.txt.
 # Usage : python3 parcours/verifier.py [CHEMIN/Cours-TSpe]   (par défaut : dossier Cours-TSpe à côté de celui-ci)
 import json, pathlib, re, subprocess, sys
 ici = pathlib.Path(__file__).resolve().parent
@@ -18,7 +19,16 @@ def signaler(*m):
 for f in sorted((ici / 'donnees').glob('*.js')):
     d = json.loads(subprocess.run(['node', '-e', LIRE, str(f.resolve())], capture_output=True, text=True, check=True).stdout)
     print(f.name, ':', len(d['competences']), 'compétences,', len(d['exercices']), 'exercices')
-    if d.get('feuille'):
+    if f.stem.startswith('sti'):
+        # STI2D : feuille progressive, listée dans docs/competences-sti2d/feuilles.txt
+        texte = (ici.parent / 'docs/competences-sti2d/feuilles.txt').read_text(encoding='utf-8')
+        bloc = re.search(rf"^@chap {d['numero']} \|.*\n((?:(?!@).*\n?)*)", texte, re.M)[1]
+        papier = [simple(x.split('|')[1]) for x in bloc.splitlines() if re.match(r'\d+ \|', x)]
+        ici_ = [simple(e[1]) for e in d['exercices']]
+        for i in range(max(len(papier), len(ici_))):
+            a, b = papier[i] if i < len(papier) else '(absent)', ici_[i] if i < len(ici_) else '(absent)'
+            if a != b: signaler(f'exercice {i + 1} : feuille « {a} », parcours « {b} »')
+    elif d.get('feuille'):
         f_ = cours / d['feuille'] / '_sources/chapitres' / f"chap{d['numero']:02d}.txt"
         if f_.exists():
             papier = [simple(m) for m in re.findall(r'^@(?:ex|bac) ([^|]+)\|', f_.read_text(encoding='utf-8'), re.M)]
@@ -51,7 +61,7 @@ for f in sorted((ici / 'donnees').glob('*.js')):
             if not (ici / p).exists(): signaler('PDF absent :', p)
     # aucune compétence du bac ne doit manquer, même sans exercice
     liste = ici.parent / 'docs' / ('competences-' + niveaux[f.stem.split('-')[0]]) / 'competences.js'
-    chap = json.loads(subprocess.run(['node', '-e', "globalThis.window=globalThis;require(process.argv[1]);console.log(JSON.stringify(window.COMPETENCES.find(c=>c.n===+process.argv[2])||{competences:[]}))", str(liste), str(d['numero'])], capture_output=True, text=True, check=True).stdout)
+    chap = json.loads(subprocess.run(['node', '-e', "globalThis.window=globalThis;require(process.argv[1]);console.log(JSON.stringify((window.COMPETENCES||window.COMPETENCES_STI2D).find(c=>c.n===+process.argv[2])||{competences:[]}))", str(liste), str(d['numero'])], capture_output=True, text=True, check=True).stdout)
     for k in chap['competences']:
         if k['id'] not in [c.get('ref') for c in d['competences']]: signaler('compétence du bac absente du parcours :', k['id'], k['texte'])
     noms, ids, cites = [e[0] for e in d['exercices']], [c['id'] for c in d['competences']], set()
