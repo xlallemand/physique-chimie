@@ -36,9 +36,29 @@ const l = (...t) => `<span class="lig">${t.map(x => `<span class="calc">${x}</sp
 const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;      // fraction
 
 function lancer(CH) {
-const COMP = CH.competences, EX = CH.exercices;
+const EX = CH.exercices;
+const chapBac = (window.COMPETENCES || []).find(c => c.n === CH.numero);
+const COMP = regler(CH.competences);
 const C = id => COMP.find(c => c.id === id);
 const $ = s => document.querySelector(s);
+
+/* ---------- Réglages de l'enseignant (docs/competences-tspe/reglages.js, enregistré par la page de modification) ----------
+   compétence retirée : absente du parcours ; énoncé ou exercices changés : repris ; compétence ajoutée : affichée */
+function regler(liste) {
+  if (!chapBac) return liste;
+  const regl = (window.REGLAGES && window.REGLAGES.competences) || {};
+  const numeros = t => t.map(num => EX[num - 1] ? EX[num - 1][0] : null).filter(Boolean);
+  const t = liste.filter(c => !c.ref || c.force || chapBac.competences.some(k => k.id === c.ref));
+  t.forEach(c => {
+    const m = regl[c.ref];
+    if (!m || t.filter(x => x.ref === c.ref).length > 1) return;       // une compétence découpée en deux garde ses textes
+    if (m.texte) c.nom = m.texte;
+    if (m.exercices) c.ex = numeros(m.exercices);
+  });
+  chapBac.competences.filter(k => k.ajout).forEach(k => t.push({ id: 'ajout-' + k.id, ref: k.id, palier: k.niveau - 1, min: 20, nom: k.texte, ex: numeros(k.exercices), av: [] }));
+  t.forEach(c => { c.av = c.av.filter(id => t.some(x => x.id === id)); });
+  return t;
+}
 
 /* ---------- Exercices : numéro = place dans la liste ---------- */
 function exercice(nom) {
@@ -52,7 +72,6 @@ const courtEx = c => c.ex.map((x, i) => i ? refEx(x).txt.replace('Exercice', 'ex
 const texteEx = t => t.replace(/\{([a-z0-9-]+)\}/g, (_, nom) => 'exercice ' + exercice(nom).num);
 
 /* ---------- Fréquences au bac ---------- */
-const chapBac = (window.COMPETENCES || []).find(c => c.n === CH.numero);
 const sujetsChap = new Set();                                 // sujets où le chapitre apparaît
 if (chapBac) chapBac.competences.forEach(k => k.sujets.forEach(s => sujetsChap.add(s[0])));
 const donneeBac = c => c.ref && chapBac ? chapBac.competences.find(k => k.id === c.ref) : null;
@@ -69,14 +88,14 @@ for (let bouge = true; bouge;) {
 }
 // niveau modifié depuis l'écriture : explication générale, juste quel que soit le chapitre
 const POURQUOI = ['C\'est à connaître par cœur : le reste du chapitre s\'appuie dessus.', 'C\'est un geste de base : d\'autres questions s\'appuient dessus.', 'Les sujets le demandent, une fois les indispensables acquis.', 'C\'est rare dans les sujets : à garder pour la fin.'];
-COMP.forEach(c => { if (cat({ palier: ecrit.get(c.id) }) !== cat(c)) { console.info('Palier modifié, explication à réécrire :', c.id); c.pq = POURQUOI[c.palier]; } });
-// questions du guide, rangées par palier (au moins une par palier)
-const TEST = PALIERS.map((_, i) => { const t = CH.test.filter(id => C(id).palier === i); return t.length ? t : COMP.filter(c => c.palier === i).slice(0, 1).map(c => c.id); });
+COMP.forEach(c => { if (!c.pq || cat({ palier: ecrit.get(c.id) }) !== cat(c)) { console.info('Palier modifié, explication à réécrire :', c.id); c.pq = POURQUOI[c.palier]; } });
+// questions du guide, rangées par palier (au moins une par palier, si possible)
+const TEST = PALIERS.map((_, i) => { const t = CH.test.filter(id => C(id) && C(id).palier === i); return t.length ? t : COMP.filter(c => c.palier === i && c.q).slice(0, 1).map(c => c.id); });
 const depuis = Math.min(...(window.SUJETS_BAC || []).map(s => s.annee));
 const FV = new Set();                                         // fréquences affichées (cachées de nouveau à la prochaine ouverture)
 function freq(c) {
   const k = donneeBac(c);
-  if (!k) return '';
+  if (!k || k.nb == null) return '';                          // compétence ajoutée à la main : pas comptée dans les sujets
   if (!FV.has(c.id)) return `<button type="button" class="fq" data-a="freq" data-id="${c.id}">Voir la fréquence au bac</button>`;
   // toutes les années comptées : on rapporte aux sujets du chapitre ; sinon (programme allégé), aux sujets où elle pouvait tomber
   const tout = k.sur === (window.SUJETS_BAC || []).length;
@@ -119,8 +138,8 @@ const priorite = () => parPriorite(COMP.filter(c => !acquis(c)))[0];
 const point = c => { const e = etat(c); return `<span class="pt e${e}" role="img" aria-label="${ETATS[e]}">${['', '', '~', '✓'][e]}</span>`; };
 const etats = c => `<div class="etats" role="group" aria-label="Où en es-tu ?">${[1, 2, 3].map(i => `<button type="button" class="v${i}" data-a="etat" data-id="${c.id}" data-v="${i}" aria-pressed="${etat(c) === i}">${ETATS[i]}</button>`).join('')}</div>`;
 const detail = c => `<div class="det">
-  <div class="papier"><h4>Sur papier</h4><ol><li>Cours : ${c.cours}</li>${listeEx(c)}</ol></div>
-  <div class="verif"><h4>Vérifie-toi sans le cours</h4><p>${texteEx(c.q)}</p><details data-cle="r-${c.id}"><summary>Voir la réponse</summary><div class="rep">${texteEx(c.r)}</div></details></div>
+  <div class="papier"><h4>Sur papier</h4><ol>${c.cours ? `<li>Cours : ${c.cours}</li>` : ''}${listeEx(c)}</ol></div>
+  ${c.q ? `<div class="verif"><h4>Vérifie-toi sans le cours</h4><p>${texteEx(c.q)}</p><details data-cle="r-${c.id}"><summary>Voir la réponse</summary><div class="rep">${texteEx(c.r)}</div></details></div>` : ''}
   ${c.app ? `<p class="compl">En complément, si tu bloques : <a href="../${c.app[0]}/modules/${c.app[1]}.html" target="_blank" rel="noopener">${c.app[2]}</a></p>` : ''}
   ${freq(c)}
   ${etats(c)}</div>`;
@@ -227,7 +246,7 @@ function programme() {
     <div class="etats" role="group" aria-label="Que veux-tu trier ?"><span>Je trie</span>${[['nom', 'des compétences'], ['q', 'des questions']].map(s => `<button type="button" data-a="sorte" data-v="${s[0]}" aria-pressed="${a.sorte === s[0]}">${s[1]}</button>`).join('')}</div>
     ${a.vu ? `<div class="cle" style="margin-top:18px"><b>${bons} sur ${cs.length} comme le professeur.</b> ${bons === cs.length ? 'Tu sais repérer l\'indispensable : compose ton programme.' : 'Lis les explications, puis recommence avec d\'autres cartes ou compose ton programme.'}</div>` : ''}
     ${cs.map(c => { const ok = a.tri[c.id] === cat(c);
-      return `<div class="tri"><div>${a.sorte === 'q' ? texteEx(c.q) : c.nom}<small>${courtEx(c)}</small>${freq(c)}</div><div class="etats" role="group" aria-label="Classer">${CATS.map((k, i) => `<button type="button" data-a="tri" data-id="${c.id}" data-v="${i}" aria-pressed="${a.tri[c.id] === i}" ${a.vu ? 'disabled' : ''}>${k}</button>`).join('')}</div>
+      return `<div class="tri"><div>${a.sorte === 'q' && c.q ? texteEx(c.q) : c.nom}<small>${courtEx(c)}</small>${freq(c)}</div><div class="etats" role="group" aria-label="Classer">${CATS.map((k, i) => `<button type="button" data-a="tri" data-id="${c.id}" data-v="${i}" aria-pressed="${a.tri[c.id] === i}" ${a.vu ? 'disabled' : ''}>${k}</button>`).join('')}</div>
       ${a.vu ? `<div class="diag ${ok ? 'ok' : ''}">${ok ? '✓ Oui. ' : `<b>Plutôt « ${CATS[cat(c)]} ».</b> `}${c.pq}</div>` : ''}</div>`; }).join('')}
     <div class="actions">${a.vu ? '<button type="button" class="bp" data-a="apas" data-v="1">Composer mon programme</button><button type="button" class="bs" data-a="retrier">Trier d\'autres cartes</button>' : `<button type="button" class="bp" data-a="comparer" ${faits < cs.length ? 'disabled' : ''}>Comparer (${faits} / ${cs.length})</button>`}</div>`;
   }

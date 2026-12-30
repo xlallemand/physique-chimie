@@ -14,6 +14,8 @@ Tout est dans `donnees/<chapitre>.js`, liste `EXERCICES`, dans l'ordre de la feu
 
 **Le classement suit les niveaux de `docs/competences-tspe/`** (niveau 1 : à savoir, 2 : à savoir faire, 3 : réussir au bac, 4 : aller plus loin). Changer un niveau là-bas change le parcours, sans toucher aux fichiers d'ici. Ce qu'il faut savoir avant une compétence monte au moins à son palier : la loi des mailles (niveau 3) est avec l'équation différentielle (niveau 2).
 
+La page de modification `docs/competences-tspe/index.html` (fichier `reglages.js`) agit aussi sur le parcours : niveau, énoncé, exercices, compétence retirée ou ajoutée. Une compétence ajoutée n'a ni pages de cours ni question « Vérifie-toi » tant qu'on ne l'écrit pas dans `donnees/`.
+
 Dans la liste `COMPETENCES` de `donnees/<chapitre>.js` :
 
 - `palier` (0 à 3) : pour les compétences sans `ref` ; avec un `ref`, ajouter `force: true` pour l'imposer ;
