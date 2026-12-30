@@ -40,17 +40,20 @@ const EXERCICES = [
             ([] si aucun exercice papier ne la travaille : la compétence reste affichée)
    q, r   : question « Vérifie-toi » et réponse. Ne JAMAIS écrire dans nom, q ou pq la formule à connaître
             (celle que l'énoncé du bac donne peut être montrée).
+   site   : cours et exercices dans une application du site, à la place du cadre « Sur papier »
    pq     : pourquoi ce palier (affiché après le tri) ; app : page du site en complément ; av : à savoir avant
    Dans q et r, {nom-exercice} écrit « chapitre 6, exercice 9 » avec le bon numéro.
    ------------------------------------------------------------ */
+// compétences de 1re : à travailler dans le chapitre de rappels du site. [page, texte du lien, précision]
+const rappels = (...pages) => ({ titre: 'rappels de 1ère STI2D', dossier: 'rappels-1ere-sti2d', pages });
 const COMPETENCES = [
   /* ---------- Indispensable : à savoir ---------- */
   { id: 'pictogrammes', ref: '0.8', palier: 0, min: 15, nom: 'Connaître les pictogrammes de sécurité',
-    ex: [],
+    ex: [], site: rappels(['module_2_cours', 'Cours : les pictogrammes de sécurité'], ['module_2_questions', 'Questions'], ['module_3', 'Exercices', 'sujet de bac A : le kérosène']),
     q: 'Que signifie chaque pictogramme : une flamme seule, une flamme au-dessus d\'un cercle, une tête de mort, un point d\'exclamation, un buste étoilé ? Quelles précautions prends-tu avec un produit qui porte la flamme seule et le point d\'exclamation ?',
     r: 'Flamme seule : inflammable.<br>Flamme au-dessus d\'un cercle : comburant, il fait brûler les autres produits.<br>Tête de mort : toxicité aiguë.<br>Point d\'exclamation : nocif ou irritant.<br>Buste étoilé : danger pour la santé, effets graves souvent à long terme.<br>Précautions : loin de toute flamme et de toute source de chaleur, avec une blouse, des gants et des lunettes, dans un local aéré ou sous une hotte.',
     pq: 'C\'est à connaître par cœur : la question est sans calcul et revient souvent.',
-    app: ['rappels-1ere-sti2d', 'module_2_cours', 'Cours : les pictogrammes de sécurité'], av: [] },
+    app: null, av: [] },
 
   /* ---------- Indispensable : à savoir faire ---------- */
   { id: 'appareils', ref: '0.4', palier: 1, min: 15, nom: 'Placer ou reconnaître un voltmètre et un ampèremètre (borne COM)',
@@ -106,11 +109,11 @@ const COMPETENCES = [
     pq: 'Tout se fait à la calculatrice, mais il faut connaître ses menus : entraîne-toi avant l\'épreuve.',
     app: ['incertitudes-sti2d', 'module_2_cours', 'Cours : moyenne, écart-type, incertitude de type A'], av: [] },
   { id: 'groupes', ref: '0.9', palier: 2, min: 10, nom: 'Reconnaître un groupe caractéristique (programme de 1re)',
-    ex: [],
+    ex: [], site: rappels(['module_1_cours', 'Cours : les groupes caractéristiques'], ['module_1_questions', 'Questions'], ['module_3', 'Exercices', 'exemples 1 à 4 et sujet de bac B : le propylène glycol']),
     q: `Nomme le groupe caractéristique et la famille de chaque molécule : ${n('CH<sub>3</sub>−CH<sub>2</sub>−OH')} et ${n('CH<sub>3</sub>−COOH')}. Combien de groupes caractéristiques contient le propylène glycol ${n('CH<sub>3</sub>−CH(OH)−CH<sub>2</sub>−OH')} ?`,
     r: `${n('CH<sub>3</sub>−CH<sub>2</sub>−OH')} : groupe hydroxyle −OH, famille des alcools.<br>${n('CH<sub>3</sub>−COOH')} : groupe carboxyle −COOH, famille des acides carboxyliques.<br>Le propylène glycol a deux groupes hydroxyle.`,
     pq: 'C\'est un souvenir de 1re, vite revu, qui ne tombe que dans quelques sujets.',
-    app: ['rappels-1ere-sti2d', 'module_1_cours', 'Cours : les groupes caractéristiques'], av: [] },
+    app: null, av: [] },
   { id: 'dilution', ref: '0.10', palier: 2, min: 20, nom: 'Préparer ou calculer une dilution',
     ex: ['ph:question c'],
     q: `Tu disposes d'une solution à ${n('0,50 mol·L<sup>−1</sup>')}. Tu veux préparer ${n('100 mL')} de solution à ${n('0,050 mol·L<sup>−1</sup>')}. Quel volume prélèves-tu ? Avec quelle verrerie ?`,

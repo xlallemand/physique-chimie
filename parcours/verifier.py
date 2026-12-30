@@ -77,7 +77,7 @@ for f in sorted((ici / 'donnees').glob('*.js')):
     for t in (noms, ids):
         for x in {x for x in t if t.count(x) > 1}: signaler('nom en double :', x)
     for k, c in enumerate(d['competences']):
-        if not c['ex']: print('  · sans exercice sur la feuille :', c['id'])
+        if not c['ex'] and not c.get('site'): print('  · sans exercice sur la feuille :', c['id'])
         for r in [x.split(':')[0] for x in c['ex']] + re.findall(r'\{([a-z0-9-]+)\}', c['q'] + c['r']):
             cites.add(r)
             if r not in noms: signaler('exercice inconnu :', r, 'dans', c['id'])
@@ -85,6 +85,8 @@ for f in sorted((ici / 'donnees').glob('*.js')):
             if v not in ids: signaler('prérequis inconnu :', v, 'dans', c['id']); continue
             if ids.index(v) > k or d['competences'][ids.index(v)]['palier'] > c['palier']: signaler('prérequis placé après :', v, 'pour', c['id'])
         # une page citée du site doit exister
+        for p in (c.get('site') or {'pages': []})['pages']:
+            if not (ici.parent / c['site']['dossier'] / 'modules' / (p[0] + '.html')).exists(): signaler('page absente :', p[0], 'dans', c['id'])
         if c['app'] and not (ici.parent / c['app'][0] / 'modules' / (c['app'][1] + '.html')).exists(): signaler('page absente :', c['app'])
     for x in noms:
         if x not in cites: signaler('exercice jamais utilisé :', x)

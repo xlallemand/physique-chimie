@@ -9,6 +9,7 @@ Tle spé, chapitres 1 à 10 : feuille reprise dans l'application du chapitre (li
 - Le numéro affiché est la place dans la liste. Un exercice ajouté, retiré ou déplacé dans la feuille se change de la même façon dans la liste : tous les numéros suivent.
 - Les compétences citent un exercice par son nom court : `ex: ['decharge:questions 1 et 2']`. Dans une question ou une réponse, `{defibrillateur}` écrit « exercice 21 ».
 - **Ne jamais retirer une compétence du bac faute d'exercice** : écrire `ex: []`, elle reste affichée et l'élève est envoyé vers la question et la page du site.
+- Une compétence sans rien sur papier mais traitée dans une application a un champ `site: { titre, dossier, pages: [[page, lien, précision]] }` : ses pages remplacent le cadre « Sur papier » (voir `donnees/sti-00.js`).
 - Un sujet hors numérotation (sujet de bac de l'application) a un quatrième élément, écrit à la place du numéro.
 - Un exercice qui n'est pas dans la feuille peut porter ses PDF en cinquième élément : `['piscine', 'Le pH d\'une piscine', '', 'Sujet type bac 1', { enonce: 'feuilles/….pdf', correction: 'feuilles/….pdf' }]` (chemins depuis `parcours/`). Les liens « Énoncé (PDF) » et « Correction (PDF) » s'affichent à côté de l'exercice.
 - Contrôle : `python3 parcours/verifier.py CHEMIN/Cours-TSpe` compare les listes avec la feuille suivie et signale les compétences du bac absentes, les PDF absents, les noms inconnus, les exercices jamais utilisés, les pages absentes et les prérequis mal placés.

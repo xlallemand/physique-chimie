@@ -154,8 +154,10 @@ const priorite = () => parPriorite(COMP.filter(c => !acquis(c)))[0];
 /* ---------- Morceaux communs ---------- */
 const point = c => { const e = etat(c); return `<span class="pt e${e}" role="img" aria-label="${ETATS[e]}">${['', '', '~', '✓'][e]}</span>`; };
 const etats = c => `<div class="etats" role="group" aria-label="Où en es-tu ?">${[1, 2, 3].map(i => `<button type="button" class="v${i}" data-a="etat" data-id="${c.id}" data-v="${i}" aria-pressed="${etat(c) === i}">${ETATS[i]}</button>`).join('')}</div>`;
+// site (facultatif) : cours et exercices dans une application, quand il n'y a rien sur papier ; remplace le cadre « Sur papier »
+const blocSite = s => `<div class="papier"><h4>Sur le site : ${s.titre}</h4><ol>${s.pages.map(p => `<li><a href="../${s.dossier}/modules/${p[0]}.html" target="_blank" rel="noopener">${p[1]}</a>${p[2] ? ` <small>(${p[2]})</small>` : ''}</li>`).join('')}</ol></div>`;
 const detail = c => `<div class="det">
-  <div class="papier"><h4>Sur papier</h4><ol>${c.cours ? `<li>Cours : ${c.cours}</li>` : ''}${listeEx(c)}</ol></div>
+  ${c.site ? blocSite(c.site) : `<div class="papier"><h4>Sur papier</h4><ol>${c.cours ? `<li>Cours : ${c.cours}</li>` : ''}${listeEx(c)}</ol></div>`}
   ${c.q ? `<div class="verif"><h4>Vérifie-toi sans le cours</h4><p>${texteEx(c.q)}</p><details data-cle="r-${c.id}"><summary>Voir la réponse</summary><div class="rep">${texteEx(c.r)}</div></details></div>` : ''}
   ${c.app ? `<p class="compl">${c.ex.length ? 'En complément, si tu bloques' : 'Pour t\'entraîner'} : <a href="../${c.app[0]}/modules/${c.app[1]}.html" target="_blank" rel="noopener">${c.app[2]}</a></p>` : ''}
   ${freq(c)}
