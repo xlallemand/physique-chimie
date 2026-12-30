@@ -14,6 +14,8 @@
 //          texte : une phrase, ou un objet par niveau { spe, sti, pre, sec } ; tle = spe et sti, base = pre et sec
 //          niveaux : 'xx--' = présent en spé et en STI2D (par défaut : tous ceux de la ligne)
 // Les espaces insécables sont ajoutées par comparateur.js.
+//
+// ORDRE : ordre d'affichage des niveaux dans les deux comparateurs (celui de l'écriture ci-dessus reste Tle spé, Tle STI2D, 1re spé, 2de).
 'use strict';
 
 const SIG = 'σ<sub>n−1</sub>', XR = 'x<sub>ref</sub>', XE = 'x<sub>exp</sub>', RAC = '√';
@@ -331,4 +333,17 @@ const THEMES = [
       { h: 'Expliquer un désaccord', x: { sec: [[6, 'eau qui bout en montagne']] } }] }] },
 ];
 
-module.exports = { THEMES };
+/* ---------- Ordre d'affichage : tout ce qui est écrit niveau par niveau est réordonné ici ---------- */
+const ECRIT = ['spe', 'sti', 'pre', 'sec'], ORDRE = ['sec', 'pre', 'spe', 'sti'];
+const ranger = x => ORDRE.map(a => x[ECRIT.indexOf(a)]), rangerMot = s => s && ranger(s).join('');
+THEMES.forEach(t => t.l.forEach(r => {
+  r.p = ranger(r.p.split(' ')).join(' ');
+  r.v = rangerMot(r.v);
+  r.i.forEach(i => {
+    if (i.q) i.q = ranger(i.q);
+    if (i.n) i.n = rangerMot(i.n);
+    if (Array.isArray(i) && i[2]) i[2] = rangerMot(i[2]);
+  });
+}));
+
+module.exports = { THEMES, ORDRE };

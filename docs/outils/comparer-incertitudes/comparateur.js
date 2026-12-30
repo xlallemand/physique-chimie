@@ -11,8 +11,8 @@
 'use strict';
 const path = require('path'), fs = require('fs'), { chromium } = require('playwright');
 const { RACINE, APPS, lire, relever } = require('./generer.js');
-const { ref } = require('./contenu.js'), { THEMES } = require('./comparateur-contenu.js');
-const NIV = Object.keys(APPS);                    // spe, sti, pre, sec
+const { ref } = require('./contenu.js'), { THEMES, ORDRE } = require('./comparateur-contenu.js');
+const NIV = ORDRE;                                // sec, pre, spe, sti
 
 /* ---------- Espaces insécables des textes rédigés ---------- */
 const N = '\u00a0';

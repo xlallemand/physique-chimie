@@ -112,12 +112,12 @@
 /* ============================================================
    Comparateur des 4 applications « Incertitudes ».
    D : { niv, themes, pages, fichiers } (voir comparateur.js)
-   État : ligne du menu choisie (th, li) et niveau (k : 0 Tle spé, 1 Tle STI2D, 2 1re spé, 3 2de).
+   État : ligne du menu choisie (th, li) et niveau (k : 0 2de, 1 1re spé, 2 Tle spé, 3 Tle STI2D).
    ============================================================ */
 (function () {
   'use strict';
   const D = /*DONNEES*/null;
-  const NOMS = ['Tle\u00a0spé', 'Tle\u00a0STI2D', '1re\u00a0spé', '2de'], TETES = ['Tle<br>spé', 'Tle<br>STI2D', '1re<br>spé', '2de'];
+  const NOMS = ['2de', '1re\u00a0spé', 'Tle\u00a0spé', 'Tle\u00a0STI2D'], TETES = ['2de', '1re<br>spé', 'Tle<br>spé', 'Tle<br>STI2D'];
   const GENRE = { def: 'Définition', for: 'Formule', reg: 'Règle', not: 'Notion', met: 'Méthode', ex: 'Exemples' };
   const ICONE = { cours: '', activite: '▸', questions: '?', fiche: '≡', exercices: '✎' };
   const $ = s => document.querySelector(s), menu = $('#menu'), resume = $('#resume'), cadre = $('#page iframe');
@@ -210,7 +210,7 @@
   });
 
   /* ---------- Colonne de droite : résumé de la page, ligne par ligne ---------- */
-  const texte = (h, k) => (typeof h === 'string' ? h : h[D.niv[k]] || h[k < 2 ? 'tle' : 'base'] || '');
+  const texte = (h, k) => (typeof h === 'string' ? h : h[D.niv[k]] || h[/^s[pt]/.test(D.niv[k]) ? 'tle' : 'base'] || '');
   // niveaux où un élément du résumé est présent
   function niveauxDe(r, it) {
     if (it.x) return D.niv.map(a => !!it.x[a]);
