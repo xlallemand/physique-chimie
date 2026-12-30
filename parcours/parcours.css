@@ -86,6 +86,7 @@ details.c>summary:hover{background:var(--paper)}
 .papier{background:var(--paper);border-radius:16px;padding:14px 18px}
 .papier h4,.verif h4{margin:0 0 6px;font-size:1rem}
 .papier ol{margin:0;padding-left:1.3em}.papier li{padding:2px 0}
+.papier li>a:not(.pdf){color:var(--accent-ink);font-weight:600}      /* cours et exercices du site (champ site) */
 .papier .pdf{display:inline-block;color:var(--accent-ink);font-weight:600;margin-left:12px;padding:6px 0}      /* énoncé et correction à télécharger */
 .verif{border:1px solid var(--paper-3);border-radius:16px;padding:14px 18px}
 .verif .rep{margin-top:10px;padding-top:10px;border-top:1px dashed var(--paper-3)}
