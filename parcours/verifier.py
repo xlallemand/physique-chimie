@@ -22,9 +22,18 @@ for f in sorted((ici / 'donnees').glob('*.js')):
     if f.stem.startswith('sti'):
         # STI2D : feuille progressive, listée dans docs/competences-sti2d/feuilles.txt
         texte = (ici.parent / 'docs/competences-sti2d/feuilles.txt').read_text(encoding='utf-8')
-        bloc = re.search(rf"^@chap {d['numero']} \|.*\n((?:(?!@).*\n?)*)", texte, re.M)[1]
-        papier = [simple(x.split('|')[1]) for x in bloc.splitlines() if re.match(r'\d+ \|', x)]
-        ici_ = [simple(e[1]) for e in d['exercices']]
+        def feuille(n):
+            bloc = re.search(rf"^@chap {n} \|.*\n((?:(?!@).*\n?)*)", texte, re.M)
+            return [simple(x.split('|')[1]) for x in bloc[1].splitlines() if re.match(r'\d+ \|', x)] if bloc else []
+        papier = feuille(d['numero'])
+        # exercice pris dans la feuille d'un autre chapitre (repère « Chapitre 6, exercice 9 ») : titre et PDF contrôlés
+        for e in [e for e in d['exercices'] if len(e) > 4 and e[4]]:
+            m = re.fullmatch(r'Chapitre (\d+), exercice (\d+)', simple(e[3]))
+            if not m: continue
+            t = dict(enumerate(feuille(int(m[1])), 1)).get(int(m[2]), '(absent)')
+            if t != simple(e[1]): signaler(f'{e[3]} : feuille « {t} », parcours « {e[1]} »')
+            if any(f'chap{int(m[1]):02d}-' not in p for p in e[4].values()): signaler("PDF d'un autre chapitre :", e[3])
+        ici_ = [simple(e[1]) for e in d['exercices'] if not (len(e) > 4 and e[4])]
         for i in range(max(len(papier), len(ici_))):
             a, b = papier[i] if i < len(papier) else '(absent)', ici_[i] if i < len(ici_) else '(absent)'
             if a != b: signaler(f'exercice {i + 1} : feuille « {a} », parcours « {b} »')

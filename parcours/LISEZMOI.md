@@ -14,6 +14,7 @@ Tle spé, chapitres 1 à 10 : feuille reprise dans l'application du chapitre (li
 - Contrôle : `python3 parcours/verifier.py CHEMIN/Cours-TSpe` compare les listes avec la feuille suivie et signale les compétences du bac absentes, les PDF absents, les noms inconnus, les exercices jamais utilisés, les pages absentes et les prérequis mal placés.
 
 - Chapitre avec des PDF (`pdf` et `pdfCorrection` dans `competences.js`, toute la STI2D) : les liens de téléchargement de l'énoncé et de la correction s'affichent seuls en haut de la feuille de route, de la séance du guide et du programme à suivre.
+- Page des compétences transversales (`sti-00`, `numero: 0`) : elle n'a pas de feuille à elle, ses exercices sont pris dans les feuilles des chapitres, avec leurs PDF. `ex('parachute', 'Descente en parachute', 6, 9)` désigne le chapitre 6, exercice 9 ; `verifier.py` compare le titre et le numéro avec `feuilles.txt`.
 
 ## Changer le classement, l'ordre ou les durées
 

@@ -41,6 +41,7 @@ const rac = x => `<span class="racine"><span class="racine-signe"><span class="r
 
 function lancer(CH) {
 const EX = CH.exercices;
+const HORS = !CH.numero;         // numero 0 : compétences sans chapitre à elles (page transversale), quelques phrases changent
 // compétences et sujets du niveau : la page ne charge que le competences.js de son niveau (TSpé ou STI2D)
 const chapBac = (window.COMPETENCES || window.COMPETENCES_STI2D || []).find(c => c.n === CH.numero);
 const COMP = regler(CH.competences);
@@ -81,7 +82,7 @@ function exercice(nom) {
 }
 const minus = t => t[0].toLowerCase() + t.slice(1);
 const refEx = r => { const [nom, qu] = r.split(':'), x = exercice(nom); return { txt: x.nom + (qu ? ', ' + qu : ''), titre: x.titre, pdf: x.pdf }; };
-const listeEx = c => !c.ex.length ? `<li>Pas d'exercice sur la feuille : ${c.app ? 'fais la question ci-dessous, puis la page du site' : 'fais la question ci-dessous'}.</li>` : c.ex.map(refEx).map(x => `<li>${x.txt} <small>(${x.titre})</small>${x.pdf}</li>`).join('');
+const listeEx = c => !c.ex.length ? `<li>${HORS ? 'Pas d\'exercice papier' : 'Pas d\'exercice sur la feuille'} : ${c.app ? 'fais la question ci-dessous, puis la page du site' : 'fais la question ci-dessous'}.</li>` : c.ex.map(refEx).map(x => `<li>${x.txt} <small>(${x.titre})</small>${x.pdf}</li>`).join('');
 const courtEx = c => c.ex.map((x, i) => i ? minus(refEx(x).txt) : refEx(x).txt).join(' ; ');
 const texteEx = t => t.replace(/\{([a-z0-9-]+)\}/g, (_, nom) => minus(exercice(nom).nom));
 
@@ -173,7 +174,7 @@ function accueil() {
       return !t.length ? '' : `<div class="marche"><i style="height:${t.length ? 100 * k / t.length : 0}%"></i><b>${p.court}</b><span>${k} / ${t.length}</span></div>`; }).join('')}</div></div>
     <h2>Comment veux-tu travailler ?</h2>
     <div class="modes">
-      <button type="button" data-a="mode" data-v="route"><b>Feuille de route</b><span>Tu vois toutes les compétences du chapitre, de la plus urgente à la plus difficile. Tu choisis et tu coches.</span><em>Voir la liste</em></button>
+      <button type="button" data-a="mode" data-v="route"><b>Feuille de route</b><span>Tu vois toutes les compétences${HORS ? '' : ' du chapitre'}, de la plus urgente à la plus difficile. Tu choisis et tu coches.</span><em>Voir la liste</em></button>
       <button type="button" data-a="mode" data-v="guide"><b>Guide-moi</b><span>Quelques questions pour savoir où tu en es, puis une séance prête, adaptée à ton temps.</span><em>Commencer</em></button>
       <button type="button" data-a="mode" data-v="programme"><b>Mon programme</b><span>Apprends à repérer l'indispensable, puis construis ton programme et fais-le vérifier.</span><em>Construire</em></button>
     </div>
@@ -241,8 +242,8 @@ function composer() {
     const sert = COMP.find(x => x.av.includes(c.id) && x.palier <= max && !acquis(x));
     g.raisons[c.id] = (etat(c) === 1 ? 'Tu ne savais pas encore' : etat(c) === 2 ? 'Tu y es presque' : PALIERS[c.palier].court) + (sert ? `. Il le faut pour : ${sert.nom.replace(/^./, m => m.toLowerCase())}.` : '.');
   }
-  g.bilan = depart === 0 ? 'On commence par les définitions et les formules : tout le chapitre s\'appuie dessus.'
-    : depart === 1 ? 'Tu connais les formules testées. On passe aux gestes de base, à savoir faire sans aide.'
+  g.bilan = depart === 0 ? HORS ? 'On commence par ce qu\'il faut connaître par cœur, puis les gestes demandés dans beaucoup de sujets.' : 'On commence par les définitions et les formules : tout le chapitre s\'appuie dessus.'
+    : depart === 1 ? (HORS ? 'Tu connais ce qui est à savoir par cœur.' : 'Tu connais les formules testées.') + ' On passe aux gestes de base, à savoir faire sans aide.'
     : (depart === 2 ? `Les questions sur les indispensables sont réussies : on passe à « ${PALIERS[2].nom} ».` : `Les questions du bac sont réussies : on termine « ${PALIERS[2].nom} », puis on va plus loin.`) + ' Les autres indispensables restent à vérifier dans la feuille de route.';
   if (total(pris) > g.temps) g.bilan += pris.length > 1 ? ` La dernière étape ne tiendra pas en entier : commence-la, tu la finiras la prochaine fois.`
     : ` Cette étape dure plus que ton temps (${hm(total(pris))}) : fais-la en deux fois.`;
@@ -280,7 +281,7 @@ function programme() {
       ${cs.length ? `<ol class="mien">${cs.map((c, i) => `<li><span>${c.nom}</span><button type="button" data-a="haut" data-v="${i}" ${i ? '' : 'disabled'} aria-label="Monter">↑</button><button type="button" data-a="bas" data-v="${i}" ${i < cs.length - 1 ? '' : 'disabled'} aria-label="Descendre">↓</button><button type="button" data-a="oter" data-v="${i}" aria-label="Retirer">✕</button></li>`).join('')}</ol>` : '<p class="vide">Touche une compétence de la liste pour l\'ajouter ici.</p>'}
       ${a.avis && cs.length ? conseils(cs, t) : ''}
       <div class="actions"><button type="button" class="${a.avis ? 'bs' : 'bp'}" data-a="avis" ${cs.length ? '' : 'disabled'}>Faire vérifier</button>${a.avis && cs.length ? '<button type="button" class="bp" data-a="apas" data-v="2">Suivre ce programme</button>' : ''}</div></section>
-    <section><h3>Compétences du chapitre</h3><div class="dispo">${dispo.map(c => `<button type="button" data-a="mettre" data-id="${c.id}"><span>${c.nom}</span><span class="dur">${hm(duree(c))}</span></button>`).join('')}</div></section></div>`;
+    <section><h3>${HORS ? 'Compétences à choisir' : 'Compétences du chapitre'}</h3><div class="dispo">${dispo.map(c => `<button type="button" data-a="mettre" data-id="${c.id}"><span>${c.nom}</span><span class="dur">${hm(duree(c))}</span></button>`).join('')}</div></section></div>`;
   }
   return `<h1 class="vue-t" tabindex="-1">Ton programme</h1><p class="vue-s">${cs.every(acquis) ? 'Programme terminé. Compose le suivant.' : `${hm(total(cs.filter(c => !acquis(c))))} de travail, dans l'ordre que tu as choisi.`}</p>${fil}${pdfs()}${etapes(a.prog)}
   ${cs.every(acquis) ? '<div class="actions"><button type="button" class="bp" data-a="nouveau">Composer un nouveau programme</button></div>' : ''}`;

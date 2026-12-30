@@ -798,8 +798,10 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
                  absent : chapitre « à venir » (ligne grisée, sans lien)
          dom   : 'physique' ou 'chimie', seulement pour un chapitre à venir (sinon celui de l'application)
          sims  : ids de SIMULATEURS (liens ouverts dans une nouvelle fenêtre)
-         hors  : true = hors numérotation (ligne « Rappels »)
-         parcours : page du parcours de travail du chapitre (parcours/<parcours>.html), lien sous le titre
+         hors  : true = hors numérotation (ligne « Rappels », ou le mot donné par repere)
+         repere, desc : pour une ligne sans application (compétences transversales) : mot affiché à la place du numéro, description
+         parcours : page du parcours de travail du chapitre (parcours/<parcours>.html), lien sous le titre ;
+                    sans app, la ligne entière ouvre le parcours
      Nouvelle application de chapitre : renseigner app dans son chapitre (charte §2). */
   const SIMULATEURS = {
     'lewis': { nom: 'Schémas de Lewis', lien: 'lewis/modules/module_1_manip.html' },
@@ -847,7 +849,9 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       { titre: 'Acides et bases', app: 'acides-bases', parcours: 'sti-16' },
       { titre: "Spectre d'un signal périodique", app: 'spectre-signal', parcours: 'sti-17', sims: ['oscilloscope'] },
       { titre: 'Ondes sonores', app: 'ondes-sonores', parcours: 'sti-18', sims: ['audiogramme', 'double-periodicite'] },
-      { titre: 'Ondes électromagnétiques', app: 'ondes-electromagnetiques', parcours: 'sti-19' }
+      { titre: 'Ondes électromagnétiques', app: 'ondes-electromagnetiques', parcours: 'sti-19' },
+      // compétences demandées au bac sans chapitre à elles : une page de parcours, pas d'application
+      { titre: 'Compétences transversales du bac', desc: 'Incertitudes, appareils de mesure, équations différentielles, limites, ln, sécurité, dilution, protocole…', dom: 'maths', parcours: 'sti-00', hors: true, repere: 'Bac' }
     ] },
     { id: 'spe', nom: 'Terminale spécialité', court: 'Tle spé', chapitres: [
       { titre: 'Rappels de chimie', app: 'rappels-chimie', parcours: 'spe-01', sims: ['lewis', 'equilibrer-reactions', 'dissolution'] },
@@ -1097,7 +1101,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       if (!ms.length) return true;
       if (!c.rTexte) {
         const a = c.a;
-        c.rTexte = norm([c.titre, ...c.sims.map(s => s.nom),
+        c.rTexte = norm([c.titre, c.desc || '', ...c.sims.map(s => s.nom),
           ...(a ? [a.titre, a.desc, (a.mots || []).join(' '), ...a.mods.map(m => m.t + ' ' + m.d), ...a.pages.map(p => p.l)] : [])].join(' '));
       }
       return ms.every(w => trouve(c.rTexte, w));
@@ -1402,6 +1406,9 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   const liensSims = c => c.sims.map(s => `<a class="prg-sim" href="./${s.lien}" target="_blank" rel="noopener" title="${esc(s.nom)} (nouvelle fenêtre)"><span aria-hidden="true">▸</span>${surligner(s.nom)}${s.note ? `<small class="prg-sim-note">(${esc(s.note)})</small>` : ''}</a>`).join('');
   // Parcours de travail du chapitre (parcours/LISEZMOI.md) : lien sous le titre
   const lienParcours = c => c.parcours ? `<a class="prg-parcours" href="./parcours/${c.parcours}.html">Parcours de travail<span aria-hidden="true"> →</span></a>` : '';
+  // Lien et description d'une ligne : l'application du chapitre, sinon son parcours (compétences transversales)
+  const lienChapitre = c => c.a ? lienApp(c.a) : `./parcours/${c.parcours}.html`;
+  const descChapitre = c => c.a ? c.a.desc : c.desc || '';
   function tableauProgression(P) {
     const cs = ACC.chapitres();
     const dispo = P.chapitres.filter(c => c.a && !c.hors && !c.outil).length, total = P.chapitres.filter(c => !c.hors && !c.outil).length;
@@ -1409,22 +1416,22 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     const premierOutil = cs.find(c => c.outil);
     const dom = c => ACC.domaine(c.dom).court;
     const lignes = cs.map(c => {
-      const num = c.outil ? '<td class="prg-num hors"></td>' : c.n === null ? '<td class="prg-num hors">Rappels</td>' : `<td class="prg-num">${c.n}</td>`;
+      const num = c.outil ? '<td class="prg-num hors"></td>' : c.n === null ? `<td class="prg-num hors">${c.repere || 'Rappels'}</td>` : `<td class="prg-num">${c.n}</td>`;
       const sec = c === premierOutil ? '<tr class="prg-sec"><td colspan="6">Outils mathématiques</td></tr>' : '';
-      if (!c.a) return `<tr class="venir d-${c.dom}">${num}<td class="prg-tit"><b>${surligner(c.titre)}</b></td><td><span class="prg-dom">${dom(c)}</span></td>` +
+      if (!c.a && !c.parcours) return `<tr class="venir d-${c.dom}">${num}<td class="prg-tit"><b>${surligner(c.titre)}</b></td><td><span class="prg-dom">${dom(c)}</span></td>` +
         `<td><span class="prg-venir">à venir</span></td><td><div class="prg-sims">${liensSims(c)}</div></td><td class="prg-fl"></td></tr>`;
-      return sec + `<tr class="ch d-${c.dom}" data-href="${lienApp(c.a)}">${num}<td class="prg-tit"><a href="${lienApp(c.a)}">${surligner(c.titre)}</a><small>${surligner(c.a.desc)}</small>${lienParcours(c)}</td>` +
+      return sec + `<tr class="ch d-${c.dom}" data-href="${lienChapitre(c)}">${num}<td class="prg-tit"><a href="${lienChapitre(c)}">${surligner(c.titre)}</a><small>${surligner(descChapitre(c))}</small>${lienParcours(c)}</td>` +
         `<td><span class="prg-dom">${dom(c)}</span></td><td>${etatAvancement(c)}</td>` +
         `<td><div class="prg-sims">${liensSims(c) || '<span class="prg-aucun" aria-label="aucun">—</span>'}</div></td><td class="prg-fl"><span class="app-f">${ACC.fleche}</span></td></tr>`;
     }).join('');
     const cartes = cs.map(c => {
-      const n = c.n === null ? 'R' : c.n;
+      const n = c.n === null ? (c.repere || 'R')[0] : c.n;
       const sec = c === premierOutil ? '<p class="prg-sec">Outils mathématiques</p>' : '';
       const sims = c.sims.length ? `<div class="prg-sims">${liensSims(c)}</div>` : '';
-      if (!c.a) return `<div class="prg-carte venir d-${c.dom}"><div class="prg-carte-h"><span class="prg-carte-n">${n}</span>` +
+      if (!c.a && !c.parcours) return `<div class="prg-carte venir d-${c.dom}"><div class="prg-carte-h"><span class="prg-carte-n">${n}</span>` +
         `<div class="prg-tit"><b>${surligner(c.titre)}</b></div><span class="prg-venir">à venir</span></div>${sims}</div>`;
-      return sec + `<div class="prg-carte ch d-${c.dom}" data-href="${lienApp(c.a)}"><div class="prg-carte-h">${c.outil ? '' : `<span class="prg-carte-n">${n}</span>`}` +
-        `<div class="prg-tit"><a href="${lienApp(c.a)}">${surligner(c.titre)}</a><small>${surligner(c.a.desc)}</small></div>${etatAvancement(c)}</div>${lienParcours(c)}${sims}</div>`;
+      return sec + `<div class="prg-carte ch d-${c.dom}" data-href="${lienChapitre(c)}"><div class="prg-carte-h">${c.outil ? '' : `<span class="prg-carte-n">${n}</span>`}` +
+        `<div class="prg-tit"><a href="${lienChapitre(c)}">${surligner(c.titre)}</a><small>${surligner(descChapitre(c))}</small></div>${etatAvancement(c)}</div>${lienParcours(c)}${sims}</div>`;
     }).join('');
     document.getElementById('liste').innerHTML = `
       <div class="prg-t"><h2>${P.nom}</h2><span>${dispo} chapitres disponibles sur ${total}</span>
