@@ -1,6 +1,13 @@
 # Compétences de Terminale spé, chapitre par chapitre (source à modifier ; competences.js est généré par generer.py)
 # numéro | nature | compétence | notions des exercices papier Exercices-TSpe4 qui la travaillent (séparées par ;)
 # nature : D définition ou connaissance, F formule à connaître, M méthode, X démonstration, E expérimental, N programme Python
+@chap 0 Compétences transversales
+0.1 | M | Calculer une incertitude-type et écrire correctement un résultat de mesure |
+0.2 | M | Comparer un résultat à une valeur de référence (quotient z, écart normalisé) |
+0.3 | N | Lire ou compléter un programme Python |
+0.4 | M | Vérifier une unité ou une expression par analyse dimensionnelle |
+0.5 | M | Identifier oxydant et réducteur, écrire une demi-équation puis une équation d'oxydoréduction |
+0.6 | M | Résoudre un problème ouvert (« prendre des initiatives ») |
 @chap 1 Révisions de chimie
 1.1 | F | Utiliser n = m/M et calculer une masse molaire | Masse molaire
 1.2 | F | Utiliser la masse volumique et la densité (ρ = m/V) | Masse volumique et densité ; Masse volumique
@@ -147,6 +154,7 @@
 14.9 | F | Connaître le temps caractéristique τ = RC | Temps caractéristique
 14.10 | M | Déterminer τ sur une courbe (63 %, 37 %, tangente) | Temps caractéristique
 14.11 | M | Exploiter u(t) pour calculer une tension, une date ou un composant | Exploiter u(t)
+14.12 | M | Calculer l'énergie stockée dans un condensateur (relation donnée) |
 @chap 15 Cinétique chimique
 15.1 | M | Justifier le choix d'un capteur et relier la mesure à l'avancement | Réactions lentes et rapides ; Suivi par une mesure physique
 15.2 | D | Citer et identifier les facteurs cinétiques | Facteurs cinétiques
