@@ -108,7 +108,9 @@ async function relever(nav, dossier, fichier, erreurs) {
   return r;
 }
 
-(async () => {
+module.exports = { RACINE, APPS, lire, relever };   // réutilisés par comparateur.js
+
+if (require.main === module) (async () => {
   const nav = await chromium.launch(), textes = {}, erreurs = [], file = [];
   for (const [a, d] of Object.entries(APPS)) { textes[a] = {}; for (const f of fs.readdirSync(path.join(RACINE, d, 'modules')).filter(f => f.endsWith('.html')).sort()) file.push([a, d, f]); }
   await Promise.all(Array.from({ length: 6 }, async () => { let x; while ((x = file.shift())) textes[x[0]][x[2].replace('.html', '')] = await relever(nav, x[1], x[2], erreurs); }));
