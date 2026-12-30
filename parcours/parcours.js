@@ -175,7 +175,7 @@ function accueil() {
 }
 
 /* Feuille d'exercices et correction en PDF, quand le chapitre en a (champs pdf et pdfCorrection de docs/competences-…/competences.js) */
-const pdfs = () => chapBac && chapBac.pdf ? `<p class="pdf"><a href="../${chapBac.pdf}" download>Télécharger les exercices (PDF)</a> <a href="../${chapBac.pdfCorrection}" download>Télécharger la correction (PDF)</a></p>` : '';
+const pdfs = () => chapBac && chapBac.pdf ? `<p class="feuille-pdf"><a href="../${chapBac.pdf}" download>Télécharger les exercices (PDF)</a> <a href="../${chapBac.pdfCorrection}" download>Télécharger la correction (PDF)</a></p>` : '';
 
 /* ---------- Mode 1 : feuille de route ---------- */
 function route() {

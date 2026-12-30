@@ -155,12 +155,12 @@ details.c>summary:hover{background:var(--paper)}
 
 /* Impression : le contenu seul */
 @media print{
-  nav,.actions,.etats,.compl,.papier .pdf,.fq,.fil,.verif details{display:none!important}
+  nav,.actions,.etats,.compl,.papier .pdf,.feuille-pdf,.fq,.fil,.verif details{display:none!important}
   .page{padding:0;max-width:none}
   .etape,.papier,.verif,.tri,details.c{break-inside:avoid}
   .palier header{break-inside:avoid;break-after:avoid}   /* un titre de palier reste avec sa première compétence */
 }
 
 /* Feuille d'exercices et correction à télécharger */
-.pdf{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.pdf a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1.5px solid var(--accent);border-radius:999px;color:var(--accent-ink);font-weight:700;text-decoration:none}
+.feuille-pdf{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.feuille-pdf a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1.5px solid var(--accent);border-radius:999px;color:var(--accent-ink);font-weight:700;text-decoration:none}
