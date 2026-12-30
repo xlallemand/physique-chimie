@@ -62,7 +62,7 @@ window.COMPETENCES_STI2D = [
    {
     "id": "1.2",
     "nature": "F",
-    "texte": "Calculer un rendement (η = Pu/Pa = Eu/Ea) et isoler Pu ou Pa",
+    "texte": "Connaître l'expression du rendement en fonction de l'énergie (ou de la puissance) utile et de l'énergie (ou de la puissance) absorbée ; isoler l'une des grandeurs",
     "exercices": [
      1,
      2,
@@ -71,6 +71,7 @@ window.COMPETENCES_STI2D = [
      9,
      10
     ],
+    "formule": "η = Pu/Pa = Eu/Ea",
     "nb": 14,
     "sur": 31,
     "freq": 0.45,
@@ -142,10 +143,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "1.3",
     "nature": "F",
-    "texte": "Calculer une puissance ou une énergie perdue (Pperdue = Pa − Pu)",
+    "texte": "Connaître l'expression de la puissance perdue en fonction de la puissance absorbée et de la puissance utile",
     "exercices": [
      1
     ],
+    "formule": "Pperdue = Pa − Pu",
     "nb": 0,
     "sur": 31,
     "freq": 0.0,
@@ -156,12 +158,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "1.4",
     "nature": "F",
-    "texte": "Utiliser E = P × Δt pour trouver une énergie, une puissance moyenne ou une durée",
+    "texte": "Connaître l'expression de l'énergie en fonction de la puissance et de la durée ; en déduire une puissance moyenne ou une durée",
     "exercices": [
      4,
      5,
      9
     ],
+    "formule": "E = P × Δt",
     "nb": 13,
     "sur": 31,
     "freq": 0.42,
@@ -273,12 +276,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "1.6",
     "nature": "F",
-    "texte": "Connaître la puissance instantanée comme dérivée de l'énergie (P = dE/dt)",
+    "texte": "Connaître l'expression de la puissance instantanée en fonction de l'énergie (dérivée)",
     "exercices": [
      5,
      6,
      10
     ],
+    "formule": "P = dE/dt",
     "nb": 0,
     "sur": 31,
     "freq": 0.0,
@@ -289,7 +293,7 @@ window.COMPETENCES_STI2D = [
    {
     "id": "1.7",
     "nature": "M",
-    "texte": "Calculer une énergie avec l'aire sous la courbe P(t)",
+    "texte": "Calculer une énergie avec l'aire sous la courbe de la puissance en fonction du temps",
     "exercices": [
      7,
      9,
@@ -361,13 +365,14 @@ window.COMPETENCES_STI2D = [
    {
     "id": "2.3",
     "nature": "F",
-    "texte": "Utiliser Q = I × Δt, en Ah ou en C (capacité, durée de fonctionnement, temps de charge)",
+    "texte": "Connaître l'expression de la capacité en fonction de l'intensité et de la durée, en Ah ou en C (durée de fonctionnement, temps de charge)",
     "exercices": [
      2,
      3,
      4,
      9
     ],
+    "formule": "Q = I × Δt",
     "lien": "15.7",
     "nb": 7,
     "sur": 31,
@@ -408,12 +413,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "2.4",
     "nature": "F",
-    "texte": "Calculer l'énergie disponible (E = U × Q)",
+    "texte": "Connaître l'expression de l'énergie disponible en fonction de la tension et de la capacité",
     "exercices": [
      5,
      8,
      9
     ],
+    "formule": "E = U × Q",
     "lien": "15.8",
     "nb": 5,
     "sur": 31,
@@ -446,12 +452,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "2.5",
     "nature": "F",
-    "texte": "Utiliser l'énergie massique et l'énergie volumique",
+    "texte": "Connaître les expressions de l'énergie massique en fonction de l'énergie et de la masse, et de l'énergie volumique en fonction de l'énergie et du volume",
     "exercices": [
      6,
      8,
      10
     ],
+    "formule": "Em = E/m ; Ev = E/V",
     "nb": 2,
     "sur": 31,
     "freq": 0.06,
@@ -538,12 +545,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "3.1",
     "nature": "F",
-    "texte": "Lire une période sur un signal et calculer la fréquence (f = 1/T)",
+    "texte": "Lire une période sur un signal et connaître l'expression de la fréquence en fonction de la période",
     "exercices": [
      1,
      3,
      9
     ],
+    "formule": "f = 1/T",
     "lien": "17.1",
     "nb": 18,
     "sur": 31,
@@ -628,12 +636,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "3.2",
     "nature": "F",
-    "texte": "Lire une valeur maximale et calculer la valeur efficace (Ueff = Umax/√2)",
+    "texte": "Lire une valeur maximale et connaître l'expression de la valeur efficace en fonction de la valeur maximale (signal sinusoïdal)",
     "exercices": [
      2,
      3,
      9
     ],
+    "formule": "Ueff = Umax/√2",
     "nb": 3,
     "sur": 31,
     "freq": 0.1,
@@ -657,11 +666,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "3.3",
     "nature": "F",
-    "texte": "Calculer une pulsation (ω = 2πf) et écrire u(t) = Umax × cos(ωt)",
+    "texte": "Connaître l'expression de la pulsation en fonction de la fréquence et l'expression d'une tension sinusoïdale en fonction du temps",
     "exercices": [
      1,
      3
     ],
+    "formule": "ω = 2πf ; u(t) = Umax × cos(ωt)",
     "nb": 0,
     "sur": 31,
     "freq": 0.0,
@@ -672,11 +682,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "3.4",
     "nature": "M",
-    "texte": "Mesurer un déphasage sur un graphique (φ = 2πΔt/T)",
+    "texte": "Mesurer un déphasage sur un graphique, en fonction du décalage temporel et de la période",
     "exercices": [
      4,
      9
     ],
+    "formule": "φ = 2πΔt/T",
     "nb": 0,
     "sur": 31,
     "freq": 0.0,
@@ -686,7 +697,7 @@ window.COMPETENCES_STI2D = [
    {
     "id": "3.5",
     "nature": "F",
-    "texte": "Calculer une puissance apparente (S = U × I)",
+    "texte": "Connaître l'expression de la puissance apparente en fonction de la tension et de l'intensité efficaces",
     "exercices": [
      5,
      6,
@@ -694,6 +705,7 @@ window.COMPETENCES_STI2D = [
      8,
      9
     ],
+    "formule": "S = U × I",
     "nb": 3,
     "sur": 31,
     "freq": 0.1,
@@ -717,7 +729,7 @@ window.COMPETENCES_STI2D = [
    {
     "id": "3.6",
     "nature": "F",
-    "texte": "Calculer une puissance active (P = U × I × cos φ)",
+    "texte": "Connaître l'expression de la puissance active en fonction de la tension, de l'intensité et du déphasage",
     "exercices": [
      5,
      6,
@@ -725,6 +737,7 @@ window.COMPETENCES_STI2D = [
      8,
      9
     ],
+    "formule": "P = U × I × cos φ",
     "nb": 1,
     "sur": 31,
     "freq": 0.03,
@@ -740,12 +753,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "3.7",
     "nature": "F",
-    "texte": "Calculer un facteur de puissance (k = cos φ = P/S)",
+    "texte": "Connaître l'expression du facteur de puissance en fonction de la puissance active et de la puissance apparente",
     "exercices": [
      4,
      6,
      10
     ],
+    "formule": "k = cos φ = P/S",
     "nb": 3,
     "sur": 31,
     "freq": 0.1,
@@ -789,13 +803,14 @@ window.COMPETENCES_STI2D = [
    {
     "id": "4.1",
     "nature": "F",
-    "texte": "Calculer les pertes par effet Joule (PJ = R × I²)",
+    "texte": "Connaître l'expression des pertes par effet Joule en fonction de la résistance et de l'intensité",
     "exercices": [
      1,
      2,
      8,
      9
     ],
+    "formule": "PJ = R × I²",
     "nb": 0,
     "sur": 14,
     "freq": 0.0,
@@ -825,11 +840,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "4.3",
     "nature": "M",
-    "texte": "Relier le facteur de puissance aux pertes en ligne et à la norme cos φ ≥ 0,93",
+    "texte": "Relier le facteur de puissance aux pertes en ligne et à la valeur minimale imposée",
     "exercices": [
      6,
      9
     ],
+    "formule": "cos φ ≥ 0,93",
     "nb": 2,
     "sur": 14,
     "freq": 0.14,
@@ -848,12 +864,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "4.4",
     "nature": "F",
-    "texte": "Utiliser le rapport de transformation (m = N2/N1 = U2/U1 = I1/I2)",
+    "texte": "Connaître l'expression du rapport de transformation en fonction des nombres de spires, des tensions ou des intensités",
     "exercices": [
      3,
      4,
      8
     ],
+    "formule": "m = N2/N1 = U2/U1 = I1/I2",
     "nb": 1,
     "sur": 14,
     "freq": 0.07,
@@ -917,10 +934,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "5.1",
     "nature": "F",
-    "texte": "Convertir une température entre °C et K (T = θ + 273)",
+    "texte": "Connaître l'expression de la température en kelvins en fonction de la température en degrés Celsius",
     "exercices": [
      1
     ],
+    "formule": "T = θ + 273",
     "nb": 1,
     "sur": 31,
     "freq": 0.03,
@@ -1018,11 +1036,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "5.4",
     "nature": "F",
-    "texte": "Définir et calculer un flux thermique (Φ = Q/Δt)",
+    "texte": "Définir un flux thermique et connaître son expression en fonction de l'énergie transférée et de la durée",
     "exercices": [
      2,
      8
     ],
+    "formule": "Φ = Q/Δt",
     "nb": 5,
     "sur": 31,
     "freq": 0.16,
@@ -1054,12 +1073,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "5.5",
     "nature": "F",
-    "texte": "Relier flux, écart de température et résistance thermique (Φ = ΔT/Rth)",
+    "texte": "Connaître l'expression du flux thermique en fonction de l'écart de température et de la résistance thermique",
     "exercices": [
      3,
      7,
      8
     ],
+    "formule": "Φ = ΔT/Rth",
     "nb": 5,
     "sur": 31,
     "freq": 0.16,
@@ -1091,11 +1111,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "5.6",
     "nature": "F",
-    "texte": "Calculer une résistance thermique (Rth = e/(λ × S))",
+    "texte": "Connaître l'expression de la résistance thermique en fonction de l'épaisseur, de la conductivité thermique et de la surface",
     "exercices": [
      4,
      5
     ],
+    "formule": "Rth = e/(λ × S)",
     "nb": 5,
     "sur": 31,
     "freq": 0.16,
@@ -1127,12 +1148,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "5.7",
     "nature": "F",
-    "texte": "Additionner des résistances thermiques (paroi à plusieurs couches)",
+    "texte": "Connaître l'expression de la résistance thermique totale d'une paroi en fonction de celles de ses couches",
     "exercices": [
      6,
      7,
      8
     ],
+    "formule": "Rtot = R1 + R2 + …",
     "nb": 2,
     "sur": 31,
     "freq": 0.06,
@@ -1303,10 +1325,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "6.3",
     "nature": "F",
-    "texte": "Calculer un poids (P = m × g) et le représenter",
+    "texte": "Connaître l'expression du poids en fonction de la masse et de l'intensité de la pesanteur ; le représenter",
     "exercices": [
      1
     ],
+    "formule": "P = m × g",
     "nb": 6,
     "sur": 31,
     "freq": 0.19,
@@ -1342,10 +1365,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "6.4",
     "nature": "F",
-    "texte": "Énoncer et écrire le principe fondamental de la dynamique (ΣF = m × a)",
+    "texte": "Énoncer et écrire le principe fondamental de la dynamique",
     "exercices": [
      5
     ],
+    "formule": "ΣF = m × a",
     "nb": 6,
     "sur": 31,
     "freq": 0.19,
@@ -1446,12 +1470,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "6.7",
     "nature": "F",
-    "texte": "Calculer une accélération (a = dv/dt ou a = Δv/Δt)",
+    "texte": "Connaître l'expression de l'accélération en fonction de la vitesse et du temps (dérivée ou variation)",
     "exercices": [
      3,
      4,
      8
     ],
+    "formule": "a = dv/dt ; a = Δv/Δt",
     "nb": 6,
     "sur": 31,
     "freq": 0.19,
@@ -1590,11 +1615,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "7.2",
     "nature": "F",
-    "texte": "Calculer le travail d'une force (W = F × AB × cos α)",
+    "texte": "Connaître l'expression du travail d'une force en fonction de la force, du déplacement et de l'angle",
     "exercices": [
      1,
      2
     ],
+    "formule": "W = F × AB × cos α",
     "nb": 5,
     "sur": 31,
     "freq": 0.16,
@@ -1658,10 +1684,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "7.4",
     "nature": "F",
-    "texte": "Calculer le travail du poids (W = ± mgh)",
+    "texte": "Connaître l'expression du travail du poids en fonction de la masse, de l'intensité de la pesanteur et de la différence d'altitude",
     "exercices": [
      3
     ],
+    "formule": "W = ± m × g × h",
     "nb": 2,
     "sur": 31,
     "freq": 0.06,
@@ -1681,10 +1708,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "7.5",
     "nature": "F",
-    "texte": "Calculer une énergie cinétique (Ec = ½mv²)",
+    "texte": "Connaître l'expression de l'énergie cinétique en fonction de la masse et de la vitesse",
     "exercices": [
      4
     ],
+    "formule": "Ec = ½ × m × v²",
     "nb": 7,
     "sur": 31,
     "freq": 0.23,
@@ -1729,6 +1757,7 @@ window.COMPETENCES_STI2D = [
      6,
      7
     ],
+    "formule": "ΔEc = ΣW",
     "nb": 5,
     "sur": 31,
     "freq": 0.16,
@@ -1835,11 +1864,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "8.1",
     "nature": "F",
-    "texte": "Calculer une vitesse angulaire (ω = θ/Δt)",
+    "texte": "Connaître l'expression de la vitesse angulaire en fonction de l'angle et de la durée",
     "exercices": [
      1,
      2
     ],
+    "formule": "ω = θ/Δt",
     "nb": 0,
     "sur": 23,
     "freq": 0.0,
@@ -1868,11 +1898,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "8.3",
     "nature": "F",
-    "texte": "Relier vitesse et vitesse angulaire (v = R × ω)",
+    "texte": "Connaître l'expression de la vitesse d'un point en fonction du rayon et de la vitesse angulaire",
     "exercices": [
      4,
      10
     ],
+    "formule": "v = R × ω",
     "nb": 2,
     "sur": 23,
     "freq": 0.09,
@@ -1892,12 +1923,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "8.4",
     "nature": "F",
-    "texte": "Calculer le moment d'une force (M = F × d)",
+    "texte": "Connaître l'expression du moment d'une force en fonction de la force et du bras de levier",
     "exercices": [
      5,
      6,
      9
     ],
+    "formule": "M = F × d",
     "nb": 0,
     "sur": 23,
     "freq": 0.0,
@@ -1908,10 +1940,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "8.5",
     "nature": "F",
-    "texte": "Calculer le moment d'un couple de forces (M = F × D)",
+    "texte": "Connaître l'expression du moment d'un couple de forces en fonction de la force et de la distance entre les deux forces",
     "exercices": [
      7
     ],
+    "formule": "M = F × D",
     "nb": 0,
     "sur": 23,
     "freq": 0.0,
@@ -1981,11 +2014,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "9.3",
     "nature": "F",
-    "texte": "Relier pression, force et surface (P = F/S)",
+    "texte": "Connaître l'expression de la pression en fonction de la force pressante et de la surface",
     "exercices": [
      2,
      7
     ],
+    "formule": "P = F/S",
     "nb": 0,
     "sur": 14,
     "freq": 0.0,
@@ -1996,10 +2030,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "9.4",
     "nature": "F",
-    "texte": "Distinguer pression absolue et relative (Prel = Pabs − Patm)",
+    "texte": "Distinguer pression absolue et pression relative ; connaître l'expression de la pression relative en fonction des pressions absolue et atmosphérique",
     "exercices": [
      3
     ],
+    "formule": "Prel = Pabs − Patm",
     "nb": 0,
     "sur": 14,
     "freq": 0.0,
@@ -2010,12 +2045,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "9.5",
     "nature": "F",
-    "texte": "Utiliser le principe de l'hydrostatique (Pbas = Phaut + ρgh)",
+    "texte": "Connaître le principe de l'hydrostatique : expression de la pression en bas en fonction de la pression en haut, de la masse volumique et de la hauteur",
     "exercices": [
      4,
      5,
      6
     ],
+    "formule": "Pbas = Phaut + ρ × g × h",
     "nb": 0,
     "sur": 14,
     "freq": 0.0,
@@ -2075,10 +2111,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "10.2",
     "nature": "F",
-    "texte": "Relier longueur d'onde et fréquence (λ = c/f)",
+    "texte": "Connaître l'expression de la longueur d'onde en fonction de la célérité et de la fréquence",
     "exercices": [
      1
     ],
+    "formule": "λ = c/f",
     "lien": "19.2",
     "nb": 8,
     "sur": 31,
@@ -2127,11 +2164,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "10.3",
     "nature": "F",
-    "texte": "Calculer l'énergie d'un photon (ΔE = h × f) et interpréter absorption et émission",
+    "texte": "Connaître l'expression de l'énergie d'un photon en fonction de la fréquence ; interpréter absorption et émission",
     "exercices": [
      2,
      3
     ],
+    "formule": "ΔE = h × f",
     "nb": 3,
     "sur": 31,
     "freq": 0.1,
@@ -2155,12 +2193,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "10.4",
     "nature": "F",
-    "texte": "Calculer l'énergie d'un échauffement (Q = m × c × (Tf − Ti))",
+    "texte": "Connaître l'expression de l'énergie d'un échauffement en fonction de la masse, de la capacité thermique massique et des températures",
     "exercices": [
      6,
      8,
      10
     ],
+    "formule": "Q = m × c × (Tf − Ti)",
     "lien": "11.2",
     "nb": 15,
     "sur": 31,
@@ -2237,7 +2276,7 @@ window.COMPETENCES_STI2D = [
    {
     "id": "10.5",
     "nature": "M",
-    "texte": "Lire une caractéristique I(U) de panneau et trouver le point de puissance maximale",
+    "texte": "Lire la caractéristique intensité-tension d'un panneau et trouver le point de puissance maximale",
     "exercices": [
      7,
      9
@@ -2272,11 +2311,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "10.6",
     "nature": "F",
-    "texte": "Calculer une puissance électrique (P = U × I)",
+    "texte": "Connaître l'expression de la puissance électrique en fonction de la tension et de l'intensité",
     "exercices": [
      7,
      9
     ],
+    "formule": "P = U × I",
     "nb": 7,
     "sur": 31,
     "freq": 0.23,
@@ -2320,11 +2360,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "10.7",
     "nature": "F",
-    "texte": "Calculer la puissance lumineuse reçue par une surface (P = Psurfacique × S)",
+    "texte": "Connaître l'expression de la puissance lumineuse reçue en fonction de la puissance surfacique et de la surface",
     "exercices": [
      4,
      8
     ],
+    "formule": "P = Psurfacique × S",
     "nb": 7,
     "sur": 31,
     "freq": 0.23,
@@ -2423,10 +2464,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "11.1",
     "nature": "F",
-    "texte": "Calculer l'énergie d'un changement d'état (E = m × L)",
+    "texte": "Connaître l'expression de l'énergie d'un changement d'état en fonction de la masse et de l'énergie massique de changement d'état",
     "exercices": [
      4
     ],
+    "formule": "E = m × L",
     "nb": 5,
     "sur": 31,
     "freq": 0.16,
@@ -2458,10 +2500,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "11.2",
     "nature": "F",
-    "texte": "Calculer l'énergie d'un changement de température (Q = m × c × (Tf − Ti))",
+    "texte": "Connaître l'expression de l'énergie d'un changement de température en fonction de la masse, de la capacité thermique massique et des températures",
     "exercices": [
      3
     ],
+    "formule": "Q = m × c × (Tf − Ti)",
     "lien": "10.4",
     "nb": 15,
     "sur": 31,
@@ -2789,10 +2832,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "12.7",
     "nature": "M",
-    "texte": "Utiliser la loi de décroissance N(t) = N0 × e^(−λt)",
+    "texte": "Utiliser la loi de décroissance radioactive",
     "exercices": [
      6
     ],
+    "formule": "N(t) = N0 × e^(−λt)",
     "nb": 2,
     "sur": 14,
     "freq": 0.14,
@@ -2894,11 +2938,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "13.3",
     "nature": "F",
-    "texte": "Calculer l'énergie libérée (E = |Δm| × c²)",
+    "texte": "Connaître l'expression de l'énergie libérée en fonction du défaut de masse",
     "exercices": [
      3,
      4
     ],
+    "formule": "E = |Δm| × c²",
     "nb": 2,
     "sur": 14,
     "freq": 0.14,
@@ -3045,10 +3090,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "14.2",
     "nature": "F",
-    "texte": "Relier quantité de matière et masse (n = m/M)",
+    "texte": "Connaître l'expression de la quantité de matière en fonction de la masse et de la masse molaire",
     "exercices": [
      2
     ],
+    "formule": "n = m/M",
     "nb": 15,
     "sur": 31,
     "freq": 0.48,
@@ -3175,11 +3221,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "14.4",
     "nature": "M",
-    "texte": "Utiliser les proportions de l'équation (nA/a = nB/b)",
+    "texte": "Utiliser les proportions de l'équation pour relier deux quantités de matière",
     "exercices": [
      5,
      8
     ],
+    "formule": "nA/a = nB/b",
     "nb": 9,
     "sur": 31,
     "freq": 0.29,
@@ -3257,12 +3304,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "14.6",
     "nature": "F",
-    "texte": "Utiliser le pouvoir calorifique (E = m × PC)",
+    "texte": "Connaître l'expression de l'énergie libérée en fonction de la masse et du pouvoir calorifique",
     "exercices": [
      7,
      8,
      9
     ],
+    "formule": "E = m × PC",
     "nb": 7,
     "sur": 31,
     "freq": 0.23,
@@ -3302,10 +3350,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "14.7",
     "nature": "F",
-    "texte": "Utiliser la masse volumique (m = ρ × V)",
+    "texte": "Connaître l'expression de la masse en fonction de la masse volumique et du volume",
     "exercices": [
      3
     ],
+    "formule": "m = ρ × V",
     "nb": 11,
     "sur": 31,
     "freq": 0.35,
@@ -3365,8 +3414,9 @@ window.COMPETENCES_STI2D = [
    {
     "id": "14.8",
     "nature": "F",
-    "texte": "Relier quantité de matière et concentration (n = c × V)",
+    "texte": "Connaître l'expression de la quantité de matière en fonction de la concentration et du volume",
     "exercices": [],
+    "formule": "n = c × V",
     "lien": "16.7",
     "nb": 4,
     "sur": 31,
@@ -3706,11 +3756,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "15.7",
     "nature": "F",
-    "texte": "Calculer une capacité (Q = I × Δt)",
+    "texte": "Connaître l'expression de la capacité en fonction de l'intensité et de la durée",
     "exercices": [
      5,
      8
     ],
+    "formule": "Q = I × Δt",
     "lien": "2.3",
     "nb": 7,
     "sur": 31,
@@ -3751,11 +3802,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "15.8",
     "nature": "F",
-    "texte": "Calculer l'énergie d'une pile (E = Q × U)",
+    "texte": "Connaître l'expression de l'énergie d'une pile en fonction de la capacité et de la tension",
     "exercices": [
      7,
      9
     ],
+    "formule": "E = Q × U",
     "lien": "2.4",
     "nb": 5,
     "sur": 31,
@@ -3788,12 +3840,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "15.9",
     "nature": "M",
-    "texte": "Relier la charge aux électrons échangés (Q = n(e⁻) × F) et à la masse consommée",
+    "texte": "Relier la charge à la quantité d'électrons échangés et à la masse consommée",
     "exercices": [
      5,
      7,
      8
     ],
+    "formule": "Q = n(e⁻) × F",
     "nb": 4,
     "sur": 31,
     "freq": 0.13,
@@ -3941,12 +3994,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "16.4",
     "nature": "F",
-    "texte": "Calculer un pH (pH = −log[H₃O⁺])",
+    "texte": "Connaître l'expression du pH en fonction de la concentration en ions oxonium",
     "exercices": [
      3,
      8,
      9
     ],
+    "formule": "pH = −log[H₃O⁺]",
     "nb": 5,
     "sur": 31,
     "freq": 0.16,
@@ -3978,12 +4032,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "16.5",
     "nature": "F",
-    "texte": "Calculer [H₃O⁺] à partir du pH ([H₃O⁺] = 10^(−pH))",
+    "texte": "Connaître l'expression de la concentration en ions oxonium en fonction du pH",
     "exercices": [
      3,
      8,
      9
     ],
+    "formule": "[H₃O⁺] = 10^(−pH)",
     "nb": 6,
     "sur": 31,
     "freq": 0.19,
@@ -4059,11 +4114,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "16.7",
     "nature": "F",
-    "texte": "Calculer une quantité de matière d'ions (n = c × V)",
+    "texte": "Connaître l'expression d'une quantité de matière d'ions en fonction de la concentration et du volume",
     "exercices": [
      5,
      9
     ],
+    "formule": "n = c × V",
     "lien": "14.8",
     "nb": 4,
     "sur": 31,
@@ -4136,12 +4192,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "17.1",
     "nature": "F",
-    "texte": "Mesurer une période et calculer la fréquence (f = 1/T)",
+    "texte": "Mesurer une période et connaître l'expression de la fréquence en fonction de la période",
     "exercices": [
      1,
      2,
      8
     ],
+    "formule": "f = 1/T",
     "lien": "3.1",
     "nb": 18,
     "sur": 31,
@@ -4250,12 +4307,13 @@ window.COMPETENCES_STI2D = [
    {
     "id": "17.3",
     "nature": "F",
-    "texte": "Utiliser fn = n × f1",
+    "texte": "Connaître l'expression de la fréquence d'une harmonique en fonction de son rang et de la fréquence du fondamental",
     "exercices": [
      3,
      9,
      10
     ],
+    "formule": "fn = n × f1",
     "nb": 5,
     "sur": 31,
     "freq": 0.16,
@@ -4614,11 +4672,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "18.6",
     "nature": "M",
-    "texte": "Calculer un niveau sonore avec L = 10 log(I/I0), formule donnée",
+    "texte": "Calculer un niveau sonore en fonction de l'intensité sonore (formule donnée)",
     "exercices": [
      4,
      9
     ],
+    "formule": "L = 10 × log(I/I0)",
     "nb": 6,
     "sur": 31,
     "freq": 0.19,
@@ -4653,11 +4712,12 @@ window.COMPETENCES_STI2D = [
    {
     "id": "18.7",
     "nature": "M",
-    "texte": "Calculer une intensité sonore à partir du niveau (I = I0 × 10^(L/10), formule donnée)",
+    "texte": "Calculer une intensité sonore en fonction du niveau sonore (formule donnée)",
     "exercices": [
      5,
      9
     ],
+    "formule": "I = I0 × 10^(L/10)",
     "nb": 8,
     "sur": 31,
     "freq": 0.26,
@@ -4766,10 +4826,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "18.11",
     "nature": "F",
-    "texte": "Calculer une atténuation (A = Lincident − Ltransmis)",
+    "texte": "Connaître l'expression de l'atténuation en fonction des niveaux sonores incident et transmis",
     "exercices": [
      8
     ],
+    "formule": "A = Lincident − Ltransmis",
     "nb": 4,
     "sur": 31,
     "freq": 0.13,
@@ -4831,10 +4892,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "18.13",
     "nature": "F",
-    "texte": "Calculer la longueur d'onde d'un son (λ = v/f)",
+    "texte": "Connaître l'expression de la longueur d'onde d'un son en fonction de la vitesse du son et de la fréquence",
     "exercices": [
      1
     ],
+    "formule": "λ = v/f",
     "nb": 1,
     "sur": 31,
     "freq": 0.03,
@@ -4850,10 +4912,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "18.14",
     "nature": "M",
-    "texte": "Relier intensité, puissance et distance (I = P/(4πR²), formule donnée)",
+    "texte": "Relier intensité, puissance et distance (formule donnée)",
     "exercices": [
      7
     ],
+    "formule": "I = P/(4πR²)",
     "lien": "19.7",
     "nb": 3,
     "sur": 31,
@@ -4911,10 +4974,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "19.2",
     "nature": "F",
-    "texte": "Relier longueur d'onde et fréquence (c = λ × f)",
+    "texte": "Connaître la relation entre longueur d'onde, fréquence et célérité de la lumière",
     "exercices": [
      1
     ],
+    "formule": "c = λ × f",
     "lien": "10.2",
     "nb": 8,
     "sur": 31,
@@ -5057,10 +5121,11 @@ window.COMPETENCES_STI2D = [
    {
     "id": "19.7",
     "nature": "M",
-    "texte": "Relier intensité, puissance et distance (I = P/(4πR²), formule donnée)",
+    "texte": "Relier intensité, puissance et distance (formule donnée)",
     "exercices": [
      7
     ],
+    "formule": "I = P/(4πR²)",
     "lien": "18.14",
     "nb": 3,
     "sur": 31,
@@ -5104,8 +5169,9 @@ window.COMPETENCES_STI2D = [
    {
     "id": "0.1",
     "nature": "M",
-    "texte": "Calculer une incertitude-type à partir d'une notice (u = Δ/√3) et écrire le résultat",
+    "texte": "Calculer une incertitude-type à partir de la précision donnée par une notice et écrire le résultat",
     "exercices": [],
+    "formule": "u = Δ/√3",
     "nb": 5,
     "sur": 31,
     "freq": 0.16,
@@ -5264,8 +5330,9 @@ window.COMPETENCES_STI2D = [
    {
     "id": "0.5",
     "nature": "M",
-    "texte": "Résoudre une équation différentielle y' = ay + b dans un problème de physique",
+    "texte": "Résoudre une équation différentielle du premier ordre dans un problème de physique",
     "exercices": [],
+    "formule": "y' = ay + b",
     "nb": 12,
     "sur": 31,
     "freq": 0.39,
