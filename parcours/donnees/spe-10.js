@@ -13,6 +13,7 @@ const { n, l, fr } = PARCOURS;      // n : écriture qui ne se coupe pas ; l : u
    ajouté, retiré ou déplacé, il suffit de faire pareil ici.
    [nom court utilisé plus bas, titre de la feuille, titre affiché si différent]
    ------------------------------------------------------------ */
+const PDF = { enonce: 'feuilles/spe-10-sujets.pdf', correction: 'feuilles/spe-10-sujets-correction.pdf' };
 const EXERCICES = [
   ['dilution', 'pH après dilution'],
   ['hydroxyde', 'Concentration en ions hydroxyde'],
@@ -31,7 +32,10 @@ const EXERCICES = [
   ['phosphorique', 'Acide phosphorique'],
   ['tampon', 'Tampon ammoniacal'],
   ['second-degre', 'Acide faible et équation du second degré'],
-  ['conservateur', 'Conservateur alimentaire']
+  ['conservateur', 'Conservateur alimentaire'],
+  // hors feuille : deux sujets d'Exercices-TSpe4, donnés en PDF (parcours/feuilles/extraire.py les refait s'ils changent)
+  ['piscine', 'Le pH d\'une piscine', '', 'Sujet type bac 1', PDF],
+  ['effort', 'L\'effort musculaire', '', 'Sujet type bac 2', PDF]
 ];
 
 /* Écritures répétées */
@@ -123,6 +127,19 @@ const COMPETENCES = [
     r: `Le ${pKa} est le pH du point où les deux courbes se croisent : il y a alors 50 % de chaque espèce.` + l(`[${A}] = 0,20 × 0,10`, `[${A}] = 2,0 × ${p10('−2')} ${M}`, `[AH] = 0,80 × 0,10`, `[AH] = 8,0 × ${p10('−2')} ${M}`),
     pq: 'C\'est une lecture de graphique que les sujets demandent. Elle devient simple quand le diagramme de prédominance est acquis.',
     app: ['force-acides-bases', 'module_3c_cours', 'Cours : diagramme de distribution'], av: ['predominance'] },
+
+  { id: 'sujet-piscine', palier: 2, min: 50, nom: 'Traiter un sujet type bac : le pH d\'une piscine',
+    cours: 'pages 3 à 6, et page 8, V.1 et V.2', ex: ['piscine'],
+    q: 'Refais les questions 5, 7, 9 et 11 du sujet « Le pH d\'une piscine » sans regarder ta première rédaction.',
+    r: 'Compare avec la correction : la lecture du ' + pKa + ' sur le diagramme, le calcul d\'une proportion, le pH d\'un acide fort, puis le rapport de deux concentrations à partir du pH.',
+    pq: 'Un sujet complet réunit tout le chapitre : on le garde pour quand les indispensables sont acquis.',
+    app: null, av: ['ke', 'tampon', 'ph-fort', 'ph-pka', 'distribution'] },
+  { id: 'sujet-effort', palier: 2, min: 50, nom: 'Traiter un sujet type bac : l\'effort musculaire',
+    cours: 'pages 2 à 6, et page 8, V.2 ; page 9, V.3, pour la partie 2', ex: ['effort'],
+    q: 'Refais les questions 3, 4, 9 et 12 du sujet « L\'effort musculaire » sans regarder ta première rédaction.',
+    r: 'Compare avec la correction : le taux d\'avancement final et sa conclusion, la constante d\'acidité calculée à partir du pH, puis le pH du sang avant et après l\'effort.',
+    pq: 'Un sujet complet réunit tout le chapitre : on le garde pour quand les indispensables sont acquis. Sa partie 2, sur l\'alanine, est la plus difficile.',
+    app: null, av: ['tampon', 'reconnaitre', 'ph-pka', 'mesurer-ka'] },
 
   /* ---------- Aller plus loin ---------- */
   { id: 'comparer', ref: '10.5', palier: 3, min: 15, nom: 'Comparer la force de deux acides ou de deux bases',
