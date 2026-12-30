@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # Contrôle competences.txt et sujets.txt, compte les fréquences au bac, fixe les niveaux,
 # puis écrit competences.js (données de l'outil ; page de relecture et de modification : index.html).
-# Usage : python3 generer.py CHEMIN/Cours-TSTI2D
-import re, sys, json, pathlib
+# Exercices : feuilles suivies par les applications (feuilles.txt), numéros contrôlés dans l'application.
+# Usage : python3 generer.py
+import re, json, pathlib
 ici = pathlib.Path(__file__).parent
-src = pathlib.Path(sys.argv[1]) / 'TSTI2D/Exercices-progressifs/_sources/chapitres'
+racine = ici.parent.parent
 
 # Seuils de fréquence, les mêmes qu'en TSpé (SEUIL_1A : définitions et formules de rang a)
 SEUIL_1A, SEUIL_2, SEUIL_3 = 0.15, 0.20, 0.08
@@ -18,35 +19,48 @@ def lignes(nom):
 def champs(l):  # la barre de séparation est entourée d'espaces, ce qui protège |Δm|
     return [x.strip() for x in re.split(r'(?<=\s)\|(?=\s|$)', l)]
 
+# Feuilles suivies par les applications
+feuilles = {}
+for l in lignes('feuilles.txt'):
+    p = champs(l)
+    if l.startswith('@chap'):
+        f = feuilles[int(p[0].split()[1])] = {'app': p[1], 'page': p[2] if len(p) > 2 else '', 'feuille': [], 'bac': []}; continue
+    op = p[2].split() if len(p) > 2 else []
+    x = {'n': p[0], 'titre': p[1]}
+    if 'bac' in op: f['bac'].append(dict(x))
+    x |= {'ids': [o[3:]] for o in op if o.startswith('id=')} | ({'hors': True} if 'hors' in op else {})
+    f['feuille'].append(x)
+for n, f in feuilles.items():
+    assert (racine / f['app'] / 'index.html').exists(), f['app']
+    ns = [x['n'] for x in f['feuille']]; assert len(ns) == len(set(ns)), n
+    if not f['page']: del f['page']; print('feuille non reprise par l\'application, chapitre', n); continue
+    assert (racine / f['app'] / f['page']).exists(), f['page']
+    code = (racine / f['app'] / 'modules/exercices.js').read_text(encoding='utf-8')
+    for x in f['feuille']:
+        for i in x.get('ids', [x['n']]): assert re.search(r"\bid: *'" + re.escape(i) + r"'", code), (n, i)
+
 # Compétences
 chaps, comp = [], {}
 for l in lignes('competences.txt'):
     if l.startswith('@chap'):
         n, t = re.match(r'@chap (\d+) (.+)', l).groups(); n = int(n)
-        titres, niv = [], []
-        if n:
-            s = (src / f'chap{n:02d}.txt').read_text(encoding='utf-8')
-            titres = re.findall(r'^## (.+)', s, re.M); niv = re.findall(r'^@n (\w+)', s, re.M)
-            assert len(titres) == len(niv), n
-        c = {'n': n, 'titre': t, 'competences': [],
-             'bac': [{'n': k + 1, 'titre': titres[k]} for k in range(len(titres)) if niv[k] in ('bac', 'rev')]}
-        c['_nb'], c['_vus'] = len(titres), set(); chaps.append(c); continue
+        c = {'n': n, 'titre': t, 'competences': []} | feuilles.get(n, {'feuille': [], 'bac': []})
+        chaps.append(c); continue
     p = champs(l); i, nat, txt = p[:3]
-    # exercices retrouvés par leur titre : on peut les déplacer ou en ajouter sans rien changer ici
-    ex = []
-    for t in filter(None, (x.strip() for x in p[3].split(' ; '))):
-        if t in titres: ex.append(titres.index(t) + 1)
-        else: print('exercice introuvable', i, repr(t))
+    # numéros de la feuille, rangés dans son ordre ; un exercice propre à l'application n'est pas un exercice papier
+    papier = [x['n'] for x in c['feuille'] if not x.get('hors')]
+    ex = [x.strip() for x in p[3].split(' ; ') if x.strip()]
+    for x in ex: assert x in papier, ('exercice introuvable', i, x)
+    ex.sort(key=papier.index)
     assert nat in 'DFMXEN' and i.startswith(f"{c['n']}.") and i not in comp, l
-    c['_vus'] |= set(ex)
-    d = {'id': i, 'nature': nat, 'texte': txt, 'exercices': sorted(ex)}
+    d = {'id': i, 'nature': nat, 'texte': txt, 'exercices': ex}
     if len(p) > 4 and p[4]: d['formule'] = p[4]
     if len(p) > 5 and p[5]: d['lien'] = p[5]
     comp[i] = d; c['competences'].append(d)
 for c in chaps:
-    bac = {b['n'] for b in c['bac']}
-    reste = set(range(1, c.pop('_nb') + 1)) - c.pop('_vus') - bac
-    if reste: print('exercices sans compétence, chapitre', c['n'], sorted(reste))
+    vus = {x for d in c['competences'] for x in d['exercices']}
+    reste = [x['n'] for x in c['feuille'] if not x.get('hors') and x['n'] not in vus]
+    if reste: print('exercices sans compétence, chapitre', c['n'], reste)
 for d in comp.values():
     if 'lien' in d: assert comp[d['lien']].get('lien') == d['id'], d
 

@@ -9,7 +9,7 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Connaître les formes d'énergie et compléter une chaîne énergétique",
     "exercices": [
-     3
+     "14"
     ],
     "nb": 10,
     "sur": 31,
@@ -64,12 +64,10 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression du rendement en fonction de l'énergie (ou de la puissance) utile et de l'énergie (ou de la puissance) absorbée ; isoler l'une des grandeurs",
     "exercices": [
-     1,
-     2,
-     3,
-     8,
-     9,
-     10
+     "11",
+     "12",
+     "13",
+     "14"
     ],
     "formule": "η = Pu/Pa = Eu/Ea",
     "nb": 14,
@@ -144,9 +142,7 @@ window.COMPETENCES_STI2D = [
     "id": "1.3",
     "nature": "F",
     "texte": "Connaître l'expression de la puissance perdue en fonction de la puissance absorbée et de la puissance utile",
-    "exercices": [
-     1
-    ],
+    "exercices": [],
     "formule": "Pperdue = Pa − Pu",
     "nb": 0,
     "sur": 31,
@@ -160,9 +156,7 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de l'énergie en fonction de la puissance et de la durée ; en déduire une puissance moyenne ou une durée",
     "exercices": [
-     4,
-     5,
-     9
+     "16"
     ],
     "formule": "E = P × Δt",
     "nb": 13,
@@ -254,9 +248,7 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Convertir une énergie entre J, Wh et kWh",
     "exercices": [
-     4,
-     9,
-     11
+     "16"
     ],
     "nb": 2,
     "sur": 31,
@@ -278,9 +270,9 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la puissance instantanée en fonction de l'énergie (dérivée)",
     "exercices": [
-     5,
-     6,
-     10
+     "9",
+     "8",
+     "10"
     ],
     "formule": "P = dE/dt",
     "nb": 0,
@@ -295,9 +287,9 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Calculer une énergie avec l'aire sous la courbe de la puissance en fonction du temps",
     "exercices": [
-     7,
-     9,
-     11
+     "7",
+     "15",
+     "16"
     ],
     "nb": 2,
     "sur": 31,
@@ -315,20 +307,51 @@ window.COMPETENCES_STI2D = [
     "niveau": 4
    }
   ],
-  "bac": [
+  "app": "energie-puissance",
+  "page": "modules/module_4.html",
+  "feuille": [
    {
-    "n": 9,
-    "titre": "Recharge d'une voiture électrique"
+    "n": "11",
+    "titre": "Calculer un rendement"
    },
    {
-    "n": 10,
-    "titre": "Éolienne et stockage"
+    "n": "12",
+    "titre": "Calculer une puissance utile"
    },
    {
-    "n": 11,
-    "titre": "Ascenseur d'un immeuble"
+    "n": "13",
+    "titre": "Calculer une puissance fournie"
+   },
+   {
+    "n": "14",
+    "titre": "Rendement d'une ampoule"
+   },
+   {
+    "n": "9",
+    "titre": "Calculer une puissance instantanée"
+   },
+   {
+    "n": "8",
+    "titre": "Énergie cinétique d'un véhicule"
+   },
+   {
+    "n": "10",
+    "titre": "Appareil électrique"
+   },
+   {
+    "n": "7",
+    "titre": "Calcul de l'énergie"
+   },
+   {
+    "n": "15",
+    "titre": "Installation de levage"
+   },
+   {
+    "n": "16",
+    "titre": "Robot"
    }
-  ]
+  ],
+  "bac": []
  },
  {
   "n": 2,
@@ -338,9 +361,7 @@ window.COMPETENCES_STI2D = [
     "id": "2.1",
     "nature": "D",
     "texte": "Distinguer une pile (non réversible) d'un accumulateur (réversible)",
-    "exercices": [
-     1
-    ],
+    "exercices": [],
     "nb": 0,
     "sur": 31,
     "freq": 0.0,
@@ -353,7 +374,9 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Définir la tension à vide et la capacité",
     "exercices": [
-     1
+     "10",
+     "11",
+     "Activité 2"
     ],
     "nb": 0,
     "sur": 31,
@@ -367,10 +390,7 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la capacité en fonction de l'intensité et de la durée, en Ah ou en C (durée de fonctionnement, temps de charge)",
     "exercices": [
-     2,
-     3,
-     4,
-     9
+     "14"
     ],
     "formule": "Q = I × Δt",
     "lien": "15.7",
@@ -415,9 +435,10 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de l'énergie disponible en fonction de la tension et de la capacité",
     "exercices": [
-     5,
-     8,
-     9
+     "7",
+     "10",
+     "11",
+     "14"
     ],
     "formule": "E = U × Q",
     "lien": "15.8",
@@ -454,9 +475,8 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître les expressions de l'énergie massique en fonction de l'énergie et de la masse, et de l'énergie volumique en fonction de l'énergie et du volume",
     "exercices": [
-     6,
-     8,
-     10
+     "14",
+     "Activité 2"
     ],
     "formule": "Em = E/m ; Ev = E/V",
     "nb": 2,
@@ -484,8 +504,9 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Associer des piles : en série les tensions s'additionnent, en dérivation les intensités",
     "exercices": [
-     7,
-     9
+     "10",
+     "11",
+     "Activité 2"
     ],
     "nb": 1,
     "sur": 31,
@@ -504,8 +525,8 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Choisir une technologie à partir d'un tableau de caractéristiques",
     "exercices": [
-     8,
-     10
+     "14",
+     "Activité 2"
     ],
     "nb": 2,
     "sur": 31,
@@ -523,20 +544,34 @@ window.COMPETENCES_STI2D = [
     "niveau": 4
    }
   ],
-  "bac": [
+  "app": "piles-accumulateurs",
+  "page": "modules/module_5.html",
+  "feuille": [
    {
-    "n": 9,
-    "titre": "Vélo à assistance électrique"
+    "n": "7",
+    "titre": "Énergie disponible"
    },
    {
-    "n": 10,
-    "titre": "Quel accumulateur pour un bateau électrique ?"
+    "n": "10",
+    "titre": "Batterie au plomb"
    },
    {
-    "n": 11,
-    "titre": "Lampadaire solaire autonome"
+    "n": "11",
+    "titre": "Batterie lithium-ion"
+   },
+   {
+    "n": "14",
+    "titre": "Batterie pour camping-car"
+   },
+   {
+    "n": "Activité 2",
+    "titre": "Les accumulateurs",
+    "ids": [
+     "A2"
+    ]
    }
-  ]
+  ],
+  "bac": []
  },
  {
   "n": 3,
@@ -547,9 +582,7 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Lire une période sur un signal et connaître l'expression de la fréquence en fonction de la période",
     "exercices": [
-     1,
-     3,
-     9
+     "15"
     ],
     "formule": "f = 1/T",
     "lien": "17.1",
@@ -638,9 +671,7 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Lire une valeur maximale et connaître l'expression de la valeur efficace en fonction de la valeur maximale (signal sinusoïdal)",
     "exercices": [
-     2,
-     3,
-     9
+     "15"
     ],
     "formule": "Ueff = Umax/√2",
     "nb": 3,
@@ -668,8 +699,7 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la pulsation en fonction de la fréquence et l'expression d'une tension sinusoïdale en fonction du temps",
     "exercices": [
-     1,
-     3
+     "15"
     ],
     "formule": "ω = 2πf ; u(t) = Umax × cos(ωt)",
     "nb": 0,
@@ -684,8 +714,7 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Mesurer un déphasage sur un graphique, en fonction du décalage temporel et de la période",
     "exercices": [
-     4,
-     9
+     "15"
     ],
     "formule": "φ = 2πΔt/T",
     "nb": 0,
@@ -699,11 +728,12 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la puissance apparente en fonction de la tension et de l'intensité efficaces",
     "exercices": [
-     5,
-     6,
-     7,
-     8,
-     9
+     "7",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21"
     ],
     "formule": "S = U × I",
     "nb": 3,
@@ -731,11 +761,9 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la puissance active en fonction de la tension, de l'intensité et du déphasage",
     "exercices": [
-     5,
-     6,
-     7,
-     8,
-     9
+     "7",
+     "18",
+     "19"
     ],
     "formule": "P = U × I × cos φ",
     "nb": 1,
@@ -755,9 +783,10 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression du facteur de puissance en fonction de la puissance active et de la puissance apparente",
     "exercices": [
-     4,
-     6,
-     10
+     "16",
+     "17",
+     "20",
+     "21"
     ],
     "formule": "k = cos φ = P/S",
     "nb": 3,
@@ -781,20 +810,42 @@ window.COMPETENCES_STI2D = [
     "rang": "b"
    }
   ],
-  "bac": [
+  "app": "puissance-active",
+  "feuille": [
    {
-    "n": 9,
-    "titre": "Compresseur d'une chambre froide"
+    "n": "7",
+    "titre": "Bilan de puissance d'un moteur"
    },
    {
-    "n": 10,
-    "titre": "Contrôle d'un moteur de pompe"
+    "n": "15",
+    "titre": "Circuit et oscilloscope"
    },
    {
-    "n": 11,
-    "titre": "Pompage solaire"
+    "n": "16",
+    "titre": "Radiateur électrique"
+   },
+   {
+    "n": "17",
+    "titre": "Appareils électriques branchés sur secteur"
+   },
+   {
+    "n": "18",
+    "titre": "Installation électrique"
+   },
+   {
+    "n": "19",
+    "titre": "Moteur"
+   },
+   {
+    "n": "20",
+    "titre": "Treuil électrique"
+   },
+   {
+    "n": "21",
+    "titre": "Ampoule basse consommation"
    }
-  ]
+  ],
+  "bac": []
  },
  {
   "n": 4,
@@ -805,10 +856,7 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression des pertes par effet Joule en fonction de la résistance et de l'intensité",
     "exercices": [
-     1,
-     2,
-     8,
-     9
+     "8"
     ],
     "formule": "PJ = R × I²",
     "nb": 0,
@@ -823,8 +871,7 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Expliquer pourquoi on élève la tension pour transporter l'électricité",
     "exercices": [
-     5,
-     8
+     "8"
     ],
     "nb": 1,
     "sur": 14,
@@ -842,8 +889,7 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Relier le facteur de puissance aux pertes en ligne et à la valeur minimale imposée",
     "exercices": [
-     6,
-     9
+     "9"
     ],
     "formule": "cos φ ≥ 0,93",
     "nb": 2,
@@ -866,9 +912,10 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression du rapport de transformation en fonction des nombres de spires, des tensions ou des intensités",
     "exercices": [
-     3,
-     4,
-     8
+     "8",
+     "9",
+     "10",
+     "11"
     ],
     "formule": "m = N2/N1 = U2/U1 = I1/I2",
     "nb": 1,
@@ -888,7 +935,9 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Reconnaître un transformateur élévateur ou abaisseur",
     "exercices": [
-     3
+     "9",
+     "10",
+     "11"
     ],
     "nb": 0,
     "sur": 14,
@@ -902,7 +951,10 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Connaître les protections des personnes et des biens (terre, différentiel, disjoncteur)",
     "exercices": [
-     7
+     "12",
+     "14",
+     "16",
+     "17"
     ],
     "nb": 0,
     "sur": 14,
@@ -912,20 +964,73 @@ window.COMPETENCES_STI2D = [
     "rang": "b"
    }
   ],
-  "bac": [
+  "app": "transport-electricite",
+  "page": "modules/module_4_exercices.html",
+  "feuille": [
    {
-    "n": 8,
-    "titre": "De la centrale à l'usine"
+    "n": "8",
+    "titre": "Transport sous haute tension"
    },
    {
-    "n": 9,
-    "titre": "Améliorer l'installation d'une usine"
+    "n": "9",
+    "titre": "Chaîne de distribution"
    },
    {
-    "n": 10,
-    "titre": "Une microcentrale hydroélectrique"
+    "n": "10",
+    "titre": "Transformateur"
+   },
+   {
+    "n": "11",
+    "titre": "Rapports de transformation"
+   },
+   {
+    "n": "12",
+    "titre": "Four"
+   },
+   {
+    "n": "14",
+    "titre": "Résistance du corps humain"
+   },
+   {
+    "n": "16",
+    "titre": "Tableau électrique"
+   },
+   {
+    "n": "17",
+    "titre": "Usage d'une multiprise"
+   },
+   {
+    "n": "A",
+    "titre": "Alimenter un radiateur",
+    "hors": true
+   },
+   {
+    "n": "B",
+    "titre": "Un moteur sur le même réseau",
+    "hors": true
+   },
+   {
+    "n": "C",
+    "titre": "Moteur avec rendement",
+    "hors": true
+   },
+   {
+    "n": "D",
+    "titre": "Une usine pénalisée",
+    "hors": true
+   },
+   {
+    "n": "E",
+    "titre": "Le schéma complet",
+    "hors": true
+   },
+   {
+    "n": "F",
+    "titre": "Remonter à la puissance utile",
+    "hors": true
    }
-  ]
+  ],
+  "bac": []
  },
  {
   "n": 5,
@@ -935,9 +1040,7 @@ window.COMPETENCES_STI2D = [
     "id": "5.1",
     "nature": "F",
     "texte": "Connaître l'expression de la température en kelvins en fonction de la température en degrés Celsius",
-    "exercices": [
-     1
-    ],
+    "exercices": [],
     "formule": "T = θ + 273",
     "nb": 1,
     "sur": 31,
@@ -956,7 +1059,7 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Connaître et reconnaître les trois modes de transfert thermique",
     "exercices": [
-     1
+     "13"
     ],
     "nb": 7,
     "sur": 31,
@@ -999,7 +1102,10 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Donner le sens d'un transfert thermique (du chaud vers le froid)",
     "exercices": [
-     1
+     "6",
+     "8",
+     "13",
+     "19"
     ],
     "nb": 6,
     "sur": 31,
@@ -1038,8 +1144,11 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Définir un flux thermique et connaître son expression en fonction de l'énergie transférée et de la durée",
     "exercices": [
-     2,
-     8
+     "7",
+     "8",
+     "14",
+     "16",
+     "19"
     ],
     "formule": "Φ = Q/Δt",
     "nb": 5,
@@ -1075,9 +1184,14 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression du flux thermique en fonction de l'écart de température et de la résistance thermique",
     "exercices": [
-     3,
-     7,
-     8
+     "6",
+     "7",
+     "8",
+     "13",
+     "14",
+     "15",
+     "16",
+     "19"
     ],
     "formule": "Φ = ΔT/Rth",
     "nb": 5,
@@ -1113,8 +1227,15 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la résistance thermique en fonction de l'épaisseur, de la conductivité thermique et de la surface",
     "exercices": [
-     4,
-     5
+     "6",
+     "7",
+     "8",
+     "13",
+     "14",
+     "15",
+     "17",
+     "18",
+     "19"
     ],
     "formule": "Rth = e/(λ × S)",
     "nb": 5,
@@ -1150,9 +1271,11 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la résistance thermique totale d'une paroi en fonction de celles de ses couches",
     "exercices": [
-     6,
-     7,
-     8
+     "6",
+     "13",
+     "14",
+     "18",
+     "19"
     ],
     "formule": "Rtot = R1 + R2 + …",
     "nb": 2,
@@ -1176,8 +1299,9 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Déterminer ou comparer des conductivités thermiques pour identifier un matériau, isolant ou non",
     "exercices": [
-     5,
-     9
+     "15",
+     "16",
+     "17"
     ],
     "nb": 5,
     "sur": 31,
@@ -1211,9 +1335,8 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Proposer ou dimensionner une amélioration de l'isolation",
     "exercices": [
-     7,
-     8,
-     9
+     "18",
+     "19"
     ],
     "nb": 3,
     "sur": 31,
@@ -1235,20 +1358,51 @@ window.COMPETENCES_STI2D = [
     "niveau": 3
    }
   ],
-  "bac": [
+  "app": "transferts-thermiques",
+  "page": "modules/module_5.html",
+  "feuille": [
    {
-    "n": 8,
-    "titre": "Isoler des combles"
+    "n": "6",
+    "titre": "L'hôtel de glace"
    },
    {
-    "n": 9,
-    "titre": "Camion frigorifique"
+    "n": "7",
+    "titre": "Trois flux"
    },
    {
-    "n": 10,
-    "titre": "Chauffer un atelier"
+    "n": "8",
+    "titre": "Flux et sens du transfert"
+   },
+   {
+    "n": "13",
+    "titre": "Isoler un mur de béton"
+   },
+   {
+    "n": "14",
+    "titre": "Le faux plafond"
+   },
+   {
+    "n": "15",
+    "titre": "De quoi est faite la porte ?"
+   },
+   {
+    "n": "16",
+    "titre": "La casserole des chefs"
+   },
+   {
+    "n": "17",
+    "titre": "Verre ou Altuglas ?"
+   },
+   {
+    "n": "18",
+    "titre": "Un mur en trois couches"
+   },
+   {
+    "n": "19",
+    "titre": "Double ou triple vitrage"
    }
-  ]
+  ],
+  "bac": []
  },
  {
   "n": 6,
@@ -1271,9 +1425,10 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Faire le bilan des forces et les représenter sur un schéma",
     "exercices": [
-     2,
-     6,
-     7
+     "2",
+     "11",
+     "5",
+     "14"
     ],
     "nb": 9,
     "sur": 31,
@@ -1327,7 +1482,8 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression du poids en fonction de la masse et de l'intensité de la pesanteur ; le représenter",
     "exercices": [
-     1
+     "5",
+     "19"
     ],
     "formule": "P = m × g",
     "nb": 6,
@@ -1367,7 +1523,11 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Énoncer et écrire le principe fondamental de la dynamique",
     "exercices": [
-     5
+     "1",
+     "3",
+     "5",
+     "14",
+     "19"
     ],
     "formule": "ΣF = m × a",
     "nb": 6,
@@ -1407,10 +1567,16 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Passer des forces à l'accélération, ou de l'accélération aux forces",
     "exercices": [
-     5,
-     6,
-     7,
-     8
+     "1",
+     "2",
+     "3",
+     "9",
+     "10",
+     "11",
+     "5",
+     "13",
+     "14",
+     "19"
     ],
     "nb": 6,
     "sur": 31,
@@ -1448,8 +1614,7 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Énoncer et utiliser le principe d'inertie",
     "exercices": [
-     6,
-     10
+     "19"
     ],
     "nb": 2,
     "sur": 31,
@@ -1472,9 +1637,9 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de l'accélération en fonction de la vitesse et du temps (dérivée ou variation)",
     "exercices": [
-     3,
-     4,
-     8
+     "1",
+     "2",
+     "3"
     ],
     "formule": "a = dv/dt ; a = Δv/Δt",
     "nb": 6,
@@ -1514,8 +1679,7 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Reconnaître un mouvement (uniforme, accéléré, ralenti) à partir d'une courbe",
     "exercices": [
-     4,
-     8
+     "7"
     ],
     "nb": 7,
     "sur": 31,
@@ -1556,9 +1720,7 @@ window.COMPETENCES_STI2D = [
     "id": "6.9",
     "nature": "X",
     "texte": "Établir l'équation différentielle de la vitesse d'une chute avec frottement",
-    "exercices": [
-     9
-    ],
+    "exercices": [],
     "nb": 3,
     "sur": 31,
     "freq": 0.1,
@@ -1579,20 +1741,55 @@ window.COMPETENCES_STI2D = [
     "niveau": 3
    }
   ],
-  "bac": [
+  "app": "principe-dynamique",
+  "page": "modules/module_5.html",
+  "feuille": [
    {
-    "n": 8,
-    "titre": "Trottinette électrique"
+    "n": "1",
+    "titre": "Voiture de course"
    },
    {
-    "n": 9,
-    "titre": "Descente en parachute"
+    "n": "2",
+    "titre": "Balle de golf"
    },
    {
-    "n": 10,
-    "titre": "Métro automatique"
+    "n": "3",
+    "titre": "Un avion démarre"
+   },
+   {
+    "n": "7",
+    "titre": "Trois mouvements rectilignes"
+   },
+   {
+    "n": "9",
+    "titre": "Vecteur accélération"
+   },
+   {
+    "n": "10",
+    "titre": "La résultante des forces"
+   },
+   {
+    "n": "11",
+    "titre": "Un bloc tiré"
+   },
+   {
+    "n": "5",
+    "titre": "Démarrage au feu vert"
+   },
+   {
+    "n": "13",
+    "titre": "Formule 1 contre avion de chasse"
+   },
+   {
+    "n": "14",
+    "titre": "La boule de bowling et la plume"
+   },
+   {
+    "n": "19",
+    "titre": "Boule de pétanque et parachute"
    }
-  ]
+  ],
+  "bac": []
  },
  {
   "n": 7,
@@ -1602,9 +1799,7 @@ window.COMPETENCES_STI2D = [
     "id": "7.1",
     "nature": "D",
     "texte": "Distinguer frottements solides et fluides (traînée)",
-    "exercices": [
-     5
-    ],
+    "exercices": [],
     "nb": 0,
     "sur": 31,
     "freq": 0.0,
@@ -1617,8 +1812,12 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression du travail d'une force en fonction de la force, du déplacement et de l'angle",
     "exercices": [
-     1,
-     2
+     "18",
+     "19",
+     "1",
+     "2",
+     "3",
+     "4"
     ],
     "formule": "W = F × AB × cos α",
     "nb": 5,
@@ -1654,8 +1853,8 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Reconnaître un travail moteur, résistant ou nul",
     "exercices": [
-     1,
-     6
+     "18",
+     "19"
     ],
     "nb": 4,
     "sur": 31,
@@ -1686,7 +1885,8 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression du travail du poids en fonction de la masse, de l'intensité de la pesanteur et de la différence d'altitude",
     "exercices": [
-     3
+     "1",
+     "2"
     ],
     "formule": "W = ± m × g × h",
     "nb": 2,
@@ -1710,7 +1910,12 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de l'énergie cinétique en fonction de la masse et de la vitesse",
     "exercices": [
-     4
+     "18",
+     "19",
+     "1",
+     "2",
+     "3",
+     "4"
     ],
     "formule": "Ec = ½ × m × v²",
     "nb": 7,
@@ -1754,8 +1959,12 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Énoncer et écrire le théorème de l'énergie cinétique",
     "exercices": [
-     6,
-     7
+     "18",
+     "19",
+     "1",
+     "2",
+     "3",
+     "4"
     ],
     "formule": "ΔEc = ΣW",
     "nb": 5,
@@ -1791,10 +2000,12 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Trouver une vitesse, une distance ou une force avec ce théorème",
     "exercices": [
-     7,
-     8,
-     9,
-     10
+     "18",
+     "19",
+     "1",
+     "2",
+     "3",
+     "4"
     ],
     "nb": 5,
     "sur": 31,
@@ -1827,9 +2038,7 @@ window.COMPETENCES_STI2D = [
     "id": "7.8",
     "nature": "M",
     "texte": "Calculer une traînée avec la formule donnée",
-    "exercices": [
-     5
-    ],
+    "exercices": [],
     "nb": 1,
     "sur": 31,
     "freq": 0.03,
@@ -1842,20 +2051,40 @@ window.COMPETENCES_STI2D = [
     "niveau": 4
    }
   ],
-  "bac": [
+  "app": "energie-cinetique",
+  "page": "modules/module_5.html",
+  "feuille": [
    {
-    "n": 9,
-    "titre": "Tyrolienne"
+    "n": "18",
+    "titre": "Un camion freine"
    },
    {
-    "n": 10,
-    "titre": "Sécurité routière"
+    "n": "19",
+    "titre": "Une pierre de curling"
    },
    {
-    "n": 11,
-    "titre": "Autonomie d'une voiture électrique"
+    "n": "1",
+    "titre": "Le monte-charge"
+   },
+   {
+    "n": "2",
+    "titre": "Le mouton de battage"
+   },
+   {
+    "n": "3",
+    "titre": "L'avion au décollage"
+   },
+   {
+    "n": "4",
+    "titre": "La patineuse"
+   },
+   {
+    "n": "5",
+    "titre": "Le skieur",
+    "hors": true
    }
-  ]
+  ],
+  "bac": []
  },
  {
   "n": 8,
@@ -1866,8 +2095,8 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la vitesse angulaire en fonction de l'angle et de la durée",
     "exercices": [
-     1,
-     2
+     "9",
+     "8"
     ],
     "formule": "ω = θ/Δt",
     "nb": 0,
@@ -1882,7 +2111,8 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Convertir des tr/min en rad/s et inversement",
     "exercices": [
-     3
+     "9",
+     "12"
     ],
     "nb": 1,
     "sur": 23,
@@ -1900,8 +2130,8 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la vitesse d'un point en fonction du rayon et de la vitesse angulaire",
     "exercices": [
-     4,
-     10
+     "9",
+     "12"
     ],
     "formule": "v = R × ω",
     "nb": 2,
@@ -1925,9 +2155,9 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression du moment d'une force en fonction de la force et du bras de levier",
     "exercices": [
-     5,
-     6,
-     9
+     "1",
+     "2",
+     "15"
     ],
     "formule": "M = F × d",
     "nb": 0,
@@ -1942,7 +2172,9 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression du moment d'un couple de forces en fonction de la force et de la distance entre les deux forces",
     "exercices": [
-     7
+     "11",
+     "1",
+     "2"
     ],
     "formule": "M = F × D",
     "nb": 0,
@@ -1957,8 +2189,8 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Trouver le point de fonctionnement d'un moteur sur sa caractéristique",
     "exercices": [
-     8,
-     11
+     "16",
+     "17"
     ],
     "nb": 0,
     "sur": 23,
@@ -1967,20 +2199,47 @@ window.COMPETENCES_STI2D = [
     "niveau": 4
    }
   ],
-  "bac": [
+  "app": "mouvements-rotation",
+  "page": "modules/module_5.html",
+  "feuille": [
    {
-    "n": 10,
-    "titre": "Lave-linge"
+    "n": "9",
+    "titre": "Un manège"
    },
    {
-    "n": 11,
-    "titre": "Moteur d'un tapis roulant"
+    "n": "8",
+    "titre": "Un mouvement circulaire enregistré"
    },
    {
-    "n": 12,
-    "titre": "Éolienne terrestre"
+    "n": "12",
+    "titre": "Un lave-linge essore"
+   },
+   {
+    "n": "11",
+    "titre": "Un tire-bouchon"
+   },
+   {
+    "n": "1",
+    "titre": "Écrou de vélo et clé à bougie"
+   },
+   {
+    "n": "2",
+    "titre": "Une roue crevée"
+   },
+   {
+    "n": "15",
+    "titre": "Une barrière de parking"
+   },
+   {
+    "n": "16",
+    "titre": "Un moteur à courant continu"
+   },
+   {
+    "n": "17",
+    "titre": "Moteur asynchrone et pompe"
    }
-  ]
+  ],
+  "bac": []
  },
  {
   "n": 9,
@@ -2003,7 +2262,9 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Convertir Pa, hPa et bar",
     "exercices": [
-     1
+     "8",
+     "22",
+     "20"
     ],
     "nb": 0,
     "sur": 14,
@@ -2016,8 +2277,11 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la pression en fonction de la force pressante et de la surface",
     "exercices": [
-     2,
-     7
+     "7",
+     "8",
+     "11",
+     "14",
+     "21"
     ],
     "formule": "P = F/S",
     "nb": 0,
@@ -2032,7 +2296,7 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Distinguer pression absolue et pression relative ; connaître l'expression de la pression relative en fonction des pressions absolue et atmosphérique",
     "exercices": [
-     3
+     "18"
     ],
     "formule": "Prel = Pabs − Patm",
     "nb": 0,
@@ -2047,9 +2311,10 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître le principe de l'hydrostatique : expression de la pression en bas en fonction de la pression en haut, de la masse volumique et de la hauteur",
     "exercices": [
-     4,
-     5,
-     6
+     "18",
+     "15",
+     "22",
+     "20"
     ],
     "formule": "Pbas = Phaut + ρ × g × h",
     "nb": 0,
@@ -2064,9 +2329,8 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Trouver une hauteur ou une pression dans une installation d'eau",
     "exercices": [
-     5,
-     6,
-     9
+     "22",
+     "20"
     ],
     "nb": 0,
     "sur": 14,
@@ -2075,20 +2339,47 @@ window.COMPETENCES_STI2D = [
     "niveau": 4
    }
   ],
-  "bac": [
+  "app": "statique-fluides",
+  "page": "modules/module_5.html",
+  "feuille": [
    {
-    "n": 8,
-    "titre": "Sous-marin d'exploration"
+    "n": "7",
+    "titre": "Calculer une pression"
    },
    {
-    "n": 9,
-    "titre": "Alimenter un immeuble en eau"
+    "n": "8",
+    "titre": "Calculer une force pressante"
    },
    {
-    "n": 10,
-    "titre": "Barrage hydroélectrique"
+    "n": "11",
+    "titre": "Un couteau bien aiguisé"
+   },
+   {
+    "n": "14",
+    "titre": "Une baie vitrée"
+   },
+   {
+    "n": "21",
+    "titre": "Le cric hydraulique"
+   },
+   {
+    "n": "18",
+    "titre": "Une piscine"
+   },
+   {
+    "n": "15",
+    "titre": "Un réservoir à deux liquides"
+   },
+   {
+    "n": "22",
+    "titre": "Le baromètre de Torricelli"
+   },
+   {
+    "n": "20",
+    "titre": "L'eau d'un chalet"
    }
-  ]
+  ],
+  "bac": []
  },
  {
   "n": 10,
@@ -2099,7 +2390,8 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Distinguer conversion photothermique et conversion photoélectrique",
     "exercices": [
-     5
+     "14",
+     "10"
     ],
     "nb": 0,
     "sur": 31,
@@ -2113,7 +2405,7 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la longueur d'onde en fonction de la célérité et de la fréquence",
     "exercices": [
-     1
+     "8"
     ],
     "formule": "λ = c/f",
     "lien": "19.2",
@@ -2166,8 +2458,8 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de l'énergie d'un photon en fonction de la fréquence ; interpréter absorption et émission",
     "exercices": [
-     2,
-     3
+     "7",
+     "8"
     ],
     "formule": "ΔE = h × f",
     "nb": 3,
@@ -2195,9 +2487,7 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de l'énergie d'un échauffement en fonction de la masse, de la capacité thermique massique et des températures",
     "exercices": [
-     6,
-     8,
-     10
+     "14"
     ],
     "formule": "Q = m × c × (Tf − Ti)",
     "lien": "11.2",
@@ -2278,8 +2568,7 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Lire la caractéristique intensité-tension d'un panneau et trouver le point de puissance maximale",
     "exercices": [
-     7,
-     9
+     "15"
     ],
     "nb": 5,
     "sur": 31,
@@ -2313,8 +2602,7 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la puissance électrique en fonction de la tension et de l'intensité",
     "exercices": [
-     7,
-     9
+     "15"
     ],
     "formule": "P = U × I",
     "nb": 7,
@@ -2362,8 +2650,8 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la puissance lumineuse reçue en fonction de la puissance surfacique et de la surface",
     "exercices": [
-     4,
-     8
+     "14",
+     "15"
     ],
     "formule": "P = Psurfacique × S",
     "nb": 7,
@@ -2407,8 +2695,7 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Calculer le rendement d'un panneau ou d'un capteur solaire",
     "exercices": [
-     5,
-     9
+     "15"
     ],
     "nb": 6,
     "sur": 31,
@@ -2442,20 +2729,31 @@ window.COMPETENCES_STI2D = [
     "niveau": 3
    }
   ],
-  "bac": [
+  "app": "energie-lumiere",
+  "page": "modules/module_5.html",
+  "feuille": [
    {
-    "n": 9,
-    "titre": "Toiture photovoltaïque"
+    "n": "7",
+    "titre": "Énergie et fréquence"
    },
    {
-    "n": 10,
-    "titre": "Chauffe-eau solaire"
+    "n": "8",
+    "titre": "Énergie et longueur d'onde"
    },
    {
-    "n": 11,
-    "titre": "Refuge de montagne autonome"
+    "n": "14",
+    "titre": "Un panneau solaire de piscine"
+   },
+   {
+    "n": "10",
+    "titre": "Un chauffe-eau solaire"
+   },
+   {
+    "n": "15",
+    "titre": "Une toiture photovoltaïque"
    }
-  ]
+  ],
+  "bac": []
  },
  {
   "n": 11,
@@ -2466,7 +2764,10 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de l'énergie d'un changement d'état en fonction de la masse et de l'énergie massique de changement d'état",
     "exercices": [
-     4
+     "13",
+     "14",
+     "15",
+     "Bac"
     ],
     "formule": "E = m × L",
     "nb": 5,
@@ -2502,7 +2803,10 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de l'énergie d'un changement de température en fonction de la masse, de la capacité thermique massique et des températures",
     "exercices": [
-     3
+     "14",
+     "15",
+     "17",
+     "Bac"
     ],
     "formule": "Q = m × c × (Tf − Ti)",
     "lien": "10.4",
@@ -2583,10 +2887,9 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Décomposer une transformation en étapes et additionner les énergies",
     "exercices": [
-     5,
-     6,
-     7,
-     8
+     "14",
+     "15",
+     "Bac"
     ],
     "nb": 4,
     "sur": 31,
@@ -2616,7 +2919,8 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Connaître la liaison hydrogène et ses effets pour l'eau",
     "exercices": [
-     1
+     "13",
+     "7"
     ],
     "nb": 0,
     "sur": 31,
@@ -2630,7 +2934,7 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Trouver un état physique sur un diagramme (P, T)",
     "exercices": [
-     2
+     "10"
     ],
     "nb": 2,
     "sur": 31,
@@ -2652,7 +2956,8 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Nommer les changements d'état",
     "exercices": [
-     1
+     "13",
+     "8"
     ],
     "nb": 0,
     "sur": 31,
@@ -2662,18 +2967,46 @@ window.COMPETENCES_STI2D = [
     "rang": "b"
    }
   ],
+  "app": "changements-etat",
+  "page": "modules/module_6.html",
+  "feuille": [
+   {
+    "n": "13",
+    "titre": "De l'eau en glace"
+   },
+   {
+    "n": "14",
+    "titre": "De la glace pour le thé"
+   },
+   {
+    "n": "10",
+    "titre": "Le diagramme d'état de l'eau"
+   },
+   {
+    "n": "15",
+    "titre": "Le fluide frigorigène R22"
+   },
+   {
+    "n": "7",
+    "titre": "La liaison hydrogène"
+   },
+   {
+    "n": "8",
+    "titre": "Solide, liquide, gaz"
+   },
+   {
+    "n": "17",
+    "titre": "Une pompe à chaleur"
+   },
+   {
+    "n": "Bac",
+    "titre": "Dégivrage"
+   }
+  ],
   "bac": [
    {
-    "n": 7,
-    "titre": "Dégivrage d'un pare-brise"
-   },
-   {
-    "n": 8,
-    "titre": "Pompe à chaleur"
-   },
-   {
-    "n": 9,
-    "titre": "Stérilisateur d'hôpital"
+    "n": "Bac",
+    "titre": "Dégivrage"
    }
   ]
  },
@@ -2686,7 +3019,11 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Donner la composition d'un noyau à partir de son symbole",
     "exercices": [
-     1
+     "7",
+     "6",
+     "17",
+     "18",
+     "19"
     ],
     "nb": 0,
     "sur": 14,
@@ -2700,7 +3037,13 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Connaître les types de radioactivité (α, β⁻, β⁺), la particule émise et le rayonnement γ",
     "exercices": [
-     2
+     "1",
+     "2",
+     "16",
+     "Bac",
+     "17",
+     "18",
+     "19"
     ],
     "nb": 4,
     "sur": 14,
@@ -2731,10 +3074,12 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Écrire une équation de désintégration (conservation de A et Z)",
     "exercices": [
-     3,
-     8,
-     9,
-     10
+     "6",
+     "16",
+     "Bac",
+     "17",
+     "18",
+     "19"
     ],
     "nb": 1,
     "sur": 14,
@@ -2752,7 +3097,8 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Définir l'activité (Bq) et la lire sur une courbe",
     "exercices": [
-     4
+     "10",
+     "Bac"
     ],
     "nb": 3,
     "sur": 14,
@@ -2779,7 +3125,8 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Définir la demi-vie",
     "exercices": [
-     5
+     "17",
+     "19"
     ],
     "nb": 2,
     "sur": 14,
@@ -2802,9 +3149,10 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Mesurer une demi-vie sur un graphique et l'exploiter",
     "exercices": [
-     5,
-     8,
-     10
+     "6",
+     "16",
+     "Bac",
+     "19"
     ],
     "nb": 4,
     "sur": 14,
@@ -2834,7 +3182,7 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Utiliser la loi de décroissance radioactive",
     "exercices": [
-     6
+     "11"
     ],
     "formule": "N(t) = N0 × e^(−λt)",
     "nb": 2,
@@ -2856,10 +3204,7 @@ window.COMPETENCES_STI2D = [
     "id": "12.8",
     "nature": "M",
     "texte": "Calculer une durée avec la fonction ln (datation)",
-    "exercices": [
-     7,
-     9
-    ],
+    "exercices": [],
     "nb": 1,
     "sur": 14,
     "freq": 0.07,
@@ -2884,18 +3229,58 @@ window.COMPETENCES_STI2D = [
     "rang": "b"
    }
   ],
+  "app": "radioactivite",
+  "page": "modules/module_6.html",
+  "feuille": [
+   {
+    "n": "7",
+    "titre": "Compléter le tableau"
+   },
+   {
+    "n": "1",
+    "titre": "Type de radioactivité"
+   },
+   {
+    "n": "2",
+    "titre": "Particule émise"
+   },
+   {
+    "n": "10",
+    "titre": "Activités en becquerels"
+   },
+   {
+    "n": "11",
+    "titre": "Expression de A(t)"
+   },
+   {
+    "n": "6",
+    "titre": "Le carbone 14"
+   },
+   {
+    "n": "16",
+    "titre": "L'âge de la Terre"
+   },
+   {
+    "n": "Bac",
+    "titre": "Le cobalt 60"
+   },
+   {
+    "n": "17",
+    "titre": "Médecine nucléaire"
+   },
+   {
+    "n": "18",
+    "titre": "Radio-immuno-scintigraphie"
+   },
+   {
+    "n": "19",
+    "titre": "Les déchets radioactifs"
+   }
+  ],
   "bac": [
    {
-    "n": 9,
-    "titre": "Dater une pirogue"
-   },
-   {
-    "n": 10,
-    "titre": "Fluor 18 et imagerie médicale"
-   },
-   {
-    "n": 11,
-    "titre": "Générateur d'une sonde spatiale"
+    "n": "Bac",
+    "titre": "Le cobalt 60"
    }
   ]
  },
@@ -2908,7 +3293,10 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Reconnaître une fission et une fusion",
     "exercices": [
-     1
+     "1",
+     "3",
+     "5",
+     "6"
     ],
     "nb": 1,
     "sur": 14,
@@ -2927,7 +3315,9 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Compléter une équation de réaction nucléaire",
     "exercices": [
-     2
+     "1",
+     "4",
+     "5"
     ],
     "nb": 0,
     "sur": 14,
@@ -2940,8 +3330,11 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de l'énergie libérée en fonction du défaut de masse",
     "exercices": [
-     3,
-     4
+     "2",
+     "3",
+     "4",
+     "5",
+     "7"
     ],
     "formule": "E = |Δm| × c²",
     "nb": 2,
@@ -2965,9 +3358,11 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Calculer un défaut de masse",
     "exercices": [
-     4,
-     6,
-     7
+     "2",
+     "3",
+     "4",
+     "5",
+     "7"
     ],
     "nb": 1,
     "sur": 14,
@@ -2985,8 +3380,9 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Convertir des joules en MeV",
     "exercices": [
-     3,
-     4
+     "3",
+     "4",
+     "5"
     ],
     "nb": 0,
     "sur": 14,
@@ -2999,8 +3395,9 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Calculer un nombre de noyaux et l'énergie libérée par un échantillon",
     "exercices": [
-     5,
-     7
+     "3",
+     "4",
+     "5"
     ],
     "nb": 3,
     "sur": 14,
@@ -3022,18 +3419,42 @@ window.COMPETENCES_STI2D = [
     "niveau": 2
    }
   ],
+  "app": "energie-nucleaire",
+  "page": "modules/module_4.html",
+  "feuille": [
+   {
+    "n": "1",
+    "titre": "Compléter et classer des réactions"
+   },
+   {
+    "n": "2",
+    "titre": "Défaut de masse d'une fission"
+   },
+   {
+    "n": "3",
+    "titre": "Une fusion dans le Soleil (type bac)"
+   },
+   {
+    "n": "4",
+    "titre": "Fission dans une centrale"
+   },
+   {
+    "n": "5",
+    "titre": "Le projet ITER"
+   },
+   {
+    "n": "6",
+    "titre": "La bombe H"
+   },
+   {
+    "n": "7",
+    "titre": "La sonde New Horizons"
+   }
+  ],
   "bac": [
    {
-    "n": 7,
-    "titre": "Un jour dans une centrale nucléaire"
-   },
-   {
-    "n": 8,
-    "titre": "Le Soleil, réacteur à fusion"
-   },
-   {
-    "n": 9,
-    "titre": "Brise-glace à propulsion nucléaire"
+    "n": "3",
+    "titre": "Une fusion dans le Soleil (type bac)"
    }
   ]
  },
@@ -3046,7 +3467,12 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Écrire et ajuster une équation de combustion",
     "exercices": [
-     4
+     "3",
+     "16",
+     "15",
+     "21",
+     "A",
+     "B"
     ],
     "nb": 8,
     "sur": 31,
@@ -3092,7 +3518,13 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la quantité de matière en fonction de la masse et de la masse molaire",
     "exercices": [
-     2
+     "2",
+     "3",
+     "16",
+     "15",
+     "21",
+     "A",
+     "B"
     ],
     "formule": "n = m/M",
     "nb": 15,
@@ -3176,7 +3608,11 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Calculer une masse molaire",
     "exercices": [
-     1
+     "1",
+     "2",
+     "3",
+     "15",
+     "B"
     ],
     "nb": 7,
     "sur": 31,
@@ -3223,8 +3659,12 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Utiliser les proportions de l'équation pour relier deux quantités de matière",
     "exercices": [
-     5,
-     8
+     "3",
+     "16",
+     "15",
+     "21",
+     "A",
+     "B"
     ],
     "formule": "nA/a = nB/b",
     "nb": 9,
@@ -3275,8 +3715,10 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Calculer la masse de CO₂ formée par une combustion",
     "exercices": [
-     6,
-     9
+     "3",
+     "15",
+     "A",
+     "B"
     ],
     "nb": 4,
     "sur": 31,
@@ -3306,9 +3748,12 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de l'énergie libérée en fonction de la masse et du pouvoir calorifique",
     "exercices": [
-     7,
-     8,
-     9
+     "3",
+     "4",
+     "16",
+     "15",
+     "21",
+     "B"
     ],
     "formule": "E = m × PC",
     "nb": 7,
@@ -3352,7 +3797,7 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la masse en fonction de la masse volumique et du volume",
     "exercices": [
-     3
+     "2"
     ],
     "formule": "m = ρ × V",
     "nb": 11,
@@ -3443,18 +3888,54 @@ window.COMPETENCES_STI2D = [
     "rang": "b"
    }
   ],
+  "app": "combustions",
+  "page": "modules/module_7.html",
+  "feuille": [
+   {
+    "n": "1",
+    "titre": "Masse molaire du glucose"
+   },
+   {
+    "n": "2",
+    "titre": "Quantités de matière"
+   },
+   {
+    "n": "3",
+    "titre": "Combustion du pentane"
+   },
+   {
+    "n": "4",
+    "titre": "Énergie libérée"
+   },
+   {
+    "n": "16",
+    "titre": "Combustion du propane"
+   },
+   {
+    "n": "15",
+    "titre": "Combustion de l'éthanol"
+   },
+   {
+    "n": "21",
+    "titre": "Chaudière à condensation"
+   },
+   {
+    "n": "A",
+    "titre": "L'avion au kérosène"
+   },
+   {
+    "n": "B",
+    "titre": "Le poêle à bois"
+   }
+  ],
   "bac": [
    {
-    "n": 9,
-    "titre": "Essence ou bioéthanol ?"
+    "n": "A",
+    "titre": "L'avion au kérosène"
    },
    {
-    "n": 10,
-    "titre": "Méthanisation à la ferme"
-   },
-   {
-    "n": 11,
-    "titre": "Chauffer une maison au bois"
+    "n": "B",
+    "titre": "Le poêle à bois"
    }
   ]
  },
@@ -3467,7 +3948,7 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Définir et reconnaître un oxydant, un réducteur et un couple",
     "exercices": [
-     1
+     "10"
     ],
     "nb": 9,
     "sur": 31,
@@ -3518,7 +3999,9 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Définir et reconnaître une oxydation et une réduction",
     "exercices": [
-     1
+     "8",
+     "9",
+     "11"
     ],
     "nb": 11,
     "sur": 31,
@@ -3577,7 +4060,7 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Écrire une demi-équation d'oxydoréduction",
     "exercices": [
-     1
+     "10"
     ],
     "nb": 7,
     "sur": 31,
@@ -3623,8 +4106,17 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Écrire l'équation d'une réaction à partir de deux demi-équations",
     "exercices": [
-     2,
-     3
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11"
     ],
     "nb": 15,
     "sur": 31,
@@ -3702,7 +4194,7 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Définir pile, batterie et pile à combustible",
     "exercices": [
-     7
+     "10"
     ],
     "nb": 0,
     "sur": 31,
@@ -3716,7 +4208,10 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Schématiser une pile : anode, cathode, bornes, sens du courant et des électrons",
     "exercices": [
-     6
+     "8",
+     "9",
+     "10",
+     "11"
     ],
     "nb": 7,
     "sur": 31,
@@ -3758,8 +4253,7 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la capacité en fonction de l'intensité et de la durée",
     "exercices": [
-     5,
-     8
+     "11"
     ],
     "formule": "Q = I × Δt",
     "lien": "2.3",
@@ -3804,8 +4298,7 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de l'énergie d'une pile en fonction de la capacité et de la tension",
     "exercices": [
-     7,
-     9
+     "11"
     ],
     "formule": "E = Q × U",
     "lien": "2.4",
@@ -3842,9 +4335,8 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Relier la charge à la quantité d'électrons échangés et à la masse consommée",
     "exercices": [
-     5,
-     7,
-     8
+     "10",
+     "11"
     ],
     "formule": "Q = n(e⁻) × F",
     "nb": 4,
@@ -3875,7 +4367,11 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Calculer une masse ou une concentration consommée ou formée par une réaction d'oxydoréduction",
     "exercices": [
-     4
+     "1",
+     "2",
+     "3",
+     "4",
+     "9"
     ],
     "nb": 2,
     "sur": 31,
@@ -3893,20 +4389,55 @@ window.COMPETENCES_STI2D = [
     "niveau": 4
    }
   ],
-  "bac": [
+  "app": "oxydoreduction-STI2D",
+  "page": "modules/module_6.html",
+  "feuille": [
    {
-    "n": 7,
-    "titre": "Un vélo à hydrogène"
+    "n": "1",
+    "titre": "Cu²⁺ et Fe"
    },
    {
-    "n": 8,
-    "titre": "La pile d'une prothèse auditive"
+    "n": "2",
+    "titre": "Fe et Cu²⁺"
    },
    {
-    "n": 9,
-    "titre": "Un col à vélo électrique"
+    "n": "3",
+    "titre": "Fe³⁺ et Cu"
+   },
+   {
+    "n": "4",
+    "titre": "Cu et Fe³⁺"
+   },
+   {
+    "n": "5",
+    "titre": "Dichromate de potassium et fer"
+   },
+   {
+    "n": "6",
+    "titre": "Le calcium dans l'eau acide"
+   },
+   {
+    "n": "7",
+    "titre": "Dismutation de l'eau oxygénée"
+   },
+   {
+    "n": "8",
+    "titre": "La pile zinc-cuivre"
+   },
+   {
+    "n": "9",
+    "titre": "La pile cuivre-argent"
+   },
+   {
+    "n": "10",
+    "titre": "Stockage du combustible dans un véhicule électrique"
+   },
+   {
+    "n": "11",
+    "titre": "Accumulateur nickel-cadmium"
    }
-  ]
+  ],
+  "bac": []
  },
  {
   "n": 16,
@@ -3917,7 +4448,9 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Définir un acide et une base",
     "exercices": [
-     1
+     "17",
+     "A",
+     "B"
     ],
     "nb": 2,
     "sur": 31,
@@ -3940,8 +4473,12 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Reconnaître un couple acide/base et écrire sa demi-équation",
     "exercices": [
-     1,
-     2
+     "7",
+     "8",
+     "11",
+     "13",
+     "17",
+     "A"
     ],
     "nb": 1,
     "sur": 31,
@@ -3960,9 +4497,11 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Écrire une réaction acide-base",
     "exercices": [
-     2,
-     7,
-     8
+     "10",
+     "11",
+     "13",
+     "17",
+     "B"
     ],
     "nb": 5,
     "sur": 31,
@@ -3996,9 +4535,8 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression du pH en fonction de la concentration en ions oxonium",
     "exercices": [
-     3,
-     8,
-     9
+     "9",
+     "A"
     ],
     "formule": "pH = −log[H₃O⁺]",
     "nb": 5,
@@ -4034,9 +4572,10 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la concentration en ions oxonium en fonction du pH",
     "exercices": [
-     3,
-     8,
-     9
+     "9",
+     "20",
+     "A",
+     "B"
     ],
     "formule": "[H₃O⁺] = 10^(−pH)",
     "nb": 6,
@@ -4076,8 +4615,9 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Prévoir l'évolution du pH (ajout d'acide, de base, dilution) et l'échelle de pH",
     "exercices": [
-     4,
-     6
+     "20",
+     "A",
+     "B"
     ],
     "nb": 6,
     "sur": 31,
@@ -4116,8 +4656,8 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression d'une quantité de matière d'ions en fonction de la concentration et du volume",
     "exercices": [
-     5,
-     9
+     "20",
+     "A"
     ],
     "formule": "n = c × V",
     "lien": "14.8",
@@ -4149,7 +4689,9 @@ window.COMPETENCES_STI2D = [
     "id": "16.8",
     "nature": "E",
     "texte": "Mesurer un pH (pH-mètre, papier pH)",
-    "exercices": [],
+    "exercices": [
+     "A"
+    ],
     "nb": 3,
     "sur": 31,
     "freq": 0.1,
@@ -4170,18 +4712,58 @@ window.COMPETENCES_STI2D = [
     "niveau": 3
    }
   ],
+  "app": "acides-bases",
+  "page": "modules/module_5.html",
+  "feuille": [
+   {
+    "n": "7",
+    "titre": "Couples et demi-équations"
+   },
+   {
+    "n": "8",
+    "titre": "Acides et bases conjugués"
+   },
+   {
+    "n": "10",
+    "titre": "Réactions acide-base"
+   },
+   {
+    "n": "11",
+    "titre": "Produits et couples d'une réaction"
+   },
+   {
+    "n": "13",
+    "titre": "Les couples de l'eau"
+   },
+   {
+    "n": "9",
+    "titre": "PH et disparition des espèces"
+   },
+   {
+    "n": "17",
+    "titre": "Détartrer une cafetière (acide sulfamique)"
+   },
+   {
+    "n": "20",
+    "titre": "Le pH d'un aquarium"
+   },
+   {
+    "n": "A",
+    "titre": "Traitement de milieux biologiques naturels"
+   },
+   {
+    "n": "B",
+    "titre": "Enregistrement de l'environnement"
+   }
+  ],
   "bac": [
    {
-    "n": 8,
-    "titre": "L'océan s'acidifie"
+    "n": "A",
+    "titre": "Traitement de milieux biologiques naturels"
    },
    {
-    "n": 9,
-    "titre": "Régler le pH d'une piscine"
-   },
-   {
-    "n": 10,
-    "titre": "Entretenir un chauffe-eau"
+    "n": "B",
+    "titre": "Enregistrement de l'environnement"
    }
   ]
  },
@@ -4194,9 +4776,9 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Mesurer une période et connaître l'expression de la fréquence en fonction de la période",
     "exercices": [
-     1,
-     2,
-     8
+     "9",
+     "6",
+     "13"
     ],
     "formule": "f = 1/T",
     "lien": "3.1",
@@ -4285,8 +4867,8 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Connaître la décomposition d'un signal périodique : composante continue, fondamental, harmoniques",
     "exercices": [
-     4,
-     6
+     "9",
+     "6"
     ],
     "nb": 2,
     "sur": 31,
@@ -4309,9 +4891,12 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître l'expression de la fréquence d'une harmonique en fonction de son rang et de la fréquence du fondamental",
     "exercices": [
-     3,
-     9,
-     10
+     "9",
+     "6",
+     "11",
+     "12",
+     "13",
+     "14"
     ],
     "formule": "fn = n × f1",
     "nb": 5,
@@ -4347,8 +4932,12 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Lire un spectre : fondamental, harmoniques, amplitudes, fréquence du signal",
     "exercices": [
-     4,
-     5
+     "9",
+     "6",
+     "11",
+     "12",
+     "13",
+     "14"
     ],
     "nb": 8,
     "sur": 31,
@@ -4393,10 +4982,7 @@ window.COMPETENCES_STI2D = [
     "id": "17.5",
     "nature": "D",
     "texte": "Relier signal et spectre : un signal sinusoïdal n'a qu'un pic",
-    "exercices": [
-     5,
-     6
-    ],
+    "exercices": [],
     "nb": 4,
     "sur": 31,
     "freq": 0.13,
@@ -4426,8 +5012,8 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Trouver la bande de fréquences nécessaire pour transmettre un signal",
     "exercices": [
-     7,
-     10
+     "11",
+     "12"
     ],
     "nb": 1,
     "sur": 31,
@@ -4444,9 +5030,7 @@ window.COMPETENCES_STI2D = [
     "id": "17.7",
     "nature": "M",
     "texte": "Calculer un taux de distorsion harmonique avec la formule donnée",
-    "exercices": [
-     9
-    ],
+    "exercices": [],
     "nb": 1,
     "sur": 31,
     "freq": 0.03,
@@ -4459,20 +5043,35 @@ window.COMPETENCES_STI2D = [
     "niveau": 4
    }
   ],
-  "bac": [
+  "app": "spectre-signal",
+  "page": "modules/module_4.html",
+  "feuille": [
    {
-    "n": 9,
-    "titre": "Le courant d'une lampe à LED"
+    "n": "9",
+    "titre": "Spectre d'une tension"
    },
    {
-    "n": 10,
-    "titre": "Surveiller une pompe"
+    "n": "6",
+    "titre": "Signal et spectre"
    },
    {
-    "n": 11,
-    "titre": "Les vibrations d'une éolienne"
+    "n": "11",
+    "titre": "Transmettre des harmoniques"
+   },
+   {
+    "n": "12",
+    "titre": "Guitare et orgue"
+   },
+   {
+    "n": "13",
+    "titre": "Le son d'un moteur"
+   },
+   {
+    "n": "14",
+    "titre": "Courant d'un ordinateur"
    }
-  ]
+  ],
+  "bac": []
  },
  {
   "n": 18,
@@ -4533,7 +5132,10 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Distinguer un son pur d'un son complexe",
     "exercices": [
-     3
+     "6",
+     "8",
+     "A",
+     "16"
     ],
     "nb": 8,
     "sur": 31,
@@ -4580,8 +5182,8 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Définir et comparer la hauteur et le timbre",
     "exercices": [
-     3,
-     10
+     "16",
+     "Bac"
     ],
     "nb": 8,
     "sur": 31,
@@ -4628,7 +5230,7 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Identifier une note à partir d'un signal ou d'un spectre",
     "exercices": [
-     10
+     "8"
     ],
     "nb": 8,
     "sur": 31,
@@ -4674,8 +5276,8 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Calculer un niveau sonore en fonction de l'intensité sonore (formule donnée)",
     "exercices": [
-     4,
-     9
+     "6",
+     "10"
     ],
     "formule": "L = 10 × log(I/I0)",
     "nb": 6,
@@ -4714,8 +5316,8 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Calculer une intensité sonore en fonction du niveau sonore (formule donnée)",
     "exercices": [
-     5,
-     9
+     "6",
+     "11"
     ],
     "formule": "I = I0 × 10^(L/10)",
     "nb": 8,
@@ -4762,7 +5364,7 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Savoir que les intensités s'additionnent, pas les niveaux (+3 dB quand I double)",
     "exercices": [
-     6
+     "6"
     ],
     "nb": 1,
     "sur": 31,
@@ -4781,7 +5383,8 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Exploiter une courbe de sensibilité ou d'atténuation en fréquence",
     "exercices": [
-     8
+     "17",
+     "A"
     ],
     "nb": 3,
     "sur": 31,
@@ -4827,9 +5430,7 @@ window.COMPETENCES_STI2D = [
     "id": "18.11",
     "nature": "F",
     "texte": "Connaître l'expression de l'atténuation en fonction des niveaux sonores incident et transmis",
-    "exercices": [
-     8
-    ],
+    "exercices": [],
     "formule": "A = Lincident − Ltransmis",
     "nb": 4,
     "sur": 31,
@@ -4859,9 +5460,7 @@ window.COMPETENCES_STI2D = [
     "id": "18.12",
     "nature": "M",
     "texte": "Relier distance, durée et vitesse du son, y compris en aller-retour",
-    "exercices": [
-     2
-    ],
+    "exercices": [],
     "nb": 5,
     "sur": 31,
     "freq": 0.16,
@@ -4893,9 +5492,7 @@ window.COMPETENCES_STI2D = [
     "id": "18.13",
     "nature": "F",
     "texte": "Connaître l'expression de la longueur d'onde d'un son en fonction de la vitesse du son et de la fréquence",
-    "exercices": [
-     1
-    ],
+    "exercices": [],
     "formule": "λ = v/f",
     "nb": 1,
     "sur": 31,
@@ -4913,9 +5510,7 @@ window.COMPETENCES_STI2D = [
     "id": "18.14",
     "nature": "M",
     "texte": "Relier intensité, puissance et distance (formule donnée)",
-    "exercices": [
-     7
-    ],
+    "exercices": [],
     "formule": "I = P/(4πR²)",
     "lien": "19.7",
     "nb": 3,
@@ -4938,18 +5533,46 @@ window.COMPETENCES_STI2D = [
     "niveau": 3
    }
   ],
+  "app": "ondes-sonores",
+  "page": "modules/module_5.html",
+  "feuille": [
+   {
+    "n": "6",
+    "titre": "Le bruit de la Lexus LFA"
+   },
+   {
+    "n": "8",
+    "titre": "Le glockenspiel"
+   },
+   {
+    "n": "10",
+    "titre": "Calculer un niveau sonore"
+   },
+   {
+    "n": "11",
+    "titre": "Calculer une intensité acoustique"
+   },
+   {
+    "n": "17",
+    "titre": "Béton ou plâtre ?"
+   },
+   {
+    "n": "A",
+    "titre": "Audiogramme et bouchons d'oreilles"
+   },
+   {
+    "n": "16",
+    "titre": "La même note, deux instruments"
+   },
+   {
+    "n": "Bac",
+    "titre": "Étude du son d'un violon"
+   }
+  ],
   "bac": [
    {
-    "n": 9,
-    "titre": "Concert en plein air"
-   },
-   {
-    "n": 10,
-    "titre": "Accorder une guitare"
-   },
-   {
-    "n": 11,
-    "titre": "La pompe à chaleur du voisin"
+    "n": "Bac",
+    "titre": "Étude du son d'un violon"
    }
   ]
  },
@@ -4961,9 +5584,7 @@ window.COMPETENCES_STI2D = [
     "id": "19.1",
     "nature": "D",
     "texte": "Savoir qu'une onde électromagnétique se propage dans le vide à 3,00 × 10⁸ m/s",
-    "exercices": [
-     3
-    ],
+    "exercices": [],
     "nb": 0,
     "sur": 31,
     "freq": 0.0,
@@ -4976,7 +5597,12 @@ window.COMPETENCES_STI2D = [
     "nature": "F",
     "texte": "Connaître la relation entre longueur d'onde, fréquence et célérité de la lumière",
     "exercices": [
-     1
+     "9",
+     "10",
+     "11",
+     "17",
+     "Bac 1",
+     "Bac 2"
     ],
     "formule": "c = λ × f",
     "lien": "10.2",
@@ -5029,8 +5655,10 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Situer une onde dans un domaine de fréquences ou de longueurs d'onde",
     "exercices": [
-     2,
-     8
+     "9",
+     "10",
+     "17",
+     "Bac 1"
     ],
     "nb": 4,
     "sur": 31,
@@ -5060,7 +5688,7 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Expliquer la transposition de fréquence (modulation) et son intérêt",
     "exercices": [
-     4
+     "12"
     ],
     "nb": 0,
     "sur": 31,
@@ -5074,8 +5702,9 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Dimensionner une antenne (demi-onde, quart d'onde)",
     "exercices": [
-     6,
-     9
+     "11",
+     "Bac 1",
+     "Bac 2"
     ],
     "nb": 4,
     "sur": 31,
@@ -5105,7 +5734,7 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Vérifier qu'une bande de fréquences suffit pour transmettre un signal",
     "exercices": [
-     5
+     "Bac 2"
     ],
     "nb": 1,
     "sur": 31,
@@ -5123,7 +5752,7 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Relier intensité, puissance et distance (formule donnée)",
     "exercices": [
-     7
+     "Bac 2"
     ],
     "formule": "I = P/(4πR²)",
     "lien": "18.14",
@@ -5147,18 +5776,52 @@ window.COMPETENCES_STI2D = [
     "niveau": 3
    }
   ],
+  "app": "ondes-electromagnetiques",
+  "page": "modules/module_5.html",
+  "feuille": [
+   {
+    "n": "9",
+    "titre": "Les ondes radio"
+   },
+   {
+    "n": "10",
+    "titre": "Le four à micro-ondes"
+   },
+   {
+    "n": "11",
+    "titre": "Antennes demi-onde"
+   },
+   {
+    "n": "12",
+    "titre": "Identifier les signaux"
+   },
+   {
+    "n": "17",
+    "titre": "La téléphonie mobile"
+   },
+   {
+    "n": "Bac 1",
+    "titre": "Carte RFID",
+    "ids": [
+     "bac1"
+    ]
+   },
+   {
+    "n": "Bac 2",
+    "titre": "Le talkie-walkie",
+    "ids": [
+     "bac2"
+    ]
+   }
+  ],
   "bac": [
    {
-    "n": 9,
-    "titre": "Piloter un drone"
+    "n": "Bac 1",
+    "titre": "Carte RFID"
    },
    {
-    "n": 10,
-    "titre": "L'émetteur grandes ondes"
-   },
-   {
-    "n": 11,
-    "titre": "Voyager 1, la sonde la plus lointaine"
+    "n": "Bac 2",
+    "titre": "Le talkie-walkie"
    }
   ]
  },
@@ -5706,6 +6369,7 @@ window.COMPETENCES_STI2D = [
     "niveau": 3
    }
   ],
+  "feuille": [],
   "bac": []
  }
 ];
