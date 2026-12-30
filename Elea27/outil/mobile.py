@@ -13,7 +13,7 @@ Contenu d'un paquet (arborescence du dépôt conservée, comme paquet.py) :
     sans la sauvegarde (modules/sauvegarde.js, service worker, manifeste) : Éléa garde la progression ;
   - chaque page commence par elea/elea-page.js (stockage du lanceur, plein écran, pastille
     Sauvegarde masquée) ; la visite guidée perd ses écrans « sauvegarde » et « installation » ;
-  - elea/lanceur.html (page lancée), elea/elea-reglages.js (réglages du professeur) et elea/elea-appli.js : connexion SCORM, stockage gardé
+  - elea/lanceur.html (page lancée), elea/elea-reglages.js (réglages du professeur, aide : elea-reglages-aide.js) et elea/elea-appli.js : connexion SCORM, stockage gardé
     par Éléa, notes des grandes compétences et niveaux des succès (commun/elea-appli.js).
 """
 import re
@@ -110,6 +110,7 @@ window.ELEA_CONFIG = {js};
 <body>
 <!-- l'application dans son cadre, ou les réglages du professeur (elea-appli.js) -->
 <div id="lanceur"></div>
+<script src="elea-reglages-aide.js"></script>
 <script src="elea-reglages.js"></script>
 <script src="elea-appli.js"></script>
 </body>
@@ -135,7 +136,7 @@ def fichiers_du_paquet(depot, appli, commun):
             f[c] = t.encode('utf-8')
         elif c == f'{appli}/modules/tutoriel.js':
             f[c] = visite_sans_sauvegarde(f[c].decode('utf-8'), c).encode('utf-8')
-    for nom in ('elea-reglages.js', 'elea-reglages.css', 'elea-appli.js', 'elea-page.js'):
+    for nom in ('elea-reglages-aide.js', 'elea-reglages.js', 'elea-reglages.css', 'elea-appli.js', 'elea-page.js'):
         f[f'elea/{nom}'] = (commun / nom).read_bytes()
     f['elea/lanceur.html'] = lanceur(config(depot, appli)).encode('utf-8')
     return f, alertes

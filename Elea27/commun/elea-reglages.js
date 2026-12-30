@@ -32,6 +32,7 @@
      REG.versCode(o) ; REG.depuisCode(texte) → o ou null (pas de code dans le texte)
      REG.charger()              → Promise { o, prof }   o : null si rien n'est enregistré ou lisible
      REG.enregistrer(o)         → Promise { ok, raison }
+     (aide de chaque partie du panneau : elea/elea-reglages-aide.js, objet REG_AIDE)
      REG.panneau(zone, o, { enregistres, surEnregistre(o), surEssai(o) })   le panneau « Réglages du professeur »
                                 (enregistres : réglages gardés par Éléa, ou null)
    ============================================================ */
@@ -184,6 +185,8 @@
     const o = copie(depart);
     let garde = opts.enregistres ? versCode(opts.enregistres) : null;                // code enregistré dans Éléa (null : rien encore)
     const ouvertes = {};                                          // familles dépliées
+    const aides = {};                                             // aides dépliées
+    let remplirAides = [];                                        // aides des parties : refaites à chaque changement (chiffres à jour)
     zone.innerHTML = '';
     const page = el('div', 'er-page epr');
     zone.appendChild(page);
@@ -194,11 +197,39 @@
     const bOk = bouton('btn-primary', 'Enregistrer<span class="epr-long"> pour les élèves</span>', sauver);
     const bVoir = bouton('btn-secondary', 'Essayer comme un élève', () => { if (!erreur()) opts.surEssai(copie(o)); });
 
-    // une section : titre, contenu
-    function section(titre, aide) {
+    // aide d'une partie : bouton « ? Aide » à droite du titre, texte dépliable (REG_AIDE)
+    function texteAide(cle) {
+      const x = {
+        classes: CLASSES.map(c => ({ nom: c[1], nb: idsNiveau(c[0]).length })),
+        familles: CFG.familles.filter(f => COMPS.some(c => c.f === f.id && o.notees.indexOf(c.id) >= 0)).length,
+      };
+      return REG_AIDE[cle](o, x).map(g => (g.titre ? '<h4 class="epr-h4">' + g.titre + '</h4>' : '') +
+        '<dl>' + g.lignes.map(l => '<div' + (l[0] === 'Avec tes réglages' ? ' class="epr-toi"' : '') + '><dt>' + l[0] + '</dt><dd>' + l[1] + '</dd></div>').join('') + '</dl>').join('');
+    }
+    function titreAide(c, titre, cle, nom) {
+      const t = el('div', 'epr-titre');
+      t.appendChild(titre);
+      const z = el('div', 'callout epr-aide');
+      z.id = 'epr-aide-' + cle;
+      const b = bouton('btn-small epr-aide-b', '', () => { aides[cle] = !aides[cle]; montrer(); majTout(); }, 'Aide : ' + nom);
+      b.setAttribute('aria-controls', z.id);
+      const montrer = () => {
+        b.innerHTML = aides[cle] ? 'Fermer l’aide' : '<span aria-hidden="true">?</span> Aide';
+        b.setAttribute('aria-expanded', String(!!aides[cle]));
+        z.hidden = !aides[cle];
+        z.innerHTML = aides[cle] ? texteAide(cle) : '';
+      };
+      montrer();
+      t.appendChild(b);
+      c.appendChild(t);
+      c.appendChild(z);
+      return montrer;
+    }
+    // une section : titre, aide, contenu
+    function section(titre, cle, petit) {
       const c = el('section', 'er-card');
-      c.appendChild(el('h3', 'epr-h', titre));
-      if (aide) c.appendChild(el('p', 'epr-petit', aide));
+      remplirAides.push(titreAide(c, el('h3', 'epr-h', titre), cle, titre.replace(/^\d+\. /, '')));
+      if (petit) c.appendChild(el('p', 'epr-petit', petit));
       corps.appendChild(c);
       return c;
     }
@@ -305,6 +336,7 @@
       bOk.disabled = !!e || occupe || !change;
       bVoir.disabled = !!e || occupe;
       if (change && !message) secours.innerHTML = '';
+      remplirAides.forEach(fn => fn());
     }
     async function sauver() {
       if (erreur() || occupe) return;
@@ -347,17 +379,18 @@
     function dessiner(groupe, valeur, cle) {
       const haut = zone.scrollTop;
       corps.innerHTML = '';
+      remplirAides = [];
 
-      const s1 = section('1. Niveau', 'Choisir un niveau remet toutes ses compétences, proposées et notées. Le reste ne change pas.');
+      const s1 = section('1. Niveau', 'niveau', 'Choisir un niveau remet toutes ses compétences, proposées et notées. Le reste ne change pas.');
       segment(s1, 'Niveau', CLASSES, o.classe, v => { o.classe = v; o.comps = idsNiveau(v); o.notees = o.comps.slice(); });
       const lib = el('label', 'epr-case epr-seule', '<input type="checkbox"' + (o.classeLibre ? ' checked' : '') + '><span><b>L’élève peut changer de classe</b><small>Il peut travailler les compétences des classes suivantes : elles ne sont pas notées.</small></span>');
       lib.firstChild.addEventListener('change', e => { o.classeLibre = e.target.checked; maj(); });
       s1.appendChild(lib);
 
-      const s2 = section('2. Compétences', o.note === 'comp' ? 'Une compétence peut être proposée sans être notée. Tu peux en ajouter d’une classe suivante.' : 'Coche celles que les séances peuvent proposer.');
+      const s2 = section('2. Compétences', 'competences', o.note === 'comp' ? 'Une compétence peut être proposée sans être notée. Tu peux en ajouter d’une classe suivante.' : 'Coche celles que les séances peuvent proposer.');
       CFG.familles.forEach(f => famille(s2, f, o.note === 'comp'));
 
-      const s3 = section('3. Séances');
+      const s3 = section('3. Séances', 'seances');
       sousTitre(s3, 'Qui choisit les compétences ?');
       segment(s3, 'Qui choisit les compétences', [['eleve', 'L’élève'], ['auto', 'Automatique'], ['impose', 'Imposées']], o.choix, v => { o.choix = v; });
       s3.appendChild(el('p', 'epr-petit', { eleve: 'Automatique au départ ; l’élève peut aussi cocher les compétences qu’il veut travailler.', auto: 'Toujours d’après le suivi de l’élève : ce qui lui pose problème, puis du nouveau quand les prérequis sont maîtrisés.', impose: 'Toutes les compétences proposées, à tour de rôle, sans attendre les prérequis.' }[o.choix]));
@@ -369,10 +402,10 @@
       sousTitre(s3, 'Aides pendant les séances');
       cases(s3, AIDES, o.aides);
 
-      const s4 = section('4. Ce que l’élève voit', 'Les séances sont toujours là.');
+      const s4 = section('4. Ce que l’élève voit', 'visible', 'Les séances sont toujours là.');
       cases(s4, MODULES, o.modules, k => k === 'succes' && !o.modules.suivi);
 
-      const s5 = section('5. Note');
+      const s5 = section('5. Note', 'note');
       segment(s5, 'Note', [['comp', 'Compétences'], ['seances', 'Meilleures séances']], o.note, v => { o.note = v; if (v === 'seances' && !o.seances) o.seances = 1; if (v === 'comp') o.notees = o.notees.length ? o.notees : o.comps.slice(); });
       sousTitre(s5, 'Séances demandées');
       const st = el('div', 'epr-pas');
@@ -395,8 +428,21 @@
       if (vise) vise.focus({ preventScroll: true });
     }
 
-    const tete = el('div', 'er-card', '<span class="er-badge">PROFESSEUR</span><h2 class="er-titre">' + CFG.titre + ' : réglages</h2>' +
-      '<p class="er-contexte">Ils valent pour tous les élèves de cette activité. Pour un autre groupe ou un autre niveau, duplique l’activité dans Éléa et règle la copie. Les élèves ne voient pas cette page.</p>');
+    const tete = el('div', 'er-card', '<span class="er-badge">PROFESSEUR</span>');
+    const montrerGeneral = titreAide(tete, el('h2', 'er-titre', CFG.titre + ' : réglages'), 'general', 'enregistrer et changer les réglages');
+    tete.appendChild(el('p', 'er-contexte', 'Ces réglages valent pour tous les élèves de cette activité. Pour un autre groupe ou un autre niveau, duplique l’activité dans Éléa et règle la copie. Les élèves ne voient pas cette page.'));
+    // toutes les aides à la fois
+    const ligneTout = el('div', 'epr-tout', '<p class="epr-petit">Chaque partie a une aide : ce que chaque choix change pour les élèves et pour leur note.</p>');
+    const CLES = Object.keys(REG_AIDE), toutOuvert = () => CLES.every(k => aides[k]);
+    const bTout = bouton('btn-small', '', () => {
+      const oui = !toutOuvert();
+      CLES.forEach(k => { aides[k] = oui; });
+      montrerGeneral(); remplirAides.forEach(fn => fn()); majTout();
+    });
+    function majTout() { bTout.textContent = toutOuvert() ? 'Fermer toutes les aides' : 'Ouvrir toutes les aides'; }
+    majTout();
+    ligneTout.appendChild(bTout);
+    tete.appendChild(ligneTout);
     page.appendChild(tete);
     page.appendChild(corps);
     page.appendChild(secours);

@@ -128,6 +128,7 @@ Elea27/
     elea-scorm.js                 pont SCORM
     elea-appli.js, elea-page.js   lanceur et pages d'une application mobile (§5 bis)
     elea-reglages.js, .css        réglages du professeur d'une application mobile (§5 bis)
+    elea-reglages-aide.js         son aide : conséquences de chaque réglage
     vendor/                       Tailwind embarqué + licence
     police/                       police embarquée + licence
   conversions/, ph/               SORTIES de l'outil (ne pas modifier à la main) :

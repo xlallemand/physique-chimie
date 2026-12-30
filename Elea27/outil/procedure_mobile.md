@@ -24,6 +24,8 @@ Une seule activité « @TITRE@ » : toute l'application, sans la sauvegarde (Él
 3. **Essayer comme un élève** montre l'application avec les réglages affichés, même pas encore enregistrés.
 4. **Enregistrer pour les élèves**. Chaque élève les reçoit à sa prochaine ouverture de l'activité.
 
+Chaque partie a un bouton « ? Aide » : il explique ce que chaque choix change pour les élèves et pour leur note, avec un calcul d'après tes réglages (nombre minimal de séances pour atteindre 20, points perdus par erreur…).
+
 Tant que rien n'est enregistré, les élèves ont les réglages par défaut (niveau @DEFAUT@). Garde l'activité masquée jusque-là.
 
 | Niveau | Compétences | Par famille |

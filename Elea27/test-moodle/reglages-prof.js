@@ -78,6 +78,9 @@ async function rapport(pp) {
   let f = await ouvrir(pp);
   verif('panneau à l’ouverture', await f.locator('.epr').count() === 1, (await f.locator('.epr-etat').textContent()).trim());
   await pp.screenshot({ path: OUT + '/r1-panneau.png' });
+  await f.click('[aria-controls="epr-aide-seances"]');
+  const perte = () => f.locator('#epr-aide-seances .epr-toi').first().textContent();
+  verif('aide d’une partie', /2 points sur 20/.test((await perte()).replace(/\s/g, ' ')));
   await seg(f, 'Niveau', '1re');
   await f.click('[aria-controls="epr-MU"]');
   await f.uncheck('[data-cle="p-MU1"]');
@@ -85,6 +88,7 @@ async function rapport(pp) {
   await seg(f, 'Séances', 1);
   await seg(f, 'Qui choisit les compétences', 'impose');
   await seg(f, 'Questions par séance', 3);
+  verif('aide à jour après un changement', /3,3 points sur 20/.test((await f.locator('#epr-aide-seances').textContent()).replace(/\s/g, ' ')));
   await seg(f, 'Difficulté', '2');
   await f.uncheck('[data-cle="solution"]');
   await f.uncheck('[data-cle="exemple"]');

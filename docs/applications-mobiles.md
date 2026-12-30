@@ -304,4 +304,4 @@ Dans Éléa (dossier `Elea27/`, §5 bis de son README), le professeur règle l'a
 - Une page ne lit pas la classe ou le nombre de questions en dur : `XX.NB`, `XX.permise(id)`, `XX.voit('fiches')`, `XX.choixAuto()`, `XX.choixEleve()`.
 - Tout lien vers un module masquable passe par `XX.voit(…)` (`decouverte`, `suivi`, `fiches`, `papier`, `succes`, `visite`), et les textes qui le citent aussi.
 - Aides d'une séance : `opts.aides` de la question ; sans la solution, un bouton « Passer » (0 point) évite d'être bloqué.
-- Nouvelle compétence, nouveau module ou nouvelle aide : vérifier le panneau (`Elea27/commun/elea-reglages.js`), régénérer (`python3 Elea27/generer.py <application>`) et relancer `Elea27/test-moodle/reglages-prof.js`.
+- Nouvelle compétence, nouveau module ou nouvelle aide : vérifier le panneau (`Elea27/commun/elea-reglages.js`) et son aide (`elea-reglages-aide.js`, conséquences de chaque réglage), régénérer (`python3 Elea27/generer.py <application>`) et relancer `Elea27/test-moodle/reglages-prof.js`.
