@@ -4,11 +4,13 @@ Une page par chapitre (`spe-14.html`), un fichier de données par chapitre (`don
 
 ## Changer les exercices
 
-Tout est dans `donnees/<chapitre>.js`, liste `EXERCICES`, dans l'ordre de la feuille papier.
+Les exercices sont ceux de la feuille reprise dans l'application du chapitre (`<application>/modules/exercices.js`), avec les mêmes numéros. Tout est dans `donnees/<chapitre>.js`, liste `EXERCICES`, dans l'ordre de la feuille.
 
 - Le numéro affiché est la place dans la liste. Un exercice ajouté, retiré ou déplacé dans la feuille se change de la même façon dans la liste : tous les numéros suivent.
-- Les compétences citent un exercice par son nom court : `ex: ['decharge:questions 1 et 2']`. Dans une question ou une réponse, `{defibrillateur}` écrit « exercice 21 ».
-- Contrôle : `python3 parcours/verifier.py CHEMIN/Cours-TSpe` compare les listes avec les feuilles `Exercices-TSpe4` et signale les noms inconnus, les compétences sans exercice et les prérequis mal placés.
+- Les compétences citent un exercice par son nom court : `ex: ['decharge:questions 1 et 2']`. Dans une question ou une réponse, `{defibrillateur}` écrit « exercice 17 ».
+- `ex: []` : la feuille n'a pas d'exercice sur cette compétence, l'élève est envoyé vers la question et la page du site.
+- Un sujet hors numérotation (sujet de bac de l'application) a un quatrième élément, écrit à la place du numéro.
+- Contrôle : `python3 parcours/verifier.py` compare les listes avec les applications et signale les noms inconnus, les exercices jamais utilisés, les pages absentes et les prérequis mal placés.
 
 ## Changer le classement, l'ordre ou les durées
 

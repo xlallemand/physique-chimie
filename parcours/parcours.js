@@ -63,13 +63,14 @@ function regler(liste) {
 /* ---------- Exercices : numéro = place dans la liste ---------- */
 function exercice(nom) {
   const i = EX.findIndex(e => e[0] === nom);
-  if (i < 0) { console.warn('Exercice inconnu :', nom); return { num: '?', titre: '' }; }
-  return { num: i + 1, titre: EX[i][2] || EX[i][1].split(' – ').pop() };
+  if (i < 0) { console.warn('Exercice inconnu :', nom); return { nom: 'Exercice ?', titre: '' }; }
+  return { nom: EX[i][3] || 'Exercice ' + (i + 1), titre: EX[i][2] || EX[i][1].split(' – ').pop() };
 }
-const refEx = r => { const [nom, qu] = r.split(':'), x = exercice(nom); return { txt: `Exercice ${x.num}${qu ? ', ' + qu : ''}`, titre: x.titre }; };
-const listeEx = c => c.ex.map(refEx).map(x => `<li>${x.txt} <small>(${x.titre})</small></li>`).join('');
-const courtEx = c => c.ex.map((x, i) => i ? refEx(x).txt.replace('Exercice', 'exercice') : refEx(x).txt).join(' ; ');
-const texteEx = t => t.replace(/\{([a-z0-9-]+)\}/g, (_, nom) => 'exercice ' + exercice(nom).num);
+const minus = t => t[0].toLowerCase() + t.slice(1);
+const refEx = r => { const [nom, qu] = r.split(':'), x = exercice(nom); return { txt: x.nom + (qu ? ', ' + qu : ''), titre: x.titre }; };
+const listeEx = c => !c.ex.length ? `<li>Pas d'exercice sur la feuille : ${c.app ? 'fais la question ci-dessous, puis la page du site' : 'fais la question ci-dessous'}.</li>` : c.ex.map(refEx).map(x => `<li>${x.txt} <small>(${x.titre})</small></li>`).join('');
+const courtEx = c => c.ex.map((x, i) => i ? minus(refEx(x).txt) : refEx(x).txt).join(' ; ');
+const texteEx = t => t.replace(/\{([a-z0-9-]+)\}/g, (_, nom) => minus(exercice(nom).nom));
 
 /* ---------- Fréquences au bac ---------- */
 const sujetsChap = new Set();                                 // sujets où le chapitre apparaît
@@ -140,7 +141,7 @@ const etats = c => `<div class="etats" role="group" aria-label="Où en es-tu ?"
 const detail = c => `<div class="det">
   <div class="papier"><h4>Sur papier</h4><ol>${c.cours ? `<li>Cours : ${c.cours}</li>` : ''}${listeEx(c)}</ol></div>
   ${c.q ? `<div class="verif"><h4>Vérifie-toi sans le cours</h4><p>${texteEx(c.q)}</p><details data-cle="r-${c.id}"><summary>Voir la réponse</summary><div class="rep">${texteEx(c.r)}</div></details></div>` : ''}
-  ${c.app ? `<p class="compl">En complément, si tu bloques : <a href="../${c.app[0]}/modules/${c.app[1]}.html" target="_blank" rel="noopener">${c.app[2]}</a></p>` : ''}
+  ${c.app ? `<p class="compl">${c.ex.length ? 'En complément, si tu bloques' : 'Pour t\'entraîner'} : <a href="../${c.app[0]}/modules/${c.app[1]}.html" target="_blank" rel="noopener">${c.app[2]}</a></p>` : ''}
   ${freq(c)}
   ${etats(c)}</div>`;
 /* Liste d'étapes numérotées (séance du guide et programme de l'élève) */
@@ -246,7 +247,7 @@ function programme() {
     <div class="etats" role="group" aria-label="Que veux-tu trier ?"><span>Je trie</span>${[['nom', 'des compétences'], ['q', 'des questions']].map(s => `<button type="button" data-a="sorte" data-v="${s[0]}" aria-pressed="${a.sorte === s[0]}">${s[1]}</button>`).join('')}</div>
     ${a.vu ? `<div class="cle" style="margin-top:18px"><b>${bons} sur ${cs.length} comme le professeur.</b> ${bons === cs.length ? 'Tu sais repérer l\'indispensable : compose ton programme.' : 'Lis les explications, puis recommence avec d\'autres cartes ou compose ton programme.'}</div>` : ''}
     ${cs.map(c => { const ok = a.tri[c.id] === cat(c);
-      return `<div class="tri"><div>${a.sorte === 'q' && c.q ? texteEx(c.q) : c.nom}<small>${courtEx(c)}</small>${freq(c)}</div><div class="etats" role="group" aria-label="Classer">${CATS.map((k, i) => `<button type="button" data-a="tri" data-id="${c.id}" data-v="${i}" aria-pressed="${a.tri[c.id] === i}" ${a.vu ? 'disabled' : ''}>${k}</button>`).join('')}</div>
+      return `<div class="tri"><div>${a.sorte === 'q' && c.q ? texteEx(c.q) : c.nom}${c.ex.length ? `<small>${courtEx(c)}</small>` : ''}${freq(c)}</div><div class="etats" role="group" aria-label="Classer">${CATS.map((k, i) => `<button type="button" data-a="tri" data-id="${c.id}" data-v="${i}" aria-pressed="${a.tri[c.id] === i}" ${a.vu ? 'disabled' : ''}>${k}</button>`).join('')}</div>
       ${a.vu ? `<div class="diag ${ok ? 'ok' : ''}">${ok ? '✓ Oui. ' : `<b>Plutôt « ${CATS[cat(c)]} ».</b> `}${c.pq}</div>` : ''}</div>`; }).join('')}
     <div class="actions">${a.vu ? '<button type="button" class="bp" data-a="apas" data-v="1">Composer mon programme</button><button type="button" class="bs" data-a="retrier">Trier d\'autres cartes</button>' : `<button type="button" class="bp" data-a="comparer" ${faits < cs.length ? 'disabled' : ''}>Comparer (${faits} / ${cs.length})</button>`}</div>`;
   }
