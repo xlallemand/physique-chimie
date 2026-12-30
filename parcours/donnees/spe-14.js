@@ -173,7 +173,7 @@ const COMPETENCES = [
     pq: 'La relation n\'est pas à connaître : l\'énoncé la donne quand il en a besoin.',
     app: null, av: ['exploiter'] },
   { id: 'sujet-airbag-complet', palier: 3, min: 60, nom: 'Traiter un sujet de bac sur plusieurs chapitres : la suite de l\'airbag',
-    cours: 'plus les chapitres sur le mouvement, les gaz et les quantités de matière', ex: ['airbag:parties 2 et 3'],
+    cours: 'chapitres sur le mouvement, les gaz et les quantités de matière', ex: ['airbag:parties 2 et 3'],
     q: 'Dans la partie 2 du sujet, refais les questions 2.2 et 2.3 sans regarder ta première rédaction.',
     r: 'Compare avec la correction : le sens de l\'accélération par rapport à la vitesse, puis sa valeur maximale lue sur la courbe.',
     pq: 'Cette partie du sujet demande d\'autres chapitres : c\'est un entraînement de fin d\'année.',

@@ -157,4 +157,5 @@ details.c>summary:hover{background:var(--paper)}
   nav,.actions,.etats,.compl,.fq,.fil,.verif details{display:none!important}
   .page{padding:0;max-width:none}
   .etape,.papier,.verif,.tri,details.c{break-inside:avoid}
+  .palier header{break-inside:avoid;break-after:avoid}   /* un titre de palier reste avec sa première compétence */
 }
