@@ -83,6 +83,7 @@ details.c>summary:hover{background:var(--paper)}
 .papier{background:var(--paper);border-radius:16px;padding:14px 18px}
 .papier h4,.verif h4{margin:0 0 6px;font-size:1rem}
 .papier ol{margin:0;padding-left:1.3em}.papier li{padding:2px 0}
+.papier .pdf{display:inline-block;color:var(--accent-ink);font-weight:600;margin-left:12px;padding:6px 0}      /* énoncé et correction à télécharger */
 .verif{border:1px solid var(--paper-3);border-radius:16px;padding:14px 18px}
 .verif .rep{margin-top:10px;padding-top:10px;border-top:1px dashed var(--paper-3)}
 .verif summary{font-weight:700;min-height:44px;display:flex;align-items:center;width:max-content;text-decoration:underline;text-underline-offset:3px}
@@ -154,7 +155,7 @@ details.c>summary:hover{background:var(--paper)}
 
 /* Impression : le contenu seul */
 @media print{
-  nav,.actions,.etats,.compl,.fq,.fil,.verif details{display:none!important}
+  nav,.actions,.etats,.compl,.papier .pdf,.fq,.fil,.verif details{display:none!important}
   .page{padding:0;max-width:none}
   .etape,.papier,.verif,.tri,details.c{break-inside:avoid}
   .palier header{break-inside:avoid;break-after:avoid}   /* un titre de palier reste avec sa première compétence */

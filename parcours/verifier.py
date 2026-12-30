@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-# Compare les exercices des parcours avec la feuille reprise dans l'application du chapitre (modules/exercices.js).
-# Usage : python3 parcours/verifier.py
+# Compare les exercices des parcours avec la feuille suivie : celle de l'application du chapitre (modules/exercices.js),
+# ou la feuille papier du dépôt Cours-TSpe si les données ont un champ feuille (ex. 'Exercices-TSpe4').
+# Usage : python3 parcours/verifier.py [CHEMIN/Cours-TSpe]   (par défaut : dossier Cours-TSpe à côté de celui-ci)
 import json, pathlib, re, subprocess, sys
-ici = pathlib.Path(__file__).parent
+ici = pathlib.Path(__file__).resolve().parent
+cours = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ici.parent.parent / 'Cours-TSpe'
+niveaux = {'spe': 'tspe', 'sti': 'sti2d'}          # début du nom du fichier → dossier des compétences
 # lit un fichier de données avec Node : PARCOURS.lancer est remplacé par une fonction qui affiche les données
 LIRE = "globalThis.window=globalThis;globalThis.PARCOURS={n:x=>x,l:(...x)=>x.join(' '),fr:(a,b)=>a+'/'+b,lancer:d=>console.log(JSON.stringify(d))};require(process.argv[1])"
 # titre comparable : sans « Exercice 5 p. 12 : », sans majuscules
@@ -15,22 +18,42 @@ def signaler(*m):
 for f in sorted((ici / 'donnees').glob('*.js')):
     d = json.loads(subprocess.run(['node', '-e', LIRE, str(f.resolve())], capture_output=True, text=True, check=True).stdout)
     print(f.name, ':', len(d['competences']), 'compétences,', len(d['exercices']), 'exercices')
-    appli = d['cle'].removesuffix('-parcours')
-    texte = (ici.parent / appli / 'modules/exercices.js').read_text(encoding='utf-8')
-    # { id: '5' ou 'E5' ou 'A', groupe: …, titre: '…' } : titre de chaque exercice de l'application, par numéro (l'ordre du fichier ne compte pas)
-    appli_ = {}
-    for i, a, b in re.findall(r"""id: ['"]([A-Z]?\d+\w*|[A-Z])['"], (?:num: [^,]+, )?groupe: [^,]+, titre: (?:'((?:[^'\\]|\\.)*)'|"([^"]*)")""", texte):
-        appli_[re.sub(r'^[A-Z](?=\d)', '', i)] = titre((a or b).replace("\\'", "'"))
-    vus = set()
-    for i, x in enumerate(d['exercices']):
-        # numéro écrit dans le repère (« Exercice 10 p. 145 ») s'il y en a un, sinon place dans la liste ; un sujet sans numéro est cherché par son titre
-        repere = x[3] if len(x) > 3 and x[3] else f'Exercice {i + 1}'
-        m = re.search(r'\d+', repere); t = titre(x[1])
-        num = m[0] if m else next((k for k, v in appli_.items() if v == t), None)
-        vus.add(num)
-        if num not in appli_: signaler(f'{repere} « {x[1]} » : absent de l\'application')
-        elif appli_[num] != t: signaler(f'{repere} : application « {appli_[num]} », parcours « {t} »')
-    for k in appli_.keys() - vus: signaler(f'exercice {k} de l\'application absent du parcours : « {appli_[k]} »')
+    if d.get('feuille'):
+        f_ = cours / d['feuille'] / '_sources/chapitres' / f"chap{d['numero']:02d}.txt"
+        if f_.exists():
+            papier = [simple(m) for m in re.findall(r'^@(?:ex|bac) ([^|]+)\|', f_.read_text(encoding='utf-8'), re.M)]
+            ici_ = [simple(e[1]) for e in d['exercices'] if not (len(e) > 4 and e[4])]
+            for i in range(max(len(papier), len(ici_))):
+                a, b = papier[i] if i < len(papier) else '(absent)', ici_[i] if i < len(ici_) else '(absent)'
+                if a != b: signaler(f'exercice {i + 1} : feuille « {a} », parcours « {b} »')
+        else: signaler(f"feuille {d['feuille']} non contrôlée, dépôt du cours introuvable : donner son chemin (python3 parcours/verifier.py CHEMIN/Cours-TSpe)")
+    else:
+        appli = d['cle'].removesuffix('-parcours')
+        texte = (ici.parent / appli / 'modules/exercices.js').read_text(encoding='utf-8')
+        # { id: '5' ou 'E5' ou 'A', groupe: …, titre: '…' } : titre de chaque exercice de l'application, par numéro (l'ordre du fichier ne compte pas)
+        appli_ = {}
+        for i, a, b in re.findall(r"""id: ['"]([A-Z]?\d+\w*|[A-Z])['"], (?:num: [^,]+, )?groupe: [^,]+, titre: (?:'((?:[^'\\]|\\.)*)'|"([^"]*)")""", texte):
+            appli_[re.sub(r'^[A-Z](?=\d)', '', i)] = titre((a or b).replace("\\'", "'"))
+        vus = set()
+        for i, x in enumerate(d['exercices']):
+            if len(x) > 4 and x[4]: continue          # sujet ajouté avec ses propres PDF : pas dans la feuille
+            # numéro écrit dans le repère (« Exercice 10 p. 145 ») s'il y en a un, sinon place dans la liste ; un sujet sans numéro est cherché par son titre
+            repere = x[3] if len(x) > 3 and x[3] else f'Exercice {i + 1}'
+            m = re.search(r'\d+', repere); t = titre(x[1])
+            num = m[0] if m else next((k for k, v in appli_.items() if v == t), None)
+            vus.add(num)
+            if num not in appli_: signaler(f'{repere} « {x[1]} » : absent de l\'application')
+            elif appli_[num] != t: signaler(f'{repere} : application « {appli_[num]} », parcours « {t} »')
+        for k in appli_.keys() - vus: signaler(f'exercice {k} de l\'application absent du parcours : « {appli_[k]} »')
+    # PDF joints à un exercice : les fichiers doivent exister
+    for x in d['exercices']:
+        for p in (x[4] if len(x) > 4 and x[4] else {}).values():
+            if not (ici / p).exists(): signaler('PDF absent :', p)
+    # aucune compétence du bac ne doit manquer, même sans exercice
+    liste = ici.parent / 'docs' / ('competences-' + niveaux[f.stem.split('-')[0]]) / 'competences.js'
+    chap = json.loads(subprocess.run(['node', '-e', "globalThis.window=globalThis;require(process.argv[1]);console.log(JSON.stringify(window.COMPETENCES.find(c=>c.n===+process.argv[2])||{competences:[]}))", str(liste), str(d['numero'])], capture_output=True, text=True, check=True).stdout)
+    for k in chap['competences']:
+        if k['id'] not in [c.get('ref') for c in d['competences']]: signaler('compétence du bac absente du parcours :', k['id'], k['texte'])
     noms, ids, cites = [e[0] for e in d['exercices']], [c['id'] for c in d['competences']], set()
     for t in (noms, ids):
         for x in {x for x in t if t.count(x) > 1}: signaler('nom en double :', x)

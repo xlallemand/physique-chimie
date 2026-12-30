@@ -67,14 +67,16 @@ function regler(liste) {
 }
 
 /* ---------- Exercices : numéro = place dans la liste ---------- */
+// énoncé et correction en PDF (5e élément facultatif d'un exercice) : { enonce: 'feuilles/….pdf', correction: 'feuilles/….pdf' }
+const liensPdf = f => !f ? '' : [['enonce', 'Énoncé (PDF)'], ['correction', 'Correction (PDF)']].filter(x => f[x[0]]).map(x => `<a class="pdf" href="${f[x[0]]}" target="_blank" rel="noopener">${x[1]}</a>`).join('');
 function exercice(nom) {
   const i = EX.findIndex(e => e[0] === nom);
-  if (i < 0) { console.warn('Exercice inconnu :', nom); return { nom: 'Exercice ?', titre: '' }; }
-  return { nom: EX[i][3] || 'Exercice ' + (i + 1), titre: EX[i][2] || EX[i][1].split(' – ').pop() };
+  if (i < 0) { console.warn('Exercice inconnu :', nom); return { nom: 'Exercice ?', titre: '', pdf: '' }; }
+  return { nom: EX[i][3] || 'Exercice ' + (i + 1), titre: EX[i][2] || EX[i][1].split(' – ').pop(), pdf: liensPdf(EX[i][4]) };
 }
 const minus = t => t[0].toLowerCase() + t.slice(1);
-const refEx = r => { const [nom, qu] = r.split(':'), x = exercice(nom); return { txt: x.nom + (qu ? ', ' + qu : ''), titre: x.titre }; };
-const listeEx = c => !c.ex.length ? `<li>Pas d'exercice sur la feuille : ${c.app ? 'fais la question ci-dessous, puis la page du site' : 'fais la question ci-dessous'}.</li>` : c.ex.map(refEx).map(x => `<li>${x.txt} <small>(${x.titre})</small></li>`).join('');
+const refEx = r => { const [nom, qu] = r.split(':'), x = exercice(nom); return { txt: x.nom + (qu ? ', ' + qu : ''), titre: x.titre, pdf: x.pdf }; };
+const listeEx = c => !c.ex.length ? `<li>Pas d'exercice sur la feuille : ${c.app ? 'fais la question ci-dessous, puis la page du site' : 'fais la question ci-dessous'}.</li>` : c.ex.map(refEx).map(x => `<li>${x.txt} <small>(${x.titre})</small>${x.pdf}</li>`).join('');
 const courtEx = c => c.ex.map((x, i) => i ? minus(refEx(x).txt) : refEx(x).txt).join(' ; ');
 const texteEx = t => t.replace(/\{([a-z0-9-]+)\}/g, (_, nom) => minus(exercice(nom).nom));
 
