@@ -48,3 +48,5 @@ th{font-weight:500;font-size:14px;color:var(--ink-2);border-top:0}
 th:nth-child(2){width:125px} th:nth-child(3){width:150px} th:nth-child(4){width:170px}
 .formule{display:block;color:var(--ink-2);font-size:15px} a{color:var(--accent)}
 @media(max-width:700px){thead{display:none} tr{display:block;border-top:1px solid var(--line-strong);padding:8px 0} td{display:inline-block;border:0;padding:0 14px 0 0;font-size:14px;color:var(--ink-2)} td:first-child{display:block;font-size:16px;color:var(--ink)} td:nth-child(n+3)::before{content:attr(data-nom) '\00a0: '}}
+/* feuille d'exercices et correction à télécharger */
+.pdf{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding-top:4px} .pdf a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--accent);border-radius:8px;font-weight:600;text-decoration:none}

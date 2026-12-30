@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Contrôle competences.txt et sujets.txt, compte les fréquences au bac, fixe les niveaux,
 # puis écrit competences.js (données de l'outil ; page de relecture et de modification : index.html).
-# Exercices : feuilles suivies par les applications (feuilles.txt), numéros contrôlés dans l'application.
+# Exercices : feuilles les plus récentes (feuilles.txt), avec leurs PDF (exercices-sti2d/).
 # Usage : python3 generer.py
 import re, json, pathlib
 ici = pathlib.Path(__file__).parent
@@ -19,21 +19,24 @@ def lignes(nom):
 def champs(l):  # la barre de séparation est entourée d'espaces, ce qui protège |Δm|
     return [x.strip() for x in re.split(r'(?<=\s)\|(?=\s|$)', l)]
 
-# Feuilles suivies par les applications
+# Feuilles d'exercices
 feuilles = {}
 for l in lignes('feuilles.txt'):
     p = champs(l)
     if l.startswith('@chap'):
         f = feuilles[int(p[0].split()[1])] = {'app': p[1], 'page': p[2] if len(p) > 2 else '', 'feuille': [], 'bac': []}; continue
     op = p[2].split() if len(p) > 2 else []
-    x = {'n': p[0], 'titre': p[1]}
+    x = {'n': p[0], 'titre': re.sub(r' (?=[:;?!»])|(?<=«) ', '\u00a0', p[1])}
     if 'bac' in op: f['bac'].append(dict(x))
     x |= {'ids': [o[3:]] for o in op if o.startswith('id=')} | ({'hors': True} if 'hors' in op else {})
     f['feuille'].append(x)
 for n, f in feuilles.items():
     assert (racine / f['app'] / 'index.html').exists(), f['app']
     ns = [x['n'] for x in f['feuille']]; assert len(ns) == len(set(ns)), n
-    if not f['page']: del f['page']; print('feuille non reprise par l\'application, chapitre', n); continue
+    # énoncé et correction à télécharger, chemins depuis la racine du dépôt
+    f['pdf'], f['pdfCorrection'] = (f'exercices-sti2d/chap{n:02d}-{x}.pdf' for x in ('exercices', 'correction'))
+    for x in (f['pdf'], f['pdfCorrection']): assert (racine / x).exists(), x
+    if not f['page']: del f['page']; continue
     assert (racine / f['app'] / f['page']).exists(), f['page']
     code = (racine / f['app'] / 'modules/exercices.js').read_text(encoding='utf-8')
     for x in f['feuille']:
@@ -59,7 +62,8 @@ for l in lignes('competences.txt'):
     comp[i] = d; c['competences'].append(d)
 for c in chaps:
     vus = {x for d in c['competences'] for x in d['exercices']}
-    reste = [x['n'] for x in c['feuille'] if not x.get('hors') and x['n'] not in vus]
+    # un sujet type bac peut n'être relié à aucune compétence : il sert à réviser plusieurs chapitres
+    reste = [x['n'] for x in c['feuille'] if not x.get('hors') and x['n'] not in vus and x['n'] not in [b['n'] for b in c['bac']]]
     if reste: print('exercices sans compétence, chapitre', c['n'], reste)
 for d in comp.values():
     if 'lien' in d: assert comp[d['lien']].get('lien') == d['id'], d

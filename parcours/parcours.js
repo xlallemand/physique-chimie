@@ -172,10 +172,14 @@ function accueil() {
     ${Object.keys(E).length || S.a.prog.length || S.g.pas !== 'but' ? `<div class="actions">${effacer ? '<button type="button" class="bp" data-a="zero">Oui, tout effacer</button><button type="button" class="bs" data-a="nonzero">Garder mon suivi</button>' : '<button type="button" class="bs" data-a="demzero">Effacer mon suivi</button>'}</div>` : ''}`;
 }
 
+/* Feuille d'exercices et correction en PDF, quand le chapitre en a (champs pdf et pdfCorrection de docs/competences-…/competences.js) */
+const pdfs = () => chapBac && chapBac.pdf ? `<p class="pdf"><a href="../${chapBac.pdf}" download>Télécharger les exercices (PDF)</a> <a href="../${chapBac.pdfCorrection}" download>Télécharger la correction (PDF)</a></p>` : '';
+
 /* ---------- Mode 1 : feuille de route ---------- */
 function route() {
   const pr = priorite();
   return `<h1 class="vue-t" tabindex="-1">Feuille de route</h1><p class="vue-s">Ouvre une compétence pour savoir quoi travailler sur papier, puis vérifie-toi et dis où tu en es.</p>
+  ${pdfs()}
   ${pr ? `<div class="cle"><b>Ta priorité maintenant :</b> ${pr.nom} (${hm(duree(pr))}).</div>` : '<div class="cle"><b>Tout est acquis.</b> Refais un sujet de bac complet dans une semaine pour vérifier que ça tient.</div>'}
   ${PALIERS.map((p, i) => { const t = parPriorite(COMP.filter(c => c.palier === i));
     return `<section class="palier"><header><h3>${p.nom}</h3><span>${t.filter(acquis).length} / ${t.length}</span><p>${p.desc}</p></header>

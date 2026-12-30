@@ -12,6 +12,8 @@ Les exercices sont ceux de la feuille reprise dans l'application du chapitre (`<
 - Un sujet hors numérotation (sujet de bac de l'application) a un quatrième élément, écrit à la place du numéro.
 - Contrôle : `python3 parcours/verifier.py` compare les listes avec les applications et signale les noms inconnus, les exercices jamais utilisés, les pages absentes et les prérequis mal placés.
 
+- Chapitre avec des PDF (`pdf` et `pdfCorrection` dans `competences.js`, toute la STI2D) : les liens de téléchargement de l'énoncé et de la correction s'affichent seuls en haut de la feuille de route.
+
 ## Changer le classement, l'ordre ou les durées
 
 **Le classement suit les niveaux de `docs/competences-tspe/`** (niveau 1 : à savoir, 2 : à savoir faire, 3 : réussir au bac, 4 : aller plus loin). Changer un niveau là-bas change le parcours, sans toucher aux fichiers d'ici. Ce qu'il faut savoir avant une compétence monte au moins à son palier, même si son propre niveau est plus bas.
