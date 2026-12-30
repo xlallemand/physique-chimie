@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incertitudes : les 4 menus côte à côte</title>
+<!-- Page produite par docs/outils/comparer-incertitudes/menus.js : ne pas la modifier à la main. -->
+<style>
+/*THEME*/
+</style>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-size: 15px; line-height: 1.3; background: var(--sheet); }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  h1, h2 { margin: 0; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tout { min-width: 1000px; max-width: 1640px; margin: 0 auto; padding: 0 20px 40px; }
+
+  /* ---------- titre et légende ---------- */
+  .tete { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding: 14px 0 10px; }
+  .tete h1 { font-size: 1.12rem; line-height: 1.2; letter-spacing: -.02em; margin-right: auto; }
+  .leg { display: flex; align-items: center; font-size: .82rem; color: var(--ink-2); }
+  .leg .ech { width: 22px; height: 16px; border-radius: 8px; }
+  .leg svg { display: block; margin-right: 8px; }
+  .leg .ech.seul { margin-right: 8px; }
+
+  /* ---------- quatre menus ---------- */
+  .grille { display: grid; grid-template-columns: repeat(4, minmax(0, 270px)); justify-content: space-between; column-gap: 60px; }
+  .niveaux { position: sticky; top: 0; z-index: 3; background: var(--sheet); border-bottom: 1px solid var(--line-strong); }
+  .niveaux h2 { font-size: 1rem; padding: 8px; }
+  .menus { position: relative; padding-top: 8px; align-items: start; }
+  .menus svg.liens { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .menu { position: relative; }
+  .mod { margin-bottom: 8px; }
+  .mt { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 34px; padding: 3px 8px; font-size: .88rem; font-weight: 700; line-height: 1.2; border-radius: 12px; }
+  .mt:hover, .mt[aria-pressed=true] { color: var(--accent); }
+  .num { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 800; background: var(--accent); color: #fff; }
+  .pg { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 27px; margin-top: 3px; padding: 3px 9px 3px 6px; border-radius: 9px; font-size: .82rem; font-weight: 600; line-height: 1.2; }
+  .ic { flex: none; width: 20px; text-align: center; font-size: .72rem; font-weight: 800; }
+  .meme { background: var(--cle-bg); color: var(--accent-ink); }
+  .commun { background: var(--paper-2); color: var(--ink); }
+  .seul { box-shadow: inset 0 0 0 1.5px var(--ink-3); color: var(--ink); }
+  .pg:hover { filter: brightness(.96); }
+
+  /* ---------- liens ---------- */
+  .liens path, .leg path { fill: none; stroke-linecap: butt; }
+  path.l-meme { stroke: var(--accent); stroke-width: 3; }
+  path.l-partie { stroke: var(--accent); stroke-width: 1.2; }
+  path.l-autre { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+
+  /* une page ou un module montré : le reste s'efface */
+  .actif .pg:not(.vu), .actif .liens path:not(.vu) { opacity: .16; }
+  .actif .mt:not(.vu) { opacity: .4; }
+  .pg.cible { background: var(--accent); color: #fff; box-shadow: none; }
+
+  @media (pointer: coarse) { .pg { min-height: 38px; } .mt { min-height: 42px; } }
+</style>
+</head>
+<body>
+<div class="tout">
+  <header class="tete">
+    <h1>Incertitudes : les 4 menus</h1>
+    <span class="leg"><span class="ech meme"></span><svg width="30" height="8" aria-hidden="true"><path class="l-meme" d="M0 4H30"/></svg>même page (aux exemples près)</span>
+    <span class="leg"><span class="ech commun"></span><svg width="30" height="8" aria-hidden="true"><path class="l-partie" d="M0 4H30"/></svg>une partie en commun</span>
+    <span class="leg"><span class="ech commun"></span><svg width="30" height="8" aria-hidden="true"><path class="l-autre" d="M0 4H30"/></svg>même sujet, traité autrement</span>
+    <span class="leg"><span class="ech seul"></span>seulement à ce niveau</span>
+  </header>
+  <div class="grille niveaux"><h2>Tle spé</h2><h2>Tle STI2D</h2><h2>1re spé</h2><h2>2de</h2></div>
+  <main class="grille menus" id="menus"></main>
+</div>
+
+<script>
+/* ============================================================
+   Les 4 menus des applications « Incertitudes », dans leur ordre réel.
+   D : { menus: [[{ n, t, p: [{ id, ic, t, r, g }] }]], liens: [{ a, b, r, g }] } (voir menus.js)
+   r : sujets traités par la page ; g : genre du lien ou de la page.
+   ============================================================ */
+(function () {
+  'use strict';
+  const D = /*DONNEES*/null;
+  const zone = document.getElementById('menus');
+  zone.innerHTML = '<svg class="liens" aria-hidden="true"></svg>' + D.menus.map((m, k) => '<nav class="menu">' + m.map((x, i) =>
+    `<div class="mod"><button type="button" class="mt" data-m="${k}-${i}" aria-pressed="false"><span class="num">${x.n}</span><span>${x.t}</span></button>` +
+    x.p.map(p => `<button type="button" class="pg ${p.g}" data-p="${p.id}" aria-pressed="false"><span class="ic" aria-hidden="true">${p.ic}</span><span>${p.t}</span></button>`).join('') +
+    '</div>').join('') + '</nav>').join('');
+  const svg = zone.querySelector('.liens'), menus = [...zone.querySelectorAll('.menu')];
+  menus.forEach((m, k) => m.setAttribute('aria-label', 'Menu ' + document.querySelectorAll('.niveaux h2')[k].textContent));
+  const bouton = {}, page = {};
+  zone.querySelectorAll('.pg').forEach(b => { bouton[b.dataset.p] = b; });
+  D.menus.forEach(m => m.forEach(x => x.p.forEach(p => { page[p.id] = p; })));
+
+  /* ---------- Traits entre deux menus voisins ---------- */
+  const ordre = { autre: 0, partie: 1, meme: 2 };           // les traits les plus forts par-dessus
+  const traits = D.liens.filter(l => l.b[0] - l.a[0] === 1).sort((x, y) => ordre[x.g] - ordre[y.g]).map(l => {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    e.setAttribute('class', 'l-' + l.g); svg.appendChild(e);
+    return { l, e };
+  });
+  function tracer() {
+    const o = zone.getBoundingClientRect();
+    traits.forEach(({ l, e }) => {
+      const a = bouton[l.a].getBoundingClientRect(), b = bouton[l.b].getBoundingClientRect();
+      const x1 = a.right - o.left, x2 = b.left - o.left, y1 = a.top + a.height / 2 - o.top, y2 = b.top + b.height / 2 - o.top, d = (x2 - x1) * .45;
+      e.setAttribute('d', `M${x1} ${y1}C${x1 + d} ${y1} ${x2 - d} ${y2} ${x2} ${y2}`);
+    });
+  }
+  new ResizeObserver(tracer).observe(zone);
+  if (document.fonts) document.fonts.ready.then(tracer);
+
+  /* ---------- Montrer une page (ou toutes celles d'un module) et ses équivalents ---------- */
+  let fixe = null;                                          // choix gardé par un clic
+  const pagesDe = b => (b.dataset.p ? [b.dataset.p] : D.menus[b.dataset.m.split('-')[0]][b.dataset.m.split('-')[1]].p.map(p => p.id));
+  function montrer(b) {
+    zone.classList.toggle('actif', !!b);
+    zone.querySelectorAll('.vu, .cible').forEach(e => e.classList.remove('vu', 'cible'));
+    if (!b) return;
+    const choix = pagesDe(b), sujets = new Set(choix.flatMap(id => page[id].r)), niveau = choix[0][0];
+    Object.keys(bouton).forEach(id => {
+      if (id[0] === niveau ? choix.includes(id) : page[id].r.some(r => sujets.has(r))) { bouton[id].classList.add('vu'); bouton[id].parentElement.firstChild.classList.add('vu'); }
+    });
+    choix.forEach(id => bouton[id].classList.add('cible'));
+    traits.forEach(({ l, e }) => { if (l.r.some(r => sujets.has(r)) && bouton[l.a].classList.contains('vu') && bouton[l.b].classList.contains('vu')) e.classList.add('vu'); });
+  }
+  const cible = e => e.target.closest('.pg, .mt');
+  zone.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && (cible(e) || !e.target.closest('.menu'))) montrer(cible(e) || fixe); });   // entre deux boutons d'un menu : rien ne change
+  zone.addEventListener('pointerleave', () => montrer(fixe));
+  document.addEventListener('click', e => {
+    const b = cible(e);
+    if (fixe) fixe.setAttribute('aria-pressed', 'false');
+    fixe = b && b !== fixe ? b : null;
+    if (fixe) fixe.setAttribute('aria-pressed', 'true');
+    montrer(fixe);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && fixe) { fixe.setAttribute('aria-pressed', 'false'); fixe = null; montrer(null); } });
+})();
+</script>
+</body>
+</html>
