@@ -1,0 +1,6470 @@
+// Généré par generer.py : ne pas modifier à la main
+window.COMPETENCES_STI2D = [
+ {
+  "n": 1,
+  "titre": "Énergie et puissance",
+  "competences": [
+   {
+    "id": "1.1",
+    "nature": "D",
+    "texte": "Connaître les formes d'énergie et compléter une chaîne énergétique",
+    "exercices": [
+     3
+    ],
+    "nb": 8,
+    "sur": 25,
+    "freq": 0.32,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-sept",
+     "2022-mayotte-liban",
+     "2023-reunion",
+     "2023-metropole-sept",
+     "2026-metropole-juin",
+     "2026-antilles-guyane",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "1.2",
+    "nature": "F",
+    "texte": "Calculer un rendement (η = Pu/Pa = Eu/Ea) et isoler Pu ou Pa",
+    "exercices": [
+     1,
+     2,
+     3,
+     8,
+     9,
+     10
+    ],
+    "nb": 11,
+    "sur": 25,
+    "freq": 0.44,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-juin",
+     "2021-metropole-sept",
+     "2022-metropole-mai",
+     "2022-nouvelle-caledonie",
+     "2022-polynesie",
+     "2023-nouvelle-caledonie",
+     "2023-metropole-sept",
+     "2025-metropole-juin",
+     "2026-antilles-guyane",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "1.3",
+    "nature": "F",
+    "texte": "Calculer une puissance ou une énergie perdue (Pperdue = Pa − Pu)",
+    "exercices": [
+     1
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "1.4",
+    "nature": "F",
+    "texte": "Utiliser E = P × Δt pour trouver une énergie, une puissance moyenne ou une durée",
+    "exercices": [
+     4,
+     5,
+     9
+    ],
+    "nb": 12,
+    "sur": 25,
+    "freq": 0.48,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-juin",
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2022-mayotte-liban",
+     "2023-reunion",
+     "2023-metropole-sept",
+     "2024-metropole-sept",
+     "2025-metropole-juin",
+     "2025-metropole-sept",
+     "2026-metropole-juin",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "1.5",
+    "nature": "M",
+    "texte": "Convertir une énergie entre J, Wh et kWh",
+    "exercices": [
+     4,
+     9,
+     11
+    ],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2023-polynesie",
+     "2025-metropole-juin"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "1.6",
+    "nature": "F",
+    "texte": "Connaître la puissance instantanée comme dérivée de l'énergie (P = dE/dt)",
+    "exercices": [
+     5,
+     6,
+     10
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "1.7",
+    "nature": "M",
+    "texte": "Calculer une énergie avec l'aire sous la courbe P(t)",
+    "exercices": [
+     7,
+     9,
+     11
+    ],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2021-metropole-sept",
+     "2025-metropole-sept"
+    ],
+    "niveau": 3
+   }
+  ],
+  "bac": [
+   {
+    "n": 9,
+    "titre": "Recharge d'une voiture électrique"
+   },
+   {
+    "n": 10,
+    "titre": "Éolienne et stockage"
+   },
+   {
+    "n": 11,
+    "titre": "Ascenseur d'un immeuble"
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "titre": "Piles et accumulateurs",
+  "competences": [
+   {
+    "id": "2.1",
+    "nature": "D",
+    "texte": "Distinguer une pile (non réversible) d'un accumulateur (réversible)",
+    "exercices": [
+     1
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "2.2",
+    "nature": "D",
+    "texte": "Définir la tension à vide et la capacité",
+    "exercices": [
+     1
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "2.3",
+    "nature": "F",
+    "texte": "Utiliser Q = I × Δt, en Ah ou en C (capacité, durée de fonctionnement, temps de charge)",
+    "exercices": [
+     2,
+     3,
+     4,
+     9
+    ],
+    "lien": "15.7",
+    "nb": 6,
+    "sur": 25,
+    "freq": 0.24,
+    "sujets": [
+     "2022-metropole-sept",
+     "2022-mayotte-liban",
+     "2023-metropole-sept",
+     "2024-polynesie",
+     "2026-metropole-juin",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "2.4",
+    "nature": "F",
+    "texte": "Calculer l'énergie disponible (E = U × Q)",
+    "exercices": [
+     5,
+     8,
+     9
+    ],
+    "lien": "15.8",
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-juin",
+     "2022-mayotte-liban",
+     "2022-polynesie",
+     "2023-metropole-sept",
+     "2026-antilles-guyane"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "2.5",
+    "nature": "F",
+    "texte": "Utiliser l'énergie massique et l'énergie volumique",
+    "exercices": [
+     6,
+     8,
+     10
+    ],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2023-mexique",
+     "2023-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "2.6",
+    "nature": "D",
+    "texte": "Associer des piles : en série les tensions s'additionnent, en dérivation les intensités",
+    "exercices": [
+     7,
+     9
+    ],
+    "nb": 1,
+    "sur": 25,
+    "freq": 0.04,
+    "sujets": [
+     "2022-mayotte-liban"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "2.7",
+    "nature": "M",
+    "texte": "Choisir une technologie à partir d'un tableau de caractéristiques",
+    "exercices": [
+     8,
+     10
+    ],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2022-mayotte-liban",
+     "2023-mexique"
+    ],
+    "niveau": 3
+   }
+  ],
+  "bac": [
+   {
+    "n": 9,
+    "titre": "Vélo à assistance électrique"
+   },
+   {
+    "n": 10,
+    "titre": "Quel accumulateur pour un bateau électrique ?"
+   },
+   {
+    "n": 11,
+    "titre": "Lampadaire solaire autonome"
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "titre": "Puissances active et apparente",
+  "competences": [
+   {
+    "id": "3.1",
+    "nature": "F",
+    "texte": "Lire une période sur un signal et calculer la fréquence (f = 1/T)",
+    "exercices": [
+     1,
+     3,
+     9
+    ],
+    "lien": "17.1",
+    "nb": 14,
+    "sur": 25,
+    "freq": 0.56,
+    "sujets": [
+     "2021-metropole-juin",
+     "2022-metropole-sept",
+     "2022-mayotte-liban",
+     "2022-polynesie",
+     "2023-metropole-mars",
+     "2023-reunion",
+     "2023-nouvelle-caledonie",
+     "2024-metropole-juin",
+     "2024-polynesie",
+     "2025-metropole-sept",
+     "2025-nouvelle-caledonie",
+     "2025-polynesie",
+     "2026-polynesie",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "3.2",
+    "nature": "F",
+    "texte": "Lire une valeur maximale et calculer la valeur efficace (Ueff = Umax/√2)",
+    "exercices": [
+     2,
+     3,
+     9
+    ],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2025-metropole-juin",
+     "2025-metropole-sept",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "3.3",
+    "nature": "F",
+    "texte": "Calculer une pulsation (ω = 2πf) et écrire u(t) = Umax × cos(ωt)",
+    "exercices": [
+     1,
+     3
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "3.4",
+    "nature": "M",
+    "texte": "Mesurer un déphasage sur un graphique (φ = 2πΔt/T)",
+    "exercices": [
+     4,
+     9
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 4
+   },
+   {
+    "id": "3.5",
+    "nature": "F",
+    "texte": "Calculer une puissance apparente (S = U × I)",
+    "exercices": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2023-reunion",
+     "2025-metropole-juin",
+     "2025-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "3.6",
+    "nature": "F",
+    "texte": "Calculer une puissance active (P = U × I × cos φ)",
+    "exercices": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "3.7",
+    "nature": "F",
+    "texte": "Calculer un facteur de puissance (k = cos φ = P/S)",
+    "exercices": [
+     4,
+     6,
+     10
+    ],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2023-reunion",
+     "2025-metropole-juin",
+     "2025-metropole-sept"
+    ],
+    "niveau": 1
+   }
+  ],
+  "bac": [
+   {
+    "n": 9,
+    "titre": "Compresseur d'une chambre froide"
+   },
+   {
+    "n": 10,
+    "titre": "Contrôle d'un moteur de pompe"
+   },
+   {
+    "n": 11,
+    "titre": "Pompage solaire"
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "titre": "Transport et distribution de l'électricité",
+  "competences": [
+   {
+    "id": "4.1",
+    "nature": "F",
+    "texte": "Calculer les pertes par effet Joule (PJ = R × I²)",
+    "exercices": [
+     1,
+     2,
+     8,
+     9
+    ],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "4.2",
+    "nature": "M",
+    "texte": "Expliquer pourquoi on élève la tension pour transporter l'électricité",
+    "exercices": [
+     5,
+     8
+    ],
+    "nb": 1,
+    "sur": 11,
+    "freq": 0.09,
+    "sujets": [
+     "2026-metropole-sept"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "4.3",
+    "nature": "M",
+    "texte": "Relier le facteur de puissance aux pertes en ligne et à la norme cos φ ≥ 0,93",
+    "exercices": [
+     6,
+     9
+    ],
+    "nb": 2,
+    "sur": 11,
+    "freq": 0.18,
+    "sujets": [
+     "2025-metropole-juin",
+     "2025-metropole-sept"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "4.4",
+    "nature": "F",
+    "texte": "Utiliser le rapport de transformation (m = N2/N1 = U2/U1 = I1/I2)",
+    "exercices": [
+     3,
+     4,
+     8
+    ],
+    "nb": 1,
+    "sur": 11,
+    "freq": 0.09,
+    "sujets": [
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "4.5",
+    "nature": "D",
+    "texte": "Reconnaître un transformateur élévateur ou abaisseur",
+    "exercices": [
+     3
+    ],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "4.6",
+    "nature": "D",
+    "texte": "Connaître les protections des personnes et des biens (terre, différentiel, disjoncteur)",
+    "exercices": [
+     7
+    ],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   }
+  ],
+  "bac": [
+   {
+    "n": 8,
+    "titre": "De la centrale à l'usine"
+   },
+   {
+    "n": 9,
+    "titre": "Améliorer l'installation d'une usine"
+   },
+   {
+    "n": 10,
+    "titre": "Une microcentrale hydroélectrique"
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "titre": "Flux et transferts thermiques",
+  "competences": [
+   {
+    "id": "5.1",
+    "nature": "F",
+    "texte": "Convertir une température entre °C et K (T = θ + 273)",
+    "exercices": [
+     1
+    ],
+    "nb": 1,
+    "sur": 25,
+    "freq": 0.04,
+    "sujets": [
+     "2023-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "5.2",
+    "nature": "D",
+    "texte": "Connaître et reconnaître les trois modes de transfert thermique",
+    "exercices": [
+     1
+    ],
+    "nb": 7,
+    "sur": 25,
+    "freq": 0.28,
+    "sujets": [
+     "2022-metropole-mai",
+     "2022-polynesie",
+     "2023-metropole-mars",
+     "2023-nouvelle-caledonie",
+     "2024-polynesie",
+     "2026-metropole-juin",
+     "2026-antilles-guyane"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "5.3",
+    "nature": "D",
+    "texte": "Donner le sens d'un transfert thermique (du chaud vers le froid)",
+    "exercices": [
+     1
+    ],
+    "nb": 6,
+    "sur": 25,
+    "freq": 0.24,
+    "sujets": [
+     "2021-metropole-sept",
+     "2022-metropole-mai",
+     "2022-nouvelle-caledonie",
+     "2022-polynesie",
+     "2023-reunion",
+     "2026-antilles-guyane"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "5.4",
+    "nature": "F",
+    "texte": "Définir et calculer un flux thermique (Φ = Q/Δt)",
+    "exercices": [
+     2,
+     8
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-sept",
+     "2022-nouvelle-caledonie",
+     "2022-polynesie",
+     "2023-metropole-mars"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "5.5",
+    "nature": "F",
+    "texte": "Relier flux, écart de température et résistance thermique (Φ = ΔT/Rth)",
+    "exercices": [
+     3,
+     7,
+     8
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-sept",
+     "2023-metropole-mars",
+     "2023-reunion",
+     "2025-metropole-sept",
+     "2026-metropole-juin"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "5.6",
+    "nature": "F",
+    "texte": "Calculer une résistance thermique (Rth = e/(λ × S))",
+    "exercices": [
+     4,
+     5
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-sept",
+     "2023-metropole-mars",
+     "2025-metropole-sept",
+     "2026-metropole-juin"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "5.7",
+    "nature": "F",
+    "texte": "Additionner des résistances thermiques (paroi à plusieurs couches)",
+    "exercices": [
+     6,
+     7,
+     8
+    ],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2021-metropole-mars",
+     "2026-metropole-juin"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "5.8",
+    "nature": "M",
+    "texte": "Déterminer ou comparer des conductivités thermiques pour identifier un matériau, isolant ou non",
+    "exercices": [
+     5,
+     9
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-sept",
+     "2023-reunion",
+     "2024-polynesie",
+     "2026-antilles-guyane"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "5.9",
+    "nature": "M",
+    "texte": "Proposer ou dimensionner une amélioration de l'isolation",
+    "exercices": [
+     7,
+     8,
+     9
+    ],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2021-metropole-mars",
+     "2025-metropole-sept",
+     "2026-metropole-juin"
+    ],
+    "niveau": 3
+   }
+  ],
+  "bac": [
+   {
+    "n": 8,
+    "titre": "Isoler des combles"
+   },
+   {
+    "n": 9,
+    "titre": "Camion frigorifique"
+   },
+   {
+    "n": 10,
+    "titre": "Chauffer un atelier"
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "titre": "Principe fondamental de la dynamique",
+  "competences": [
+   {
+    "id": "6.1",
+    "nature": "D",
+    "texte": "Définir un référentiel et un référentiel galiléen",
+    "exercices": [],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "6.2",
+    "nature": "M",
+    "texte": "Faire le bilan des forces et les représenter sur un schéma",
+    "exercices": [
+     2,
+     6,
+     7
+    ],
+    "nb": 7,
+    "sur": 25,
+    "freq": 0.28,
+    "sujets": [
+     "2022-mayotte-liban",
+     "2023-metropole-mars",
+     "2023-reunion",
+     "2023-mexique",
+     "2024-metropole-sept",
+     "2025-metropole-juin",
+     "2025-polynesie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "6.3",
+    "nature": "F",
+    "texte": "Calculer un poids (P = m × g) et le représenter",
+    "exercices": [
+     1
+    ],
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2023-metropole-mars",
+     "2024-metropole-sept",
+     "2025-metropole-juin",
+     "2026-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "6.4",
+    "nature": "F",
+    "texte": "Énoncer et écrire le principe fondamental de la dynamique (ΣF = m × a)",
+    "exercices": [
+     5
+    ],
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2022-mayotte-liban",
+     "2022-nouvelle-caledonie",
+     "2023-metropole-mars",
+     "2025-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "6.5",
+    "nature": "M",
+    "texte": "Passer des forces à l'accélération, ou de l'accélération aux forces",
+    "exercices": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "nb": 6,
+    "sur": 25,
+    "freq": 0.24,
+    "sujets": [
+     "2021-metropole-sept",
+     "2022-mayotte-liban",
+     "2023-metropole-mars",
+     "2024-metropole-sept",
+     "2025-polynesie",
+     "2026-polynesie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "6.6",
+    "nature": "D",
+    "texte": "Énoncer et utiliser le principe d'inertie",
+    "exercices": [
+     6,
+     10
+    ],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2023-mexique",
+     "2025-metropole-juin"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "6.7",
+    "nature": "F",
+    "texte": "Calculer une accélération (a = dv/dt ou a = Δv/Δt)",
+    "exercices": [
+     3,
+     4,
+     8
+    ],
+    "nb": 6,
+    "sur": 25,
+    "freq": 0.24,
+    "sujets": [
+     "2022-mayotte-liban",
+     "2023-mexique",
+     "2024-metropole-sept",
+     "2025-metropole-juin",
+     "2025-metropole-sept",
+     "2025-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "6.8",
+    "nature": "M",
+    "texte": "Reconnaître un mouvement (uniforme, accéléré, ralenti) à partir d'une courbe",
+    "exercices": [
+     4,
+     8
+    ],
+    "nb": 6,
+    "sur": 25,
+    "freq": 0.24,
+    "sujets": [
+     "2022-nouvelle-caledonie",
+     "2023-mexique",
+     "2024-metropole-sept",
+     "2025-metropole-juin",
+     "2025-metropole-sept",
+     "2025-polynesie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "6.9",
+    "nature": "X",
+    "texte": "Établir l'équation différentielle de la vitesse d'une chute avec frottement",
+    "exercices": [
+     9
+    ],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2022-nouvelle-caledonie",
+     "2023-metropole-mars"
+    ],
+    "niveau": 3
+   }
+  ],
+  "bac": [
+   {
+    "n": 8,
+    "titre": "Trottinette électrique"
+   },
+   {
+    "n": 9,
+    "titre": "Descente en parachute"
+   },
+   {
+    "n": 10,
+    "titre": "Métro automatique"
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "titre": "Théorème de l'énergie cinétique",
+  "competences": [
+   {
+    "id": "7.1",
+    "nature": "D",
+    "texte": "Distinguer frottements solides et fluides (traînée)",
+    "exercices": [
+     5
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "7.2",
+    "nature": "F",
+    "texte": "Calculer le travail d'une force (W = F × AB × cos α)",
+    "exercices": [
+     1,
+     2
+    ],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2023-mexique",
+     "2023-metropole-sept",
+     "2024-metropole-juin"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "7.3",
+    "nature": "D",
+    "texte": "Reconnaître un travail moteur, résistant ou nul",
+    "exercices": [
+     1,
+     6
+    ],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2022-metropole-sept",
+     "2023-metropole-sept",
+     "2025-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "7.4",
+    "nature": "F",
+    "texte": "Calculer le travail du poids (W = ± mgh)",
+    "exercices": [
+     3
+    ],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2022-metropole-sept",
+     "2023-reunion"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "7.5",
+    "nature": "F",
+    "texte": "Calculer une énergie cinétique (Ec = ½mv²)",
+    "exercices": [
+     4
+    ],
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2023-mexique",
+     "2023-metropole-sept",
+     "2024-metropole-juin",
+     "2025-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "7.6",
+    "nature": "F",
+    "texte": "Énoncer et écrire le théorème de l'énergie cinétique",
+    "exercices": [
+     6,
+     7
+    ],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2023-mexique",
+     "2023-metropole-sept",
+     "2025-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "7.7",
+    "nature": "M",
+    "texte": "Trouver une vitesse, une distance ou une force avec ce théorème",
+    "exercices": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2023-mexique",
+     "2023-metropole-sept",
+     "2025-metropole-sept"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "7.8",
+    "nature": "M",
+    "texte": "Calculer une traînée avec la formule donnée",
+    "exercices": [
+     5
+    ],
+    "nb": 1,
+    "sur": 25,
+    "freq": 0.04,
+    "sujets": [
+     "2023-mexique"
+    ],
+    "niveau": 4
+   }
+  ],
+  "bac": [
+   {
+    "n": 9,
+    "titre": "Tyrolienne"
+   },
+   {
+    "n": 10,
+    "titre": "Sécurité routière"
+   },
+   {
+    "n": 11,
+    "titre": "Autonomie d'une voiture électrique"
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "titre": "Mouvements de rotation",
+  "competences": [
+   {
+    "id": "8.1",
+    "nature": "F",
+    "texte": "Calculer une vitesse angulaire (ω = θ/Δt)",
+    "exercices": [
+     1,
+     2
+    ],
+    "nb": 0,
+    "sur": 19,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "8.2",
+    "nature": "M",
+    "texte": "Convertir des tr/min en rad/s et inversement",
+    "exercices": [
+     3
+    ],
+    "nb": 1,
+    "sur": 19,
+    "freq": 0.05,
+    "sujets": [
+     "2021-metropole-juin"
+    ],
+    "niveau": 4
+   },
+   {
+    "id": "8.3",
+    "nature": "F",
+    "texte": "Relier vitesse et vitesse angulaire (v = R × ω)",
+    "exercices": [
+     4,
+     10
+    ],
+    "nb": 2,
+    "sur": 19,
+    "freq": 0.11,
+    "sujets": [
+     "2021-metropole-juin",
+     "2026-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "8.4",
+    "nature": "F",
+    "texte": "Calculer le moment d'une force (M = F × d)",
+    "exercices": [
+     5,
+     6,
+     9
+    ],
+    "nb": 0,
+    "sur": 19,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "8.5",
+    "nature": "F",
+    "texte": "Calculer le moment d'un couple de forces (M = F × D)",
+    "exercices": [
+     7
+    ],
+    "nb": 0,
+    "sur": 19,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "8.6",
+    "nature": "M",
+    "texte": "Trouver le point de fonctionnement d'un moteur sur sa caractéristique",
+    "exercices": [
+     8,
+     11
+    ],
+    "nb": 0,
+    "sur": 19,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 4
+   }
+  ],
+  "bac": [
+   {
+    "n": 10,
+    "titre": "Lave-linge"
+   },
+   {
+    "n": 11,
+    "titre": "Moteur d'un tapis roulant"
+   },
+   {
+    "n": 12,
+    "titre": "Éolienne terrestre"
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "titre": "Statique des fluides",
+  "competences": [
+   {
+    "id": "9.1",
+    "nature": "D",
+    "texte": "Expliquer l'origine de la pression",
+    "exercices": [],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "9.2",
+    "nature": "M",
+    "texte": "Convertir Pa, hPa et bar",
+    "exercices": [
+     1
+    ],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 4
+   },
+   {
+    "id": "9.3",
+    "nature": "F",
+    "texte": "Relier pression, force et surface (P = F/S)",
+    "exercices": [
+     2,
+     7
+    ],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "9.4",
+    "nature": "F",
+    "texte": "Distinguer pression absolue et relative (Prel = Pabs − Patm)",
+    "exercices": [
+     3
+    ],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "9.5",
+    "nature": "F",
+    "texte": "Utiliser le principe de l'hydrostatique (Pbas = Phaut + ρgh)",
+    "exercices": [
+     4,
+     5,
+     6
+    ],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "9.6",
+    "nature": "M",
+    "texte": "Trouver une hauteur ou une pression dans une installation d'eau",
+    "exercices": [
+     5,
+     6,
+     9
+    ],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 4
+   }
+  ],
+  "bac": [
+   {
+    "n": 8,
+    "titre": "Sous-marin d'exploration"
+   },
+   {
+    "n": 9,
+    "titre": "Alimenter un immeuble en eau"
+   },
+   {
+    "n": 10,
+    "titre": "Barrage hydroélectrique"
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "titre": "Énergie transportée par la lumière",
+  "competences": [
+   {
+    "id": "10.1",
+    "nature": "D",
+    "texte": "Distinguer conversion photothermique et conversion photoélectrique",
+    "exercices": [
+     5
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "10.2",
+    "nature": "F",
+    "texte": "Relier longueur d'onde et fréquence (λ = c/f)",
+    "exercices": [
+     1
+    ],
+    "lien": "19.2",
+    "nb": 8,
+    "sur": 25,
+    "freq": 0.32,
+    "sujets": [
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2022-nouvelle-caledonie",
+     "2023-nouvelle-caledonie",
+     "2024-metropole-juin",
+     "2024-metropole-sept",
+     "2025-nouvelle-caledonie",
+     "2026-metropole-juin"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "10.3",
+    "nature": "F",
+    "texte": "Calculer l'énergie d'un photon (ΔE = h × f) et interpréter absorption et émission",
+    "exercices": [
+     2,
+     3
+    ],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2022-metropole-mai",
+     "2024-metropole-juin",
+     "2024-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "10.4",
+    "nature": "F",
+    "texte": "Calculer l'énergie d'un échauffement (Q = m × c × (Tf − Ti))",
+    "exercices": [
+     6,
+     8,
+     10
+    ],
+    "lien": "11.2",
+    "nb": 13,
+    "sur": 25,
+    "freq": 0.52,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-juin",
+     "2021-metropole-sept",
+     "2022-metropole-mai",
+     "2022-mayotte-liban",
+     "2023-metropole-mars",
+     "2023-nouvelle-caledonie",
+     "2023-polynesie",
+     "2023-metropole-sept",
+     "2025-metropole-juin",
+     "2025-metropole-sept",
+     "2025-nouvelle-caledonie",
+     "2026-metropole-juin"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "10.5",
+    "nature": "M",
+    "texte": "Lire une caractéristique I(U) de panneau et trouver le point de puissance maximale",
+    "exercices": [
+     7,
+     9
+    ],
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-juin",
+     "2023-metropole-sept",
+     "2026-antilles-guyane"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "10.6",
+    "nature": "F",
+    "texte": "Calculer une puissance électrique (P = U × I)",
+    "exercices": [
+     7,
+     9
+    ],
+    "nb": 7,
+    "sur": 25,
+    "freq": 0.28,
+    "sujets": [
+     "2021-metropole-mars",
+     "2022-metropole-mai",
+     "2022-mayotte-liban",
+     "2022-nouvelle-caledonie",
+     "2023-metropole-sept",
+     "2026-antilles-guyane",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "10.7",
+    "nature": "F",
+    "texte": "Calculer la puissance lumineuse reçue par une surface (P = Psurfacique × S)",
+    "exercices": [
+     4,
+     8
+    ],
+    "nb": 6,
+    "sur": 25,
+    "freq": 0.24,
+    "sujets": [
+     "2021-metropole-mars",
+     "2022-metropole-mai",
+     "2023-nouvelle-caledonie",
+     "2023-metropole-sept",
+     "2024-metropole-sept",
+     "2026-antilles-guyane"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "10.8",
+    "nature": "M",
+    "texte": "Calculer le rendement d'un panneau ou d'un capteur solaire",
+    "exercices": [
+     5,
+     9
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-mars",
+     "2022-metropole-mai",
+     "2023-nouvelle-caledonie",
+     "2023-metropole-sept",
+     "2026-antilles-guyane"
+    ],
+    "niveau": 2
+   }
+  ],
+  "bac": [
+   {
+    "n": 9,
+    "titre": "Toiture photovoltaïque"
+   },
+   {
+    "n": 10,
+    "titre": "Chauffe-eau solaire"
+   },
+   {
+    "n": 11,
+    "titre": "Refuge de montagne autonome"
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "titre": "Changements d'état et transferts thermiques",
+  "competences": [
+   {
+    "id": "11.1",
+    "nature": "F",
+    "texte": "Calculer l'énergie d'un changement d'état (E = m × L)",
+    "exercices": [
+     4
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-sept",
+     "2022-mayotte-liban",
+     "2025-nouvelle-caledonie",
+     "2026-metropole-juin"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "11.2",
+    "nature": "F",
+    "texte": "Calculer l'énergie d'un changement de température (Q = m × c × (Tf − Ti))",
+    "exercices": [
+     3
+    ],
+    "lien": "10.4",
+    "nb": 13,
+    "sur": 25,
+    "freq": 0.52,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-juin",
+     "2021-metropole-sept",
+     "2022-metropole-mai",
+     "2022-mayotte-liban",
+     "2023-metropole-mars",
+     "2023-nouvelle-caledonie",
+     "2023-polynesie",
+     "2023-metropole-sept",
+     "2025-metropole-juin",
+     "2025-metropole-sept",
+     "2025-nouvelle-caledonie",
+     "2026-metropole-juin"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "11.3",
+    "nature": "M",
+    "texte": "Décomposer une transformation en étapes et additionner les énergies",
+    "exercices": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2021-metropole-sept",
+     "2022-mayotte-liban",
+     "2025-nouvelle-caledonie",
+     "2026-metropole-juin"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "11.4",
+    "nature": "D",
+    "texte": "Connaître la liaison hydrogène et ses effets pour l'eau",
+    "exercices": [
+     1
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "11.5",
+    "nature": "M",
+    "texte": "Trouver un état physique sur un diagramme (P, T)",
+    "exercices": [
+     2
+    ],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2025-metropole-juin",
+     "2026-antilles-guyane"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "11.6",
+    "nature": "D",
+    "texte": "Nommer les changements d'état",
+    "exercices": [
+     1
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   }
+  ],
+  "bac": [
+   {
+    "n": 7,
+    "titre": "Dégivrage d'un pare-brise"
+   },
+   {
+    "n": 8,
+    "titre": "Pompe à chaleur"
+   },
+   {
+    "n": 9,
+    "titre": "Stérilisateur d'hôpital"
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "titre": "Radioactivité",
+  "competences": [
+   {
+    "id": "12.1",
+    "nature": "D",
+    "texte": "Donner la composition d'un noyau à partir de son symbole",
+    "exercices": [
+     1
+    ],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "12.2",
+    "nature": "D",
+    "texte": "Connaître les types de radioactivité (α, β⁻, β⁺), la particule émise et le rayonnement γ",
+    "exercices": [
+     2
+    ],
+    "nb": 3,
+    "sur": 11,
+    "freq": 0.27,
+    "sujets": [
+     "2024-metropole-juin",
+     "2025-nouvelle-caledonie",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "12.3",
+    "nature": "M",
+    "texte": "Écrire une équation de désintégration (conservation de A et Z)",
+    "exercices": [
+     3,
+     8,
+     9,
+     10
+    ],
+    "nb": 1,
+    "sur": 11,
+    "freq": 0.09,
+    "sujets": [
+     "2026-metropole-sept"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "12.4",
+    "nature": "D",
+    "texte": "Définir l'activité (Bq) et la lire sur une courbe",
+    "exercices": [
+     4
+    ],
+    "nb": 2,
+    "sur": 11,
+    "freq": 0.18,
+    "sujets": [
+     "2024-metropole-juin",
+     "2025-nouvelle-caledonie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "12.5",
+    "nature": "D",
+    "texte": "Définir la demi-vie",
+    "exercices": [
+     5
+    ],
+    "nb": 2,
+    "sur": 11,
+    "freq": 0.18,
+    "sujets": [
+     "2025-nouvelle-caledonie",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "12.6",
+    "nature": "M",
+    "texte": "Mesurer une demi-vie sur un graphique et l'exploiter",
+    "exercices": [
+     5,
+     8,
+     10
+    ],
+    "nb": 3,
+    "sur": 11,
+    "freq": 0.27,
+    "sujets": [
+     "2024-metropole-juin",
+     "2025-nouvelle-caledonie",
+     "2026-metropole-sept"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "12.7",
+    "nature": "M",
+    "texte": "Utiliser la loi de décroissance N(t) = N0 × e^(−λt)",
+    "exercices": [
+     6
+    ],
+    "nb": 1,
+    "sur": 11,
+    "freq": 0.09,
+    "sujets": [
+     "2025-nouvelle-caledonie"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "12.8",
+    "nature": "M",
+    "texte": "Calculer une durée avec la fonction ln (datation)",
+    "exercices": [
+     7,
+     9
+    ],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 4
+   },
+   {
+    "id": "12.9",
+    "nature": "D",
+    "texte": "Distinguer radioactivité naturelle et artificielle",
+    "exercices": [],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   }
+  ],
+  "bac": [
+   {
+    "n": 9,
+    "titre": "Dater une pirogue"
+   },
+   {
+    "n": 10,
+    "titre": "Fluor 18 et imagerie médicale"
+   },
+   {
+    "n": 11,
+    "titre": "Générateur d'une sonde spatiale"
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "titre": "Énergie nucléaire",
+  "competences": [
+   {
+    "id": "13.1",
+    "nature": "D",
+    "texte": "Reconnaître une fission et une fusion",
+    "exercices": [
+     1
+    ],
+    "nb": 1,
+    "sur": 11,
+    "freq": 0.09,
+    "sujets": [
+     "2025-metropole-juin"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "13.2",
+    "nature": "M",
+    "texte": "Compléter une équation de réaction nucléaire",
+    "exercices": [
+     2
+    ],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 4
+   },
+   {
+    "id": "13.3",
+    "nature": "F",
+    "texte": "Calculer l'énergie libérée (E = |Δm| × c²)",
+    "exercices": [
+     3,
+     4
+    ],
+    "nb": 2,
+    "sur": 11,
+    "freq": 0.18,
+    "sujets": [
+     "2025-metropole-juin",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "13.4",
+    "nature": "M",
+    "texte": "Calculer un défaut de masse",
+    "exercices": [
+     4,
+     6,
+     7
+    ],
+    "nb": 1,
+    "sur": 11,
+    "freq": 0.09,
+    "sujets": [
+     "2026-metropole-sept"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "13.5",
+    "nature": "M",
+    "texte": "Convertir des joules en MeV",
+    "exercices": [
+     3,
+     4
+    ],
+    "nb": 0,
+    "sur": 11,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 4
+   },
+   {
+    "id": "13.6",
+    "nature": "M",
+    "texte": "Calculer un nombre de noyaux et l'énergie libérée par un échantillon",
+    "exercices": [
+     5,
+     7
+    ],
+    "nb": 2,
+    "sur": 11,
+    "freq": 0.18,
+    "sujets": [
+     "2025-metropole-juin",
+     "2026-metropole-sept"
+    ],
+    "niveau": 3
+   }
+  ],
+  "bac": [
+   {
+    "n": 7,
+    "titre": "Un jour dans une centrale nucléaire"
+   },
+   {
+    "n": 8,
+    "titre": "Le Soleil, réacteur à fusion"
+   },
+   {
+    "n": 9,
+    "titre": "Brise-glace à propulsion nucléaire"
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "titre": "Combustions",
+  "competences": [
+   {
+    "id": "14.1",
+    "nature": "M",
+    "texte": "Écrire et ajuster une équation de combustion",
+    "exercices": [
+     4
+    ],
+    "nb": 7,
+    "sur": 25,
+    "freq": 0.28,
+    "sujets": [
+     "2021-metropole-mars",
+     "2022-metropole-mai",
+     "2022-polynesie",
+     "2023-reunion",
+     "2023-nouvelle-caledonie",
+     "2025-metropole-juin",
+     "2025-nouvelle-caledonie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "14.2",
+    "nature": "F",
+    "texte": "Relier quantité de matière et masse (n = m/M)",
+    "exercices": [
+     2
+    ],
+    "nb": 14,
+    "sur": 25,
+    "freq": 0.56,
+    "sujets": [
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2022-mayotte-liban",
+     "2022-polynesie",
+     "2023-metropole-mars",
+     "2023-reunion",
+     "2023-mexique",
+     "2023-polynesie",
+     "2024-metropole-juin",
+     "2025-metropole-sept",
+     "2025-nouvelle-caledonie",
+     "2025-polynesie",
+     "2026-metropole-juin",
+     "2026-antilles-guyane"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "14.3",
+    "nature": "F",
+    "texte": "Calculer une masse molaire",
+    "exercices": [
+     1
+    ],
+    "nb": 6,
+    "sur": 25,
+    "freq": 0.24,
+    "sujets": [
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2022-mayotte-liban",
+     "2022-polynesie",
+     "2023-polynesie",
+     "2025-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "14.4",
+    "nature": "M",
+    "texte": "Utiliser les proportions de l'équation (nA/a = nB/b)",
+    "exercices": [
+     5,
+     8
+    ],
+    "nb": 8,
+    "sur": 25,
+    "freq": 0.32,
+    "sujets": [
+     "2022-metropole-sept",
+     "2022-polynesie",
+     "2023-metropole-mars",
+     "2023-reunion",
+     "2023-mexique",
+     "2024-metropole-juin",
+     "2025-metropole-sept",
+     "2025-nouvelle-caledonie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "14.5",
+    "nature": "M",
+    "texte": "Calculer la masse de CO₂ formée par une combustion",
+    "exercices": [
+     6,
+     9
+    ],
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2022-metropole-mai",
+     "2022-polynesie",
+     "2023-nouvelle-caledonie",
+     "2024-metropole-juin"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "14.6",
+    "nature": "F",
+    "texte": "Utiliser le pouvoir calorifique (E = m × PC)",
+    "exercices": [
+     7,
+     8,
+     9
+    ],
+    "nb": 6,
+    "sur": 25,
+    "freq": 0.24,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-sept",
+     "2022-metropole-mai",
+     "2023-reunion",
+     "2023-mexique",
+     "2025-metropole-juin"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "14.7",
+    "nature": "F",
+    "texte": "Utiliser la masse volumique (m = ρ × V)",
+    "exercices": [
+     3
+    ],
+    "nb": 10,
+    "sur": 25,
+    "freq": 0.4,
+    "sujets": [
+     "2021-metropole-sept",
+     "2022-mayotte-liban",
+     "2022-polynesie",
+     "2023-reunion",
+     "2023-nouvelle-caledonie",
+     "2023-metropole-sept",
+     "2024-metropole-juin",
+     "2024-metropole-sept",
+     "2025-metropole-juin",
+     "2025-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "14.8",
+    "nature": "F",
+    "texte": "Relier quantité de matière et concentration (n = c × V)",
+    "exercices": [],
+    "lien": "16.7",
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2023-polynesie",
+     "2025-polynesie"
+    ],
+    "niveau": 1
+   }
+  ],
+  "bac": [
+   {
+    "n": 9,
+    "titre": "Essence ou bioéthanol ?"
+   },
+   {
+    "n": 10,
+    "titre": "Méthanisation à la ferme"
+   },
+   {
+    "n": 11,
+    "titre": "Chauffer une maison au bois"
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "titre": "Oxydoréduction",
+  "competences": [
+   {
+    "id": "15.1",
+    "nature": "D",
+    "texte": "Définir et reconnaître un oxydant, un réducteur et un couple",
+    "exercices": [
+     1
+    ],
+    "nb": 8,
+    "sur": 25,
+    "freq": 0.32,
+    "sujets": [
+     "2021-metropole-mars",
+     "2022-metropole-mai",
+     "2023-mexique",
+     "2023-metropole-sept",
+     "2025-metropole-juin",
+     "2026-metropole-juin",
+     "2026-antilles-guyane",
+     "2026-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "15.2",
+    "nature": "D",
+    "texte": "Définir et reconnaître une oxydation et une réduction",
+    "exercices": [
+     1
+    ],
+    "nb": 10,
+    "sur": 25,
+    "freq": 0.4,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-juin",
+     "2022-metropole-mai",
+     "2022-mayotte-liban",
+     "2022-nouvelle-caledonie",
+     "2022-polynesie",
+     "2023-mexique",
+     "2024-polynesie",
+     "2026-metropole-juin",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "15.3",
+    "nature": "M",
+    "texte": "Écrire une demi-équation d'oxydoréduction",
+    "exercices": [
+     1
+    ],
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2021-metropole-juin",
+     "2023-metropole-sept",
+     "2026-antilles-guyane",
+     "2026-polynesie"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "15.4",
+    "nature": "M",
+    "texte": "Écrire l'équation d'une réaction à partir de deux demi-équations",
+    "exercices": [
+     2,
+     3
+    ],
+    "nb": 14,
+    "sur": 25,
+    "freq": 0.56,
+    "sujets": [
+     "2021-metropole-mars",
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2022-mayotte-liban",
+     "2022-nouvelle-caledonie",
+     "2022-polynesie",
+     "2023-mexique",
+     "2023-metropole-sept",
+     "2024-polynesie",
+     "2025-metropole-juin",
+     "2026-metropole-juin",
+     "2026-antilles-guyane",
+     "2026-polynesie",
+     "2026-metropole-sept"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "15.5",
+    "nature": "D",
+    "texte": "Définir pile, batterie et pile à combustible",
+    "exercices": [
+     7
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "15.6",
+    "nature": "M",
+    "texte": "Schématiser une pile : anode, cathode, bornes, sens du courant et des électrons",
+    "exercices": [
+     6
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-mars",
+     "2022-metropole-sept",
+     "2022-nouvelle-caledonie",
+     "2022-polynesie",
+     "2026-antilles-guyane"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "15.7",
+    "nature": "F",
+    "texte": "Calculer une capacité (Q = I × Δt)",
+    "exercices": [
+     5,
+     8
+    ],
+    "lien": "2.3",
+    "nb": 6,
+    "sur": 25,
+    "freq": 0.24,
+    "sujets": [
+     "2022-metropole-sept",
+     "2022-mayotte-liban",
+     "2023-metropole-sept",
+     "2024-polynesie",
+     "2026-metropole-juin",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "15.8",
+    "nature": "F",
+    "texte": "Calculer l'énergie d'une pile (E = Q × U)",
+    "exercices": [
+     7,
+     9
+    ],
+    "lien": "2.4",
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-juin",
+     "2022-mayotte-liban",
+     "2022-polynesie",
+     "2023-metropole-sept",
+     "2026-antilles-guyane"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "15.9",
+    "nature": "M",
+    "texte": "Relier la charge aux électrons échangés (Q = n(e⁻) × F) et à la masse consommée",
+    "exercices": [
+     5,
+     7,
+     8
+    ],
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2022-mayotte-liban",
+     "2022-polynesie",
+     "2026-metropole-juin",
+     "2026-antilles-guyane"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "15.10",
+    "nature": "M",
+    "texte": "Calculer une masse ou une concentration consommée ou formée par une réaction d'oxydoréduction",
+    "exercices": [
+     4
+    ],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2022-mayotte-liban",
+     "2023-mexique"
+    ],
+    "niveau": 3
+   }
+  ],
+  "bac": [
+   {
+    "n": 7,
+    "titre": "Un vélo à hydrogène"
+   },
+   {
+    "n": 8,
+    "titre": "La pile d'une prothèse auditive"
+   },
+   {
+    "n": 9,
+    "titre": "Un col à vélo électrique"
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "titre": "Acides et bases",
+  "competences": [
+   {
+    "id": "16.1",
+    "nature": "D",
+    "texte": "Définir un acide et une base",
+    "exercices": [
+     1
+    ],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2021-metropole-sept",
+     "2023-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "16.2",
+    "nature": "D",
+    "texte": "Reconnaître un couple acide/base et écrire sa demi-équation",
+    "exercices": [
+     1,
+     2
+    ],
+    "nb": 1,
+    "sur": 25,
+    "freq": 0.04,
+    "sujets": [
+     "2023-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "16.3",
+    "nature": "M",
+    "texte": "Écrire une réaction acide-base",
+    "exercices": [
+     2,
+     7,
+     8
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-sept",
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2024-metropole-sept",
+     "2025-polynesie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "16.4",
+    "nature": "F",
+    "texte": "Calculer un pH (pH = −log[H₃O⁺])",
+    "exercices": [
+     3,
+     8,
+     9
+    ],
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2021-metropole-juin",
+     "2023-polynesie",
+     "2025-polynesie",
+     "2026-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "16.5",
+    "nature": "F",
+    "texte": "Calculer [H₃O⁺] à partir du pH ([H₃O⁺] = 10^(−pH))",
+    "exercices": [
+     3,
+     8,
+     9
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-juin",
+     "2021-metropole-sept",
+     "2023-polynesie",
+     "2024-metropole-sept",
+     "2025-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "16.6",
+    "nature": "D",
+    "texte": "Prévoir l'évolution du pH (ajout d'acide, de base, dilution) et l'échelle de pH",
+    "exercices": [
+     4,
+     6
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-sept",
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2023-polynesie",
+     "2025-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "16.7",
+    "nature": "F",
+    "texte": "Calculer une quantité de matière d'ions (n = c × V)",
+    "exercices": [
+     5,
+     9
+    ],
+    "lien": "14.8",
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2023-polynesie",
+     "2025-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "16.8",
+    "nature": "E",
+    "texte": "Mesurer un pH (pH-mètre, papier pH)",
+    "exercices": [],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2021-metropole-juin",
+     "2023-polynesie",
+     "2025-polynesie"
+    ],
+    "niveau": 3
+   }
+  ],
+  "bac": [
+   {
+    "n": 8,
+    "titre": "L'océan s'acidifie"
+   },
+   {
+    "n": 9,
+    "titre": "Régler le pH d'une piscine"
+   },
+   {
+    "n": 10,
+    "titre": "Entretenir un chauffe-eau"
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "titre": "Spectre d'un signal périodique",
+  "competences": [
+   {
+    "id": "17.1",
+    "nature": "F",
+    "texte": "Mesurer une période et calculer la fréquence (f = 1/T)",
+    "exercices": [
+     1,
+     2,
+     8
+    ],
+    "lien": "3.1",
+    "nb": 14,
+    "sur": 25,
+    "freq": 0.56,
+    "sujets": [
+     "2021-metropole-juin",
+     "2022-metropole-sept",
+     "2022-mayotte-liban",
+     "2022-polynesie",
+     "2023-metropole-mars",
+     "2023-reunion",
+     "2023-nouvelle-caledonie",
+     "2024-metropole-juin",
+     "2024-polynesie",
+     "2025-metropole-sept",
+     "2025-nouvelle-caledonie",
+     "2025-polynesie",
+     "2026-polynesie",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "17.2",
+    "nature": "D",
+    "texte": "Connaître la décomposition d'un signal périodique : composante continue, fondamental, harmoniques",
+    "exercices": [
+     4,
+     6
+    ],
+    "nb": 1,
+    "sur": 25,
+    "freq": 0.04,
+    "sujets": [
+     "2024-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "17.3",
+    "nature": "F",
+    "texte": "Utiliser fn = n × f1",
+    "exercices": [
+     3,
+     9,
+     10
+    ],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2022-polynesie",
+     "2023-reunion"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "17.4",
+    "nature": "M",
+    "texte": "Lire un spectre : fondamental, harmoniques, amplitudes, fréquence du signal",
+    "exercices": [
+     4,
+     5
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-juin",
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2022-polynesie",
+     "2024-polynesie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "17.5",
+    "nature": "D",
+    "texte": "Relier signal et spectre : un signal sinusoïdal n'a qu'un pic",
+    "exercices": [
+     5,
+     6
+    ],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2021-metropole-juin",
+     "2023-reunion",
+     "2026-metropole-sept"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "17.6",
+    "nature": "M",
+    "texte": "Trouver la bande de fréquences nécessaire pour transmettre un signal",
+    "exercices": [
+     7,
+     10
+    ],
+    "nb": 1,
+    "sur": 25,
+    "freq": 0.04,
+    "sujets": [
+     "2022-mayotte-liban"
+    ],
+    "niveau": 4
+   },
+   {
+    "id": "17.7",
+    "nature": "M",
+    "texte": "Calculer un taux de distorsion harmonique avec la formule donnée",
+    "exercices": [
+     9
+    ],
+    "nb": 1,
+    "sur": 25,
+    "freq": 0.04,
+    "sujets": [
+     "2023-reunion"
+    ],
+    "niveau": 4
+   }
+  ],
+  "bac": [
+   {
+    "n": 9,
+    "titre": "Le courant d'une lampe à LED"
+   },
+   {
+    "n": 10,
+    "titre": "Surveiller une pompe"
+   },
+   {
+    "n": 11,
+    "titre": "Les vibrations d'une éolienne"
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "titre": "Ondes sonores",
+  "competences": [
+   {
+    "id": "18.1",
+    "nature": "D",
+    "texte": "Définir une onde et une onde mécanique ; le son ne se propage pas dans le vide",
+    "exercices": [],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2023-metropole-mars",
+     "2023-nouvelle-caledonie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "18.2",
+    "nature": "D",
+    "texte": "Distinguer sons audibles et ultrasons (20 Hz à 20 kHz)",
+    "exercices": [],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2022-mayotte-liban",
+     "2023-metropole-mars",
+     "2026-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "18.3",
+    "nature": "D",
+    "texte": "Distinguer un son pur d'un son complexe",
+    "exercices": [
+     3
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-juin",
+     "2022-metropole-sept",
+     "2024-metropole-juin",
+     "2024-polynesie",
+     "2025-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "18.4",
+    "nature": "D",
+    "texte": "Définir et comparer la hauteur et le timbre",
+    "exercices": [
+     3,
+     10
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2022-metropole-mai",
+     "2022-polynesie",
+     "2023-nouvelle-caledonie",
+     "2024-polynesie",
+     "2025-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "18.5",
+    "nature": "M",
+    "texte": "Identifier une note à partir d'un signal ou d'un spectre",
+    "exercices": [
+     10
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2023-nouvelle-caledonie",
+     "2024-metropole-juin",
+     "2024-polynesie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "18.6",
+    "nature": "M",
+    "texte": "Calculer un niveau sonore avec L = 10 log(I/I0), formule donnée",
+    "exercices": [
+     4,
+     9
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-mars",
+     "2022-metropole-sept",
+     "2022-mayotte-liban",
+     "2023-mexique",
+     "2025-polynesie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "18.7",
+    "nature": "M",
+    "texte": "Calculer une intensité sonore à partir du niveau (I = I0 × 10^(L/10), formule donnée)",
+    "exercices": [
+     5,
+     9
+    ],
+    "nb": 6,
+    "sur": 25,
+    "freq": 0.24,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-juin",
+     "2022-metropole-sept",
+     "2024-metropole-juin",
+     "2024-metropole-sept",
+     "2024-polynesie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "18.8",
+    "nature": "D",
+    "texte": "Savoir que les intensités s'additionnent, pas les niveaux (+3 dB quand I double)",
+    "exercices": [
+     6
+    ],
+    "nb": 1,
+    "sur": 25,
+    "freq": 0.04,
+    "sujets": [
+     "2021-metropole-mars"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "18.9",
+    "nature": "M",
+    "texte": "Exploiter une courbe de sensibilité ou d'atténuation en fréquence",
+    "exercices": [
+     8
+    ],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2021-metropole-juin",
+     "2022-metropole-mai"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "18.10",
+    "nature": "D",
+    "texte": "Connaître les ondes incidente, réfléchie, transmise et absorbée",
+    "exercices": [],
+    "nb": 1,
+    "sur": 25,
+    "freq": 0.04,
+    "sujets": [
+     "2024-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "18.11",
+    "nature": "F",
+    "texte": "Calculer une atténuation (A = Lincident − Ltransmis)",
+    "exercices": [
+     8
+    ],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2021-metropole-juin",
+     "2024-polynesie",
+     "2025-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "18.12",
+    "nature": "M",
+    "texte": "Relier distance, durée et vitesse du son, y compris en aller-retour",
+    "exercices": [
+     2
+    ],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-sept",
+     "2022-mayotte-liban",
+     "2023-metropole-mars",
+     "2023-polynesie",
+     "2026-polynesie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "18.13",
+    "nature": "F",
+    "texte": "Calculer la longueur d'onde d'un son (λ = v/f)",
+    "exercices": [
+     1
+    ],
+    "nb": 1,
+    "sur": 25,
+    "freq": 0.04,
+    "sujets": [
+     "2022-mayotte-liban"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "18.14",
+    "nature": "M",
+    "texte": "Relier intensité, puissance et distance (I = P/(4πR²), formule donnée)",
+    "exercices": [
+     7
+    ],
+    "lien": "19.7",
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2022-metropole-sept",
+     "2022-mayotte-liban"
+    ],
+    "niveau": 3
+   }
+  ],
+  "bac": [
+   {
+    "n": 9,
+    "titre": "Concert en plein air"
+   },
+   {
+    "n": 10,
+    "titre": "Accorder une guitare"
+   },
+   {
+    "n": 11,
+    "titre": "La pompe à chaleur du voisin"
+   }
+  ]
+ },
+ {
+  "n": 19,
+  "titre": "Ondes électromagnétiques",
+  "competences": [
+   {
+    "id": "19.1",
+    "nature": "D",
+    "texte": "Savoir qu'une onde électromagnétique se propage dans le vide à 3,00 × 10⁸ m/s",
+    "exercices": [
+     3
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "19.2",
+    "nature": "F",
+    "texte": "Relier longueur d'onde et fréquence (c = λ × f)",
+    "exercices": [
+     1
+    ],
+    "lien": "10.2",
+    "nb": 8,
+    "sur": 25,
+    "freq": 0.32,
+    "sujets": [
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2022-nouvelle-caledonie",
+     "2023-nouvelle-caledonie",
+     "2024-metropole-juin",
+     "2024-metropole-sept",
+     "2025-nouvelle-caledonie",
+     "2026-metropole-juin"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "19.3",
+    "nature": "M",
+    "texte": "Situer une onde dans un domaine de fréquences ou de longueurs d'onde",
+    "exercices": [
+     2,
+     8
+    ],
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2022-metropole-mai",
+     "2022-nouvelle-caledonie",
+     "2023-nouvelle-caledonie",
+     "2025-nouvelle-caledonie"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "19.4",
+    "nature": "D",
+    "texte": "Expliquer la transposition de fréquence (modulation) et son intérêt",
+    "exercices": [
+     4
+    ],
+    "nb": 0,
+    "sur": 25,
+    "freq": 0.0,
+    "sujets": [],
+    "niveau": 1
+   },
+   {
+    "id": "19.5",
+    "nature": "M",
+    "texte": "Dimensionner une antenne (demi-onde, quart d'onde)",
+    "exercices": [
+     6,
+     9
+    ],
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2022-metropole-sept",
+     "2022-nouvelle-caledonie",
+     "2024-metropole-sept",
+     "2026-metropole-juin"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "19.6",
+    "nature": "M",
+    "texte": "Vérifier qu'une bande de fréquences suffit pour transmettre un signal",
+    "exercices": [
+     5
+    ],
+    "nb": 1,
+    "sur": 25,
+    "freq": 0.04,
+    "sujets": [
+     "2022-metropole-sept"
+    ],
+    "niveau": 4
+   },
+   {
+    "id": "19.7",
+    "nature": "M",
+    "texte": "Relier intensité, puissance et distance (I = P/(4πR²), formule donnée)",
+    "exercices": [
+     7
+    ],
+    "lien": "18.14",
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2022-metropole-sept",
+     "2022-mayotte-liban"
+    ],
+    "niveau": 3
+   }
+  ],
+  "bac": [
+   {
+    "n": 9,
+    "titre": "Piloter un drone"
+   },
+   {
+    "n": 10,
+    "titre": "L'émetteur grandes ondes"
+   },
+   {
+    "n": 11,
+    "titre": "Voyager 1, la sonde la plus lointaine"
+   }
+  ]
+ },
+ {
+  "n": 0,
+  "titre": "Compétences transversales vues au bac, hors chapitres du cours",
+  "competences": [
+   {
+    "id": "0.1",
+    "nature": "M",
+    "texte": "Calculer une incertitude-type à partir d'une notice (u = Δ/√3) et écrire le résultat",
+    "exercices": [],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-sept",
+     "2022-mayotte-liban",
+     "2023-reunion",
+     "2023-nouvelle-caledonie",
+     "2026-metropole-juin"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "0.2",
+    "nature": "M",
+    "texte": "Calculer une moyenne, un écart-type et l'incertitude-type d'une série de mesures",
+    "exercices": [],
+    "nb": 3,
+    "sur": 25,
+    "freq": 0.12,
+    "sujets": [
+     "2022-mayotte-liban",
+     "2023-mexique",
+     "2026-antilles-guyane"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "0.3",
+    "nature": "M",
+    "texte": "Comparer une mesure à une référence en nombre d'incertitudes-types",
+    "exercices": [],
+    "nb": 8,
+    "sur": 25,
+    "freq": 0.32,
+    "sujets": [
+     "2021-metropole-sept",
+     "2022-mayotte-liban",
+     "2023-reunion",
+     "2023-mexique",
+     "2023-nouvelle-caledonie",
+     "2025-metropole-juin",
+     "2026-antilles-guyane",
+     "2026-metropole-sept"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "0.4",
+    "nature": "E",
+    "texte": "Placer ou reconnaître un voltmètre et un ampèremètre (borne COM)",
+    "exercices": [],
+    "nb": 9,
+    "sur": 25,
+    "freq": 0.36,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-juin",
+     "2022-mayotte-liban",
+     "2022-nouvelle-caledonie",
+     "2023-reunion",
+     "2023-mexique",
+     "2025-metropole-sept",
+     "2026-antilles-guyane",
+     "2026-metropole-sept"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "0.5",
+    "nature": "M",
+    "texte": "Résoudre une équation différentielle y' = ay + b dans un problème de physique",
+    "exercices": [],
+    "nb": 10,
+    "sur": 25,
+    "freq": 0.4,
+    "sujets": [
+     "2021-metropole-juin",
+     "2022-nouvelle-caledonie",
+     "2023-metropole-mars",
+     "2023-reunion",
+     "2023-nouvelle-caledonie",
+     "2024-metropole-sept",
+     "2024-polynesie",
+     "2025-nouvelle-caledonie",
+     "2026-metropole-juin",
+     "2026-polynesie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "0.6",
+    "nature": "M",
+    "texte": "Calculer une limite et l'interpréter en physique",
+    "exercices": [],
+    "nb": 10,
+    "sur": 25,
+    "freq": 0.4,
+    "sujets": [
+     "2021-metropole-juin",
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2022-mayotte-liban",
+     "2023-metropole-mars",
+     "2023-polynesie",
+     "2024-polynesie",
+     "2026-metropole-juin",
+     "2026-antilles-guyane",
+     "2026-polynesie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "0.7",
+    "nature": "M",
+    "texte": "Résoudre une équation avec ln ou l'exponentielle dans un problème de physique",
+    "exercices": [],
+    "nb": 9,
+    "sur": 25,
+    "freq": 0.36,
+    "sujets": [
+     "2021-metropole-juin",
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2023-nouvelle-caledonie",
+     "2023-polynesie",
+     "2023-metropole-sept",
+     "2024-metropole-juin",
+     "2024-metropole-sept",
+     "2024-polynesie"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "0.8",
+    "nature": "D",
+    "texte": "Connaître les pictogrammes de sécurité",
+    "exercices": [],
+    "nb": 8,
+    "sur": 25,
+    "freq": 0.32,
+    "sujets": [
+     "2021-metropole-mars",
+     "2021-metropole-juin",
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2022-polynesie",
+     "2026-metropole-juin",
+     "2026-antilles-guyane",
+     "2026-polynesie"
+    ],
+    "niveau": 1
+   },
+   {
+    "id": "0.9",
+    "nature": "M",
+    "texte": "Reconnaître un groupe caractéristique (programme de 1re)",
+    "exercices": [],
+    "nb": 4,
+    "sur": 25,
+    "freq": 0.16,
+    "sujets": [
+     "2021-metropole-sept",
+     "2022-metropole-mai",
+     "2022-metropole-sept",
+     "2023-nouvelle-caledonie"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "0.10",
+    "nature": "M",
+    "texte": "Préparer ou calculer une dilution",
+    "exercices": [],
+    "nb": 2,
+    "sur": 25,
+    "freq": 0.08,
+    "sujets": [
+     "2022-metropole-sept",
+     "2025-polynesie"
+    ],
+    "niveau": 3
+   },
+   {
+    "id": "0.11",
+    "nature": "M",
+    "texte": "Dériver ou intégrer une fonction dans un problème de physique",
+    "exercices": [],
+    "nb": 10,
+    "sur": 25,
+    "freq": 0.4,
+    "sujets": [
+     "2021-metropole-sept",
+     "2022-mayotte-liban",
+     "2023-mexique",
+     "2023-metropole-sept",
+     "2024-metropole-juin",
+     "2025-metropole-juin",
+     "2025-metropole-sept",
+     "2025-polynesie",
+     "2026-antilles-guyane",
+     "2026-metropole-sept"
+    ],
+    "niveau": 2
+   },
+   {
+    "id": "0.12",
+    "nature": "E",
+    "texte": "Proposer un protocole ou une démarche expérimentale",
+    "exercices": [],
+    "nb": 5,
+    "sur": 25,
+    "freq": 0.2,
+    "sujets": [
+     "2021-metropole-mars",
+     "2023-nouvelle-caledonie",
+     "2023-polynesie",
+     "2024-polynesie",
+     "2025-polynesie"
+    ],
+    "niveau": 2
+   }
+  ],
+  "bac": []
+ }
+];
+window.SUJETS_STI2D = [
+ {
+  "id": "2021-metropole-mars",
+  "annee": 2021,
+  "centre": "Métropole",
+  "jour": "mars",
+  "url": "https://site.ac-martinique.fr/physique-chimie/wp-content/uploads/sites/22/2021/04/STI2D_EDS_PCM.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Le son",
+    "competences": [
+     "18.6",
+     "18.7",
+     "18.8"
+    ],
+    "questions": {
+     "18.6": [
+      "A"
+     ],
+     "18.7": [
+      "B1",
+      "B2",
+      "B4"
+     ],
+     "18.8": [
+      "B3"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Voiture solaire miniature",
+    "competences": [
+     "0.4",
+     "1.1",
+     "10.5",
+     "10.6",
+     "10.7",
+     "10.8",
+     "1.2",
+     "15.2",
+     "15.6",
+     "15.1",
+     "15.4"
+    ],
+    "questions": {
+     "0.4": [
+      "1"
+     ],
+     "1.1": [
+      "3"
+     ],
+     "10.5": [
+      "4",
+      "6",
+      "7"
+     ],
+     "10.6": [
+      "5"
+     ],
+     "10.7": [
+      "9"
+     ],
+     "10.8": [
+      "9"
+     ],
+     "1.2": [
+      "9"
+     ],
+     "15.2": [
+      "11"
+     ],
+     "15.6": [
+      "10",
+      "12"
+     ],
+     "15.1": [
+      "13"
+     ],
+     "15.4": [
+      "14"
+     ]
+    }
+   },
+   {
+    "n": "4A",
+    "titre": "Combustibles solides pour randonner léger",
+    "competences": [
+     "14.1",
+     "14.6",
+     "11.2",
+     "1.4",
+     "1.2",
+     "11.1",
+     "0.8"
+    ],
+    "questions": {
+     "14.1": [
+      "1"
+     ],
+     "14.6": [
+      "2"
+     ],
+     "11.2": [
+      "3a"
+     ],
+     "1.4": [
+      "3b"
+     ],
+     "1.2": [
+      "4"
+     ],
+     "11.1": [
+      "6"
+     ],
+     "0.8": [
+      "7"
+     ]
+    }
+   },
+   {
+    "n": "4B",
+    "titre": "Le polystyrène extrudé dans l'isolation des murs",
+    "competences": [
+     "5.4",
+     "0.12",
+     "5.6",
+     "5.8",
+     "5.7",
+     "5.9"
+    ],
+    "questions": {
+     "5.4": [
+      "1"
+     ],
+     "0.12": [
+      "2"
+     ],
+     "5.6": [
+      "3",
+      "4"
+     ],
+     "5.8": [
+      "5"
+     ],
+     "5.7": [
+      "6"
+     ],
+     "5.9": [
+      "7",
+      "8"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2021-metropole-juin",
+  "annee": 2021,
+  "centre": "Métropole",
+  "jour": "juin",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/physique-chimie-maths-sti2dpdf-91305.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Four de recuit de détente",
+    "competences": [
+     "0.6",
+     "0.5",
+     "0.7",
+     "11.2",
+     "1.4"
+    ],
+    "questions": {
+     "0.6": [
+      "1"
+     ],
+     "0.5": [
+      "2a"
+     ],
+     "0.7": [
+      "3a"
+     ],
+     "11.2": [
+      "4"
+     ],
+     "1.4": [
+      "4"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Volet roulant de piscine",
+    "competences": [
+     "8.2",
+     "8.3",
+     "1.2",
+     "2.4",
+     "1.4",
+     "10.5",
+     "0.4"
+    ],
+    "questions": {
+     "8.2": [
+      "1.1"
+     ],
+     "8.3": [
+      "1.1"
+     ],
+     "1.2": [
+      "1.3"
+     ],
+     "2.4": [
+      "2.1"
+     ],
+     "1.4": [
+      "2.2",
+      "3.3"
+     ],
+     "10.5": [
+      "3.1"
+     ],
+     "0.4": [
+      "3.2"
+     ]
+    }
+   },
+   {
+    "n": "4A",
+    "titre": "L'électrolyse au sel",
+    "competences": [
+     "15.3",
+     "15.2",
+     "0.8",
+     "16.4",
+     "16.5",
+     "16.8"
+    ],
+    "questions": {
+     "15.3": [
+      "1"
+     ],
+     "15.2": [
+      "2"
+     ],
+     "0.8": [
+      "4"
+     ],
+     "16.4": [
+      "5"
+     ],
+     "16.5": [
+      "6"
+     ],
+     "16.8": [
+      "7"
+     ]
+    }
+   },
+   {
+    "n": "4B",
+    "titre": "Casque audio à réduction de bruit active",
+    "competences": [
+     "18.3",
+     "17.1",
+     "17.5",
+     "18.7",
+     "18.9",
+     "17.4",
+     "18.11"
+    ],
+    "questions": {
+     "18.3": [
+      "1.1"
+     ],
+     "17.1": [
+      "1.2",
+      "1.3"
+     ],
+     "17.5": [
+      "1.4"
+     ],
+     "18.7": [
+      "2.2",
+      "4"
+     ],
+     "18.9": [
+      "3.1",
+      "3.3"
+     ],
+     "17.4": [
+      "3.2"
+     ],
+     "18.11": [
+      "4"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2021-metropole-sept",
+  "annee": 2021,
+  "centre": "Métropole",
+  "jour": "septembre",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/21-2dpcmame3pdf-91356.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Ice Memory",
+    "competences": [
+     "14.7",
+     "11.2",
+     "11.1",
+     "11.3",
+     "1.7",
+     "0.11"
+    ],
+    "questions": {
+     "14.7": [
+      "1"
+     ],
+     "11.2": [
+      "2"
+     ],
+     "11.1": [
+      "2"
+     ],
+     "11.3": [
+      "2"
+     ],
+     "1.7": [
+      "3.1",
+      "3.2",
+      "4"
+     ],
+     "0.11": [
+      "3.3"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Profondeur d'un trou de forage",
+    "competences": [
+     "6.5",
+     "0.1",
+     "0.3",
+     "18.12"
+    ],
+    "questions": {
+     "6.5": [
+      "1"
+     ],
+     "0.1": [
+      "4",
+      "5"
+     ],
+     "0.3": [
+      "5"
+     ],
+     "18.12": [
+      "7"
+     ]
+    }
+   },
+   {
+    "n": "4A",
+    "titre": "Stockage d'une carotte de glace",
+    "competences": [
+     "5.6",
+     "5.8",
+     "5.3",
+     "5.5",
+     "5.4",
+     "0.9"
+    ],
+    "questions": {
+     "5.6": [
+      "1"
+     ],
+     "5.8": [
+      "3"
+     ],
+     "5.3": [
+      "4"
+     ],
+     "5.5": [
+      "6"
+     ],
+     "5.4": [
+      "7"
+     ],
+     "0.9": [
+      "8"
+     ]
+    }
+   },
+   {
+    "n": "4B",
+    "titre": "Analyse de l'eau d'un échantillon de glace",
+    "competences": [
+     "16.1",
+     "16.3",
+     "16.5",
+     "16.6",
+     "1.1",
+     "14.6",
+     "14.7",
+     "1.2"
+    ],
+    "questions": {
+     "16.1": [
+      "1"
+     ],
+     "16.3": [
+      "2"
+     ],
+     "16.5": [
+      "3"
+     ],
+     "16.6": [
+      "4"
+     ],
+     "1.1": [
+      "7"
+     ],
+     "14.6": [
+      "8"
+     ],
+     "14.7": [
+      "8"
+     ],
+     "1.2": [
+      "8"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2022-metropole-mai",
+  "annee": 2022,
+  "centre": "Métropole",
+  "jour": "mai",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-physique-chimie-et-math-matiquespdf-96147.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Refroidissement d'un lait écrémé",
+    "competences": [
+     "5.2",
+     "5.3",
+     "11.2",
+     "0.6",
+     "0.7"
+    ],
+    "questions": {
+     "5.2": [
+      "1"
+     ],
+     "5.3": [
+      "2"
+     ],
+     "11.2": [
+      "3"
+     ],
+     "0.6": [
+      "5"
+     ],
+     "0.7": [
+      "6"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Le son de la guitare électrique",
+    "competences": [
+     "15.4",
+     "15.2",
+     "17.4",
+     "18.5",
+     "18.4",
+     "18.9"
+    ],
+    "questions": {
+     "15.4": [
+      "1.1"
+     ],
+     "15.2": [
+      "1.2"
+     ],
+     "17.4": [
+      "1.4"
+     ],
+     "18.5": [
+      "1.5"
+     ],
+     "18.4": [
+      "1.6",
+      "1.7"
+     ],
+     "18.9": [
+      "2.3"
+     ]
+    }
+   },
+   {
+    "n": "4A",
+    "titre": "Produit détachant et lessive",
+    "competences": [
+     "14.2",
+     "14.3",
+     "14.8",
+     "16.3",
+     "16.6",
+     "15.1",
+     "15.4",
+     "19.3",
+     "0.8"
+    ],
+    "questions": {
+     "14.2": [
+      "1.1"
+     ],
+     "14.3": [
+      "1.1"
+     ],
+     "14.8": [
+      "1.1"
+     ],
+     "16.3": [
+      "1.2"
+     ],
+     "16.6": [
+      "1.2"
+     ],
+     "15.1": [
+      "2.2",
+      "2.3"
+     ],
+     "15.4": [
+      "2.4"
+     ],
+     "19.3": [
+      "3.1"
+     ],
+     "0.8": [
+      "3.3"
+     ]
+    }
+   },
+   {
+    "n": "4B",
+    "titre": "Dormir en refuge",
+    "competences": [
+     "10.3",
+     "10.2",
+     "10.6",
+     "10.7",
+     "10.8",
+     "1.2",
+     "1.4",
+     "14.6",
+     "14.2",
+     "14.3",
+     "14.1",
+     "14.5",
+     "0.9"
+    ],
+    "questions": {
+     "10.3": [
+      "1.1"
+     ],
+     "10.2": [
+      "1.1"
+     ],
+     "10.6": [
+      "1.2.1"
+     ],
+     "10.7": [
+      "1.2.2"
+     ],
+     "10.8": [
+      "1.2.2"
+     ],
+     "1.2": [
+      "1.2.2"
+     ],
+     "1.4": [
+      "1.2.3"
+     ],
+     "14.6": [
+      "2.1"
+     ],
+     "14.2": [
+      "2.1"
+     ],
+     "14.3": [
+      "2.1"
+     ],
+     "14.1": [
+      "2.2"
+     ],
+     "14.5": [
+      "2.2"
+     ],
+     "0.9": [
+      "3.1"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2022-metropole-sept",
+  "annee": 2022,
+  "centre": "Métropole",
+  "jour": "septembre",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/22-2dpcmame3pdf-97140.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Une horloge au jus d'orange",
+    "competences": [
+     "15.6",
+     "15.4",
+     "16.6",
+     "2.3",
+     "0.7",
+     "0.6"
+    ],
+    "questions": {
+     "15.6": [
+      "A1"
+     ],
+     "15.4": [
+      "A2"
+     ],
+     "16.6": [
+      "A3"
+     ],
+     "2.3": [
+      "A4"
+     ],
+     "0.7": [
+      "B2"
+     ],
+     "0.6": [
+      "B3"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Le talkie-walkie",
+    "competences": [
+     "19.2",
+     "19.5",
+     "18.3",
+     "17.1",
+     "18.5",
+     "17.4",
+     "19.6",
+     "18.7",
+     "18.6",
+     "18.14"
+    ],
+    "questions": {
+     "19.2": [
+      "1.1"
+     ],
+     "19.5": [
+      "1.1",
+      "1.2"
+     ],
+     "18.3": [
+      "2.1"
+     ],
+     "17.1": [
+      "2.2"
+     ],
+     "18.5": [
+      "2.2"
+     ],
+     "17.4": [
+      "2.3",
+      "2.4"
+     ],
+     "19.6": [
+      "2.5"
+     ],
+     "18.7": [
+      "3.1"
+     ],
+     "18.6": [
+      "3.2"
+     ],
+     "18.14": [
+      "3.1",
+      "3.2"
+     ]
+    }
+   },
+   {
+    "n": "4A",
+    "titre": "VTT à assistance électrique",
+    "competences": [
+     "7.4",
+     "7.3",
+     "1.4"
+    ],
+    "questions": {
+     "7.4": [
+      "2.1",
+      "2.2"
+     ],
+     "7.3": [
+      "2.2"
+     ],
+     "1.4": [
+      "3.1",
+      "3.2"
+     ]
+    }
+   },
+   {
+    "n": "4B",
+    "titre": "Produits ménagers",
+    "competences": [
+     "0.8",
+     "0.10",
+     "14.3",
+     "0.9",
+     "14.8",
+     "14.2",
+     "14.4",
+     "16.3"
+    ],
+    "questions": {
+     "0.8": [
+      "1.1"
+     ],
+     "0.10": [
+      "1.2",
+      "1.3"
+     ],
+     "14.3": [
+      "1.3"
+     ],
+     "0.9": [
+      "1.4"
+     ],
+     "14.8": [
+      "1.5"
+     ],
+     "14.2": [
+      "1.5"
+     ],
+     "14.4": [
+      "1.5"
+     ],
+     "16.3": [
+      "2.1"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2022-mayotte-liban",
+  "annee": 2022,
+  "centre": "Mayotte, Liban",
+  "jour": "mai",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-physique-chimie-et-math-matiques-mayottepdf-96192.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Avion A320",
+    "competences": [
+     "0.6",
+     "6.7",
+     "0.11",
+     "6.2",
+     "6.4",
+     "6.5"
+    ],
+    "questions": {
+     "0.6": [
+      "1"
+     ],
+     "6.7": [
+      "3"
+     ],
+     "0.11": [
+      "3"
+     ],
+     "6.2": [
+      "4",
+      "5"
+     ],
+     "6.4": [
+      "6"
+     ],
+     "6.5": [
+      "6",
+      "7"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Le robot Romeo",
+    "competences": [
+     "2.6",
+     "2.4",
+     "2.7",
+     "2.3",
+     "15.4",
+     "15.2",
+     "15.9",
+     "15.10",
+     "14.2",
+     "14.3",
+     "0.2",
+     "0.3"
+    ],
+    "questions": {
+     "2.6": [
+      "1"
+     ],
+     "2.4": [
+      "3"
+     ],
+     "2.7": [
+      "4"
+     ],
+     "2.3": [
+      "5"
+     ],
+     "15.4": [
+      "6"
+     ],
+     "15.2": [
+      "7"
+     ],
+     "15.9": [
+      "8",
+      "9"
+     ],
+     "15.10": [
+      "9"
+     ],
+     "14.2": [
+      "9"
+     ],
+     "14.3": [
+      "9"
+     ],
+     "0.2": [
+      "10",
+      "11",
+      "12"
+     ],
+     "0.3": [
+      "13"
+     ]
+    }
+   },
+   {
+    "n": "4A",
+    "titre": "Effaroucheur d'oiseaux",
+    "competences": [
+     "10.6",
+     "17.6",
+     "18.2",
+     "18.13",
+     "17.1",
+     "18.12",
+     "18.14",
+     "18.6"
+    ],
+    "questions": {
+     "10.6": [
+      "1"
+     ],
+     "17.6": [
+      "2"
+     ],
+     "18.2": [
+      "3",
+      "5"
+     ],
+     "18.13": [
+      "4"
+     ],
+     "17.1": [
+      "5"
+     ],
+     "18.12": [
+      "6"
+     ],
+     "18.14": [
+      "8"
+     ],
+     "18.6": [
+      "9"
+     ]
+    }
+   },
+   {
+    "n": "4B",
+    "titre": "Dégivrage",
+    "competences": [
+     "14.7",
+     "11.2",
+     "11.1",
+     "11.3",
+     "0.4",
+     "0.1",
+     "1.1",
+     "1.4"
+    ],
+    "questions": {
+     "14.7": [
+      "1"
+     ],
+     "11.2": [
+      "2"
+     ],
+     "11.1": [
+      "3"
+     ],
+     "11.3": [
+      "4"
+     ],
+     "0.4": [
+      "5",
+      "6"
+     ],
+     "0.1": [
+      "7",
+      "8"
+     ],
+     "1.1": [
+      "9"
+     ],
+     "1.4": [
+      "11"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2022-nouvelle-caledonie",
+  "annee": 2022,
+  "centre": "Nouvelle-Calédonie",
+  "jour": "2022",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/22-2dpcmanc1pcmpdf-96936.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Validité des informations d'une brochure",
+    "competences": [
+     "6.4",
+     "6.9",
+     "6.8",
+     "0.5"
+    ],
+    "questions": {
+     "6.4": [
+      "1"
+     ],
+     "6.9": [
+      "1"
+     ],
+     "6.8": [
+      "2"
+     ],
+     "0.5": [
+      "3"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Rendement de l'électrolyse de l'eau",
+    "competences": [
+     "15.6",
+     "15.2",
+     "15.4",
+     "0.4",
+     "10.6",
+     "1.2"
+    ],
+    "questions": {
+     "15.6": [
+      "1"
+     ],
+     "15.2": [
+      "2"
+     ],
+     "15.4": [
+      "4"
+     ],
+     "0.4": [
+      "6"
+     ],
+     "10.6": [
+      "7"
+     ],
+     "1.2": [
+      "8"
+     ]
+    }
+   },
+   {
+    "n": "4A",
+    "titre": "Carte RFID",
+    "competences": [
+     "19.3",
+     "19.2",
+     "19.5"
+    ],
+    "questions": {
+     "19.3": [
+      "1"
+     ],
+     "19.2": [
+      "3"
+     ],
+     "19.5": [
+      "5"
+     ]
+    }
+   },
+   {
+    "n": "4B",
+    "titre": "Rénovation énergétique",
+    "competences": [
+     "5.3",
+     "5.4"
+    ],
+    "questions": {
+     "5.3": [
+      "1"
+     ],
+     "5.4": [
+      "4",
+      "5",
+      "6"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2022-polynesie",
+  "annee": 2022,
+  "centre": "Polynésie",
+  "jour": "mai",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-ing-nierie-innovation-et-d-veloppement-durable-physique-chimie-et-math-matiques-pfpdf-96225.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Évolution de la température d'une boisson",
+    "competences": [
+     "5.2",
+     "5.4",
+     "5.3"
+    ],
+    "questions": {
+     "5.2": [
+      "1"
+     ],
+     "5.4": [
+      "3"
+     ],
+     "5.3": [
+      "4"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Étude du son d'un violon",
+    "competences": [
+     "17.1",
+     "17.4",
+     "17.3",
+     "18.4"
+    ],
+    "questions": {
+     "17.1": [
+      "1",
+      "2"
+     ],
+     "17.4": [
+      "3",
+      "4"
+     ],
+     "17.3": [
+      "5",
+      "6"
+     ],
+     "18.4": [
+      "7",
+      "8"
+     ]
+    }
+   },
+   {
+    "n": "4A",
+    "titre": "Pile à combustible au méthanol",
+    "competences": [
+     "15.2",
+     "15.6",
+     "15.4",
+     "14.3",
+     "14.2",
+     "14.7",
+     "15.9",
+     "2.4",
+     "1.2"
+    ],
+    "questions": {
+     "15.2": [
+      "1"
+     ],
+     "15.6": [
+      "1",
+      "2"
+     ],
+     "15.4": [
+      "3"
+     ],
+     "14.3": [
+      "4"
+     ],
+     "14.2": [
+      "5"
+     ],
+     "14.7": [
+      "5"
+     ],
+     "15.9": [
+      "6",
+      "7"
+     ],
+     "2.4": [
+      "8",
+      "9"
+     ],
+     "1.2": [
+      "8"
+     ]
+    }
+   },
+   {
+    "n": "4B",
+    "titre": "Avion Solar Impulse 2",
+    "competences": [
+     "0.8",
+     "14.1",
+     "14.2",
+     "14.4",
+     "14.5"
+    ],
+    "questions": {
+     "0.8": [
+      "1"
+     ],
+     "14.1": [
+      "2"
+     ],
+     "14.2": [
+      "3",
+      "5"
+     ],
+     "14.4": [
+      "4"
+     ],
+     "14.5": [
+      "4",
+      "5"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2023-metropole-mars",
+  "annee": 2023,
+  "centre": "Métropole",
+  "jour": "mars",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-sti2d-physique-chimie-et-math-matiques-1338560pdf-98679.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Viscosimètre à chute de bille",
+    "competences": [
+     "6.2",
+     "6.3",
+     "6.4",
+     "6.5",
+     "6.9",
+     "0.5",
+     "0.6"
+    ],
+    "questions": {
+     "6.2": [
+      "1"
+     ],
+     "6.3": [
+      "1"
+     ],
+     "6.4": [
+      "2"
+     ],
+     "6.5": [
+      "2"
+     ],
+     "6.9": [
+      "3"
+     ],
+     "0.5": [
+      "4"
+     ],
+     "0.6": [
+      "5"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Aide au stationnement",
+    "competences": [
+     "18.1",
+     "17.1",
+     "18.2",
+     "18.12"
+    ],
+    "questions": {
+     "18.1": [
+      "1"
+     ],
+     "17.1": [
+      "2"
+     ],
+     "18.2": [
+      "2"
+     ],
+     "18.12": [
+      "6"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Boissons en randonnée",
+    "competences": [
+     "11.2",
+     "5.4",
+     "5.5",
+     "5.6",
+     "5.2",
+     "14.2",
+     "14.4"
+    ],
+    "questions": {
+     "11.2": [
+      "1"
+     ],
+     "5.4": [
+      "2"
+     ],
+     "5.5": [
+      "3"
+     ],
+     "5.6": [
+      "4"
+     ],
+     "5.2": [
+      "5"
+     ],
+     "14.2": [
+      "6",
+      "7"
+     ],
+     "14.4": [
+      "7"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2023-reunion",
+  "annee": 2023,
+  "centre": "La Réunion",
+  "jour": "mars",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2dpcmalr1pdf-105837.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Bouteille isotherme avec indicateur de température",
+    "competences": [
+     "5.3",
+     "5.5",
+     "5.8",
+     "0.5"
+    ],
+    "questions": {
+     "5.3": [
+      "1"
+     ],
+     "5.5": [
+      "3",
+      "4"
+     ],
+     "5.8": [
+      "5"
+     ],
+     "0.5": [
+      "6",
+      "7"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Poêle à granulés autonome",
+    "competences": [
+     "1.1",
+     "0.4",
+     "0.1",
+     "3.5",
+     "0.3",
+     "3.7",
+     "1.4",
+     "17.1",
+     "17.3",
+     "17.7",
+     "17.5"
+    ],
+    "questions": {
+     "1.1": [
+      "1"
+     ],
+     "0.4": [
+      "2"
+     ],
+     "0.1": [
+      "4"
+     ],
+     "3.5": [
+      "5"
+     ],
+     "0.3": [
+      "6"
+     ],
+     "3.7": [
+      "7"
+     ],
+     "1.4": [
+      "8",
+      "9"
+     ],
+     "17.1": [
+      "10"
+     ],
+     "17.3": [
+      "11"
+     ],
+     "17.7": [
+      "12"
+     ],
+     "17.5": [
+      "13"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Mine de sel",
+    "competences": [
+     "14.7",
+     "6.2",
+     "7.4",
+     "1.4",
+     "14.6",
+     "14.1",
+     "14.2",
+     "14.4"
+    ],
+    "questions": {
+     "14.7": [
+      "2"
+     ],
+     "6.2": [
+      "3"
+     ],
+     "7.4": [
+      "4"
+     ],
+     "1.4": [
+      "5"
+     ],
+     "14.6": [
+      "6"
+     ],
+     "14.1": [
+      "7"
+     ],
+     "14.2": [
+      "9"
+     ],
+     "14.4": [
+      "9"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2023-mexique",
+  "annee": 2023,
+  "centre": "Mexique",
+  "jour": "mars",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2dpcmamx1pdf-105987.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Supercondensateurs",
+    "competences": [
+     "2.7",
+     "0.4",
+     "2.5",
+     "0.11"
+    ],
+    "questions": {
+     "2.7": [
+      "1"
+     ],
+     "0.4": [
+      "2"
+     ],
+     "2.5": [
+      "4"
+     ],
+     "0.11": [
+      "5"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Parachutisme",
+    "competences": [
+     "6.6",
+     "6.2",
+     "7.8",
+     "6.7",
+     "6.8",
+     "7.2",
+     "7.5",
+     "7.6",
+     "7.7"
+    ],
+    "questions": {
+     "6.6": [
+      "1"
+     ],
+     "6.2": [
+      "2"
+     ],
+     "7.8": [
+      "3"
+     ],
+     "6.7": [
+      "5",
+      "6"
+     ],
+     "6.8": [
+      "7"
+     ],
+     "7.2": [
+      "8"
+     ],
+     "7.5": [
+      "8"
+     ],
+     "7.6": [
+      "8"
+     ],
+     "7.7": [
+      "8"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Avitailleur et avion",
+    "competences": [
+     "18.6",
+     "0.2",
+     "0.3",
+     "2.5",
+     "14.6",
+     "15.1",
+     "15.2",
+     "15.4",
+     "15.10",
+     "14.2",
+     "14.4"
+    ],
+    "questions": {
+     "18.6": [
+      "1"
+     ],
+     "0.2": [
+      "3",
+      "4",
+      "5"
+     ],
+     "0.3": [
+      "6"
+     ],
+     "2.5": [
+      "7"
+     ],
+     "14.6": [
+      "8"
+     ],
+     "15.1": [
+      "9"
+     ],
+     "15.2": [
+      "10"
+     ],
+     "15.4": [
+      "11"
+     ],
+     "15.10": [
+      "12"
+     ],
+     "14.2": [
+      "12"
+     ],
+     "14.4": [
+      "12"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2023-nouvelle-caledonie",
+  "annee": 2023,
+  "centre": "Nouvelle-Calédonie",
+  "jour": "août",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/23-2dpcmanc1pdf-105300.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Changement de carburant d'un moteur thermique",
+    "competences": [
+     "0.9",
+     "14.1",
+     "14.7",
+     "14.5",
+     "0.5",
+     "0.7"
+    ],
+    "questions": {
+     "0.9": [
+      "1",
+      "2"
+     ],
+     "14.1": [
+      "3"
+     ],
+     "14.7": [
+      "4"
+     ],
+     "14.5": [
+      "5"
+     ],
+     "0.5": [
+      "7",
+      "8"
+     ],
+     "0.7": [
+      "9"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Douche solaire",
+    "competences": [
+     "5.2",
+     "0.12",
+     "0.1",
+     "0.3",
+     "10.7",
+     "11.2",
+     "1.2",
+     "10.8"
+    ],
+    "questions": {
+     "5.2": [
+      "1"
+     ],
+     "0.12": [
+      "2"
+     ],
+     "0.1": [
+      "3",
+      "4"
+     ],
+     "0.3": [
+      "5"
+     ],
+     "10.7": [
+      "8"
+     ],
+     "11.2": [
+      "9"
+     ],
+     "1.2": [
+      "10"
+     ],
+     "10.8": [
+      "10"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Transmettre de la musique depuis l'espace",
+    "competences": [
+     "18.1",
+     "17.1",
+     "18.5",
+     "19.2",
+     "19.3",
+     "18.4"
+    ],
+    "questions": {
+     "18.1": [
+      "1"
+     ],
+     "17.1": [
+      "2",
+      "3"
+     ],
+     "18.5": [
+      "3"
+     ],
+     "19.2": [
+      "4"
+     ],
+     "19.3": [
+      "5"
+     ],
+     "18.4": [
+      "6"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2023-polynesie",
+  "annee": 2023,
+  "centre": "Polynésie",
+  "jour": "mars",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-sti2d-physique-chimie-et-math-matiques-133733pdf-98877.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Sécurité d'un four à pyrolyse",
+    "competences": [
+     "1.5",
+     "11.2",
+     "0.6",
+     "0.7"
+    ],
+    "questions": {
+     "1.5": [
+      "2"
+     ],
+     "11.2": [
+      "3"
+     ],
+     "0.6": [
+      "4",
+      "5"
+     ],
+     "0.7": [
+      "6",
+      "7"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Une mesure originale de température",
+    "competences": [
+     "0.12",
+     "18.12",
+     "5.1"
+    ],
+    "questions": {
+     "0.12": [
+      "3"
+     ],
+     "18.12": [
+      "4"
+     ],
+     "5.1": [
+      "7"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Traitement de milieux biologiques naturels",
+    "competences": [
+     "16.1",
+     "16.2",
+     "16.6",
+     "16.8",
+     "16.4",
+     "16.5",
+     "16.7",
+     "14.2",
+     "14.3"
+    ],
+    "questions": {
+     "16.1": [
+      "2"
+     ],
+     "16.2": [
+      "3"
+     ],
+     "16.6": [
+      "4"
+     ],
+     "16.8": [
+      "5"
+     ],
+     "16.4": [
+      "6"
+     ],
+     "16.5": [
+      "7"
+     ],
+     "16.7": [
+      "8"
+     ],
+     "14.2": [
+      "9"
+     ],
+     "14.3": [
+      "9"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2023-metropole-sept",
+  "annee": 2023,
+  "centre": "Métropole",
+  "jour": "septembre",
+  "url": "https://www.pierre-carree.fr/docs/0T/2023/sti2d_METROPOLE_SEPTEMBRE_2023.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Température dans un lave-linge",
+    "competences": [
+     "14.7",
+     "11.2",
+     "1.4",
+     "0.7",
+     "0.11"
+    ],
+    "questions": {
+     "14.7": [
+      "1"
+     ],
+     "11.2": [
+      "1"
+     ],
+     "1.4": [
+      "2",
+      "3"
+     ],
+     "0.7": [
+      "5"
+     ],
+     "0.11": [
+      "6"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Moteur alimenté par un panneau photovoltaïque",
+    "competences": [
+     "1.1",
+     "10.7",
+     "10.8",
+     "1.2",
+     "10.5",
+     "2.3",
+     "15.3",
+     "2.4",
+     "2.5",
+     "10.6",
+     "1.4"
+    ],
+    "questions": {
+     "1.1": [
+      "1"
+     ],
+     "10.7": [
+      "2"
+     ],
+     "10.8": [
+      "2"
+     ],
+     "1.2": [
+      "2",
+      "5"
+     ],
+     "10.5": [
+      "3"
+     ],
+     "2.3": [
+      "5"
+     ],
+     "15.3": [
+      "6"
+     ],
+     "2.4": [
+      "7"
+     ],
+     "2.5": [
+      "8"
+     ],
+     "10.6": [
+      "9"
+     ],
+     "1.4": [
+      "9"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Défaut sur un roulement à billes",
+    "competences": [
+     "15.1",
+     "15.3",
+     "15.4",
+     "7.2",
+     "7.3",
+     "7.5",
+     "7.6",
+     "7.7"
+    ],
+    "questions": {
+     "15.1": [
+      "1"
+     ],
+     "15.3": [
+      "2"
+     ],
+     "15.4": [
+      "3"
+     ],
+     "7.2": [
+      "6",
+      "7"
+     ],
+     "7.3": [
+      "6"
+     ],
+     "7.5": [
+      "9"
+     ],
+     "7.6": [
+      "9"
+     ],
+     "7.7": [
+      "9"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2024-metropole-juin",
+  "annee": 2024,
+  "centre": "Métropole",
+  "jour": "juin",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2dpcmame1v1-0pdf-106305.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Concert musical",
+    "competences": [
+     "17.1",
+     "18.5",
+     "18.3",
+     "18.7",
+     "0.11",
+     "0.7"
+    ],
+    "questions": {
+     "17.1": [
+      "1"
+     ],
+     "18.5": [
+      "1",
+      "3"
+     ],
+     "18.3": [
+      "2"
+     ],
+     "18.7": [
+      "4"
+     ],
+     "0.11": [
+      "5"
+     ],
+     "0.7": [
+      "6"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Le cobalt 60 en médecine",
+    "competences": [
+     "12.2",
+     "10.3",
+     "10.2",
+     "12.4",
+     "12.6"
+    ],
+    "questions": {
+     "12.2": [
+      "1"
+     ],
+     "10.3": [
+      "2"
+     ],
+     "10.2": [
+      "2"
+     ],
+     "12.4": [
+      "3"
+     ],
+     "12.6": [
+      "4",
+      "5"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Limitation de vitesse et climat",
+    "competences": [
+     "7.5",
+     "7.2",
+     "14.7",
+     "14.2",
+     "14.4",
+     "14.5"
+    ],
+    "questions": {
+     "7.5": [
+      "1"
+     ],
+     "7.2": [
+      "3"
+     ],
+     "14.7": [
+      "7"
+     ],
+     "14.2": [
+      "7"
+     ],
+     "14.4": [
+      "8",
+      "9"
+     ],
+     "14.5": [
+      "10"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2024-metropole-sept",
+  "annee": 2024,
+  "centre": "Métropole",
+  "jour": "septembre",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2dpcmame3pdf-110544.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Isolation phonique et réverbération",
+    "competences": [
+     "18.7",
+     "0.5",
+     "0.7"
+    ],
+    "questions": {
+     "18.7": [
+      "1"
+     ],
+     "0.5": [
+      "2",
+      "3"
+     ],
+     "0.7": [
+      "4"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Pollution et bâtiments historiques",
+    "competences": [
+     "16.3",
+     "16.5",
+     "14.7",
+     "10.3",
+     "10.2",
+     "1.4",
+     "10.7"
+    ],
+    "questions": {
+     "16.3": [
+      "2"
+     ],
+     "16.5": [
+      "3"
+     ],
+     "14.7": [
+      "5"
+     ],
+     "10.3": [
+      "8"
+     ],
+     "10.2": [
+      "8"
+     ],
+     "1.4": [
+      "10"
+     ],
+     "10.7": [
+      "12"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Mouvement d'un drone",
+    "competences": [
+     "6.8",
+     "6.7",
+     "6.5",
+     "6.3",
+     "6.2",
+     "19.2",
+     "19.5"
+    ],
+    "questions": {
+     "6.8": [
+      "1"
+     ],
+     "6.7": [
+      "3"
+     ],
+     "6.5": [
+      "4",
+      "6"
+     ],
+     "6.3": [
+      "5"
+     ],
+     "6.2": [
+      "6"
+     ],
+     "19.2": [
+      "7"
+     ],
+     "19.5": [
+      "8"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2024-polynesie",
+  "annee": 2024,
+  "centre": "Polynésie",
+  "jour": "juin",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/24-2dpcmapo1v1pdf-106572.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Température d'un soda",
+    "competences": [
+     "5.2",
+     "0.5",
+     "0.6",
+     "0.7",
+     "5.8"
+    ],
+    "questions": {
+     "5.2": [
+      "1"
+     ],
+     "0.5": [
+      "2"
+     ],
+     "0.6": [
+      "3"
+     ],
+     "0.7": [
+      "4"
+     ],
+     "5.8": [
+      "5"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Protection cathodique par anode sacrificielle",
+    "competences": [
+     "15.4",
+     "15.2",
+     "0.12",
+     "2.3"
+    ],
+    "questions": {
+     "15.4": [
+      "1"
+     ],
+     "15.2": [
+      "3",
+      "5"
+     ],
+     "0.12": [
+      "4"
+     ],
+     "2.3": [
+      "6"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Installation d'un piano",
+    "competences": [
+     "17.1",
+     "17.2",
+     "18.3",
+     "18.5",
+     "17.4",
+     "18.4",
+     "18.7",
+     "18.10",
+     "18.11"
+    ],
+    "questions": {
+     "17.1": [
+      "1",
+      "2"
+     ],
+     "17.2": [
+      "3"
+     ],
+     "18.3": [
+      "4"
+     ],
+     "18.5": [
+      "5"
+     ],
+     "17.4": [
+      "5"
+     ],
+     "18.4": [
+      "6"
+     ],
+     "18.7": [
+      "8"
+     ],
+     "18.10": [
+      "9"
+     ],
+     "18.11": [
+      "10",
+      "11"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2025-metropole-juin",
+  "annee": 2025,
+  "centre": "Métropole",
+  "jour": "juin",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2dpcmame1v1pdf-112497.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Pertes d'énergie dans le réseau électrique",
+    "competences": [
+     "3.2",
+     "3.5",
+     "3.7",
+     "1.4",
+     "4.3",
+     "0.11",
+     "0.3"
+    ],
+    "questions": {
+     "3.2": [
+      "1"
+     ],
+     "3.5": [
+      "2"
+     ],
+     "3.7": [
+      "3"
+     ],
+     "1.4": [
+      "4"
+     ],
+     "4.3": [
+      "5"
+     ],
+     "0.11": [
+      "6",
+      "7"
+     ],
+     "0.3": [
+      "8"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "La flamme des Jeux olympiques",
+    "competences": [
+     "14.1",
+     "14.7",
+     "11.2",
+     "14.6",
+     "1.5",
+     "6.8",
+     "6.7",
+     "6.3",
+     "6.6",
+     "6.2"
+    ],
+    "questions": {
+     "14.1": [
+      "1"
+     ],
+     "14.7": [
+      "2"
+     ],
+     "11.2": [
+      "2"
+     ],
+     "14.6": [
+      "3"
+     ],
+     "1.5": [
+      "5"
+     ],
+     "6.8": [
+      "6"
+     ],
+     "6.7": [
+      "9"
+     ],
+     "6.3": [
+      "10"
+     ],
+     "6.6": [
+      "11"
+     ],
+     "6.2": [
+      "11"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Au cœur d'un réacteur nucléaire",
+    "competences": [
+     "13.1",
+     "13.3",
+     "13.6",
+     "1.2",
+     "11.5",
+     "15.1",
+     "15.4"
+    ],
+    "questions": {
+     "13.1": [
+      "2"
+     ],
+     "13.3": [
+      "3"
+     ],
+     "13.6": [
+      "4",
+      "5"
+     ],
+     "1.2": [
+      "7"
+     ],
+     "11.5": [
+      "8",
+      "9"
+     ],
+     "15.1": [
+      "10"
+     ],
+     "15.4": [
+      "11"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2025-metropole-sept",
+  "annee": 2025,
+  "centre": "Métropole",
+  "jour": "septembre",
+  "url": "https://www.pierre-carree.fr/docs/0T/2025/2025_Metropole_STI2D__SEPT.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Une coulée comme Léon Marchand",
+    "competences": [
+     "6.8",
+     "7.3",
+     "7.5",
+     "7.6",
+     "7.7",
+     "6.7",
+     "0.11",
+     "6.4"
+    ],
+    "questions": {
+     "6.8": [
+      "1"
+     ],
+     "7.3": [
+      "2"
+     ],
+     "7.5": [
+      "3"
+     ],
+     "7.6": [
+      "4"
+     ],
+     "7.7": [
+      "4"
+     ],
+     "6.7": [
+      "6"
+     ],
+     "0.11": [
+      "6"
+     ],
+     "6.4": [
+      "8"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Classe énergétique d'un logement",
+    "competences": [
+     "5.6",
+     "5.5",
+     "1.4",
+     "11.2",
+     "5.9"
+    ],
+    "questions": {
+     "5.6": [
+      "1"
+     ],
+     "5.5": [
+      "2",
+      "3"
+     ],
+     "1.4": [
+      "4"
+     ],
+     "11.2": [
+      "5"
+     ],
+     "5.9": [
+      "9"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Puissance d'une installation",
+    "competences": [
+     "0.4",
+     "17.1",
+     "3.2",
+     "3.5",
+     "3.7",
+     "4.3",
+     "1.7",
+     "11.2",
+     "14.7",
+     "14.2",
+     "14.4"
+    ],
+    "questions": {
+     "0.4": [
+      "1"
+     ],
+     "17.1": [
+      "2"
+     ],
+     "3.2": [
+      "3"
+     ],
+     "3.5": [
+      "4"
+     ],
+     "3.7": [
+      "5"
+     ],
+     "4.3": [
+      "6"
+     ],
+     "1.7": [
+      "7"
+     ],
+     "11.2": [
+      "8"
+     ],
+     "14.7": [
+      "9"
+     ],
+     "14.2": [
+      "10"
+     ],
+     "14.4": [
+      "10"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2025-nouvelle-caledonie",
+  "annee": 2025,
+  "centre": "Nouvelle-Calédonie",
+  "jour": "novembre",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2dpcmanc1v1-123836.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Condition d'utilisation d'un médicament",
+    "competences": [
+     "12.2",
+     "12.4",
+     "12.5",
+     "12.6",
+     "0.5",
+     "12.7"
+    ],
+    "questions": {
+     "12.2": [
+      "1",
+      "2"
+     ],
+     "12.4": [
+      "3",
+      "4"
+     ],
+     "12.5": [
+      "5"
+     ],
+     "12.6": [
+      "6"
+     ],
+     "0.5": [
+      "7"
+     ],
+     "12.7": [
+      "7",
+      "8"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Mesure de vitesse par temps de pluie",
+    "competences": [
+     "19.2",
+     "19.3",
+     "17.1"
+    ],
+    "questions": {
+     "19.2": [
+      "2"
+     ],
+     "19.3": [
+      "3"
+     ],
+     "17.1": [
+      "4"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Chaudière à condensation",
+    "competences": [
+     "14.1",
+     "14.2",
+     "14.4",
+     "11.2",
+     "11.1",
+     "11.3"
+    ],
+    "questions": {
+     "14.1": [
+      "1"
+     ],
+     "14.2": [
+      "2"
+     ],
+     "14.4": [
+      "3"
+     ],
+     "11.2": [
+      "4"
+     ],
+     "11.1": [
+      "5"
+     ],
+     "11.3": [
+      "6"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2025-polynesie",
+  "annee": 2025,
+  "centre": "Polynésie",
+  "jour": "juin",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/25-2dpcmapo1v1-1pdf-112902.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Accélération d'un véhicule",
+    "competences": [
+     "6.8",
+     "6.7",
+     "0.11",
+     "6.2",
+     "6.5"
+    ],
+    "questions": {
+     "6.8": [
+      "1"
+     ],
+     "6.7": [
+      "2"
+     ],
+     "0.11": [
+      "3"
+     ],
+     "6.2": [
+      "5"
+     ],
+     "6.5": [
+      "7"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Préserver son audition",
+    "competences": [
+     "0.12",
+     "18.6",
+     "18.11",
+     "17.1",
+     "18.3",
+     "18.4"
+    ],
+    "questions": {
+     "0.12": [
+      "1"
+     ],
+     "18.6": [
+      "4"
+     ],
+     "18.11": [
+      "6",
+      "7"
+     ],
+     "17.1": [
+      "8"
+     ],
+     "18.3": [
+      "9"
+     ],
+     "18.4": [
+      "10"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Un traitement respectueux de la biodiversité",
+    "competences": [
+     "16.8",
+     "16.6",
+     "16.4",
+     "16.5",
+     "16.7",
+     "0.10",
+     "16.3",
+     "14.2",
+     "14.3"
+    ],
+    "questions": {
+     "16.8": [
+      "1"
+     ],
+     "16.6": [
+      "2",
+      "9"
+     ],
+     "16.4": [
+      "3"
+     ],
+     "16.5": [
+      "6"
+     ],
+     "16.7": [
+      "8"
+     ],
+     "0.10": [
+      "10"
+     ],
+     "16.3": [
+      "12"
+     ],
+     "14.2": [
+      "13"
+     ],
+     "14.3": [
+      "13"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2026-metropole-juin",
+  "annee": 2026,
+  "centre": "Métropole",
+  "jour": "juin",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2dpcmame1-128043.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Refroidir une boisson",
+    "competences": [
+     "0.1",
+     "0.5",
+     "0.6",
+     "11.2",
+     "11.1",
+     "11.3"
+    ],
+    "questions": {
+     "0.1": [
+      "2",
+      "3"
+     ],
+     "0.5": [
+      "4"
+     ],
+     "0.6": [
+      "5"
+     ],
+     "11.2": [
+      "7",
+      "9"
+     ],
+     "11.1": [
+      "8"
+     ],
+     "11.3": [
+      "10"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Étude d'une Tiny House",
+    "competences": [
+     "5.2",
+     "5.6",
+     "5.7",
+     "5.5",
+     "5.9",
+     "1.1",
+     "1.4"
+    ],
+    "questions": {
+     "5.2": [
+      "1"
+     ],
+     "5.6": [
+      "2",
+      "3"
+     ],
+     "5.7": [
+      "4"
+     ],
+     "5.5": [
+      "5",
+      "6"
+     ],
+     "5.9": [
+      "7"
+     ],
+     "1.1": [
+      "8"
+     ],
+     "1.4": [
+      "9"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Rouler avec une pile à combustible",
+    "competences": [
+     "0.8",
+     "15.1",
+     "15.2",
+     "15.4",
+     "1.4",
+     "2.3",
+     "15.9",
+     "14.2",
+     "19.2",
+     "19.5"
+    ],
+    "questions": {
+     "0.8": [
+      "1"
+     ],
+     "15.1": [
+      "2"
+     ],
+     "15.2": [
+      "3"
+     ],
+     "15.4": [
+      "4"
+     ],
+     "1.4": [
+      "7"
+     ],
+     "2.3": [
+      "8"
+     ],
+     "15.9": [
+      "9",
+      "10"
+     ],
+     "14.2": [
+      "11"
+     ],
+     "19.2": [
+      "12"
+     ],
+     "19.5": [
+      "13"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2026-antilles-guyane",
+  "annee": 2026,
+  "centre": "Antilles-Guyane",
+  "jour": "juin",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2dpcmaag1-128262.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Isolation écologique",
+    "competences": [
+     "5.3",
+     "5.2",
+     "5.8",
+     "0.6",
+     "0.11"
+    ],
+    "questions": {
+     "5.3": [
+      "1"
+     ],
+     "5.2": [
+      "2"
+     ],
+     "5.8": [
+      "3",
+      "4"
+     ],
+     "0.6": [
+      "5"
+     ],
+     "0.11": [
+      "6"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "La voiture à hydrogène",
+    "competences": [
+     "15.6",
+     "15.1",
+     "15.3",
+     "15.4",
+     "15.9",
+     "14.2",
+     "2.4",
+     "11.5",
+     "0.8"
+    ],
+    "questions": {
+     "15.6": [
+      "2"
+     ],
+     "15.1": [
+      "3"
+     ],
+     "15.3": [
+      "4"
+     ],
+     "15.4": [
+      "5"
+     ],
+     "15.9": [
+      "7",
+      "8"
+     ],
+     "14.2": [
+      "8"
+     ],
+     "2.4": [
+      "9"
+     ],
+     "11.5": [
+      "10",
+      "11"
+     ],
+     "0.8": [
+      "12"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Étude expérimentale d'un panneau photovoltaïque",
+    "competences": [
+     "0.4",
+     "10.6",
+     "10.5",
+     "1.1",
+     "10.7",
+     "10.8",
+     "1.2",
+     "0.2",
+     "0.3"
+    ],
+    "questions": {
+     "0.4": [
+      "1",
+      "9"
+     ],
+     "10.6": [
+      "3"
+     ],
+     "10.5": [
+      "4"
+     ],
+     "1.1": [
+      "5"
+     ],
+     "10.7": [
+      "7"
+     ],
+     "10.8": [
+      "8"
+     ],
+     "1.2": [
+      "8"
+     ],
+     "0.2": [
+      "10",
+      "11",
+      "12"
+     ],
+     "0.3": [
+      "13",
+      "14"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2026-polynesie",
+  "annee": 2026,
+  "centre": "Polynésie",
+  "jour": "juin",
+  "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-2dpcmapo1-127826.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Hélicoptère et vitesse du son",
+    "competences": [
+     "6.5",
+     "6.3",
+     "0.5",
+     "0.6",
+     "8.3"
+    ],
+    "questions": {
+     "6.5": [
+      "1"
+     ],
+     "6.3": [
+      "2"
+     ],
+     "0.5": [
+      "3"
+     ],
+     "0.6": [
+      "4"
+     ],
+     "8.3": [
+      "6"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Un débitmètre défectueux ?",
+    "competences": [
+     "17.1",
+     "18.2",
+     "18.12"
+    ],
+    "questions": {
+     "17.1": [
+      "1",
+      "2"
+     ],
+     "18.2": [
+      "3"
+     ],
+     "18.12": [
+      "4"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Seulement un changement de couleur ?",
+    "competences": [
+     "15.1",
+     "15.3",
+     "15.4",
+     "0.8",
+     "16.4"
+    ],
+    "questions": {
+     "15.1": [
+      "2"
+     ],
+     "15.3": [
+      "3"
+     ],
+     "15.4": [
+      "4"
+     ],
+     "0.8": [
+      "7"
+     ],
+     "16.4": [
+      "8"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2026-metropole-sept",
+  "annee": 2026,
+  "centre": "Métropole",
+  "jour": "septembre",
+  "url": "https://www.pierre-carree.fr/docs/0T/2026/2026_STI2D_METROPOLE_REMPLACEMENT.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Caractéristiques d'une pompe à chaleur",
+    "competences": [
+     "1.4",
+     "0.11"
+    ],
+    "questions": {
+     "1.4": [
+      "5",
+      "6"
+     ],
+     "0.11": [
+      "9"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "L'énergie intermittente en question",
+    "competences": [
+     "3.2",
+     "17.1",
+     "17.5",
+     "4.4",
+     "4.2",
+     "0.4",
+     "1.1",
+     "10.6",
+     "1.4",
+     "1.2",
+     "0.3"
+    ],
+    "questions": {
+     "3.2": [
+      "1"
+     ],
+     "17.1": [
+      "2"
+     ],
+     "17.5": [
+      "3"
+     ],
+     "4.4": [
+      "4"
+     ],
+     "4.2": [
+      "5",
+      "6"
+     ],
+     "0.4": [
+      "7"
+     ],
+     "1.1": [
+      "8"
+     ],
+     "10.6": [
+      "9"
+     ],
+     "1.4": [
+      "9"
+     ],
+     "1.2": [
+      "10"
+     ],
+     "0.3": [
+      "11",
+      "12"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Pile nucléaire au carbone 14",
+    "competences": [
+     "12.2",
+     "12.3",
+     "12.5",
+     "12.6",
+     "13.3",
+     "13.4",
+     "13.6",
+     "1.4",
+     "15.2",
+     "15.4",
+     "2.3",
+     "10.6"
+    ],
+    "questions": {
+     "12.2": [
+      "1"
+     ],
+     "12.3": [
+      "2"
+     ],
+     "12.5": [
+      "3"
+     ],
+     "12.6": [
+      "4"
+     ],
+     "13.3": [
+      "5",
+      "6"
+     ],
+     "13.4": [
+      "5"
+     ],
+     "13.6": [
+      "7",
+      "8"
+     ],
+     "1.4": [
+      "9"
+     ],
+     "15.2": [
+      "10"
+     ],
+     "15.4": [
+      "11"
+     ],
+     "2.3": [
+      "12"
+     ],
+     "10.6": [
+      "13"
+     ]
+    }
+   }
+  ]
+ }
+];

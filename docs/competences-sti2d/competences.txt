@@ -1,0 +1,184 @@
+# Compétences de Terminale STI2D, chapitre par chapitre (source à modifier ; competences.js et apercu.html sont générés par generer.py)
+# numéro | nature | compétence | titres des exercices papier qui la travaillent (Cours-TSTI2D, Exercices-progressifs), séparés par ; | même compétence dans un autre chapitre (facultatif)
+# nature : D définition ou connaissance, F formule à connaître, M méthode, X démonstration, E expérimental
+# Deux compétences reliées (dernière colonne) partagent le même comptage au bac.
+@chap 1 Énergie et puissance
+1.1 | D | Connaître les formes d'énergie et compléter une chaîne énergétique | Moteur de perceuse
+1.2 | F | Calculer un rendement (η = Pu/Pa = Eu/Ea) et isoler Pu ou Pa | Calculer un rendement ; Rendement : attention aux unités ; Moteur de perceuse ; Station de pompage (STEP) ; Recharge d'une voiture électrique ; Éolienne et stockage
+1.3 | F | Calculer une puissance ou une énergie perdue (Pperdue = Pa − Pu) | Calculer un rendement
+1.4 | F | Utiliser E = P × Δt pour trouver une énergie, une puissance moyenne ou une durée | Énergie, puissance et durée ; Lire une puissance sur un graphique ; Recharge d'une voiture électrique
+1.5 | M | Convertir une énergie entre J, Wh et kWh | Énergie, puissance et durée ; Recharge d'une voiture électrique ; Ascenseur d'un immeuble
+1.6 | F | Connaître la puissance instantanée comme dérivée de l'énergie (P = dE/dt) | Lire une puissance sur un graphique ; Puissance instantanée et dérivée ; Éolienne et stockage
+1.7 | M | Calculer une énergie avec l'aire sous la courbe P(t) | Énergie et aire sous la courbe ; Recharge d'une voiture électrique ; Ascenseur d'un immeuble
+@chap 2 Piles et accumulateurs
+2.1 | D | Distinguer une pile (non réversible) d'un accumulateur (réversible) | Vocabulaire
+2.2 | D | Définir la tension à vide et la capacité | Vocabulaire
+2.3 | F | Utiliser Q = I × Δt, en Ah ou en C (capacité, durée de fonctionnement, temps de charge) | Capacité : calculs directs ; Capacité : conversions ; Durée de fonctionnement et intensité ; Vélo à assistance électrique | 15.7
+2.4 | F | Calculer l'énergie disponible (E = U × Q) | Énergie disponible ; Batterie d'un camping-car ; Vélo à assistance électrique | 15.8
+2.5 | F | Utiliser l'énergie massique et l'énergie volumique | Énergie massique et énergie volumique ; Batterie d'un camping-car ; Quel accumulateur pour un bateau électrique ?
+2.6 | D | Associer des piles : en série les tensions s'additionnent, en dérivation les intensités | Associer des cellules ; Vélo à assistance électrique
+2.7 | M | Choisir une technologie à partir d'un tableau de caractéristiques | Batterie d'un camping-car ; Quel accumulateur pour un bateau électrique ?
+@chap 3 Puissances active et apparente
+3.1 | F | Lire une période sur un signal et calculer la fréquence (f = 1/T) | Période, fréquence, pulsation ; Lire un oscillogramme ; Compresseur d'une chambre froide | 17.1
+3.2 | F | Lire une valeur maximale et calculer la valeur efficace (Ueff = Umax/√2) | Valeur maximale et valeur efficace ; Lire un oscillogramme ; Compresseur d'une chambre froide
+3.3 | F | Calculer une pulsation (ω = 2πf) et écrire u(t) = Umax × cos(ωt) | Période, fréquence, pulsation ; Lire un oscillogramme
+3.4 | M | Mesurer un déphasage sur un graphique (φ = 2πΔt/T) | Déphasage ; Compresseur d'une chambre froide
+3.5 | F | Calculer une puissance apparente (S = U × I) | Puissance apparente et puissance active ; Exprimer une grandeur ; Bilan de puissance d'un moteur ; Treuil de chantier ; Compresseur d'une chambre froide
+3.6 | F | Calculer une puissance active (P = U × I × cos φ) | Puissance apparente et puissance active ; Exprimer une grandeur ; Bilan de puissance d'un moteur ; Treuil de chantier ; Compresseur d'une chambre froide
+3.7 | F | Calculer un facteur de puissance (k = cos φ = P/S) | Déphasage ; Exprimer une grandeur ; Contrôle d'un moteur de pompe
+@chap 4 Transport et distribution de l'électricité
+4.1 | F | Calculer les pertes par effet Joule (PJ = R × I²) | Pertes par effet Joule ; Pertes dans une ligne ; De la centrale à l'usine ; Améliorer l'installation d'une usine
+4.2 | M | Expliquer pourquoi on élève la tension pour transporter l'électricité | Pourquoi la haute tension ? ; De la centrale à l'usine
+4.3 | M | Relier le facteur de puissance aux pertes en ligne et à la norme cos φ ≥ 0,93 | Facteur de puissance et pertes ; Améliorer l'installation d'une usine
+4.4 | F | Utiliser le rapport de transformation (m = N2/N1 = U2/U1 = I1/I2) | Rapport de transformation ; Spires, tension d'entrée, intensités ; De la centrale à l'usine
+4.5 | D | Reconnaître un transformateur élévateur ou abaisseur | Rapport de transformation
+4.6 | D | Connaître les protections des personnes et des biens (terre, différentiel, disjoncteur) | Protéger les personnes et les biens
+@chap 5 Flux et transferts thermiques
+5.1 | F | Convertir une température entre °C et K (T = θ + 273) | Températures et modes de transfert
+5.2 | D | Connaître et reconnaître les trois modes de transfert thermique | Températures et modes de transfert
+5.3 | D | Donner le sens d'un transfert thermique (du chaud vers le froid) | Températures et modes de transfert
+5.4 | F | Définir et calculer un flux thermique (Φ = Q/Δt) | Flux thermique ; Isoler des combles
+5.5 | F | Relier flux, écart de température et résistance thermique (Φ = ΔT/Rth) | Flux à travers une paroi ; Simple ou double vitrage ? ; Isoler des combles
+5.6 | F | Calculer une résistance thermique (Rth = e/(λ × S)) | Résistance thermique ; Trouver une épaisseur ou un matériau
+5.7 | F | Additionner des résistances thermiques (paroi à plusieurs couches) | Mur à deux couches ; Simple ou double vitrage ? ; Isoler des combles
+5.8 | M | Déterminer ou comparer des conductivités thermiques pour identifier un matériau, isolant ou non | Trouver une épaisseur ou un matériau ; Camion frigorifique
+5.9 | M | Proposer ou dimensionner une amélioration de l'isolation | Simple ou double vitrage ? ; Isoler des combles ; Camion frigorifique
+@chap 6 Principe fondamental de la dynamique
+6.1 | D | Définir un référentiel et un référentiel galiléen | 
+6.2 | M | Faire le bilan des forces et les représenter sur un schéma | Faire un bilan des forces ; Somme des forces et mouvement ; Force motrice d'une voiture
+6.3 | F | Calculer un poids (P = m × g) et le représenter | Poids et masse
+6.4 | F | Énoncer et écrire le principe fondamental de la dynamique (ΣF = m × a) | Appliquer le principe fondamental
+6.5 | M | Passer des forces à l'accélération, ou de l'accélération aux forces | Appliquer le principe fondamental ; Somme des forces et mouvement ; Force motrice d'une voiture ; Trottinette électrique
+6.6 | D | Énoncer et utiliser le principe d'inertie | Somme des forces et mouvement ; Métro automatique
+6.7 | F | Calculer une accélération (a = dv/dt ou a = Δv/Δt) | Calculer une accélération ; Accélération et dérivée ; Trottinette électrique
+6.8 | M | Reconnaître un mouvement (uniforme, accéléré, ralenti) à partir d'une courbe | Accélération et dérivée ; Trottinette électrique
+6.9 | X | Établir l'équation différentielle de la vitesse d'une chute avec frottement | Descente en parachute
+@chap 7 Théorème de l'énergie cinétique
+7.1 | D | Distinguer frottements solides et fluides (traînée) | Force de traînée
+7.2 | F | Calculer le travail d'une force (W = F × AB × cos α) | Travail d'une force ; Travail : conversions, force et distance
+7.3 | D | Reconnaître un travail moteur, résistant ou nul | Travail d'une force ; Bilan des travaux
+7.4 | F | Calculer le travail du poids (W = ± mgh) | Travail du poids
+7.5 | F | Calculer une énergie cinétique (Ec = ½mv²) | Énergie cinétique
+7.6 | F | Énoncer et écrire le théorème de l'énergie cinétique | Bilan des travaux ; Chute et lancer vertical
+7.7 | M | Trouver une vitesse, une distance ou une force avec ce théorème | Chute et lancer vertical ; Freinage d'un camion ; Tyrolienne ; Sécurité routière
+7.8 | M | Calculer une traînée avec la formule donnée | Force de traînée
+@chap 8 Mouvements de rotation
+8.1 | F | Calculer une vitesse angulaire (ω = θ/Δt) | Vitesse angulaire ; Période de rotation
+8.2 | M | Convertir des tr/min en rad/s et inversement | Convertir tr/min et rad/s
+8.3 | F | Relier vitesse et vitesse angulaire (v = R × ω) | Vitesse d'un point ; Lave-linge
+8.4 | F | Calculer le moment d'une force (M = F × d) | Moment d'une force ; Bras de levier ; Changer une roue
+8.5 | F | Calculer le moment d'un couple de forces (M = F × D) | Couple de forces
+8.6 | M | Trouver le point de fonctionnement d'un moteur sur sa caractéristique | Point de fonctionnement ; Moteur d'un tapis roulant
+@chap 9 Statique des fluides
+9.1 | D | Expliquer l'origine de la pression | 
+9.2 | M | Convertir Pa, hPa et bar | Unités de pression et de surface
+9.3 | F | Relier pression, force et surface (P = F/S) | Pression et force pressante ; Cric hydraulique
+9.4 | F | Distinguer pression absolue et relative (Prel = Pabs − Patm) | Pression absolue et pression relative
+9.5 | F | Utiliser le principe de l'hydrostatique (Pbas = Phaut + ρgh) | Pression dans un liquide ; Trouver une profondeur ou une masse volumique ; Château d'eau
+9.6 | M | Trouver une hauteur ou une pression dans une installation d'eau | Trouver une profondeur ou une masse volumique ; Château d'eau ; Alimenter un immeuble en eau
+@chap 10 Énergie transportée par la lumière
+10.1 | D | Distinguer conversion photothermique et conversion photoélectrique | Rendement d'un capteur
+10.2 | F | Relier longueur d'onde et fréquence (λ = c/f) | Fréquence et longueur d'onde | 19.2
+10.3 | F | Calculer l'énergie d'un photon (ΔE = h × f) et interpréter absorption et émission | Énergie d'un photon ; Absorption et émission
+10.4 | F | Calculer l'énergie d'un échauffement (Q = m × c × (Tf − Ti)) | Chauffer de l'eau ; Chauffer une piscine ; Chauffe-eau solaire | 11.2
+10.5 | M | Lire une caractéristique I(U) de panneau et trouver le point de puissance maximale | Caractéristique d'un panneau ; Toiture photovoltaïque
+10.6 | F | Calculer une puissance électrique (P = U × I) | Caractéristique d'un panneau ; Toiture photovoltaïque
+10.7 | F | Calculer la puissance lumineuse reçue par une surface (P = Psurfacique × S) | Puissance et énergie reçues ; Chauffer une piscine
+10.8 | M | Calculer le rendement d'un panneau ou d'un capteur solaire | Rendement d'un capteur ; Toiture photovoltaïque
+@chap 11 Changements d'état et transferts thermiques
+11.1 | F | Calculer l'énergie d'un changement d'état (E = m × L) | Changer d'état
+11.2 | F | Calculer l'énergie d'un changement de température (Q = m × c × (Tf − Ti)) | Changer la température | 10.4
+11.3 | M | Décomposer une transformation en étapes et additionner les énergies | Schéma des étapes ; Casserole oubliée ; Dégivrage d'un pare-brise ; Pompe à chaleur
+11.4 | D | Connaître la liaison hydrogène et ses effets pour l'eau | États et changements d'état
+11.5 | M | Trouver un état physique sur un diagramme (P, T) | Diagramme d'état de l'eau
+11.6 | D | Nommer les changements d'état | États et changements d'état
+@chap 12 Radioactivité
+12.1 | D | Donner la composition d'un noyau à partir de son symbole | Composition d'un noyau
+12.2 | D | Connaître les types de radioactivité (α, β⁻, β⁺), la particule émise et le rayonnement γ | Reconnaître le type de radioactivité
+12.3 | M | Écrire une équation de désintégration (conservation de A et Z) | Compléter une équation ; Iridium pour la radiographie industrielle ; Dater une pirogue ; Fluor 18 et imagerie médicale
+12.4 | D | Définir l'activité (Bq) et la lire sur une courbe | Activité
+12.5 | D | Définir la demi-vie | Demi-vie
+12.6 | M | Mesurer une demi-vie sur un graphique et l'exploiter | Demi-vie ; Iridium pour la radiographie industrielle ; Fluor 18 et imagerie médicale
+12.7 | M | Utiliser la loi de décroissance N(t) = N0 × e^(−λt) | Loi de décroissance
+12.8 | M | Calculer une durée avec la fonction ln (datation) | Calculer une durée ; Dater une pirogue
+12.9 | D | Distinguer radioactivité naturelle et artificielle | 
+@chap 13 Énergie nucléaire
+13.1 | D | Reconnaître une fission et une fusion | Fission, fusion ou radioactivité ?
+13.2 | M | Compléter une équation de réaction nucléaire | Compléter une équation
+13.3 | F | Calculer l'énergie libérée (E = |Δm| × c²) | Relation d'Einstein ; Défaut de masse d'une fusion
+13.4 | M | Calculer un défaut de masse | Défaut de masse d'une fusion ; Fission : calcul en unité de masse atomique ; Un jour dans une centrale nucléaire
+13.5 | M | Convertir des joules en MeV | Relation d'Einstein ; Défaut de masse d'une fusion
+13.6 | M | Calculer un nombre de noyaux et l'énergie libérée par un échantillon | Nombre de noyaux et énergie d'un échantillon ; Un jour dans une centrale nucléaire
+@chap 14 Combustions
+14.1 | M | Écrire et ajuster une équation de combustion | Équation d'une combustion
+14.2 | F | Relier quantité de matière et masse (n = m/M) | Quantité de matière et masse
+14.3 | F | Calculer une masse molaire | Masse molaire
+14.4 | M | Utiliser les proportions de l'équation (nA/a = nB/b) | Relations entre quantités de matière ; Chaudière à condensation
+14.5 | M | Calculer la masse de CO₂ formée par une combustion | Masse de dioxyde de carbone formé ; Essence ou bioéthanol ?
+14.6 | F | Utiliser le pouvoir calorifique (E = m × PC) | Pouvoir calorifique ; Chaudière à condensation ; Essence ou bioéthanol ?
+14.7 | F | Utiliser la masse volumique (m = ρ × V) | Masse volumique
+14.8 | F | Relier quantité de matière et concentration (n = c × V) |  | 16.7
+@chap 15 Oxydoréduction
+15.1 | D | Définir et reconnaître un oxydant, un réducteur et un couple | Demi-équations
+15.2 | D | Définir et reconnaître une oxydation et une réduction | Demi-équations
+15.3 | M | Écrire une demi-équation d'oxydoréduction | Demi-équations
+15.4 | M | Écrire l'équation d'une réaction à partir de deux demi-équations | Équation d'une réaction ; Demi-équations avec H⁺ et H₂O
+15.5 | D | Définir pile, batterie et pile à combustible | Un vélo à hydrogène
+15.6 | M | Schématiser une pile : anode, cathode, bornes, sens du courant et des électrons | La pile cuivre-argent
+15.7 | F | Calculer une capacité (Q = I × Δt) | Capacité et électrons échangés ; La pile d'une prothèse auditive | 2.3
+15.8 | F | Calculer l'énergie d'une pile (E = Q × U) | Un vélo à hydrogène ; Un col à vélo électrique | 2.4
+15.9 | M | Relier la charge aux électrons échangés (Q = n(e⁻) × F) et à la masse consommée | Capacité et électrons échangés ; Un vélo à hydrogène ; La pile d'une prothèse auditive
+15.10 | M | Calculer une masse ou une concentration consommée ou formée par une réaction d'oxydoréduction | Quantités de matière et concentration
+@chap 16 Acides et bases
+16.1 | D | Définir un acide et une base | Couples acide/base
+16.2 | D | Reconnaître un couple acide/base et écrire sa demi-équation | Couples acide/base ; Réactions acide-base
+16.3 | M | Écrire une réaction acide-base | Réactions acide-base ; Détartrer une bouilloire ; L'océan s'acidifie
+16.4 | F | Calculer un pH (pH = −log[H₃O⁺]) | Calculer un pH ; L'océan s'acidifie ; Régler le pH d'une piscine
+16.5 | F | Calculer [H₃O⁺] à partir du pH ([H₃O⁺] = 10^(−pH)) | Calculer un pH ; L'océan s'acidifie ; Régler le pH d'une piscine
+16.6 | D | Prévoir l'évolution du pH (ajout d'acide, de base, dilution) et l'échelle de pH | Évolution du pH ; Pluies acides et survie
+16.7 | F | Calculer une quantité de matière d'ions (n = c × V) | Quantité de matière d'ions ; Régler le pH d'une piscine | 14.8
+16.8 | E | Mesurer un pH (pH-mètre, papier pH) | 
+@chap 17 Spectre d'un signal périodique
+17.1 | F | Mesurer une période et calculer la fréquence (f = 1/T) | Période et fréquence ; Mesurer une période ; Reconnaître un moteur au bruit | 3.1
+17.2 | D | Connaître la décomposition d'un signal périodique : composante continue, fondamental, harmoniques | Lire un spectre ; Construire un spectre
+17.3 | F | Utiliser fn = n × f1 | Fréquences des harmoniques ; Le courant d'une lampe à LED ; Surveiller une pompe
+17.4 | M | Lire un spectre : fondamental, harmoniques, amplitudes, fréquence du signal | Lire un spectre ; Associer signaux et spectres
+17.5 | D | Relier signal et spectre : un signal sinusoïdal n'a qu'un pic | Associer signaux et spectres ; Construire un spectre
+17.6 | M | Trouver la bande de fréquences nécessaire pour transmettre un signal | Une enceinte de mauvaise qualité ; Surveiller une pompe
+17.7 | M | Calculer un taux de distorsion harmonique avec la formule donnée | Le courant d'une lampe à LED
+@chap 18 Ondes sonores
+18.1 | D | Définir une onde et une onde mécanique ; le son ne se propage pas dans le vide | 
+18.2 | D | Distinguer sons audibles et ultrasons (20 Hz à 20 kHz) | 
+18.3 | D | Distinguer un son pur d'un son complexe | Hauteur et timbre
+18.4 | D | Définir et comparer la hauteur et le timbre | Hauteur et timbre ; Accorder une guitare
+18.5 | M | Identifier une note à partir d'un signal ou d'un spectre | Accorder une guitare
+18.6 | M | Calculer un niveau sonore avec L = 10 log(I/I0), formule donnée | Calculer un niveau sonore ; Concert en plein air
+18.7 | M | Calculer une intensité sonore à partir du niveau (I = I0 × 10^(L/10), formule donnée) | Retrouver une intensité sonore ; Concert en plein air
+18.8 | D | Savoir que les intensités s'additionnent, pas les niveaux (+3 dB quand I double) | Additionner des sons
+18.9 | M | Exploiter une courbe de sensibilité ou d'atténuation en fréquence | Choisir ses bouchons d'oreille
+18.10 | D | Connaître les ondes incidente, réfléchie, transmise et absorbée | 
+18.11 | F | Calculer une atténuation (A = Lincident − Ltransmis) | Choisir ses bouchons d'oreille
+18.12 | M | Relier distance, durée et vitesse du son, y compris en aller-retour | Distances et échos
+18.13 | F | Calculer la longueur d'onde d'un son (λ = v/f) | Longueur d'onde d'un son
+18.14 | M | Relier intensité, puissance et distance (I = P/(4πR²), formule donnée) | S'éloigner d'une source | 19.7
+@chap 19 Ondes électromagnétiques
+19.1 | D | Savoir qu'une onde électromagnétique se propage dans le vide à 3,00 × 10⁸ m/s | Durée de propagation
+19.2 | F | Relier longueur d'onde et fréquence (c = λ × f) | Longueur d'onde et fréquence | 10.2
+19.3 | M | Situer une onde dans un domaine de fréquences ou de longueurs d'onde | Les bandes de fréquences ; Trois fréquences pour la 5G
+19.4 | D | Expliquer la transposition de fréquence (modulation) et son intérêt | Modulation d'amplitude ou de fréquence
+19.5 | M | Dimensionner une antenne (demi-onde, quart d'onde) | Longueur d'une antenne ; Piloter un drone
+19.6 | M | Vérifier qu'une bande de fréquences suffit pour transmettre un signal | Bande occupée par un signal
+19.7 | M | Relier intensité, puissance et distance (I = P/(4πR²), formule donnée) | Intensité d'une onde | 18.14
+@chap 0 Compétences transversales vues au bac, hors chapitres du cours
+0.1 | M | Calculer une incertitude-type à partir d'une notice (u = Δ/√3) et écrire le résultat | 
+0.2 | M | Calculer une moyenne, un écart-type et l'incertitude-type d'une série de mesures | 
+0.3 | M | Comparer une mesure à une référence en nombre d'incertitudes-types | 
+0.4 | E | Placer ou reconnaître un voltmètre et un ampèremètre (borne COM) | 
+0.5 | M | Résoudre une équation différentielle y' = ay + b dans un problème de physique | 
+0.6 | M | Calculer une limite et l'interpréter en physique | 
+0.7 | M | Résoudre une équation avec ln ou l'exponentielle dans un problème de physique | 
+0.8 | D | Connaître les pictogrammes de sécurité | 
+0.9 | M | Reconnaître un groupe caractéristique (programme de 1re) | 
+0.10 | M | Préparer ou calculer une dilution | 
+0.11 | M | Dériver ou intégrer une fonction dans un problème de physique | 
+0.12 | E | Proposer un protocole ou une démarche expérimentale | 
