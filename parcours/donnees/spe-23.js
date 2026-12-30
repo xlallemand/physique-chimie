@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
 'use strict';
-const { n, l, fr } = PARCOURS;      // n : écriture qui ne se coupe pas ; l : un calcul par ligne ; fr : fraction
+const { n, l, fr } = PARCOURS;      // aides d'écriture : voir parcours/LISEZMOI.md
 
 /* ------------------------------------------------------------
    1. EXERCICES PAPIER (feuille Exercices-TSpe4), dans l'ordre de la feuille.
@@ -73,8 +73,8 @@ const COMPETENCES = [
     app: ['electrolyse', 'module_2_cours', 'Cours : l\'électrolyseur'], av: ['forcee'] },
   { id: 'charge', ref: '23.4', palier: 0, min: 25, nom: 'Relier charge, intensité, durée et quantité d\'électrons',
     cours: 'page 3, II', ex: ['charge', 'telephone'],
-    q: `Donne l'expression de la charge électrique en fonction de l'intensité et de la durée, puis en fonction de la quantité d'électrons. Un électrolyseur fonctionne 1,0 h avec 5,0 A : calcule la quantité d'électrons échangés. Donnée : ${F}.`,
-    r: l('Q = I × Δt', `Q = ${ne} × F`) + l(`Q = 5,0 × 3600 = 1,8 × ${p10('4')} C`, `${ne} = ${fr('1,8 × ' + p10('4'), '9,65 × ' + p10('4'))}`, `${ne} = 0,19 mol`),
+    q: `Donne l'expression de la charge électrique en fonction de l'intensité et de la durée, puis en fonction de la quantité d'électrons. Un électrolyseur fonctionne 1,0 h avec 5,0 A : calcule la quantité d'électrons échangés. Donnée : ${F}.`,
+    r: l('Q = I × Δt', `Q = ${ne} × F`) + l(`Q = 5,0 × 3600 = 1,8 × ${p10('4')} C`, `${ne} = ${fr('1,8 × ' + p10('4'), '9,65 × ' + p10('4'))}`, `${ne} = 0,19 mol`),
     pq: 'Ce sont les deux formules du chapitre, les mêmes que pour une pile. Tous les calculs de masse et de durée en partent.',
     app: ['electrolyse', 'module_3_cours', 'Cours : charge électrique et quantités de matière'], av: [] },
   { id: 'dispositifs', ref: '23.6', palier: 0, min: 45, nom: 'Citer des dispositifs de stockage et de conversion d\'énergie chimique',
@@ -87,8 +87,8 @@ const COMPETENCES = [
   /* ---------- Indispensable : à savoir faire ---------- */
   { id: 'lire-demi-equation', palier: 1, min: 20, nom: 'Relier quantité d\'électrons et quantité formée avec une demi-équation',
     cours: 'page 3, II', ex: ['argent:question 2', 'rhodiage:question 3'],
-    q: `On dépose du cuivre : ${n(`${Cu2} + 2 ${em} → Cu`)}. On échange 0,20 mol d'électrons. Quelle quantité de cuivre se forme ? Et pour ${n(`2 ${H2O} → ${O2} + 4 ${Hp} + 4 ${em}`)}, combien de dioxygène ?`,
-    r: l(`n(Cu) = ${fr(ne, '2')} = 0,10 mol`, `n(${O2}) = ${fr(ne, '4')} = 0,050 mol`) + 'On divise par le nombre d\'électrons écrit dans la demi-équation.',
+    q: `On dépose du cuivre : ${n(`${Cu2} + 2 ${em} → Cu`)}. On échange 0,20 mol d'électrons. Quelle quantité de cuivre se forme ? Et pour ${n(`2 ${H2O} → ${O2} + 4 ${Hp} + 4 ${em}`)}, combien de dioxygène ?`,
+    r: l(`n(Cu) = ${fr(ne, '2')} = 0,10 mol`, `n(${O2}) = ${fr(ne, '4')} = 0,050 mol`) + 'On divise par le nombre d\'électrons écrit dans la demi-équation.',
     pq: 'C\'est l\'étape où l\'on perd le plus de points : oublier de diviser par le nombre d\'électrons, ou multiplier.',
     app: ['electrolyse', 'module_3_questions', 'Questions : charge électrique et quantités de matière'], av: ['charge'] },
   { id: 'sens-electrons', palier: 1, min: 20, nom: 'Placer les bornes, le sens du courant et le sens des électrons',
@@ -107,8 +107,8 @@ const COMPETENCES = [
     app: ['electrolyse', 'module_2_questions', 'Questions : l\'électrolyseur'], av: ['electrolyseur', 'sens-electrons'] },
   { id: 'masse-volume', ref: '23.5', palier: 2, min: 60, nom: 'Relier durée, intensité et quantité formée (masse déposée, volume de gaz)',
     cours: 'pages 3 et 4, exemples 1 et 2', ex: ['argent', 'rhodiage', 'nickelage', 'etamage', 'dihydrogene', 'dichlore'],
-    q: `Combien de temps faut-il pour déposer 1,27 g de cuivre avec un courant de 2,0 A ? Données : ${n(`${Cu2} + 2 ${em} → Cu`)} ; ${n('M(Cu) = 63,5 g·mol<sup>−1</sup>')} ; ${F}.`,
-    r: l(`n(Cu) = ${fr('1,27', '63,5')} = 0,0200 mol`, `${ne} = 2 × 0,0200 = 0,0400 mol`, `Q = 0,0400 × 9,65 × ${p10('4')} = 3,86 × ${p10('3')} C`) + l(`Δt = ${fr('Q', 'I')}`, `Δt = 1,9 × ${p10('3')} s, soit environ 32 min`),
+    q: `Combien de temps faut-il pour déposer 1,27 g de cuivre avec un courant de 2,0 A ? Données : ${n(`${Cu2} + 2 ${em} → Cu`)} ; ${n('M(Cu) = 63,5 g·mol<sup>−1</sup>')} ; ${F}.`,
+    r: l(`n(Cu) = ${fr('1,27', '63,5')} = 0,0200 mol`, `${ne} = 2 × 0,0200 = 0,0400 mol`, `Q = 0,0400 × 9,65 × ${p10('4')} = 3,86 × ${p10('3')} C`) + l(`Δt = ${fr('Q', 'I')}`, `Δt = 1,9 × ${p10('3')} s, soit environ 32 min`),
     pq: 'C\'est le calcul le plus fréquent du chapitre. Il enchaîne quatre étapes, dans un sens ou dans l\'autre.',
     app: ['electrolyse', 'module_3_questions', 'Questions : charge électrique et quantités de matière'], av: ['charge', 'lire-demi-equation'] },
   { id: 'sujet-metaux', palier: 2, min: 60, nom: 'Traiter un sujet type bac : déposer et récupérer des métaux',

@@ -37,7 +37,7 @@ Les `id` ne changent jamais : le suivi de l'élève y est attaché.
 - Un nom de compétence, une question, un titre d'exercice affiché ou une explication ne montre jamais la formule à connaître : écrire « expression de … en fonction de … ».
 - Le cours et les exercices papier d'abord, une page du site en complément.
 
-Aides d'écriture (`PARCOURS`) : `n` (ne se coupe pas), `l` (un calcul par ligne), `fr` (fraction), `nuc('14', '6', 'C')` (symbole d'un noyau), `vec('F')` (nom d'un vecteur, avec sa flèche).
+Aides d'écriture (`PARCOURS`) : `n` (ne se coupe pas), `l` (un calcul par ligne), `fr` (fraction), `nuc('14', '6', 'C')` (symbole d'un noyau), `vec('F')` (nom d'un vecteur, avec sa flèche), `rac('2 × g × h')` (racine carrée).
 
 ## Ajouter un chapitre
 

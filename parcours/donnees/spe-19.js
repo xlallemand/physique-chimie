@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
 'use strict';
-const { n, l, fr } = PARCOURS;      // n : écriture qui ne se coupe pas ; l : un calcul par ligne ; fr : fraction
+const { n, l, fr } = PARCOURS;      // aides d'écriture : voir parcours/LISEZMOI.md
 
 /* ------------------------------------------------------------
    1. EXERCICES PAPIER (feuille Exercices-TSpe4), dans l'ordre de la feuille.
@@ -46,7 +46,7 @@ const EXERCICES = [
 
 /* Écritures répétées */
 const f1 = 'f<sub>1</sub>′', f2 = 'f<sub>2</sub>′', AB1 = 'A<sub>1</sub>B<sub>1</sub>';
-const bar = x => `<span style="text-decoration:overline">${x}</span>`;   // mesure algébrique
+const bar = x => `<span style="display:inline-block;border-top:1.5px solid currentColor;line-height:1.25">${x}</span>`;   // mesure algébrique
 const p10 = e => `10<sup>${e}</sup>`;                          // puissance de 10
 
 /* ------------------------------------------------------------
@@ -63,7 +63,7 @@ const COMPETENCES = [
 /* ---------- Indispensable : à savoir ---------- */
   { id: 'lentille', ref: '19.1', palier: 0, min: 20, nom: 'Connaître une lentille convergente (centre, foyers, distance focale, vergence)',
     cours: 'page 1, I.1', ex: ['focale', 'trois-rayons'],
-    q: 'Donne la définition de la vergence en fonction de la distance focale, avec les unités. Calcule la vergence d\'une lentille de distance focale 25 cm. Que devient un rayon qui passe par le centre optique ? Un rayon parallèle à l\'axe ? Un rayon qui passe par le foyer objet ?',
+    q: 'Donne la définition de la vergence en fonction de la distance focale, avec les unités. Calcule la vergence d\'une lentille de distance focale 25 cm. Que devient un rayon qui passe par le centre optique ? Un rayon parallèle à l\'axe ? Un rayon qui passe par le foyer objet ?',
     r: l(`v = ${fr('1', 'f′')}`, `v = ${fr('1', '0,25')}`, 'v = 4,0 δ') + 'f′ est en mètres, v en dioptries (δ).<br>Par le centre optique : il n\'est pas dévié.<br>Parallèle à l\'axe : il ressort en passant par le foyer image F′.<br>Par le foyer objet F : il ressort parallèle à l\'axe.',
     pq: 'Ce sont les définitions de départ. Tous les schémas du chapitre utilisent ces trois rayons.',
     app: ['lunette-astronomique', 'module_1_cours', 'Cours : lentille convergente'], av: [] },
@@ -87,21 +87,21 @@ const COMPETENCES = [
     app: ['lunette-astronomique', 'module_3a_cours', 'Cours : observation sans fatigue et diamètre apparent'], av: [] },
   { id: 'expression-grossissement', palier: 0, min: 15, nom: 'Connaître l\'expression du grossissement en fonction des distances focales',
     cours: 'page 7, II.5.b', ex: ['applications'],
-    q: 'Donne l\'expression du grossissement en fonction des distances focales de l\'objectif et de l\'oculaire. Calcule-le pour un objectif de 800 mm et un oculaire de 20 mm. Comment choisir les lentilles pour grossir beaucoup ?',
+    q: 'Donne l\'expression du grossissement en fonction des distances focales de l\'objectif et de l\'oculaire. Calcule-le pour un objectif de 800 mm et un oculaire de 20 mm. Comment choisir les lentilles pour grossir beaucoup ?',
     r: l(`G = ${fr(f1, f2)}`, `G = ${fr('800', '20')}`, 'G = 40') + 'Il faut un objectif de grande distance focale et un oculaire de courte distance focale.',
     pq: 'C\'est une formule du cours. Sans elle, on ne peut rien calculer sur une lunette réelle.',
     app: ['lunette-astronomique', 'module_3c_cours', 'Cours : grossissement et lunette commerciale'], av: ['definir-grossissement'] },
   { id: 'conjugaison', ref: '19.3', palier: 0, min: 30, nom: 'Utiliser les relations de conjugaison et de grandissement',
     cours: 'page 2, I.2', ex: ['position-image', 'videoprojecteur'],
-    q: 'Écris la relation de conjugaison et celle du grandissement. Un objet est placé 30 cm avant une lentille de distance focale 10 cm. Trouve la position de l\'image et le grandissement.',
-    r: l(`${fr('1', bar('OA′'))} − ${fr('1', bar('OA'))} = ${fr('1', 'f′')}`, `γ = ${fr(bar('OA′'), bar('OA'))}`) + 'L\'objet est avant la lentille :' + l(`${bar('OA')} = −30 cm`, `${fr('1', bar('OA′'))} = ${fr('1', '10')} − ${fr('1', '30')}`, `${bar('OA′')} = 15 cm`) + l(`γ = ${fr('15', '−30')} = −0,50`) + 'L\'image est réelle, renversée et deux fois plus petite.',
+    q: 'Écris la relation de conjugaison et celle du grandissement. Un objet est placé 30 cm avant une lentille de distance focale 10 cm. Trouve la position de l\'image et le grandissement.',
+    r: l(`${fr('1', bar('OA′'))} − ${fr('1', bar('OA'))} = ${fr('1', 'f′')}`, `γ = ${fr(bar('OA′'), bar('OA'))}`) + 'L\'objet est avant la lentille :' + l(`${bar('OA')} = −30 cm`, `${fr('1', bar('OA′'))} = ${fr('1', '10')} − ${fr('1', '30')}`, `${bar('OA′')} = 15 cm`) + l(`γ = ${fr('15', '−30')} = −0,50`) + 'L\'image est réelle, renversée et deux fois plus petite.',
     pq: 'Ce sont deux formules du cours. L\'erreur classique est d\'oublier le signe de la position de l\'objet.',
     app: ['lunette-astronomique', 'module_1_questions', 'Questions : lentille convergente'], av: ['lentille'] },
 
   /* ---------- Indispensable : à savoir faire ---------- */
   { id: 'lunette-reelle', ref: '19.9', palier: 1, min: 35, nom: 'Exploiter une lunette réelle : grossissement, pouvoir séparateur, diamètre apparent',
     cours: 'page 5, II.2, et page 7, II.5.c', ex: ['oeil', 'fiche', 'luminosite'],
-    q: `Un cratère de la Lune a un diamètre de 30 km. La Lune est à ${n('3,84 × ' + p10('5') + ' km')} et l'œil distingue un angle de ${n('3,0 × ' + p10('−4') + ' rad')}. Voit-on ce cratère à l'œil nu ? Et avec une lunette de grossissement 45 ?`,
+    q: `Un cratère de la Lune a un diamètre de 30 km. La Lune est à ${n('3,84 × ' + p10('5') + ' km')} et l'œil distingue un angle de ${n('3,0 × ' + p10('−4') + ' rad')}. Voit-on ce cratère à l'œil nu ? Et avec une lunette de grossissement 45 ?`,
     r: l(`α = ${fr('30', '3,84 × ' + p10('5'))}`, `α = 7,8 × ${p10('−5')} rad`) + 'C\'est plus petit que ce que l\'œil distingue : on ne le voit pas.' + l('α′ = G × α', `α′ = 45 × 7,8 × ${p10('−5')}`, `α′ = 3,5 × ${p10('−3')} rad`) + 'C\'est plus grand : on le voit dans la lunette.',
     pq: 'C\'est la question la plus fréquente sur ce chapitre : calculer un angle, le multiplier par le grossissement, puis le comparer.',
     app: ['lunette-astronomique', 'module_3c_cours', 'Cours : grossissement et lunette commerciale'], av: ['expression-grossissement'] },
@@ -121,8 +121,8 @@ const COMPETENCES = [
     app: ['lunette-astronomique', 'module_3_questions', 'Questions : lunette astronomique'], av: ['definir-grossissement', 'schema'] },
   { id: 'image-infini', palier: 2, min: 25, nom: 'Calculer la taille d\'une image ou un angle avec un objet à l\'infini',
     cours: 'pages 3 et 4, I.4, et page 5, II.1', ex: ['photo-lune', 'sans-fatigue'],
-    q: `On photographie un astre vu sous un angle de ${n('5,0 × ' + p10('−3') + ' rad')}, avec un objectif de distance focale 400 mm. Où faut-il placer le capteur ? Quelle est la taille de l'image ?`,
-    r: 'L\'astre est à l\'infini : le capteur est dans le plan focal image, à 400 mm de la lentille.' + l('A′B′ = f′ × tan α', `A′B′ = 400 × 5,0 × ${p10('−3')}`, 'A′B′ = 2,0 mm'),
+    q: `On photographie un astre vu sous un angle de ${n('5,0 × ' + p10('−3') + ' rad')}, avec un objectif de distance focale 400 mm. Où faut-il placer le capteur ? Quelle est la taille de l'image ?`,
+    r: 'L\'astre est à l\'infini : le capteur est dans le plan focal image, à 400 mm de la lentille.' + l('A′B′ = f′ × tan α', `A′B′ = 400 × 5,0 × ${p10('−3')}`, 'A′B′ = 2,0 mm'),
     pq: 'C\'est la même figure que dans la lunette, avec une seule lentille. Les sujets s\'en servent pour l\'image intermédiaire.',
     app: ['lunette-astronomique', 'module_2_questions', 'Questions : l\'infini et le plan focal'], av: ['infini', 'definir-grossissement'] },
   { id: 'sujet-meudon', palier: 2, min: 55, nom: 'Traiter un sujet type bac : la grande lunette de Meudon',
@@ -147,8 +147,8 @@ const COMPETENCES = [
     app: ['lunette-astronomique', 'module_2_simulation', 'Atelier : foyers et infini'], av: ['lentille', 'infini'] },
   { id: 'cercle', ref: '19.10', palier: 3, min: 35, nom: 'Placer et calculer le cercle oculaire',
     cours: 'page 7, II.5.d', ex: ['cercle-position', 'cercle-grossissement'],
-    q: 'Définis le cercle oculaire. Pourquoi y place-t-on l\'œil ? Calcule sa position pour une lunette afocale de distances focales 800 mm et 20 mm.',
-    r: 'C\'est l\'image de l\'objectif donnée par l\'oculaire. Toute la lumière qui entre dans la lunette y passe.' + l(`${bar('O<sub>2</sub>O<sub>1</sub>')} = −(800 + 20) = −820 mm`, `${fr('1', bar('O<sub>2</sub>C'))} = ${fr('1', '20')} − ${fr('1', '820')}`, `${bar('O<sub>2</sub>C')} = 20,5 mm`) + 'Il est juste après l\'oculaire.',
+    q: 'Définis le cercle oculaire. Pourquoi y place-t-on l\'œil ? Calcule sa position pour une lunette afocale de distances focales 800 mm et 20 mm.',
+    r: 'C\'est l\'image de l\'objectif donnée par l\'oculaire. Toute la lumière qui entre dans la lunette y passe.' + l(`${bar('O<sub>2</sub>O<sub>1</sub>')} = −(800 + 20) = −820 mm`, `${fr('1', bar('O<sub>2</sub>C'))} = ${fr('1', '20')} − ${fr('1', '820')}`, `${bar('O<sub>2</sub>C')} = 20,5 mm`) + 'Il est juste après l\'oculaire.',
     pq: 'Il n\'est pas au programme du bac, mais ton cours en parle : à garder pour la fin.',
     app: ['lunette-astronomique', 'module_3d_cours', 'Cours : cercle oculaire'], av: ['constitution', 'conjugaison'] },
   { id: 'sujet-jupiter', palier: 3, min: 60, nom: 'Traiter un sujet long : choisir une lunette pour voir Jupiter',

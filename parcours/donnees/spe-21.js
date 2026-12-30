@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
 'use strict';
-const { n, l, fr } = PARCOURS;      // n : écriture qui ne se coupe pas ; l : un calcul par ligne ; fr : fraction
+const { n, l, fr } = PARCOURS;      // aides d'écriture : voir parcours/LISEZMOI.md
 
 /* ------------------------------------------------------------
    1. EXERCICES PAPIER (feuille Exercices-TSpe4), dans l'ordre de la feuille.
@@ -64,13 +64,13 @@ const COMPETENCES = [
 /* ---------- Indispensable : à savoir ---------- */
   { id: 'quantites', palier: 0, min: 30, nom: 'Calculer une quantité de matière à partir d\'une masse, d\'un volume ou d\'une concentration',
     cours: 'page 1, I.3', ex: ['quantites', 'melange'],
-    q: `Calcule la quantité de matière dans 10,0 mL d'éthanol pur. Données : ${n('ρ = 0,789 g·mL<sup>−1</sup>')} ; ${n('M = 46,1 g·mol<sup>−1</sup>')}. Comment fais-tu à partir d'une masse ? À partir d'une concentration ?`,
+    q: `Calcule la quantité de matière dans 10,0 mL d'éthanol pur. Données : ${n('ρ = 0,789 g·mL<sup>−1</sup>')} ; ${n('M = 46,1 g·mol<sup>−1</sup>')}. Comment fais-tu à partir d'une masse ? À partir d'une concentration ?`,
     r: 'À partir d\'une masse, puis d\'une concentration :' + l(`n = ${fr('m', 'M')}`, 'n = c × V') + 'Pour un liquide pur, on passe par la masse :' + l('m = ρ × V = 0,789 × 10,0 = 7,89 g', `n = ${fr('7,89', '46,1')}`, 'n = 0,171 mol'),
     pq: 'C\'est la première étape de tout calcul de rendement. Sans elle, le rendement est faux.',
     app: ['synthese-organique', 'module_1b_cours', 'Cours : quantités de matière'], av: [] },
   { id: 'rendement', ref: '21.2', palier: 0, min: 25, nom: 'Définir et calculer un rendement',
     cours: 'page 1, I.2', ex: ['ester', 'savon'],
-    q: 'Donne l\'expression du rendement d\'une synthèse en fonction des masses, puis en fonction des quantités de matière. On attend au maximum 15,0 g de produit et on en obtient 9,0 g : calcule le rendement.',
+    q: 'Donne l\'expression du rendement d\'une synthèse en fonction des masses, puis en fonction des quantités de matière. On attend au maximum 15,0 g de produit et on en obtient 9,0 g : calcule le rendement.',
     r: l(`r = ${fr('m<sub>obtenue</sub>', 'm<sub>attendue</sub>')}`, `r = ${fr('n<sub>obtenue</sub>', 'n<sub>attendue</sub>')}`) + l(`r = ${fr('9,0', '15,0')}`, 'r = 0,60, soit 60 %') + 'La quantité attendue se calcule avec l\'avancement maximal, donc avec le réactif limitant.',
     pq: 'C\'est l\'une des questions les plus fréquentes du bac en chimie : la définition doit venir tout de suite.',
     app: ['synthese-organique', 'module_1c_cours', 'Cours : rendement'], av: ['quantites'] },
@@ -131,7 +131,7 @@ const COMPETENCES = [
   { id: 'chimie-verte', ref: '21.9', palier: 3, min: 35, nom: 'Discuter l\'impact environnemental d\'une synthèse',
     cours: 'page 7, II.5', ex: ['utilisation', 'procede'],
     q: 'Cite quatre critères pour comparer l\'impact environnemental de deux synthèses. Que mesure l\'utilisation atomique ?',
-    r: 'La toxicité des réactifs et des solvants, l\'énergie dépensée (température), le nombre d\'étapes, la masse de déchets et ce qu\'on en fait.<br>L\'utilisation atomique mesure la part de la masse des réactifs qui se retrouve dans le produit voulu : plus elle est proche de 100 %, moins il y a de déchets.',
+    r: 'La toxicité des réactifs et des solvants, l\'énergie dépensée (température), le nombre d\'étapes, la masse de déchets et ce qu\'on en fait.<br>L\'utilisation atomique mesure la part de la masse des réactifs qui se retrouve dans le produit voulu : plus elle est proche de 100 %, moins il y a de déchets.',
     pq: 'Ces questions s\'appuient sur des documents : elles sont abordables, mais rares dans les sujets.',
     app: ['synthese-organique', 'module_3c_cours', 'Cours : polymères et chimie verte'], av: [] },
   { id: 'polymeres', ref: '21.10', palier: 3, min: 30, nom: 'Trouver le motif d\'un polymère et écrire une polymérisation',

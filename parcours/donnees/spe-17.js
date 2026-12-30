@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
 'use strict';
-const { n, l, fr } = PARCOURS;      // n : écriture qui ne se coupe pas ; l : un calcul par ligne ; fr : fraction
+const { n, l, fr } = PARCOURS;      // aides d'écriture : voir parcours/LISEZMOI.md
 
 /* ------------------------------------------------------------
    1. EXERCICES PAPIER (feuille Exercices-TSpe4), dans l'ordre de la feuille.
@@ -60,7 +60,7 @@ const COMPETENCES = [
 /* ---------- Indispensable : à savoir ---------- */
   { id: 'gaz-parfait', ref: '17.1', palier: 0, min: 25, nom: 'Connaître et utiliser l\'équation d\'état du gaz parfait',
     cours: 'page 2, I.3', ex: ['volley', 'helium:questions 1, 2 et 3'],
-    q: `Écris l'équation d'état du gaz parfait, avec les unités. Calcule la quantité de matière d'air contenue dans 5,0 L, à 20 °C sous ${n('1,0 × ' + p10('5') + ' Pa')}. Donnée : ${n('R = 8,31 J·K<sup>−1</sup>·mol<sup>−1</sup>')}.`,
+    q: `Écris l'équation d'état du gaz parfait, avec les unités. Calcule la quantité de matière d'air contenue dans 5,0 L, à 20 °C sous ${n('1,0 × ' + p10('5') + ' Pa')}. Donnée : ${n('R = 8,31 J·K<sup>−1</sup>·mol<sup>−1</sup>')}.`,
     r: l('P × V = n × R × T') + 'P en pascals, V en mètres cubes, n en moles, T en kelvins.' + l('T = 20 + 273 = 293 K', `V = 5,0 × ${p10('−3')} m<sup>3</sup>`, `n = ${fr('P × V', 'R × T')}`, 'n = 0,21 mol'),
     pq: 'C\'est la formule de départ du chapitre. Les erreurs viennent presque toujours des unités.',
     app: ['thermodynamique', 'module_1b_cours', 'Cours : équation d\'état du gaz parfait'], av: [] },
@@ -72,7 +72,7 @@ const COMPETENCES = [
     app: ['thermodynamique', 'module_1a_cours', 'Cours : deux échelles pour décrire un gaz'], av: [] },
   { id: 'energie-interne', ref: '17.4', palier: 0, min: 20, nom: 'Connaître l\'expression de la variation d\'énergie interne en fonction de la variation de température',
     cours: 'page 3, II.1, et page 4', ex: ['chauffer-eau'],
-    q: `Donne l'expression de la variation d'énergie interne d'un système incompressible en fonction de sa masse et de sa variation de température. Calcule-la pour 0,50 kg d'eau chauffée de 20 °C à 80 °C. Donnée : ${n('c = 4180 J·kg<sup>−1</sup>·K<sup>−1</sup>')}.`,
+    q: `Donne l'expression de la variation d'énergie interne d'un système incompressible en fonction de sa masse et de sa variation de température. Calcule-la pour 0,50 kg d'eau chauffée de 20 °C à 80 °C. Donnée : ${n('c = 4180 J·kg<sup>−1</sup>·K<sup>−1</sup>')}.`,
     r: l(`${DU} = m × c × (T<sub>f</sub> − T<sub>i</sub>)`, `${DU} = 0,50 × 4180 × (80 − 20)`, `${DU} = 1,3 × ${p10('5')} J`) + 'Une variation de température a la même valeur en °C et en kelvins.',
     pq: 'C\'est une formule du cours. Tous les bilans d\'énergie du chapitre s\'appuient dessus.',
     app: ['thermodynamique', 'module_2a_cours', 'Cours : énergie interne'], av: [] },
@@ -84,13 +84,13 @@ const COMPETENCES = [
     app: ['thermodynamique', 'module_2b_cours', 'Cours : transferts thermiques'], av: [] },
   { id: 'premier-principe', ref: '17.3', palier: 0, min: 25, nom: 'Énoncer le premier principe et faire un bilan d\'énergie',
     cours: 'page 5, II.4', ex: ['bouilloire'],
-    q: 'Énonce le premier principe pour un système immobile. Une résistance fournit 100 kJ à de l\'eau, qui cède 15 kJ à l\'air. Calcule la variation d\'énergie interne de l\'eau.',
-    r: 'La variation d\'énergie interne est égale à la somme des énergies échangées avec l\'extérieur.' + l(`${DU} = W + Q`) + 'L\'énergie reçue est comptée positivement, l\'énergie cédée négativement.' + l(`${DU} = 100 − 15`, `${DU} = 85 kJ`),
+    q: 'Énonce le premier principe pour un système immobile. Une résistance fournit 100 kJ à de l\'eau, qui cède 15 kJ à l\'air. Calcule la variation d\'énergie interne de l\'eau.',
+    r: 'La variation d\'énergie interne est égale à la somme des énergies échangées avec l\'extérieur.' + l(`${DU} = W + Q`) + 'L\'énergie reçue est comptée positivement, l\'énergie cédée négativement.' + l(`${DU} = 100 − 15`, `${DU} = 85 kJ`),
     pq: 'C\'est la loi centrale du chapitre. L\'équation de la loi de Newton commence par elle.',
     app: ['thermodynamique', 'module_2c_cours', 'Cours : premier principe de la thermodynamique'], av: ['energie-interne'] },
   { id: 'flux', ref: '17.6', palier: 0, min: 25, nom: 'Relier flux thermique, énergie et durée',
     cours: 'page 6, II.5', ex: ['micro-ondes', 'congelateur'],
-    q: 'Donne l\'expression du flux thermique en fonction de l\'énergie transférée et de la durée, avec les unités. Quelle énergie un flux de 500 W transfère-t-il en 4 min 00 s ?',
+    q: 'Donne l\'expression du flux thermique en fonction de l\'énergie transférée et de la durée, avec les unités. Quelle énergie un flux de 500 W transfère-t-il en 4 min 00 s ?',
     r: l(`Φ = ${fr('Q', 'Δt')}`) + 'Φ en watts, Q en joules, Δt en secondes.' + l('Q = Φ × Δt', 'Q = 500 × 240', `Q = 1,20 × ${p10('5')} J`),
     pq: 'C\'est une définition du cours : une puissance, donc une énergie divisée par une durée. Les sujets la demandent très souvent.',
     app: ['thermodynamique', 'module_2d_cours', 'Cours : flux thermique'], av: [] },
@@ -98,8 +98,8 @@ const COMPETENCES = [
   /* ---------- Indispensable : à savoir faire ---------- */
   { id: 'convertir', palier: 1, min: 15, nom: 'Convertir une température, une pression et un volume',
     cours: 'page 1, tableau, et page 3, échelle Kelvin', ex: ['unites'],
-    q: 'Convertis 25 °C en kelvins, 2,5 bar en pascals et 750 mL en mètres cubes. Une température augmente de 10 °C : de combien de kelvins augmente-t-elle ?',
-    r: l('25 + 273 = 298 K', `2,5 × ${p10('5')} Pa`, `7,50 × ${p10('−4')} m<sup>3</sup>`) + 'Elle augmente de 10 K : les deux échelles sont seulement décalées.',
+    q: 'Convertis 25 °C en kelvins, 2,5 bar en pascals et 750 mL en mètres cubes. Une température augmente de 10 °C : de combien de kelvins augmente-t-elle ?',
+    r: l('25 + 273 = 298 K', `2,5 × ${p10('5')} Pa`, `7,50 × ${p10('−4')} m<sup>3</sup>`) + 'Elle augmente de 10 K : les deux échelles sont seulement décalées.',
     pq: 'Une seule unité fausse et tout le calcul est faux : ce geste doit devenir automatique.',
     app: ['thermodynamique', 'module_1_questions', 'Questions : gaz parfait'], av: [] },
   { id: 'masse-volumique', palier: 1, min: 20, nom: 'Exprimer la masse volumique d\'un gaz parfait',
@@ -110,7 +110,7 @@ const COMPETENCES = [
     app: ['thermodynamique', 'module_1c_cours', 'Cours : volume molaire et masse volumique d\'un gaz'], av: ['gaz-parfait', 'convertir'] },
   { id: 'bilan', palier: 1, min: 30, nom: 'Trouver une température finale ou une capacité thermique avec un bilan d\'énergie',
     cours: 'page 5, II.4.c', ex: ['temperature-finale', 'laiton'],
-    q: `Un bloc de 2,0 kg ${n('(c = 500 J·kg<sup>−1</sup>·K<sup>−1</sup>)')}, à 20 °C, reçoit 30 kJ. Calcule sa température finale.`,
+    q: `Un bloc de 2,0 kg ${n('(c = 500 J·kg<sup>−1</sup>·K<sup>−1</sup>)')}, à 20 °C, reçoit 30 kJ. Calcule sa température finale.`,
     r: l(`${DU} = m × c × (T<sub>f</sub> − T<sub>i</sub>)`, `T<sub>f</sub> = T<sub>i</sub> + ${fr(DU, 'm × c')}`, `T<sub>f</sub> = 20 + ${fr('30 × ' + p10('3'), '2,0 × 500')}`, 'T<sub>f</sub> = 50 °C'),
     pq: 'C\'est le geste de base des bilans : écrire l\'énergie échangée, puis isoler la grandeur cherchée.',
     app: ['thermodynamique', 'module_2_simulation', 'Atelier : bilan d\'énergie'], av: ['energie-interne', 'premier-principe'] },
@@ -118,7 +118,7 @@ const COMPETENCES = [
   /* ---------- Réussir au bac ---------- */
   { id: 'resistance', ref: '17.7', palier: 2, min: 30, nom: 'Exploiter la résistance thermique',
     cours: 'page 7, III', ex: ['relation-flux', 'mur-isole'],
-    q: `Un mur a une résistance thermique de ${n('0,050 K·W<sup>−1</sup>')}. Il fait 19 °C dedans et 4 °C dehors. Calcule le flux thermique et donne son sens. Que devient-il si on double l'épaisseur du mur ?`,
+    q: `Un mur a une résistance thermique de ${n('0,050 K·W<sup>−1</sup>')}. Il fait 19 °C dedans et 4 °C dehors. Calcule le flux thermique et donne son sens. Que devient-il si on double l'épaisseur du mur ?`,
     r: l(`Φ = ${fr('T<sub>c</sub> − T<sub>f</sub>', Rth)}`, `Φ = ${fr('19 − 4', '0,050')}`, 'Φ = 300 W') + 'Il va de l\'intérieur, chaud, vers l\'extérieur, froid.<br>La résistance est proportionnelle à l\'épaisseur : elle double, donc le flux est divisé par 2.',
     pq: 'Les sujets sur l\'isolation le demandent. L\'expression de la résistance en fonction de l\'épaisseur est toujours fournie.',
     app: ['thermodynamique', 'module_3_cours', 'Cours : résistance thermique'], av: ['transferts', 'flux'] },
@@ -136,7 +136,7 @@ const COMPETENCES = [
     app: ['thermodynamique', 'module_5b_cours', 'Cours : solution, courbes et temps caractéristique'], av: ['etablir-newton'] },
   { id: 'exploiter-newton', ref: '17.11', palier: 2, min: 35, nom: 'Exploiter l\'évolution de la température : température, date, temps caractéristique',
     cours: 'page 12, V.4', ex: ['cafe', 'canette'],
-    q: 'Une soupe à 70 °C est dans une pièce à 20 °C. Son temps caractéristique est de 15 min. Au bout de combien de temps est-elle à 45 °C ?',
+    q: 'Une soupe à 70 °C est dans une pièce à 20 °C. Son temps caractéristique est de 15 min. Au bout de combien de temps est-elle à 45 °C ?',
     r: l(`45 = (70 − 20) × ${et} + 20`, `${et} = ${fr('25', '50')} = 0,50`, '−' + fr('t', 'τ') + ' = ln(0,50)', 't = −15 × ln(0,50)', 't = 10 min'),
     pq: 'Les sujets donnent souvent l\'expression de la température : il faut savoir l\'utiliser dans les deux sens.',
     app: ['thermodynamique', 'module_5c_cours', 'Cours : durée pour atteindre une température'], av: [] },
@@ -162,8 +162,8 @@ const COMPETENCES = [
     app: ['thermodynamique', 'module_1c_cours', 'Cours : volume molaire et masse volumique d\'un gaz'], av: ['gaz-parfait'] },
   { id: 'terre', ref: '17.8', palier: 3, min: 45, nom: 'Faire le bilan radiatif de la Terre (albédo, effet de serre)',
     cours: 'pages 8 à 10, IV (calcul à savoir refaire)', ex: ['terre-calcul', 'albedo'],
-    q: `La Terre reçoit en moyenne ${n('340 W·m<sup>−2</sup>')} et son albédo est de 0,30. Calcule sa température sans effet de serre. Donnée : ${n('p = σ × T<sup>4</sup>')} avec ${n('σ = 5,67 × ' + p10('−8') + ' W·m<sup>−2</sup>·K<sup>−4</sup>')}. Pourquoi la température réelle est-elle plus élevée ?`,
-    r: l('p<sub>abs</sub> = (1 − 0,30) × 340', 'p<sub>abs</sub> = 238 W·m<sup>−2</sup>') + 'À l\'équilibre, la Terre émet autant qu\'elle absorbe :' + l('σ × T<sup>4</sup> = 238', `T<sup>4</sup> = ${fr('238', '5,67 × ' + p10('−8'))}`, 'T = 255 K, soit environ −18 °C') + 'Les gaz à effet de serre absorbent une partie du rayonnement infrarouge émis par le sol et en renvoient vers lui.',
+    q: `La Terre reçoit en moyenne ${n('340 W·m<sup>−2</sup>')} et son albédo est de 0,30. Calcule sa température sans effet de serre. Donnée : ${n('p = σ × T<sup>4</sup>')} avec ${n('σ = 5,67 × ' + p10('−8') + ' W·m<sup>−2</sup>·K<sup>−4</sup>')}. Pourquoi la température réelle est-elle plus élevée ?`,
+    r: l('p<sub>abs</sub> = (1 − 0,30) × 340', 'p<sub>abs</sub> = 238 W·m<sup>−2</sup>') + 'À l\'équilibre, la Terre émet autant qu\'elle absorbe :' + l('σ × T<sup>4</sup> = 238', `T<sup>4</sup> = ${fr('238', '5,67 × ' + p10('−8'))}`, 'T = 255 K, soit environ −18 °C') + 'Les gaz à effet de serre absorbent une partie du rayonnement infrarouge émis par le sol et en renvoient vers lui.',
     pq: 'Ton cours le dit : ce calcul est à savoir refaire. Mais il est rare dans les sujets et rien d\'autre ne s\'appuie dessus.',
     app: ['thermodynamique', 'module_4b_cours', 'Cours : température de la Terre'], av: [] },
   { id: 'sujet-rechauffement', palier: 3, min: 55, nom: 'Traiter un sujet long : la Terre se réchauffe',
@@ -175,7 +175,7 @@ const COMPETENCES = [
   { id: 'sujet-ballon-sonde', palier: 3, min: 60, nom: 'Traiter un sujet long sur plusieurs chapitres : un ballon-sonde dans la stratosphère',
     cours: 'parties I et V, plus lois de Newton, énergie et effet Doppler', ex: ['ballon-sonde'],
     q: 'Refais les questions 2, 7 et 8 de l\'{ballon-sonde} sans regarder ta première rédaction.',
-    r: 'Compare avec la correction papier : le volume à 30 km d\'altitude, l\'équation différentielle établie, puis la date à laquelle les capteurs s\'arrêtent.',
+    r: 'Compare avec la correction papier : le volume à 30 km d\'altitude, l\'équation différentielle établie, puis la date à laquelle les capteurs s\'arrêtent.',
     pq: 'Ce sujet demande aussi trois autres chapitres : c\'est un entraînement de fin d\'année.',
     app: null, av: ['gaz-parfait', 'convertir', 'resoudre-newton', 'exploiter-newton'] }
 ];

@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
 'use strict';
-const { n, l, fr } = PARCOURS;      // n : écriture qui ne se coupe pas ; l : un calcul par ligne ; fr : fraction
+const { n, l, fr, vec, rac } = PARCOURS;      // aides d'écriture : voir parcours/LISEZMOI.md
 
 /* ------------------------------------------------------------
    1. EXERCICES PAPIER (feuille Exercices-TSpe4), dans l'ordre de la feuille.
@@ -42,7 +42,7 @@ const EXERCICES = [
 
 /* Écritures répétées */
 const DV = 'D<sub>V</sub>', PA = 'P<sub>A</sub>', PB = 'P<sub>B</sub>', vA = 'v<sub>A</sub>', vB = 'v<sub>B</sub>';
-const pi = '<span style="white-space:nowrap">π⃗</span>', gv = 'g⃗';
+const pi = vec('π'), gv = vec('g');
 const p10 = e => `10<sup>${e}</sup>`;                          // puissance de 10
 const demi = fr('1', '2');
 const rho = 'ρ<sub>eau</sub> = 1,00 × 10<sup>3</sup> kg·m<sup>−3</sup>', g = 'g = 9,81 N·kg<sup>−1</sup>';
@@ -73,19 +73,19 @@ const COMPETENCES = [
     app: ['mecanique-fluides', 'module_1b_cours', 'Cours : poussée d\'Archimède'], av: ['force-pression'] },
   { id: 'archimede', ref: '20.3', palier: 0, min: 30, nom: 'Utiliser l\'expression de la poussée d\'Archimède',
     cours: 'pages 1 et 2, I.3 et I.4', ex: ['couronne', 'iceberg:questions 1 et 2', 'peniche:question 1'],
-    q: `Donne l'expression vectorielle de la poussée d'Archimède. Calcule sa valeur pour une pierre de 2,0 L entièrement plongée dans l'eau. Données : ${n(rho)} ; ${n(g)}.`,
-    r: l(`${pi} = −ρ<sub>fluide</sub> × V<sub>immergé</sub> × ${gv}`) + 'C\'est l\'opposé du poids du fluide déplacé.' + l(`V<sub>immergé</sub> = 2,0 L = 2,0 × ${p10('−3')} m³`, `π = 1,00 × ${p10('3')} × 2,0 × ${p10('−3')} × 9,81`, 'π = 20 N'),
+    q: `Donne l'expression vectorielle de la poussée d'Archimède. Calcule sa valeur pour une pierre de 2,0 L entièrement plongée dans l'eau. Données : ${n(rho)} ; ${n(g)}.`,
+    r: l(`${pi} = −ρ<sub>fluide</sub> × V<sub>immergé</sub> × ${gv}`) + 'C\'est l\'opposé du poids du fluide déplacé.' + l(`V<sub>immergé</sub> = 2,0 L = 2,0 × ${p10('−3')} m³`, `π = 1,00 × ${p10('3')} × 2,0 × ${p10('−3')} × 9,81`, 'π = 20 N'),
     pq: 'C\'est l\'expression la plus demandée du chapitre. L\'erreur classique : prendre la masse volumique du corps au lieu de celle du fluide.',
     app: ['mecanique-fluides', 'module_1b_cours', 'Cours : poussée d\'Archimède'], av: ['origine-archimede'] },
   { id: 'debit', ref: '20.4', palier: 0, min: 25, nom: 'Connaître les deux expressions du débit volumique',
     cours: 'page 2, II', ex: ['volume-duree', 'section-vitesse'],
-    q: `Donne l'expression du débit volumique en fonction du volume et de la durée, puis en fonction de la section et de la vitesse. De l'eau s'écoule à ${n('2,0 m·s<sup>−1</sup>')} dans un tuyau de section ${n('5,0 cm²')} : calcule le débit.`,
+    q: `Donne l'expression du débit volumique en fonction du volume et de la durée, puis en fonction de la section et de la vitesse. De l'eau s'écoule à ${n('2,0 m·s<sup>−1</sup>')} dans un tuyau de section ${n('5,0 cm²')} : calcule le débit.`,
     r: l(`${DV} = ${fr('V', 'Δt')}`, `${DV} = S × v`) + `${DV} en m³·s<sup>−1</sup>, V en m³, Δt en s, S en m², v en m·s<sup>−1</sup>.` + l(`S = 5,0 cm² = 5,0 × ${p10('−4')} m²`, `${DV} = 5,0 × ${p10('−4')} × 2,0`, `${DV} = 1,0 × ${p10('−3')} m³·s<sup>−1</sup>`),
     pq: 'Ce sont deux formules du cours. Presque tous les sujets sur les fluides commencent par un débit.',
     app: ['mecanique-fluides', 'module_2a_cours', 'Cours : débit volumique'], av: [] },
   { id: 'hydrostatique', ref: '20.8', palier: 0, min: 40, nom: 'Utiliser la relation fondamentale de l\'hydrostatique',
     cours: 'pages 5 et 6, IV', ex: ['plongee', 'surface-libre', 'barometre', 'creve-tonneau'],
-    q: `Donne la relation entre les pressions en deux points d'un liquide au repos en fonction de leurs altitudes. Calcule la pression à 20 m de profondeur dans l'eau. Données : ${n(rho)} ; ${n(g)} ; ${n('P<sub>0</sub> = 1,0 × ' + p10('5') + ' Pa')}.`,
+    q: `Donne la relation entre les pressions en deux points d'un liquide au repos en fonction de leurs altitudes. Calcule la pression à 20 m de profondeur dans l'eau. Données : ${n(rho)} ; ${n(g)} ; ${n('P<sub>0</sub> = 1,0 × ' + p10('5') + ' Pa')}.`,
     r: l('P<sub>2</sub> − P<sub>1</sub> = ρ × g × (z<sub>1</sub> − z<sub>2</sub>)') + 'Si on descend d\'une hauteur h, la pression augmente de ρ × g × h.' + l('P = P<sub>0</sub> + ρ × g × h', `P = 1,0 × ${p10('5')} + 1,00 × ${p10('3')} × 9,81 × 20`, `P = 3,0 × ${p10('5')} Pa`),
     pq: 'C\'est une formule de première, à garder en tête : elle sert pour la plongée, les barrages et les réservoirs.',
     app: ['mecanique-fluides', 'module_2d_cours', 'Cours : fluide au repos'], av: [] },
@@ -93,13 +93,13 @@ const COMPETENCES = [
   /* ---------- Indispensable : à savoir faire ---------- */
   { id: 'convertir-section', palier: 1, min: 15, nom: 'Convertir un débit et calculer une section à partir d\'un diamètre',
     cours: 'page 2, II', ex: ['volume-duree:question 1', 'section-vitesse:question 1'],
-    q: `Convertis ${n('30 L·min<sup>−1</sup>')} en ${n('m³·s<sup>−1</sup>')}. Calcule la section d'un tuyau de diamètre 2,0 cm.`,
+    q: `Convertis ${n('30 L·min<sup>−1</sup>')} en ${n('m³·s<sup>−1</sup>')}. Calcule la section d'un tuyau de diamètre 2,0 cm.`,
     r: l(`${fr('30 × ' + p10('−3') + ' m³', '60 s')} = 5,0 × ${p10('−4')} m³·s<sup>−1</sup>`) + 'Le rayon est la moitié du diamètre, à écrire en mètres :' + l(`S = π × R²`, `S = π × (1,0 × ${p10('−2')})²`, `S = 3,1 × ${p10('−4')} m²`),
     pq: 'Une conversion ou un rayon oublié rend faux tous les calculs de vitesse : c\'est l\'erreur la plus fréquente du chapitre.',
     app: ['mecanique-fluides', 'module_2_questions', 'Questions : écoulement d\'un fluide'], av: ['debit'] },
   { id: 'flotter', palier: 1, min: 25, nom: 'Prévoir si un corps flotte et calculer le volume immergé',
     cours: 'page 2, I.4', ex: ['iceberg:questions 3 et 4', 'peniche:questions 2, 3 et 4'],
-    q: `Un bloc de bois de masse volumique ${n('600 kg·m<sup>−3</sup>')} et de volume ${n('0,10 m³')} est posé sur l'eau. Flotte-t-il ? Quel est son volume immergé ?`,
+    q: `Un bloc de bois de masse volumique ${n('600 kg·m<sup>−3</sup>')} et de volume ${n('0,10 m³')} est posé sur l'eau. Flotte-t-il ? Quel est son volume immergé ?`,
     r: 'Sa masse volumique est plus petite que celle de l\'eau : il flotte.<br>À l\'équilibre, la poussée d\'Archimède compense le poids :' + l('ρ<sub>eau</sub> × V<sub>immergé</sub> × g = ρ<sub>bois</sub> × V × g', `V<sub>immergé</sub> = ${fr('600', '1000')} × 0,10`, 'V<sub>immergé</sub> = 0,060 m³'),
     pq: 'C\'est l\'utilisation la plus courante de la poussée d\'Archimède : poids et poussée se compensent.',
     app: ['mecanique-fluides', 'module_1c_cours', 'Cours : flotter ou couler'], av: ['archimede'] },
@@ -107,14 +107,14 @@ const COMPETENCES = [
   /* ---------- Réussir au bac ---------- */
   { id: 'conservation', ref: '20.5', palier: 2, min: 30, nom: 'Exploiter la conservation du débit volumique',
     cours: 'pages 2 et 3, II.2', ex: ['arrosage', 'sang'],
-    q: `Dans quelles conditions le débit volumique se conserve-t-il ? L'eau circule à ${n('1,0 m·s<sup>−1</sup>')} dans un tuyau de ${n('6,0 cm²')} qui se rétrécit à ${n('2,0 cm²')}. Calcule la vitesse dans le rétrécissement.`,
-    r: 'Il faut un fluide incompressible, en régime permanent.' + l(`S<sub>A</sub> × ${vA} = S<sub>B</sub> × ${vB}`, `${vB} = ${fr('6,0', '2,0')} × 1,0`, `${vB} = 3,0 m·s<sup>−1</sup>`) + 'Quand la section diminue, la vitesse augmente.',
+    q: `Dans quelles conditions le débit volumique se conserve-t-il ? L'eau circule à ${n('1,0 m·s<sup>−1</sup>')} dans un tuyau de ${n('6,0 cm²')} qui se rétrécit à ${n('2,0 cm²')}. Calcule la vitesse dans le rétrécissement.`,
+    r: 'Il faut un fluide incompressible, en régime permanent.' + l(`S<sub>A</sub> × ${vA} = S<sub>B</sub> × ${vB}`, `${vB} = ${fr('6,0', '2,0')} × 1,0`, `${vB} = 3,0 m·s<sup>−1</sup>`) + 'Quand la section diminue, la vitesse augmente.',
     pq: 'Les sujets s\'en servent juste avant la relation de Bernoulli, une fois les expressions du débit acquises.',
     app: ['mecanique-fluides', 'module_2a_cours', 'Cours : débit volumique'], av: ['debit', 'convertir-section'] },
   { id: 'bernoulli', ref: '20.6', palier: 2, min: 45, nom: 'Exploiter la relation de Bernoulli (elle est fournie)',
     cours: 'pages 3 et 4, III', ex: ['bernoulli-ecrire', 'bernoulli-pression', 'torricelli', 'recuperateur'],
-    q: `La relation de Bernoulli est donnée : ${n(`${demi} × ρ × v² + ρ × g × z + P = constante`)}. Un grand réservoir ouvert a un petit trou, 5,0 m sous la surface. Quelles simplifications peux-tu faire ? Trouve la vitesse de sortie.`,
-    r: 'A est à la surface, B à la sortie du trou.<br>Les deux points sont à l\'air libre : les pressions sont égales.<br>Le réservoir est grand et le trou petit : la vitesse en A est négligeable.' + l(`ρ × g × z<sub>A</sub> = ${demi} × ρ × ${vB}² + ρ × g × z<sub>B</sub>`, `${vB} = √(2 × g × (z<sub>A</sub> − z<sub>B</sub>))`, `${vB} = √(2 × 9,81 × 5,0)`, `${vB} = 9,9 m·s<sup>−1</sup>`),
+    q: `La relation de Bernoulli est donnée : ${n(`${demi} × ρ × v² + ρ × g × z + P = constante`)}. Un grand réservoir ouvert a un petit trou, 5,0 m sous la surface. Quelles simplifications peux-tu faire ? Trouve la vitesse de sortie.`,
+    r: 'A est à la surface, B à la sortie du trou.<br>Les deux points sont à l\'air libre : les pressions sont égales.<br>Le réservoir est grand et le trou petit : la vitesse en A est négligeable.' + l(`ρ × g × z<sub>A</sub> = ${demi} × ρ × ${vB}² + ρ × g × z<sub>B</sub>`, `${vB} = ${rac('2 × g × (z<sub>A</sub> − z<sub>B</sub>)')}`, `${vB} = ${rac('2 × 9,81 × 5,0')}`, `${vB} = 9,9 m·s<sup>−1</sup>`),
     pq: 'La relation est donnée le jour du bac. Ce qui compte, c\'est de choisir les deux points et de justifier les simplifications.',
     app: ['mecanique-fluides', 'module_2b_cours', 'Cours : relation de Bernoulli'], av: ['conservation'] },
   { id: 'sujet-chateau', palier: 2, min: 55, nom: 'Traiter un sujet type bac : le château d\'eau',

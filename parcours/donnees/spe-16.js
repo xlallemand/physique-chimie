@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
 'use strict';
-const { n, l, fr } = PARCOURS;      // n : écriture qui ne se coupe pas ; l : un calcul par ligne ; fr : fraction
+const { n, l, fr, nuc } = PARCOURS;      // aides d'écriture : voir parcours/LISEZMOI.md
 
 /* ------------------------------------------------------------
    1. EXERCICES PAPIER (feuille Exercices-TSpe4), dans l'ordre de la feuille.
@@ -47,7 +47,6 @@ const demi = 't<sub>1/2</sub>', N0 = 'N<sub>0</sub>', A0 = 'A<sub>0</sub>', elt 
 const bm = 'β<sup>−</sup>', bp = 'β<sup>+</sup>';
 const p10 = e => `10<sup>${e}</sup>`;                          // puissance de 10
 // symbole d'un noyau : A au-dessus de Z, devant le symbole
-const nuc = PARCOURS.nuc;                             // symbole d'un noyau : A au-dessus de Z
 
 /* ------------------------------------------------------------
    2. COMPÉTENCES, dans l'ordre où les travailler à l'intérieur d'un palier.
@@ -64,7 +63,7 @@ const COMPETENCES = [
   { id: 'noyau', ref: '16.1', palier: 0, min: 15, nom: 'Donner la composition d\'un noyau et reconnaître des isotopes',
     cours: 'page 1, I.1 et I.2', ex: ['composition', 'stabilite'],
     q: `Donne la composition du noyau ${nuc(60, 27, 'Co')}. Définis des isotopes. Le noyau ${nuc(59, 27, 'Co')} est-il un isotope du premier ?`,
-    r: '27 protons.' + l('Neutrons : 60 − 27 = 33') + 'Des isotopes ont le même nombre de protons, mais des nombres de nucléons différents.<br>Oui : les deux noyaux ont 27 protons.',
+    r: '27 protons.' + l('Neutrons : 60 − 27 = 33') + 'Des isotopes ont le même nombre de protons, mais des nombres de nucléons différents.<br>Oui : les deux noyaux ont 27 protons.',
     pq: 'C\'est la définition de départ : sans elle, on ne peut pas écrire une équation nucléaire.',
     app: ['transformations-nucleaires', 'module_1a_cours', 'Cours : constitution du noyau, isotopes'], av: [] },
   { id: 'types', ref: '16.3', palier: 0, min: 25, nom: `Connaître les types de radioactivité α, ${bm}, ${bp} et γ`,
@@ -81,7 +80,7 @@ const COMPETENCES = [
     app: ['transformations-nucleaires', 'module_3a_cours', 'Cours : désintégration aléatoire et activité'], av: [] },
   { id: 'loi', ref: '16.7', palier: 0, min: 20, nom: 'Connaître et utiliser la loi de décroissance radioactive',
     cours: 'page 4, II.2', ex: ['calculs'],
-    q: `Donne l'expression du nombre de noyaux restants en fonction du temps. Un échantillon contient ${n('4,0 × ' + p10('15'))} noyaux, de constante radioactive ${n('0,10 jour<sup>−1</sup>')}. Combien en reste-t-il au bout de 7,0 jours ?`,
+    q: `Donne l'expression du nombre de noyaux restants en fonction du temps. Un échantillon contient ${n('4,0 × ' + p10('15'))} noyaux, de constante radioactive ${n('0,10 jour<sup>−1</sup>')}. Combien en reste-t-il au bout de 7,0 jours ?`,
     r: l(`N(t) = ${N0} × ${elt}`, `N = 4,0 × ${p10('15')} × e<sup>−0,10×7,0</sup>`, `N = 2,0 × ${p10('15')}`) + 'La durée et la constante radioactive doivent être dans des unités qui vont ensemble (ici, le jour).',
     pq: 'C\'est la loi centrale du chapitre : la demi-vie et la datation viennent d\'elle.',
     app: ['transformations-nucleaires', 'module_3b_cours', 'Cours : équation différentielle et solution'], av: [] },
@@ -107,8 +106,8 @@ const COMPETENCES = [
   /* ---------- Indispensable : à savoir faire ---------- */
   { id: 'lire-demi-vie', palier: 1, min: 15, nom: 'Lire une demi-vie sur une courbe et compter en demi-vies',
     cours: 'page 4, II.3.c', ex: ['demi-graphique:questions 2, 3 et 4'],
-    q: 'Un noyau a une demi-vie de 6,0 h. L\'activité initiale est de 800 MBq. Sans exponentielle, calcule l\'activité au bout de 24 h. Comment lit-on une demi-vie sur une courbe ?',
-    r: l('24 h = 4 demi-vies', `A = ${fr('800', '2<sup>4</sup>')}`, `A = ${fr('800', '16')} = 50 MBq`) + 'Sur la courbe, on cherche la date où il reste la moitié de la valeur initiale.',
+    q: 'Un noyau a une demi-vie de 6,0 h. L\'activité initiale est de 800 MBq. Sans exponentielle, calcule l\'activité au bout de 24 h. Comment lit-on une demi-vie sur une courbe ?',
+    r: l('24 h = 4 demi-vies', `A = ${fr('800', '2<sup>4</sup>')}`, `A = ${fr('800', '16')} = 50 MBq`) + 'Sur la courbe, on cherche la date où il reste la moitié de la valeur initiale.',
     pq: 'C\'est un geste court, sans calculatrice, qui permet aussi de vérifier un résultat.',
     app: ['transformations-nucleaires', 'module_3d_cours', 'Cours : lire une demi-vie'], av: ['demi-vie'] },
   { id: 'lois-conservation', palier: 1, min: 20, nom: 'Compléter une équation avec les lois de conservation',
@@ -133,7 +132,7 @@ const COMPETENCES = [
     app: ['transformations-nucleaires', 'module_3b_cours', 'Cours : équation différentielle et solution'], av: ['activite', 'loi'] },
   { id: 'date', palier: 2, min: 20, nom: 'Calculer une date avec la loi de décroissance',
     cours: 'page 5, III.1, calcul de la durée', ex: ['demi-relation:question 3', 'thyroide:question 3'],
-    q: 'Une source a une demi-vie de 8,0 jours. Au bout de combien de temps son activité est-elle divisée par 10 ?',
+    q: 'Une source a une demi-vie de 8,0 jours. Au bout de combien de temps son activité est-elle divisée par 10 ?',
     r: l(`${fr('A', A0)} = ${elt} = 0,10`, '−λ × t = ln(0,10)', `t = −${fr(demi, 'ln 2')} × ln(0,10)`, `t = −${fr('8,0', 'ln 2')} × ln(0,10)`, 't = 27 jours'),
     pq: 'Il faut isoler la durée avec un logarithme : on le travaille quand la loi et la demi-vie sont acquises.',
     app: ['transformations-nucleaires', 'module_3_questions', 'Questions : décroissance radioactive'], av: ['activite', 'demi-vie'] },
@@ -146,7 +145,7 @@ const COMPETENCES = [
   { id: 'sujet-tep', palier: 2, min: 55, nom: 'Traiter un sujet type bac : la tomographie par émission de positons',
     cours: 'parties I, II et III', ex: ['tep'],
     q: 'Refais les questions 3, 5, 8 et 14 de l\'{tep} sans regarder ta première rédaction.',
-    r: 'Compare avec la correction papier : l\'équation de la désintégration, la masse injectée, l\'activité à 8 h 00 trouvée avec un nombre entier de demi-vies, puis la durée calculée avec un logarithme.',
+    r: 'Compare avec la correction papier : l\'équation de la désintégration, la masse injectée, l\'activité à 8 h 00 trouvée avec un nombre entier de demi-vies, puis la durée calculée avec un logarithme.',
     pq: 'Un sujet complet autour d\'un examen médical : on le garde pour quand les indispensables sont acquis.',
     app: null, av: ['medecine', 'protection', 'lire-demi-vie', 'equation-nucleaire', 'equation-diff', 'date'] },
 
@@ -159,7 +158,7 @@ const COMPETENCES = [
     app: ['transformations-nucleaires', 'module_1b_cours', 'Cours : diagramme (N, Z) et stabilité'], av: ['noyau', 'types'] },
   { id: 'datation', ref: '16.9', palier: 3, min: 35, nom: 'Dater un événement',
     cours: 'page 5, III.1', ex: ['tombe', 'choisir-noyau'],
-    q: 'Pourquoi le carbone 14 permet-il de dater un os ? Il reste 30 % de l\'activité d\'un os récent : calcule son âge. La demi-vie du carbone 14 est de 5730 ans.',
+    q: 'Pourquoi le carbone 14 permet-il de dater un os ? Il reste 30 % de l\'activité d\'un os récent : calcule son âge. La demi-vie du carbone 14 est de 5730 ans.',
     r: 'Tant que l\'organisme vit, son carbone 14 est renouvelé. À sa mort, il n\'y a plus d\'échanges et le carbone 14 se désintègre.' + l(`t = ${fr(demi, 'ln 2')} × ln(${fr(A0, 'A')})`, `t = ${fr('5730', 'ln 2')} × ln(${fr('1', '0,30')})`, `t = 1,0 × ${p10('4')} ans`),
     pq: 'C\'est une application de la loi de décroissance, assez rare dans les sujets.',
     app: ['transformations-nucleaires', 'module_4a_cours', 'Cours : dater avec la radioactivité'], av: ['date'] },
@@ -172,7 +171,7 @@ const COMPETENCES = [
   { id: 'sujet-curiosity', palier: 3, min: 60, nom: 'Traiter un sujet long sur plusieurs chapitres : Curiosity, un robot nucléaire sur Mars',
     cours: 'parties I et II, plus satellites, forces et circuit RC', ex: ['curiosity'],
     q: 'Refais les questions 3, 4 et 6 de l\'{curiosity} sans regarder ta première rédaction.',
-    r: 'Compare avec la correction papier : la constante radioactive et l\'activité, la puissance thermique trouvée avec l\'énergie d\'une désintégration, puis la puissance au bout de 14 ans.',
+    r: 'Compare avec la correction papier : la constante radioactive et l\'activité, la puissance thermique trouvée avec l\'énergie d\'une désintégration, puis la puissance au bout de 14 ans.',
     pq: 'Ce sujet demande aussi trois autres chapitres : c\'est un entraînement de fin d\'année.',
     app: null, av: ['equation-nucleaire', 'demi-vie', 'activite'] }
 ];

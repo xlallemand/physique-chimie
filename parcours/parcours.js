@@ -37,6 +37,7 @@ const l = (...t) => `<span class="lig">${t.map(x => `<span class="calc">${x}</sp
 const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;      // fraction
 const nuc = (A, Z, X) => `<span class="nuc"><span class="az"><span>${A}</span><span>${Z}</span></span>${X}</span>`;   // noyau : A au-dessus de Z
 const vec = s => `<span class="vec-nom">${s}</span>`;                                   // nom d'un vecteur, avec sa flèche
+const rac = x => `<span class="racine"><span class="racine-signe"><span class="racine-lu">√</span><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,62 L2.6,55 L5.6,99 L10,0" vector-effect="non-scaling-stroke"/></svg></span><span class="racine-sous">${x}</span></span>`;   // racine carrée, barre reliée au signe
 
 function lancer(CH) {
 const EX = CH.exercices;
@@ -377,5 +378,5 @@ addEventListener('hashchange', () => { if (demande() !== mode) { mode = demande(
 dessiner(true);
 }
 
-return { lancer, n, l, fr, nuc, vec };
+return { lancer, n, l, fr, nuc, vec, rac };
 })();

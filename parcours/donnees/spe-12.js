@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
 'use strict';
-const { n, l, fr } = PARCOURS;      // n : écriture qui ne se coupe pas ; l : un calcul par ligne ; fr : fraction
+const { n, l, fr } = PARCOURS;      // aides d'écriture : voir parcours/LISEZMOI.md
 
 /* ------------------------------------------------------------
    1. EXERCICES PAPIER (feuille Exercices-TSpe4), dans l'ordre de la feuille.
@@ -88,21 +88,21 @@ const COMPETENCES = [
   /* ---------- Indispensable : à savoir faire ---------- */
   { id: 'prevoir-diffraction', palier: 1, min: 20, nom: 'Prévoir si une onde est diffractée',
     cours: 'page 1, I.1, et page 4, I.4, exemple 1', ex: ['condition:question 3', 'porte'],
-    q: `Un son de 170 Hz et un son de 17 kHz passent par une porte de 90 cm ${n('(c = 340 m·s<sup>−1</sup>)')}. Lequel est diffracté ? Justifie.`,
-    r: l(`λ = ${fr('c', 'f')}`, `170 Hz : λ = ${fr('340', '170')} = 2,0 m`, `17 kHz : λ = ${fr('340', '17 × ' + p10('3'))} = 0,020 m`) + 'La porte n\'est pas grande devant 2,0 m : le son grave est diffracté.<br>Elle est très grande devant 2,0 cm : la diffraction du son aigu n\'est pas visible.',
+    q: `Un son de 170 Hz et un son de 17 kHz passent par une porte de 90 cm ${n('(c = 340 m·s<sup>−1</sup>)')}. Lequel est diffracté ? Justifie.`,
+    r: l(`λ = ${fr('c', 'f')}`, `170 Hz : λ = ${fr('340', '170')} = 2,0 m`, `17 kHz : λ = ${fr('340', '17 × ' + p10('3'))} = 0,020 m`) + 'La porte n\'est pas grande devant 2,0 m : le son grave est diffracté.<br>Elle est très grande devant 2,0 cm : la diffraction du son aigu n\'est pas visible.',
     pq: 'C\'est la définition appliquée à un cas concret : calculer une longueur d\'onde, puis la comparer à l\'ouverture.',
     app: ['diffraction-interferences', 'module_1_simulation', 'Animation : diffraction par un obstacle'], av: ['definir-diffraction'] },
   { id: 'calculer-angle', palier: 1, min: 20, nom: 'Calculer un angle de diffraction, une longueur d\'onde ou une largeur de fente',
     cours: 'page 2, I.2', ex: ['calculs-angle:questions 2 et 3'],
-    q: 'Un laser de longueur d\'onde 650 nm éclaire un fil de 0,10 mm de diamètre. Calcule l\'angle de diffraction. Quelle serait la largeur d\'une fente qui donne un angle deux fois plus grand ?',
-    r: l(`θ = ${fr('650 × ' + p10('−9'), '0,10 × ' + p10('−3'))}`, `θ = 6,5 × ${p10('−3')} rad`) + 'L\'angle est deux fois plus grand si la largeur est deux fois plus petite : 0,050 mm.',
+    q: 'Un laser de longueur d\'onde 650 nm éclaire un fil de 0,10 mm de diamètre. Calcule l\'angle de diffraction. Quelle serait la largeur d\'une fente qui donne un angle deux fois plus grand ?',
+    r: l(`θ = ${fr('650 × ' + p10('−9'), '0,10 × ' + p10('−3'))}`, `θ = 6,5 × ${p10('−3')} rad`) + 'L\'angle est deux fois plus grand si la largeur est deux fois plus petite : 0,050 mm.',
     pq: 'C\'est l\'utilisation directe de la formule. Les erreurs viennent surtout des puissances de 10.',
     app: ['diffraction-interferences', 'module_1_questions', 'Questions : diffraction'], av: ['angle'] },
 
   /* ---------- Réussir au bac ---------- */
   { id: 'marche', ref: '12.7', palier: 2, min: 30, nom: 'Calculer une différence de marche et conclure',
     cours: 'page 5, II.1', ex: ['cuve', 'ultrasons'],
-    q: 'Deux haut-parleurs synchrones émettent un son de longueur d\'onde 40 cm. Un point M est à 2,00 m de l\'un et à 2,60 m de l\'autre. Le son y est-il fort ou faible ?',
+    q: 'Deux haut-parleurs synchrones émettent un son de longueur d\'onde 40 cm. Un point M est à 2,00 m de l\'un et à 2,60 m de l\'autre. Le son y est-il fort ou faible ?',
     r: l('δ = 2,60 − 2,00 = 0,60 m', `${fr('δ', 'λ')} = ${fr('0,60', '0,40')}`, `${fr('δ', 'λ')} = 1,5`) + 'C\'est un entier plus un demi : les interférences sont destructives, le son est faible.',
     pq: 'Les sujets le demandent, une fois les conditions connues. La méthode est toujours la même : calculer, diviser par la longueur d\'onde, conclure.',
     app: ['diffraction-interferences', 'module_2_simulation', 'Animation : différence de marche'], av: ['conditions'] },
@@ -114,7 +114,7 @@ const COMPETENCES = [
     app: ['diffraction-interferences', 'module_1b_cours', 'Cours : angle de diffraction'], av: ['angle'] },
   { id: 'mesurer', ref: '12.4', palier: 2, min: 35, nom: 'Mesurer une longueur d\'onde ou une taille avec la diffraction',
     cours: 'page 3, applications 1 et 2', ex: ['largeur-tache', 'longueur-laser', 'cheveu'],
-    q: 'Un laser de longueur d\'onde 650 nm éclaire un cheveu. Sur un écran placé à 2,00 m, la tache centrale mesure 3,2 cm. Calcule le diamètre du cheveu.',
+    q: 'Un laser de longueur d\'onde 650 nm éclaire un cheveu. Sur un écran placé à 2,00 m, la tache centrale mesure 3,2 cm. Calcule le diamètre du cheveu.',
     r: l(`θ = ${fr('l', '2D')} et θ = ${fr('λ', 'a')}`, `a = ${fr('2 × λ × D', 'l')}`, `a = ${fr('2 × 650 × ' + p10('−9') + ' × 2,00', '3,2 × ' + p10('−2'))}`, `a = 8,1 × ${p10('−5')} m`, 'a = 81 µm'),
     pq: 'Il faut réunir les deux expressions de l\'angle : on le travaille quand chacune est acquise.',
     app: ['diffraction-interferences', 'module_1c_cours', 'Cours : exploiter une droite'], av: ['montage', 'calculer-angle'] },
@@ -140,8 +140,8 @@ const COMPETENCES = [
     app: ['diffraction-interferences', 'module_2a_cours', 'Cours : différence de marche et interférences'], av: ['conditions'] },
   { id: 'interfrange', ref: '12.8', palier: 3, min: 35, nom: 'Mesurer un interfrange et exploiter sa relation (donnée)',
     cours: 'page 6, II.2', ex: ['mesure-interfrange', 'calculs-interfrange', 'unites', 'meme-figure'],
-    q: `Sur un écran placé à 2,00 m de deux fentes distantes de 0,20 mm, 5 interfranges mesurent 32 mm. Calcule la longueur d'onde. Donnée : ${n('i = ' + fr('λ × D', a12))}.`,
-    r: l('5i = 32 mm donc i = 6,4 mm', `λ = ${fr('i × ' + a12, 'D')}`, `λ = ${fr('6,4 × ' + p10('−3') + ' × 0,20 × ' + p10('−3'), '2,00')}`, `λ = 6,4 × ${p10('−7')} m`, 'λ = 640 nm'),
+    q: `Sur un écran placé à 2,00 m de deux fentes distantes de 0,20 mm, 5 interfranges mesurent 32 mm. Calcule la longueur d'onde. Donnée : ${n('i = ' + fr('λ × D', a12))}.`,
+    r: l('5i = 32 mm donc i = 6,4 mm', `λ = ${fr('i × ' + a12, 'D')}`, `λ = ${fr('6,4 × ' + p10('−3') + ' × 0,20 × ' + p10('−3'), '2,00')}`, `λ = 6,4 × ${p10('−7')} m`, 'λ = 640 nm'),
     pq: 'La relation est donnée dans l\'énoncé : ton cours dit qu\'elle n\'est pas à connaître. C\'est plus rare dans les sujets.',
     app: ['diffraction-interferences', 'module_3a_cours', 'Cours : l\'interfrange'], av: ['definir-interferences'] },
   { id: 'etablir-interfrange', ref: '12.9', palier: 3, min: 30, nom: 'Établir l\'expression de l\'interfrange',
@@ -152,7 +152,7 @@ const COMPETENCES = [
     app: ['diffraction-interferences', 'module_3b_cours', 'Cours : établir l\'interfrange'], av: ['conditions', 'interfrange'] },
   { id: 'couches-minces', palier: 3, min: 35, nom: 'Expliquer un antireflet ou les couleurs d\'une bulle de savon',
     cours: 'page 7, II.4 et II.5', ex: ['antireflet', 'bulle'],
-    q: 'Pour supprimer le reflet d\'un verre, la différence de marche entre les deux rayons réfléchis vaut deux fois l\'indice fois l\'épaisseur de la couche. Quelle épaisseur minimale faut-il, avec un indice de 1,40 et une longueur d\'onde de 560 nm ?',
+    q: 'Pour supprimer le reflet d\'un verre, la différence de marche entre les deux rayons réfléchis vaut deux fois l\'indice fois l\'épaisseur de la couche. Quelle épaisseur minimale faut-il, avec un indice de 1,40 et une longueur d\'onde de 560 nm ?',
     r: 'Il faut des interférences destructives.' + l(`2n × e = ${fr('λ', '2')}`, `e = ${fr('λ', '4n')}`, `e = ${fr('560', '4 × 1,40')}`, 'e = 100 nm'),
     pq: 'La situation est nouvelle et la différence de marche est donnée : il faut avoir du recul sur les conditions.',
     app: ['diffraction-interferences', 'module_3c_cours', 'Cours : couleurs interférentielles et applications'], av: ['marche'] },

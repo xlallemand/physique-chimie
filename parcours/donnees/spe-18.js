@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
 'use strict';
-const { n, l, fr } = PARCOURS;      // n : écriture qui ne se coupe pas ; l : un calcul par ligne ; fr : fraction
+const { n, l, fr } = PARCOURS;      // aides d'écriture : voir parcours/LISEZMOI.md
 
 /* ------------------------------------------------------------
    1. EXERCICES PAPIER (feuille Exercices-TSpe4), dans l'ordre de la feuille.
@@ -67,7 +67,7 @@ const COMPETENCES = [
     app: ['equilibre-piles', 'module_1a_cours', 'Cours : équilibre dynamique'], av: [] },
   { id: 'quotient', ref: '18.2', palier: 0, min: 20, nom: 'Écrire et calculer un quotient de réaction',
     cours: 'page 1, I.2', ex: ['ecrire-quotient'],
-    q: `Écris l'expression du quotient de réaction pour ${n('2 ' + Fe3 + '(aq) + Cu(s) ⇄ 2 ' + Fe2 + '(aq) + ' + Cu2 + '(aq)')}. Quelles espèces n'y apparaissent pas ?`,
+    q: `Écris l'expression du quotient de réaction pour ${n('2 ' + Fe3 + '(aq) + Cu(s) ⇄')} ${n('2 ' + Fe2 + '(aq) + ' + Cu2 + '(aq)')}. Quelles espèces n'y apparaissent pas ?`,
     r: l(`${Qr} = ${fr(`[${Fe2}]<sup>2</sup> × [${Cu2}]`, `[${Fe3}]<sup>2</sup>`)}`) + 'Les produits sont en haut, les réactifs en bas, chacun avec son nombre stœchiométrique en exposant.<br>Les solides et l\'eau n\'apparaissent pas.',
     pq: 'C\'est une formule du cours. Sans elle, on ne peut ni calculer une constante d\'équilibre, ni prévoir un sens d\'évolution.',
     app: ['equilibre-piles', 'module_1b_cours', 'Cours : quotient de réaction'], av: [] },
@@ -85,7 +85,7 @@ const COMPETENCES = [
     app: ['equilibre-piles', 'module_3b_cours', 'Cours : constitution d\'une pile'], av: [] },
   { id: 'capacite', ref: '18.9', palier: 0, min: 25, nom: 'Relier capacité, intensité, durée et quantité d\'électrons',
     cours: 'page 8, III.4', ex: ['charge-duree', 'charge-electrons'],
-    q: `Donne les deux expressions de la capacité d'une pile : en fonction de l'intensité et de la durée, puis en fonction de la quantité d'électrons. Calcule la quantité d'électrons échangée par une pile qui débite 100 mA pendant 10 h. Donnée : ${n('F = 9,65 × ' + p10('4') + ' C·mol<sup>−1</sup>')}.`,
+    q: `Donne les deux expressions de la capacité d'une pile : en fonction de l'intensité et de la durée, puis en fonction de la quantité d'électrons. Calcule la quantité d'électrons échangée par une pile qui débite 100 mA pendant 10 h. Donnée : ${n('F = 9,65 × ' + p10('4') + ' C·mol<sup>−1</sup>')}.`,
     r: l('Q = I × Δt', `Q = ${ne} × F`) + l('Q = 0,100 × 10 × 3600', `Q = 3,6 × ${p10('3')} C`, `${ne} = ${fr('Q', 'F')}`, `${ne} = 3,7 × ${p10('−2')} mol`),
     pq: 'Ce sont deux formules du cours, utilisées aussi en électrolyse. L\'erreur classique : oublier de convertir les heures en secondes.',
     app: ['equilibre-piles', 'module_3d_cours', 'Cours : capacité d\'une pile'], av: [] },
@@ -99,7 +99,7 @@ const COMPETENCES = [
   /* ---------- Indispensable : à savoir faire ---------- */
   { id: 'calculer-melange', palier: 1, min: 20, nom: 'Calculer un quotient de réaction après un mélange',
     cours: 'page 1, I.2.b, et page 3, exemple 2', ex: ['melange'],
-    q: `On mélange 20 mL d'une solution d'ions ${Ag1} à ${n('0,10 ' + M)} et 30 mL d'une autre solution. Quelle est la concentration des ions ${Ag1} juste après le mélange ?`,
+    q: `On mélange 20 mL d'une solution d'ions ${Ag1} à ${n('0,10 ' + M)} et 30 mL d'une autre solution. Quelle est la concentration des ions ${Ag1} juste après le mélange ?`,
     r: l(`n = 0,10 × 20 × ${p10('−3')} = 2,0 × ${p10('−3')} mol`, 'V = 20 + 30 = 50 mL', `[${Ag1}] = ${fr('2,0 × ' + p10('−3'), '50 × ' + p10('−3'))}`, `[${Ag1}] = 4,0 × ${p10('−2')} ${M}`) + 'C\'est cette concentration, et non celle du flacon, qu\'il faut mettre dans le quotient de réaction.',
     pq: 'L\'oubli de la dilution est l\'erreur la plus fréquente : elle rend faux tout ce qui suit.',
     app: ['equilibre-piles', 'module_1_simulation', 'Simulateur : quotient de réaction et constante d\'équilibre'], av: ['quotient'] },
@@ -125,8 +125,8 @@ const COMPETENCES = [
     app: ['equilibre-piles', 'module_3c_cours', 'Cours : fonctionnement d\'une pile'], av: ['constitution', 'demi-equations'] },
   { id: 'capacite-constitution', ref: '18.10', palier: 2, min: 40, nom: 'Déterminer la capacité d\'une pile à partir de sa constitution',
     cours: 'pages 8 et 9, III.4', ex: ['capacite-nickel', 'capacite-diiode'],
-    q: `Une pile contient 0,050 mol de zinc et 0,020 mol d'ions ${Cu2}. Sa réaction ${n('Zn + ' + Cu2 + ' → ' + Zn2 + ' + Cu')} est totale. Calcule sa capacité, puis sa durée de fonctionnement pour un courant de 100 mA. Donnée : ${n('F = 9,65 × ' + p10('4') + ' C·mol<sup>−1</sup>')}.`,
-    r: `Les ions ${Cu2} sont le réactif limitant.` + l('x<sub>max</sub> = 0,020 mol', `${ne} = 2 × x<sub>max</sub> = 0,040 mol`, `Q = ${ne} × F`, `Q = 3,9 × ${p10('3')} C`) + l(`Δt = ${fr('Q', 'I')}`, `Δt = 3,9 × ${p10('4')} s, soit environ 11 h`),
+    q: `Une pile contient 0,050 mol de zinc et 0,020 mol d'ions ${Cu2}. Sa réaction ${n('Zn + ' + Cu2 + ' → ' + Zn2 + ' + Cu')} est totale. Calcule sa capacité, puis sa durée de fonctionnement pour un courant de 100 mA. Donnée : ${n('F = 9,65 × ' + p10('4') + ' C·mol<sup>−1</sup>')}.`,
+    r: `Les ions ${Cu2} sont le réactif limitant.` + l('x<sub>max</sub> = 0,020 mol', `${ne} = 2 × x<sub>max</sub> = 0,040 mol`, `Q = ${ne} × F`, `Q = 3,9 × ${p10('3')} C`) + l(`Δt = ${fr('Q', 'I')}`, `Δt = 3,9 × ${p10('4')} s, soit environ 11 h`),
     pq: 'Le calcul enchaîne réactif limitant, électrons échangés, charge et durée : chaque étape doit être acquise.',
     app: ['equilibre-piles', 'module_3_questions', 'Questions : piles'], av: ['capacite', 'demi-equations'] },
   { id: 'sujet-daniell', palier: 2, min: 55, nom: 'Traiter un sujet type bac : la pile Daniell',

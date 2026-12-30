@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
 'use strict';
-const { n, l, fr } = PARCOURS;      // n : écriture qui ne se coupe pas ; l : un calcul par ligne ; fr : fraction
+const { n, l, fr } = PARCOURS;      // aides d'écriture : voir parcours/LISEZMOI.md
 
 /* ------------------------------------------------------------
    1. EXERCICES PAPIER (feuille Exercices-TSpe4), dans l'ordre de la feuille.
@@ -67,25 +67,25 @@ const COMPETENCES = [
     app: ['ondes-doppler', 'module_1b_cours', 'Cours : ondes sinusoïdales'], av: [] },
   { id: 'celerite', ref: '11.2', palier: 0, min: 20, nom: 'Calculer une célérité ou un retard',
     cours: 'page 1, I.3', ex: ['orage', 'salve'],
-    q: `Un cri est émis à 510 m d'un mur. La célérité du son est de ${n('340 ' + ms)}. Au bout de combien de temps la personne qui crie entend-elle l'écho ?`,
-    r: l(`v = ${fr('d', 'τ')} donc τ = ${fr('d', 'v')}`, 'd = 2 × 510 = 1020 m (aller et retour)', `τ = ${fr('1020', '340')}`, 'τ = 3,00 s'),
+    q: `Un cri est émis à 510 m d'un mur. La célérité du son est de ${n('340 ' + ms)}. Au bout de combien de temps la personne qui crie entend-elle l'écho ?`,
+    r: l(`v = ${fr('d', 'τ')} donc τ = ${fr('d', 'v')}`, 'd = 2 × 510 = 1020 m (aller et retour)', `τ = ${fr('1020', '340')}`, 'τ = 3,00 s'),
     pq: 'C\'est une formule du cours, valable pour toutes les ondes. Elle sert aussi à démontrer le décalage Doppler.',
     app: ['ondes-doppler', 'module_1a_cours', 'Cours : ondes et célérité'], av: [] },
   { id: 'longueur-onde', ref: '11.3', palier: 0, min: 20, nom: 'Relier longueur d\'onde, célérité et fréquence (ou période)',
     cours: 'page 3, II.2.c et II.3', ex: ['calculs-onde', 'changement-milieu'],
-    q: `Exprime la célérité en fonction de la longueur d'onde et de la période, puis en fonction de la longueur d'onde et de la fréquence. Calcule la longueur d'onde d'un son de 850 Hz dans l'air ${n('(340 ' + ms + ')')}. Que devient la fréquence si le son passe dans l'eau ?`,
+    q: `Exprime la célérité en fonction de la longueur d'onde et de la période, puis en fonction de la longueur d'onde et de la fréquence. Calcule la longueur d'onde d'un son de 850 Hz dans l'air ${n('(340 ' + ms + ')')}. Que devient la fréquence si le son passe dans l'eau ?`,
     r: l(`c = ${fr('λ', 'T')}`, 'c = λ × f', `λ = ${fr('340', '850')}`, 'λ = 0,400 m') + 'La fréquence ne change pas : elle est imposée par la source. Ce sont la célérité et la longueur d\'onde qui changent.',
     pq: 'C\'est une formule du cours, et tu la retrouves en diffraction, en interférences et avec les photons.',
     app: ['ondes-doppler', 'module_1b_cours', 'Cours : ondes sinusoïdales'], av: ['definir-onde'] },
   { id: 'intensite', ref: '11.4', palier: 0, min: 20, nom: 'Connaître l\'expression de l\'intensité sonore en fonction de la puissance et de la surface',
     cours: 'page 4, III.2.a', ex: ['puissance-surface', 'toutes-directions'],
-    q: `Donne l'expression de l'intensité sonore en fonction de la puissance et de la surface, avec les unités. Calcule-la pour une source de 1,0 W, à 2,0 m, qui émet dans toutes les directions ${n('(surface d\'une sphère : 4πd<sup>2</sup>)')}.`,
-    r: l(`I = ${fr('P', 'S')}`, `S = 4π × 2,0<sup>2</sup> = 50 m<sup>2</sup>`, `I = ${fr('1,0', '50')}`, `I = 2,0 × ${p10('−2')} ${Wm}`) + `P est en watts (W), S en mètres carrés (m<sup>2</sup>), I en ${Wm}.`,
+    q: `Donne l'expression de l'intensité sonore en fonction de la puissance et de la surface, avec les unités. Calcule-la pour une source de 1,0 W, à 2,0 m, qui émet dans toutes les directions ${n('(surface d\'une sphère : 4πd<sup>2</sup>)')}.`,
+    r: l(`I = ${fr('P', 'S')}`, `S = 4π × 2,0<sup>2</sup> = 50 m<sup>2</sup>`, `I = ${fr('1,0', '50')}`, `I = 2,0 × ${p10('−2')} ${Wm}`) + `P est en watts (W), S en mètres carrés (m<sup>2</sup>), I en ${Wm}.`,
     pq: 'C\'est une définition du cours. Tous les calculs de niveau sonore et d\'atténuation partent de l\'intensité.',
     app: ['ondes-doppler', 'module_2a_cours', 'Cours : intensité sonore'], av: [] },
   { id: 'niveau-sonore', ref: '11.5', palier: 0, min: 25, nom: 'Passer de l\'intensité sonore au niveau sonore et inversement',
     cours: 'page 4, III.2.b', ex: ['niveau'],
-    q: `Calcule le niveau sonore pour une intensité de ${n('2,0 × ' + p10('−5') + ' ' + Wm)}. Calcule ensuite l'intensité sonore d'un son de 70 dB.`,
+    q: `Calcule le niveau sonore pour une intensité de ${n('2,0 × ' + p10('−5') + ' ' + Wm)}. Calcule ensuite l'intensité sonore d'un son de 70 dB.`,
     r: l(`L = 10 × log(${fr('I', I0)})`, `L = 10 × log(${fr('2,0 × ' + p10('−5'), '1,0 × ' + p10('−12'))})`, 'L = 73 dB') + l(`I = ${I0} × 10<sup>L/10</sup>`, `I = 1,0 × ${p10('−12')} × ${p10('7,0')}`, `I = 1,0 × ${p10('−5')} ${Wm}`),
     pq: 'C\'est une formule du cours, à savoir utiliser dans les deux sens. Presque tous les calculs sur le son passent par elle.',
     app: ['ondes-doppler', 'module_2b_cours', 'Cours : niveau sonore'], av: ['intensite'] },
@@ -99,14 +99,14 @@ const COMPETENCES = [
   /* ---------- Indispensable : à savoir faire ---------- */
   { id: 'mesurer-periode', palier: 1, min: 15, nom: 'Mesurer une période ou une longueur d\'onde avec précision',
     cours: 'page 2, II.1 et II.2', ex: ['oscillogramme'],
-    q: 'Sur un écran réglé à 0,50 ms par division, 5 périodes occupent 8,0 divisions. Calcule la période, puis la fréquence. Pourquoi mesurer plusieurs périodes ?',
+    q: 'Sur un écran réglé à 0,50 ms par division, 5 périodes occupent 8,0 divisions. Calcule la période, puis la fréquence. Pourquoi mesurer plusieurs périodes ?',
     r: l('5T = 8,0 × 0,50 = 4,0 ms', 'T = 0,80 ms', `f = ${fr('1', 'T')} = ${fr('1', '0,80 × ' + p10('−3'))}`, `f = 1,3 × ${p10('3')} Hz`) + 'L\'erreur de lecture est divisée par le nombre de périodes : la mesure est plus précise.',
     pq: 'C\'est un geste de base : la fréquence et la célérité se calculent à partir de cette mesure.',
     app: ['ondes-doppler', 'module_1_questions', 'Questions : ondes et célérité'], av: ['definir-onde', 'longueur-onde'] },
   { id: 'trois-decibels', palier: 1, min: 20, nom: 'Montrer de combien augmente le niveau sonore quand l\'intensité double',
     cours: 'page 4, III.2.c', ex: ['exposition'],
     q: 'L\'intensité sonore est multipliée par 2. Montre par un calcul de combien de décibels augmente le niveau sonore.',
-    r: l(`L′ = 10 × log(${fr('2I', I0)})`, `L′ = 10 × log 2 + 10 × log(${fr('I', I0)})`, 'L′ = 3 + L') + 'Le niveau sonore augmente de 3 dB, quel que soit le niveau de départ.',
+    r: l(`L′ = 10 × log(${fr('2I', I0)})`, `L′ = 10 × log 2 + 10 × log(${fr('I', I0)})`, 'L′ = 3 + L') + 'Le niveau sonore augmente de 3 dB, quel que soit le niveau de départ.',
     pq: 'Le cours demande cette justification. La même propriété du logarithme sert pour l\'addition des sons et pour l\'atténuation.',
     app: ['ondes-doppler', 'module_2_questions', 'Questions : intensité et niveau sonore'], av: ['niveau-sonore'] },
 
@@ -119,13 +119,13 @@ const COMPETENCES = [
     app: ['ondes-doppler', 'module_2d_cours', 'Cours : atténuation'], av: ['intensite', 'niveau-sonore'] },
   { id: 'attenuation-absorption', ref: '11.7', refAvec: 'les deux atténuations sont comptées ensemble', palier: 2, min: 25, nom: 'Définir et calculer une atténuation par absorption',
     cours: 'page 6, III.3.b', ex: ['vitrage', 'bouchons'],
-    q: 'Un mur a une atténuation par absorption de 30 dB. Le niveau sonore dehors est de 75 dB. Calcule le niveau dans la pièce. Quelle fraction de l\'intensité sonore traverse le mur ?',
+    q: 'Un mur a une atténuation par absorption de 30 dB. Le niveau sonore dehors est de 75 dB. Calcule le niveau dans la pièce. Quelle fraction de l\'intensité sonore traverse le mur ?',
     r: l('A = L<sub>incident</sub> − L<sub>transmis</sub>', 'L<sub>transmis</sub> = 75 − 30 = 45 dB') + l(`10 × log(${fr('I<sub>incident</sub>', 'I<sub>transmis</sub>')}) = 30`, `${fr('I<sub>incident</sub>', 'I<sub>transmis</sub>')} = ${p10('3')}`) + 'Le mur laisse passer un millième de l\'intensité sonore.',
     pq: 'Les sujets le demandent, une fois le niveau sonore acquis : c\'est une différence de deux niveaux.',
     app: ['ondes-doppler', 'module_2d_cours', 'Cours : atténuation'], av: ['niveau-sonore'] },
   { id: 'exploiter-doppler', ref: '11.10', palier: 2, min: 40, nom: 'Exploiter le décalage Doppler (son, radar, étoile)',
     cours: 'page 7, IV.2.b, et page 8, IV.3', ex: ['klaxon', 'radar', 'etoile'],
-    q: `Une voiture klaxonne à 400 Hz. Un piéton immobile entend 425 Hz. S'approche-t-elle ? Calcule sa vitesse. Donnée : ${n(fR + ' = ' + fE + ' × ' + fr('c', 'c − ' + vE))} pour un émetteur qui s'approche, avec ${n('c = 340 ' + ms)}.`,
+    q: `Une voiture klaxonne à 400 Hz. Un piéton immobile entend 425 Hz. S'approche-t-elle ? Calcule sa vitesse. Donnée : ${n(fR + ' = ' + fE + ' × ' + fr('c', 'c − ' + vE))} pour un émetteur qui s'approche, avec ${n('c = 340 ' + ms)}.`,
     r: `La fréquence reçue est plus grande : la voiture s'approche.` + l(`${fR} × (c − ${vE}) = ${fE} × c`, `${vE} = c × (1 − ${fr(fE, fR)})`, `${vE} = 340 × (1 − ${fr('400', '425')})`, `${vE} = 20,0 ${ms}`),
     pq: 'Les sujets donnent la relation ou la font établir : il faut surtout savoir isoler la vitesse et conclure.',
     app: ['ondes-doppler', 'module_3c_cours', 'Cours : vitesse de l\'émetteur'], av: ['doppler'] },
@@ -145,7 +145,7 @@ const COMPETENCES = [
   /* ---------- Aller plus loin ---------- */
   { id: 'additionner', ref: '11.6', palier: 3, min: 25, nom: 'Trouver le niveau sonore de plusieurs sources',
     cours: 'page 5, III.2.d', ex: ['saxophones', 'sources-differentes'],
-    q: 'Une trompette seule produit 70 dB. Quel est le niveau sonore de 5 trompettes identiques au même endroit ? Quelle est l\'erreur à ne pas faire ?',
+    q: 'Une trompette seule produit 70 dB. Quel est le niveau sonore de 5 trompettes identiques au même endroit ? Quelle est l\'erreur à ne pas faire ?',
     r: 'On additionne les intensités, jamais les niveaux sonores.' + l(`I = 5 × I<sub>1</sub>`, `L = 10 × log(${fr('5 × I<sub>1</sub>', I0)})`, 'L = 10 × log 5 + 70', 'L = 77 dB'),
     pq: 'C\'est assez rare dans les sujets et rien d\'autre ne s\'appuie dessus : à garder pour quand le niveau sonore est acquis.',
     app: ['ondes-doppler', 'module_2c_cours', 'Cours : plusieurs sources'], av: ['niveau-sonore', 'trois-decibels'] },
@@ -164,7 +164,7 @@ const COMPETENCES = [
   { id: 'sujet-fusee', palier: 3, min: 60, nom: 'Traiter un sujet long sur plusieurs chapitres : la fusée au vinaigre',
     cours: 'tout le chapitre, plus réactif limitant, gaz parfait, lois de Newton et énergie mécanique', ex: ['fusee'],
     q: 'Refais les questions 8, 9 et 10 de l\'{fusee} sans regarder ta première rédaction.',
-    r: 'Compare avec la correction papier : la fréquence reçue selon le sens du mouvement, l\'atténuation entre 1,0 m et 11 m, puis la vitesse juste avant l\'arrivée au sol.',
+    r: 'Compare avec la correction papier : la fréquence reçue selon le sens du mouvement, l\'atténuation entre 1,0 m et 11 m, puis la vitesse juste avant l\'arrivée au sol.',
     pq: 'Ce sujet demande aussi quatre autres chapitres : c\'est un entraînement de fin d\'année.',
     app: null, av: ['attenuation-geometrique', 'exploiter-doppler'] }
 ];

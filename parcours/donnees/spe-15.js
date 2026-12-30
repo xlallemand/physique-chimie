@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
 'use strict';
-const { n, l, fr } = PARCOURS;      // n : écriture qui ne se coupe pas ; l : un calcul par ligne ; fr : fraction
+const { n, l, fr } = PARCOURS;      // aides d'écriture : voir parcours/LISEZMOI.md
 
 /* ------------------------------------------------------------
    1. EXERCICES PAPIER (feuille Exercices-TSpe4), dans l'ordre de la feuille.
@@ -75,15 +75,15 @@ const COMPETENCES = [
     app: ['cinetique-chimique', 'module_1d_cours', 'Cours : catalyse'], av: [] },
   { id: 'demi-reaction', ref: '15.5', palier: 0, min: 25, nom: 'Définir et déterminer un temps de demi-réaction',
     cours: 'page 5, III.1', ex: ['demi-lecture', 'demi-exces'],
-    q: 'Définis le temps de demi-réaction. La concentration d\'un réactif passe de 12 à 2 mmol·L<sup>−1</sup>, puis ne varie plus. Quelle concentration faut-il chercher sur la courbe pour lire le temps de demi-réaction ?',
-    r: 'C\'est la durée au bout de laquelle l\'avancement est égal à la moitié de l\'avancement final.' + l('Quantité consommée à la fin : 12 − 2 = 10 mmol·L<sup>−1</sup>', 'À la moitié : 5 mmol·L<sup>−1</sup> consommées', 'Il reste : 12 − 5 = 7 mmol·L<sup>−1</sup>'),
+    q: 'Définis le temps de demi-réaction. La concentration d\'un réactif passe de 12 à 2 mmol·L<sup>−1</sup>, puis ne varie plus. Quelle concentration faut-il chercher sur la courbe pour lire le temps de demi-réaction ?',
+    r: 'C\'est la durée au bout de laquelle l\'avancement est égal à la moitié de l\'avancement final.' + l('Consommé à la fin : 12 − 2 = 10 mmol·L<sup>−1</sup>', 'À la moitié : 5 mmol·L<sup>−1</sup> consommées', 'Il reste : 12 − 5 = 7 mmol·L<sup>−1</sup>'),
     pq: 'C\'est une définition du cours, avec une lecture de graphique qui revient très souvent.',
     app: ['cinetique-chimique', 'module_2a_cours', 'Cours : temps de demi-réaction'], av: [] },
   { id: 'vitesses', ref: '15.6', palier: 0, min: 20, nom: 'Définir les vitesses volumiques d\'apparition et de disparition',
     cours: 'page 6, III.2.a', ex: ['apparition:question 1', 'signe-moins:question 1'],
     q: 'Donne l\'expression de la vitesse volumique d\'apparition d\'un produit P et de la vitesse volumique de disparition d\'un réactif R en fonction de leurs concentrations, avec les unités. Pourquoi y a-t-il un signe moins dans l\'une des deux ?',
     r: l(`${va}(P) = ${fr('d[P]', 'dt')}`, `${vd}(R) = −${fr('d[R]', 'dt')}`) + `Si t est en secondes, les vitesses sont en ${n('mol·L<sup>−1</sup>·s<sup>−1</sup>')}.<br>La concentration du réactif diminue : sa dérivée est négative. Le signe moins donne une vitesse positive.`,
-    pq: 'Ce sont deux définitions du cours. La loi de vitesse d\'ordre 1 s\'appuie dessus.',
+    pq: 'Ce sont deux définitions du cours. La loi de vitesse d\'ordre 1 s\'appuie dessus.',
     app: ['cinetique-chimique', 'module_2b_cours', 'Cours : vitesses volumiques'], av: [] },
 
   /* ---------- Indispensable : à savoir faire ---------- */
@@ -109,8 +109,8 @@ const COMPETENCES = [
     app: ['cinetique-chimique', 'module_1a_cours', 'Cours : réactions lentes et rapides, suivi temporel'], av: [] },
   { id: 'tangente', ref: '15.7', palier: 2, min: 30, nom: 'Déterminer une vitesse volumique avec une tangente',
     cours: 'page 6, III.2.b', ex: ['apparition:question 2', 'apparition-tangente', 'signe-moins:questions 2 et 3', 'disparition-tangente'],
-    q: 'La tangente à l\'origine de la courbe [P] en fonction du temps passe par le point (20 s ; 8,0 mmol·L<sup>−1</sup>). Calcule la vitesse volumique d\'apparition à la date 0. Comment évolue-t-elle ensuite ? Pourquoi ?',
-    r: l(`${va} = ${fr('8,0 − 0', '20 − 0')}`, `${va} = 0,40 mmol·L<sup>−1</sup>·s<sup>−1</sup>`) + 'Elle diminue : la tangente est de moins en moins inclinée. Les réactifs sont consommés, leur concentration baisse, et c\'est un facteur cinétique.',
+    q: 'La tangente à l\'origine de la courbe [P] en fonction du temps passe par le point (20 s ; 8,0 mmol·L<sup>−1</sup>). Calcule la vitesse volumique d\'apparition à la date 0. Comment évolue-t-elle ensuite ? Pourquoi ?',
+    r: l(`${va} = ${fr('8,0 − 0', '20 − 0')}`, `${va} = 0,40 mmol·L<sup>−1</sup>·s<sup>−1</sup>`) + 'Elle diminue : la tangente est de moins en moins inclinée. Les réactifs sont consommés, leur concentration baisse, et c\'est un facteur cinétique.',
     pq: 'Les sujets le demandent, une fois les définitions des vitesses acquises.',
     app: ['cinetique-chimique', 'module_2_simulation', 'Atelier : lire une courbe cinétique'], av: ['vitesses'] },
   { id: 'ordre-1', ref: '15.8', palier: 2, min: 35, nom: 'Vérifier si une réaction suit une loi de vitesse d\'ordre 1',
@@ -154,7 +154,7 @@ const COMPETENCES = [
   { id: 'vitesse-expression', palier: 3, min: 15, nom: 'Calculer une vitesse volumique à partir de l\'expression de la concentration',
     cours: 'page 6, III.2.a', ex: ['apparition:question 3'],
     q: `Pour un réactif, ${n(`[R](t) = 20 × e<sup>−0,10×t</sup>`)}, en mmol·L<sup>−1</sup> avec t en minutes. Exprime la vitesse volumique de disparition, puis calcule-la à la date 0.`,
-    r: l(`${vd} = −${fr('d[R]', 'dt')}`, `${vd} = 20 × 0,10 × e<sup>−0,10×t</sup>`, `${vd} = 2,0 × e<sup>−0,10×t</sup>`) + l('À t = 0 :', `${vd} = 2,0 mmol·L<sup>−1</sup>·min<sup>−1</sup>`),
+    r: l(`${vd} = −${fr('d[R]', 'dt')}`, `${vd} = 20 × 0,10 × e<sup>−0,10×t</sup>`, `${vd} = 2,0 × e<sup>−0,10×t</sup>`) + l('À t = 0 :', `${vd} = 2,0 mmol·L<sup>−1</sup>·min<sup>−1</sup>`),
     pq: 'La plupart des sujets passent par une tangente. Ici, il faut dériver une exponentielle.',
     app: ['cinetique-chimique', 'module_2_questions', 'Questions : demi-réaction et vitesses'], av: ['vitesses'] },
   { id: 'python', ref: '15.12', palier: 3, min: 15, nom: 'Exploiter des données cinétiques en Python',
@@ -172,7 +172,7 @@ const COMPETENCES = [
   { id: 'sujet-aspirine', palier: 3, min: 60, nom: 'Traiter un sujet long sur plusieurs chapitres : la conservation de l\'aspirine',
     cours: 'pages 5 à 8, plus groupes caractéristiques, titrage et pH', ex: ['aspirine'],
     q: 'Refais les questions 7, 8 et 10 de l\'{aspirine} sans regarder ta première rédaction.',
-    r: 'Compare avec la correction papier : la proportionnalité vérifiée par un quotient, la constante et le temps de demi-réaction, puis la date où il reste 90 % de l\'aspirine.',
+    r: 'Compare avec la correction papier : la proportionnalité vérifiée par un quotient, la constante et le temps de demi-réaction, puis la date où il reste 90 % de l\'aspirine.',
     pq: 'Ce sujet demande aussi trois autres chapitres : c\'est un entraînement de fin d\'année.',
     app: null, av: ['equation'] }
 ];

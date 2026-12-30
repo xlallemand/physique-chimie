@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
 'use strict';
-const { n, l, fr } = PARCOURS;      // n : écriture qui ne se coupe pas ; l : un calcul par ligne ; fr : fraction
+const { n, l, fr, rac } = PARCOURS;      // aides d'écriture : voir parcours/LISEZMOI.md
 
 /* ------------------------------------------------------------
    1. EXERCICES PAPIER (feuille Exercices-TSpe4), dans l'ordre de la feuille.
@@ -42,8 +42,6 @@ const EXERCICES = [
 
 /* Écritures répétées */
 const MT = 'M<sub>T</sub>', un = '<span class="nw">u<sub>n</sub></span>', G = 'G';
-const vec = x => `<span class="nw">vecteur ${x}</span>`;
-const rac = x => `√(${x})`;                                    // racine carrée
 const p10 = e => `10<sup>${e}</sup>`;                          // puissance de 10
 
 /* ------------------------------------------------------------
@@ -79,7 +77,7 @@ const COMPETENCES = [
   { id: 'geostationnaire', ref: '13.9', palier: 0, min: 20, nom: 'Connaître le satellite géostationnaire',
     cours: 'page 4, IV.4', ex: ['geo-altitude:questions 1 et 2', 'television'],
     q: 'Qu\'est-ce qu\'un satellite géostationnaire ? Quelles sont les deux conditions sur son orbite ? Donne l\'ordre de grandeur de son altitude.',
-    r: 'C\'est un satellite immobile par rapport à un point de la surface de la Terre.<br>Son orbite est dans le plan de l\'équateur.<br>Sa période est égale à la période de rotation de la Terre, soit environ 24 h.<br>Son altitude est d\'environ 36 000 km.',
+    r: 'C\'est un satellite immobile par rapport à un point de la surface de la Terre.<br>Son orbite est dans le plan de l\'équateur.<br>Sa période est égale à la période de rotation de la Terre, soit environ 24 h.<br>Son altitude est d\'environ 36 000 km.',
     pq: 'C\'est une définition du cours, courte à apprendre, qui rapporte des points sans calcul.',
     app: ['satellites-planetes', 'module_2c_cours', 'Cours : satellite géostationnaire'], av: [] },
 
