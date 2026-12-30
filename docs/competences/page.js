@@ -42,15 +42,23 @@ function change() {
   $('etat').textContent = 'Modifications non enregistrées';
   $('enregistrer').disabled = false;
 }
-// « 3, 5-7 » → [3, 5, 6, 7] ; null si illisible
-function lireExos(t) {
-  const s = new Set();
-  for (const m of t.split(/[,;\s]+/).filter(Boolean)) {
-    const x = m.match(/^(\d{1,3})(?:-(\d{1,3}))?$/);
-    if (!x || (x[2] && +x[2] < +x[1])) return null;
-    for (let i = +x[1]; i <= +(x[2] || x[1]); i++) s.add(i);
-  }
-  return [...s].sort((a, b) => a - b);
+// « 3, 5-7, A, 1 bis » → ['3', '5', '6', '7', 'A', '1 bis'], dans l'ordre de la feuille du chapitre ; null si illisible
+function lireExos(t, feuille) {
+  const connus = (feuille || []).map(e => e.n), s = new Set();
+  const trouver = m => connus.find(n => n.toLowerCase() === m.toLowerCase());
+  const lire = m => {
+    const x = m.match(/^(\d{1,3})\s*-\s*(\d{1,3})$/);
+    if (trouver(m)) s.add(trouver(m));
+    else if (x && +x[1] <= +x[2]) for (let i = +x[1]; i <= +x[2]; i++) s.add(String(i));
+    else if (/^[\p{L}\d]{1,8}( bis| ter)?$/u.test(m)) s.add(m);
+    else return false;
+    return true;
+  };
+  // séparés par des virgules ; à défaut, par des espaces
+  for (const m of t.split(/[,;]/).map(x => x.trim().replace(/\s+/g, ' ')).filter(Boolean))
+    if (!lire(m) && !(m.includes(' ') && m.split(' ').every(lire))) return null;
+  const rang = n => connus.includes(n) ? connus.indexOf(n) : connus.length;
+  return [...s].sort((a, b) => rang(a) - rang(b) || (parseInt(a) || 0) - (parseInt(b) || 0));
 }
 const pareil = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // garde une valeur seulement si elle diffère de l'origine : le reste continue à suivre les calculs
@@ -68,11 +76,13 @@ function champTexte(valeur, surChange, lignes) {
   t.addEventListener('change', () => surChange(t.value.trim(), t));
   return t;
 }
-function champExos(valeur, surChange) {
+// chapitre d'une compétence (son id commence par le numéro du chapitre)
+const feuilleDe = id => (BASE.find(c => c.n === +id.split('.')[0]) || {}).feuille;
+function champExos(valeur, surChange, feuille) {
   const t = champTexte((valeur || []).join(', '), (v, n) => {
-    const x = lireExos(v);
+    const x = lireExos(v, feuille);
     n.classList.toggle('erreur', !x);
-    n.setCustomValidity(x ? '' : 'Écris des numéros séparés par des virgules, par exemple 3, 5-7.');
+    n.setCustomValidity(x ? '' : 'Écris des numéros ou des lettres séparés par des virgules, par exemple 3, 5-7, A.');
     if (x) surChange(x); else n.reportValidity();
   });
   return t;
@@ -105,7 +115,7 @@ function ligneOrigine(k) {
       champ('Compétence', champTexte(m.texte !== undefined ? m.texte : k.texte, v => { if (v) sur('texte', k.texte)(v); else dessiner(); }, true)),
       champ('Formule (jamais affichée dans une question)', champTexte(m.formule !== undefined ? m.formule : k.formule, sur('formule', k.formule || '')))),
     el('div', { className: 'niv' }, champ('Niveau', liste([['', 'Calculé : ' + nAuto], ...CHOIX], m.niveau || '', v => { regler(k.id, 'niveau', v || undefined, undefined); marquer(); }))),
-    el('div', { className: 'exo' }, champ('Exercices papier', champExos(m.exercices || k.exercices, sur('exercices', k.exercices)))),
+    el('div', { className: 'exo' }, champ('Exercices papier', champExos(m.exercices || k.exercices, sur('exercices', k.exercices), feuilleDe(k.id)))),
     el('div', { className: 'actions' },
       el('span', { className: 'info', textContent: NATURES[k.nature] + ', ' + k.nb + (k.nb > 1 ? ' sujets sur ' : ' sujet sur ') + k.sur }),
       bouton(m.masquee ? 'Remettre' : 'Retirer', () => { regler(k.id, 'masquee', m.masquee ? undefined : true, undefined); dessiner(); }, (m.masquee ? 'Remettre ' : 'Retirer ') + k.id),
@@ -123,7 +133,7 @@ function ligneAjout(a) {
       champ('Formule (jamais affichée dans une question)', champTexte(a.formule, sur('formule')))),
     el('div', { className: 'niv' }, champ('Niveau', liste(CHOIX, a.niveau, sur('niveau'))),
       champ('Nature', liste(Object.entries(NATURES), a.nature, sur('nature')))),
-    el('div', { className: 'exo' }, champ('Exercices papier', champExos(a.exercices, sur('exercices')))),
+    el('div', { className: 'exo' }, champ('Exercices papier', champExos(a.exercices, sur('exercices'), feuilleDe(a.id)))),
     el('div', { className: 'actions' }, el('span', { className: 'info', textContent: 'Ajoutée par toi, non comptée au bac' }),
       bouton('Supprimer', () => { R.ajouts = R.ajouts.filter(x => x !== a); change(); dessiner(); }, 'Supprimer ' + a.id)));
   return d;
@@ -132,6 +142,9 @@ function ligneAjout(a) {
 const cleNiveau = k => k.niveau + (k.rang || '');
 const pastille = n => el('span', { className: 'pastille n' + n, textContent: n });
 const nomChap = c => (c.n ? c.n + '. ' : '') + c.titre;
+// exercice de l'application qui n'est pas sur la feuille papier
+const horsPapier = (c, n) => (c.feuille || []).some(e => e.n === n && e.hors);
+const SITE = 'https://xlallemand.github.io/applications-physique/';
 function lecture(c) {
   const blocs = [];
   for (const n of ORDRE) {
@@ -144,13 +157,17 @@ function lecture(c) {
       if (k.formule) texte.push(el('span', { className: 'formule', textContent: k.formule }));
       corps.append(el('tr', {}, cel('', ...texte), cel('Nature', NATURES[k.nature]),
         cel('Au bac', k.freq === null ? 'non comptée' : k.nb + ' sur ' + k.sur + ' (' + Math.round(k.nb / k.sur * 100) + ' %)'),
-        cel('Exercices papier', k.exercices.length ? k.exercices.join(', ') : 'aucun')));
+        cel('Exercices papier', k.exercices.length ? k.exercices.map(n => n + (horsPapier(c, n) ? ' (application)' : '')).join(', ') : 'aucun')));
     }
     const nom = NIVEAUX[n].slice(NIVEAUX[n].indexOf(':') + 2);
     blocs.push(el('h3', {}, pastille(n), nom[0].toUpperCase() + nom.slice(1)),
       el('table', {}, el('thead', {}, el('tr', {}, ...['Compétence', 'Nature', 'Au bac', 'Exercices papier'].map(t => el('th', { scope: 'col', textContent: t })))), corps));
   }
   if (c.bac && c.bac.length) blocs.push(el('p', { className: 'info', textContent: 'Exercices type bac du chapitre : ' + c.bac.map(b => b.n + ' (' + b.titre + ')').join(', ') + '.' }));
+  if (c.feuille && c.feuille.length) blocs.push(el('details', { className: 'feuille' },
+    el('summary', {}, el('span', { className: 'nom', textContent: 'Exercices de la feuille' })),
+    el('ul', { className: 'contenu' }, ...c.feuille.map(e => el('li', { textContent: e.n + '\u00a0: ' + e.titre + (e.hors ? ' (dans l\'application seulement)' : '') }))),
+    ...(c.page ? [el('p', { className: 'contenu' }, el('a', { href: SITE + c.app + '/' + c.page, target: '_blank', rel: 'noopener', textContent: 'Ouvrir les exercices de l\'application' }))] : [])));
   return blocs;
 }
 // --- modification : une ligne de champs par compétence, dans l'ordre du cours ---

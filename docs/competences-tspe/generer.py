@@ -17,7 +17,8 @@ for l in (ici / 'feuilles.txt').read_text(encoding='utf-8').splitlines():
     if l.startswith('@chap'):
         f = feuilles[int(p[0].split()[1])] = {'app': p[1], 'page': p[2], 'feuille': [], 'bac': []}
         # exercices de l'application, pour contrôler les id
-        app = set(re.findall(r"\bid: '([^']+)'", (depot / p[1] / 'modules/exercices.js').read_text(encoding='utf-8')))
+        code = (depot / p[1] / 'modules/exercices.js').read_text(encoding='utf-8')
+        app = set(re.findall(r"\bid: '([^']+)'", code)) | set(re.findall(r"[{,] (\d+): '", code))
         continue
     n, titre, comp, ids, marques = (p + ['', ''])[:5]
     e = {'n': n, 'titre': titre}

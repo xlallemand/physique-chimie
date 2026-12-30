@@ -17,7 +17,7 @@ window.appliquerReglages = function (chapitres, seuils, reglages) {
   for (const a of r.ajouts || []) {
     const c = copie.find(x => x.n === a.chapitre);
     if (!c) continue;
-    const k = { id: a.id, nature: a.nature || 'M', texte: a.texte, exercices: a.exercices || [], nb: null, sur: null, freq: null, sujets: [], ajout: true };
+    const k = { id: a.id, nature: a.nature || 'M', texte: a.texte, exercices: (a.exercices || []).map(String), nb: null, sur: null, freq: null, sujets: [], ajout: true };
     if (a.formule) k.formule = a.formule;
     poser(k, a.niveau || '4');
     c.competences.push(k);
@@ -27,7 +27,7 @@ window.appliquerReglages = function (chapitres, seuils, reglages) {
       if (k.ajout) return true;
       const m = (r.competences || {})[k.id] || {};
       poser(k, m.niveau || calcul(k));
-      for (const cle of ['texte', 'formule', 'exercices']) if (m[cle] !== undefined) k[cle] = m[cle];
+      for (const cle of ['texte', 'formule', 'exercices']) if (m[cle] !== undefined) k[cle] = cle === 'exercices' ? m[cle].map(String) : m[cle];
       return !m.masquee;
     });
     for (const k of c.competences) for (const cle of ['texte', 'formule']) if (k[cle]) k[cle] = insecables(k[cle]);
