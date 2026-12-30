@@ -16,7 +16,7 @@ document.body.innerHTML = `<main>
   <button type="button" id="enregistrer" class="ed">Enregistrer reglages.js</button>
   <span id="etat" role="status"></span>
 </div>
-<div class="carte ed"><p class="aide">Change ce que tu veux, puis enregistre : le fichier <strong>reglages.js</strong> remplace celui du dossier <strong class="dossier"></strong>. Les données d'origine ne sont jamais effacées.</p>
+<div class="carte ed"><p class="aide">Change ce que tu veux, puis enregistre : le fichier <strong>reglages.js</strong> remplace celui du dossier <strong class="dossier"></strong>. Les données d'origine ne sont jamais effacées.</p>
 <div class="seuils" id="seuils"></div></div>
 <div id="chapitres"></div>
 <h2>Sujets comptés</h2>
@@ -26,7 +26,9 @@ document.body.innerHTML = `<main>
 const completer = r => ({ pour: P.code, seuils: (r && r.seuils) || {}, competences: (r && r.competences) || {}, ajouts: (r && r.ajouts) || [] });
 let R = completer(window.REGLAGES), modifie = false, edition = false;
 const ouverts = new Set();   // chapitres dépliés
-const NIVEAUX = { '1a': '1a : indispensable à savoir, fréquent au bac', '1b': '1b : indispensable à savoir', '2': '2 : indispensable à savoir faire', '3': '3 : réussir au bac', '4': '4 : aller plus loin' };
+const NIVEAUX = { '1a': '1a : indispensable à savoir, fréquent au bac', '1b': '1b : indispensable à savoir', '2': '2 : indispensable à savoir faire', '3': '3 : réussir au bac', '4': '4 : aller plus loin' };
+// ordre d'affichage (les clés numériques d'un objet passent toujours en premier)
+const ORDRE = ['1a', '1b', '2', '3', '4'], CHOIX = ORDRE.map(n => [n, NIVEAUX[n]]);
 const NATURES = { D: 'Définition', F: 'Formule', M: 'Méthode', X: 'Démonstration', E: 'Expérimental', N: 'Python' };
 
 // petit constructeur d'éléments
@@ -102,7 +104,7 @@ function ligneOrigine(k) {
     el('div', { className: 'champs' },
       champ('Compétence', champTexte(m.texte !== undefined ? m.texte : k.texte, v => { if (v) sur('texte', k.texte)(v); else dessiner(); }, true)),
       champ('Formule (jamais affichée dans une question)', champTexte(m.formule !== undefined ? m.formule : k.formule, sur('formule', k.formule || '')))),
-    el('div', { className: 'niv' }, champ('Niveau', liste([['', 'Calculé : ' + nAuto], ...Object.entries(NIVEAUX)], m.niveau || '', v => { regler(k.id, 'niveau', v || undefined, undefined); marquer(); }))),
+    el('div', { className: 'niv' }, champ('Niveau', liste([['', 'Calculé : ' + nAuto], ...CHOIX], m.niveau || '', v => { regler(k.id, 'niveau', v || undefined, undefined); marquer(); }))),
     el('div', { className: 'exo' }, champ('Exercices papier', champExos(m.exercices || k.exercices, sur('exercices', k.exercices)))),
     el('div', { className: 'actions' },
       el('span', { className: 'info', textContent: NATURES[k.nature] + ', ' + k.nb + (k.nb > 1 ? ' sujets sur ' : ' sujet sur ') + k.sur }),
@@ -119,7 +121,7 @@ function ligneAjout(a) {
     el('div', { className: 'champs' },
       champ('Compétence', champTexte(a.texte, sur('texte'), true)),
       champ('Formule (jamais affichée dans une question)', champTexte(a.formule, sur('formule')))),
-    el('div', { className: 'niv' }, champ('Niveau', liste(Object.entries(NIVEAUX), a.niveau, sur('niveau'))),
+    el('div', { className: 'niv' }, champ('Niveau', liste(CHOIX, a.niveau, sur('niveau'))),
       champ('Nature', liste(Object.entries(NATURES), a.nature, sur('nature')))),
     el('div', { className: 'exo' }, champ('Exercices papier', champExos(a.exercices, sur('exercices')))),
     el('div', { className: 'actions' }, el('span', { className: 'info', textContent: 'Ajoutée par toi, non comptée au bac' }),
@@ -132,7 +134,7 @@ const pastille = n => el('span', { className: 'pastille n' + n, textContent: n }
 const nomChap = c => (c.n ? c.n + '. ' : '') + c.titre;
 function lecture(c) {
   const blocs = [];
-  for (const n of Object.keys(NIVEAUX)) {
+  for (const n of ORDRE) {
     const ks = c.competences.filter(k => cleNiveau(k) === n).sort((a, b) => (b.freq ?? -1) - (a.freq ?? -1));
     if (!ks.length) continue;
     const corps = el('tbody');
@@ -148,7 +150,7 @@ function lecture(c) {
     blocs.push(el('h3', {}, pastille(n), nom[0].toUpperCase() + nom.slice(1)),
       el('table', {}, el('thead', {}, el('tr', {}, ...['Compétence', 'Nature', 'Au bac', 'Exercices papier'].map(t => el('th', { scope: 'col', textContent: t })))), corps));
   }
-  if (c.bac && c.bac.length) blocs.push(el('p', { className: 'info', textContent: 'Exercices type bac du chapitre : ' + c.bac.map(b => b.n + ' (' + b.titre + ')').join(', ') + '.' }));
+  if (c.bac && c.bac.length) blocs.push(el('p', { className: 'info', textContent: 'Exercices type bac du chapitre : ' + c.bac.map(b => b.n + ' (' + b.titre + ')').join(', ') + '.' }));
   return blocs;
 }
 // --- modification : une ligne de champs par compétence, dans l'ordre du cours ---
@@ -169,7 +171,7 @@ function dessiner() {
   $('chapitres').replaceChildren(...BASE.map((base, i) => {
     const c = vue[i];
     // nombre de compétences de chaque niveau, sur la ligne du chapitre
-    const compte = Object.keys(NIVEAUX).map(n => [n, c.competences.filter(k => cleNiveau(k) === n).length]).filter(x => x[1]);
+    const compte = ORDRE.map(n => [n, c.competences.filter(k => cleNiveau(k) === n).length]).filter(x => x[1]);
     const d = el('details', { open: ouverts.has(base.n) }, el('summary', {}, el('span', { className: 'nom', textContent: nomChap(base) }),
       el('span', { className: 'comptes' }, ...compte.map(([n, q]) => el('span', {}, pastille(n), ' × ' + q)))));
     d.dataset.n = base.n;
@@ -196,8 +198,8 @@ function dessinerSeuils() {
   }));
 }
 // --- fichier reglages.js ---
-const contenu = () => "// Réglages de l'enseignant : ce fichier est enregistré par la page index.html de ce dossier (il peut aussi se modifier à la main).\n"
-  + "// Il s'applique par-dessus competences.js et n'est jamais effacé par generer.py.\nwindow.REGLAGES = " + JSON.stringify(R, null, 1) + ';\n';
+const contenu = () => "// Réglages de l'enseignant : ce fichier est enregistré par la page index.html de ce dossier (il peut aussi se modifier à la main).\n"
+  + "// Il s'applique par-dessus competences.js et n'est jamais effacé par generer.py.\nwindow.REGLAGES = " + JSON.stringify(R, null, 1) + ';\n';
 $('enregistrer').addEventListener('click', async () => {
   const vide = R.ajouts.find(a => !a.texte);
   if (vide) {
@@ -267,8 +269,8 @@ for (const an of [...new Set(SUJETS.map(s => s.annee))]) {
   const l = SUJETS.filter(s => s.annee === an);
   $('sujets').append(el('details', {}, el('summary', {}, el('span', { className: 'nom', textContent: an }), el('span', { className: 'comptes', textContent: l.length + ' sujets' })),
     el('ul', { className: 'contenu' }, ...l.map(s => {
-      const nom = s.nom || [s.centre, s.jour && 'jour ' + s.jour].filter(Boolean).join(', ');
-      return el('li', {}, s.url ? el('a', { href: s.url, target: '_blank', rel: 'noopener', textContent: nom }) : nom, ' : ' + s.exercices.map(e => e.titre).join(' ; '));
+      const nom = s.nom || s.centre + (/^\d$/.test(s.jour) ? ', jour ' + s.jour : s.jour ? ' (' + s.jour + ')' : '');
+      return el('li', {}, s.url ? el('a', { href: s.url, target: '_blank', rel: 'noopener', textContent: nom }) : nom, ' : ' + s.exercices.map(e => e.titre).join(' ; '));
     }))));
 }
 $('enregistrer').disabled = true;

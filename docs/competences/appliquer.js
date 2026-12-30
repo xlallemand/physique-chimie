@@ -1,6 +1,7 @@
 // Applique les réglages de l'enseignant (reglages.js) aux données calculées (competences.js).
 // Commun à la TSpé et à la STI2D. Ordre de chargement : competences.js et reglages.js du niveau, puis ce fichier ;
 // ensuite, lire window.COMPETENCES (TSpé) ou window.COMPETENCES_STI2D.
+const insecables = t => t.replace(/ ([:;?!»=/])/g, '\u00a0$1').replace(/([«=/]) /g, '$1\u00a0');
 window.appliquerReglages = function (chapitres, seuils, reglages) {
   const r = reglages || {}, s = Object.assign({ s1a: 0.15, s2: 0.20, s3: 0.08 }, seuils, r.seuils);
   const copie = JSON.parse(JSON.stringify(chapitres));
@@ -29,6 +30,7 @@ window.appliquerReglages = function (chapitres, seuils, reglages) {
       for (const cle of ['texte', 'formule', 'exercices']) if (m[cle] !== undefined) k[cle] = m[cle];
       return !m.masquee;
     });
+    for (const k of c.competences) for (const cle of ['texte', 'formule']) if (k[cle]) k[cle] = insecables(k[cle]);
   }
   return copie;
 };

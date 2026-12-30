@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Contrôle competences.txt et sujets.txt, compte les fréquences au bac, fixe les niveaux,
-# puis écrit competences.js (données de l'outil) et apercu.html (liste à relire).
+# puis écrit competences.js (données de l'outil ; page de relecture et de modification : index.html).
 # Usage : python3 generer.py CHEMIN/Cours-TSTI2D
-import re, sys, json, html, pathlib
+import re, sys, json, pathlib
 ici = pathlib.Path(__file__).parent
 src = pathlib.Path(sys.argv[1]) / 'TSTI2D/Exercices-progressifs/_sources/chapitres'
 
@@ -79,29 +79,3 @@ print(len(chaps) - 1, 'chapitres,', len(comp), 'compétences,', len(sujets), 'su
 print({k: sum(d['niveau'] == k for d in comp.values()) for k in (1, 2, 3, 4)}, 'rang a :', sum(d.get('rang') == 'a' for d in comp.values()))
 (ici / 'competences.js').write_text('// Généré par generer.py : ne pas modifier à la main\nwindow.COMPETENCES_STI2D = '
     + json.dumps(chaps, ensure_ascii=False, indent=1) + ';\nwindow.SUJETS_STI2D = ' + json.dumps(sujets, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
-
-# Aperçu à relire
-NIV = {'1a': 'Indispensable : définitions et formules fréquentes au bac', '1b': 'Indispensable : autres définitions et formules', 2: 'Indispensable : méthodes fréquentes au bac', 3: 'Réussir au bac', 4: 'Aller plus loin'}
-NAT = {'D': 'définition', 'F': 'formule', 'M': 'méthode', 'X': 'démonstration', 'E': 'expérimental'}
-def e(t):  # texte affiché, avec les espaces insécables
-    return re.sub(r' ([:;?!=/»])', '\u00a0\\1', re.sub(r'([=/«]) ', '\\1\u00a0', html.escape(t, quote=False)))
-h = []
-for c in chaps:
-    titre = f"{c['n']}. {c['titre']}" if c['n'] else c['titre']
-    h.append(f"<details id='c{c['n']}'><summary>{e(titre)}</summary>")
-    for k in NIV:
-        l = sorted((d for d in c['competences'] if (d['niveau'] if d['niveau'] > 1 else '1' + d['rang']) == k), key=lambda d: -d['freq'])
-        if not l: continue
-        h.append(f"<h3 class='n{str(k)[0]}'>{e(NIV[k])}</h3><table><tr><th>Compétence</th><th>Nature</th><th>Au bac</th><th>Exercices papier</th></tr>")
-        for d in l:
-            ex = ', '.join(map(str, d['exercices'])) or ('–' if not c['n'] else 'aucun')
-            h.append(f"<tr><td>{e(d['texte'])}</td><td>{NAT[d['nature']]}</td><td>{d['nb']} sur {d['sur']}</td><td>{ex}</td></tr>")
-        h.append('</table>')
-    if c['bac']: h.append('<p>Exercices type bac du chapitre\u00a0: ' + ', '.join(f"{b['n']} ({e(b['titre'])})" for b in c['bac']) + '.</p>')
-    h.append('</details>')
-h.append(f"<details><summary>Les {len(sujets)} sujets comptés</summary><ul>")
-for s in sujets:
-    h.append(f"<li><a href='{html.escape(s['url'])}'>{s['annee']}, {e(s['centre'])}{'' if s['jour'].isdigit() else ' (' + s['jour'] + ')'}</a>\u00a0: " + ' ; '.join(e(x['titre']) for x in s['exercices']).replace(' ;', '\u00a0;') + '</li>')
-h.append('</ul></details>')
-modele = (ici / 'apercu-modele.html').read_text(encoding='utf-8')
-(ici / 'apercu.html').write_text(modele.replace('<!--CONTENU-->', '\n'.join(h)), encoding='utf-8')
