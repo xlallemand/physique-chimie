@@ -35,6 +35,7 @@ const BUTS = [['Assurer les bases', 'Seulement les indispensables', 1], ['Prépa
 const n = s => `<span class="nw">${s}</span>`;                                          // ne se coupe pas
 const l = (...t) => `<span class="lig">${t.map(x => `<span class="calc">${x}</span>`).join('')}</span>`;   // un calcul par ligne
 const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;      // fraction
+const nuc = (A, Z, X) => `<span class="nuc"><span class="az"><span>${A}</span><span>${Z}</span></span>${X}</span>`;   // noyau : A au-dessus de Z
 
 function lancer(CH) {
 const EX = CH.exercices;
@@ -167,7 +168,7 @@ function accueil() {
   return `<div class="tete"><div><p class="sur">${CH.chapitre}</p><h1 tabindex="-1">Parcours : ${CH.titre[0].toLowerCase() + CH.titre.slice(1)}</h1>
     <p class="lead">Monte les marches dans l'ordre. Les deux premières sont indispensables : ne les saute pas.</p></div>
     <div class="marches">${PALIERS.map((p, i) => { const t = COMP.filter(c => c.palier === i), k = t.filter(acquis).length;
-      return `<div class="marche"><i style="height:${t.length ? 100 * k / t.length : 0}%"></i><b>${p.court}</b><span>${k} / ${t.length}</span></div>`; }).join('')}</div></div>
+      return !t.length ? '' : `<div class="marche"><i style="height:${t.length ? 100 * k / t.length : 0}%"></i><b>${p.court}</b><span>${k} / ${t.length}</span></div>`; }).join('')}</div></div>
     <h2>Comment veux-tu travailler ?</h2>
     <div class="modes">
       <button type="button" data-a="mode" data-v="route"><b>Feuille de route</b><span>Tu vois toutes les compétences du chapitre, de la plus urgente à la plus difficile. Tu choisis et tu coches.</span><em>Voir la liste</em></button>
@@ -188,7 +189,7 @@ function route() {
   ${pdfs()}
   ${pr ? `<div class="cle"><b>Ta priorité maintenant :</b> ${pr.nom} (${hm(duree(pr))}).</div>` : '<div class="cle"><b>Tout est acquis.</b> Refais un sujet de bac complet dans une semaine pour vérifier que ça tient.</div>'}
   ${PALIERS.map((p, i) => { const t = parPriorite(COMP.filter(c => c.palier === i));
-    return `<section class="palier"><header><h3>${p.nom}</h3><span>${t.filter(acquis).length} / ${t.length}</span><p>${p.desc}</p></header>
+    return !t.length ? '' : `<section class="palier"><header><h3>${p.nom}</h3><span>${t.filter(acquis).length} / ${t.length}</span><p>${p.desc}</p></header>
     ${t.map(c => `<details class="c" data-cle="c-${c.id}"><summary>${point(c)}<span class="nom">${c.nom}${c === pr ? ' <span class="prio">Priorité</span>' : ''}</span><span class="dur">${hm(duree(c))}</span></summary>${detail(c)}</details>`).join('')}</section>`; }).join('')}`;
 }
 
@@ -344,10 +345,9 @@ const ACTIONS = {
   voir: () => { S.g.vu = true; },
   rep: b => {
     const g = S.g; noter(g.file[g.i], +b.dataset.v); g.vu = false; g.i++;
-    if (g.i >= g.file.length) {
-      // palier réussi : on teste le suivant ; sinon la séance commence ici
-      if (TEST[g.niv].every(id => acquis(C(id))) && g.niv < BUTS[g.but][2]) g.file.push(...TEST[++g.niv]); else composer();
-    }
+    // palier réussi : on teste le suivant (un palier vide est sauté) ; sinon la séance commence ici
+    while (g.i >= g.file.length && g.niv < BUTS[g.but][2] && TEST[g.niv].every(id => acquis(C(id)))) g.file.push(...TEST[++g.niv]);
+    if (g.i >= g.file.length) composer();
     return true;
   },
   suite: () => { composer(); return true; },
@@ -376,5 +376,5 @@ addEventListener('hashchange', () => { if (demande() !== mode) { mode = demande(
 dessiner(true);
 }
 
-return { lancer, n, l, fr };
+return { lancer, n, l, fr, nuc };
 })();

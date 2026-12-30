@@ -37,6 +37,8 @@ Les `id` ne changent jamais : le suivi de l'élève y est attaché.
 - Un nom de compétence, une question, un titre d'exercice affiché ou une explication ne montre jamais la formule à connaître : écrire « expression de … en fonction de … ».
 - Le cours et les exercices papier d'abord, une page du site en complément.
 
+Aides d'écriture (`PARCOURS`) : `n` (ne se coupe pas), `l` (un calcul par ligne), `fr` (fraction), `nuc('14', '6', 'C')` (symbole d'un noyau).
+
 ## Ajouter un chapitre
 
 1. Copier `spe-14.html` et `donnees/spe-14.js` (`spe-NN`, `sti-NN`), adapter le titre, `data-matiere`, les scripts chargés (en STI2D : `docs/competences-sti2d/`, copier plutôt `sti-01.html`), `numero` et `cle` (`<dossier de l'application>-parcours`).
