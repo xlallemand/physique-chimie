@@ -1,6 +1,6 @@
 # Feuilles d'exercices de Terminale spé (source à modifier, puis relancer generer.py)
 # Chapitres 1 à 10 : feuilles suivies par les applications. Chapitres 11 à 23 : dossier Exercices-TSpe4 du dépôt Cours-TSpe.
-# Chapitre 10 : Bac 1 et Bac 2 sont les exercices 25 et 26 du chapitre 10 d'Exercices-TSpe4.
+# Chapitre 10 : Bac 1 et Bac 2 sont les exercices 26 et 27 du chapitre 10 d'Exercices-TSpe4.
 # @chap numéro | dossier de l'application | page des exercices (vide si l'application ne reprend pas cette feuille)
 # numéro sur la feuille | titre | compétences travaillées | id dans l'application, s'il est différent du numéro (« - » : pas dans l'application) | marques
 # marques : bac (exercice type bac), hors (exercice de l'application qui n'est pas sur papier)
@@ -186,8 +186,8 @@ K5 | Le jus de citron | 4.7 | | hors
 16 | Tampon ammoniacal | 10.11 | E16
 17 | Acide faible et équation du second degré | 10.3 10.10 | E17
 18 | Conservateur alimentaire | 10.2 10.3 10.8 10.10 | E18
-Bac 1 | Ibuprofène | 10.1 10.2 10.3 10.6 10.8 10.10 10.11 10.13 | - | bac
-Bac 2 | Le pH d'une piscine | 10.3 10.4 10.6 10.7 10.8 10.9 10.11 10.13 | - | bac
+Bac 1 | Le pH d'une piscine | 10.3 10.4 10.6 10.7 10.8 10.9 10.11 10.13 | - | bac
+Bac 2 | L'effort musculaire | 10.1 10.2 10.3 10.5 10.6 10.8 10.9 10.11 10.12 | - | bac
 
 @chap 11 | ondes-doppler
 1 | Retard et célérité : L'orage et le train | 11.2
