@@ -3,6 +3,10 @@
 window.REGLAGES = {
  "pour": "tspe",
  "seuils": {},
- "competences": {},
+ "competences": {
+  "14.6": {
+   "niveau": "2"
+  }
+ },
  "ajouts": []
 };
