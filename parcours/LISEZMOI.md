@@ -4,7 +4,7 @@ Une page par chapitre (`spe-14.html`), un fichier de données par chapitre (`don
 
 ## Changer les exercices
 
-Tle spé, chapitres 1 à 10 : feuille reprise dans l'application du chapitre (`<application>/modules/exercices.js`), avec les mêmes numéros. À partir du chapitre 11 : feuilles les plus récentes, `Exercices-TSpe4` du dépôt Cours-TSpe ; le fichier de données porte alors `feuille: 'Exercices-TSpe4'` à côté de `exercices`. Tout est dans `donnees/<chapitre>.js`, liste `EXERCICES`, dans l'ordre de la feuille.
+Tle spé, chapitres 1 à 10 : feuille reprise dans l'application du chapitre (`<application>/modules/exercices.js`), avec les mêmes numéros. À partir du chapitre 11 : feuilles les plus récentes, `Exercices-TSpe4` du dépôt Cours-TSpe ; le fichier de données porte alors `feuille: 'Exercices-TSpe4'` à côté de `exercices`. Tle STI2D (`sti-NN`) : feuilles progressives, `TSTI2D/Exercices-progressifs` du dépôt cours-tsti2d, listées dans `docs/competences-sti2d/feuilles.txt`. Tout est dans `donnees/<chapitre>.js`, liste `EXERCICES`, dans l'ordre de la feuille.
 
 - Le numéro affiché est la place dans la liste. Un exercice ajouté, retiré ou déplacé dans la feuille se change de la même façon dans la liste : tous les numéros suivent.
 - Les compétences citent un exercice par son nom court : `ex: ['decharge:questions 1 et 2']`. Dans une question ou une réponse, `{defibrillateur}` écrit « exercice 21 ».
@@ -13,11 +13,11 @@ Tle spé, chapitres 1 à 10 : feuille reprise dans l'application du chapitre (`<
 - Un exercice qui n'est pas dans la feuille peut porter ses PDF en cinquième élément : `['piscine', 'Le pH d\'une piscine', '', 'Sujet type bac 1', { enonce: 'feuilles/….pdf', correction: 'feuilles/….pdf' }]` (chemins depuis `parcours/`). Les liens « Énoncé (PDF) » et « Correction (PDF) » s'affichent à côté de l'exercice.
 - Contrôle : `python3 parcours/verifier.py CHEMIN/Cours-TSpe` compare les listes avec la feuille suivie et signale les compétences du bac absentes, les PDF absents, les noms inconnus, les exercices jamais utilisés, les pages absentes et les prérequis mal placés.
 
-- Chapitre avec des PDF (`pdf` et `pdfCorrection` dans `competences.js`, toute la STI2D) : les liens de téléchargement de l'énoncé et de la correction s'affichent seuls en haut de la feuille de route.
+- Chapitre avec des PDF (`pdf` et `pdfCorrection` dans `competences.js`, toute la STI2D) : les liens de téléchargement de l'énoncé et de la correction s'affichent seuls en haut de la feuille de route, de la séance du guide et du programme à suivre.
 
 ## Changer le classement, l'ordre ou les durées
 
-**Le classement suit les niveaux de `docs/competences-tspe/`** (niveau 1 : à savoir, 2 : à savoir faire, 3 : réussir au bac, 4 : aller plus loin). Changer un niveau là-bas change le parcours, sans toucher aux fichiers d'ici. Ce qu'il faut savoir avant une compétence monte au moins à son palier, même si son propre niveau est plus bas.
+**Le classement suit les niveaux de `docs/competences-tspe/`, ou de `docs/competences-sti2d/` en STI2D** (niveau 1 : à savoir, 2 : à savoir faire, 3 : réussir au bac, 4 : aller plus loin). Changer un niveau là-bas change le parcours, sans toucher aux fichiers d'ici. Ce qu'il faut savoir avant une compétence monte au moins à son palier, même si son propre niveau est plus bas.
 
 La page de modification `docs/competences-tspe/index.html` (fichier `reglages.js`) agit aussi sur le parcours : niveau, énoncé, exercices, compétence retirée ou ajoutée. Une compétence ajoutée n'a ni pages de cours ni question « Vérifie-toi » tant qu'on ne l'écrit pas dans `donnees/`.
 
@@ -37,8 +37,10 @@ Les `id` ne changent jamais : le suivi de l'élève y est attaché.
 - Un nom de compétence, une question, un titre d'exercice affiché ou une explication ne montre jamais la formule à connaître : écrire « expression de … en fonction de … ».
 - Le cours et les exercices papier d'abord, une page du site en complément.
 
+Aides d'écriture (`PARCOURS`) : `n` (ne se coupe pas), `l` (un calcul par ligne), `fr` (fraction), `nuc('14', '6', 'C')` (symbole d'un noyau).
+
 ## Ajouter un chapitre
 
-1. Copier `spe-14.html` et `donnees/spe-14.js` (`spe-NN`, `sti-NN`), adapter le titre, `data-matiere`, les scripts chargés, `numero` et `cle` (`<dossier de l'application>-parcours`).
+1. Copier `spe-14.html` et `donnees/spe-14.js` (`spe-NN`, `sti-NN`), adapter le titre, `data-matiere`, les scripts chargés (en STI2D : `docs/competences-sti2d/`, copier plutôt `sti-01.html`), `numero` et `cle` (`<dossier de l'application>-parcours`).
 2. Dans `index.html` (racine), ajouter `parcours: 'spe-NN'` au chapitre de `PROGRESSIONS`.
 3. Lancer `verifier.py`, puis `docs/outils/typo.py --corriger parcours --egal`.

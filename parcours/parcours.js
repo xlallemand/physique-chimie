@@ -9,7 +9,8 @@
    qui appelle PARCOURS.lancer({ titre, chapitre, numero, cle, exercices, competences, test }).
    Mode d'emploi : parcours/LISEZMOI.md
 
-   Fréquences au bac : lues dans window.COMPETENCES et window.SUJETS_BAC (fichier competences.js du niveau).
+   Fréquences au bac : lues dans window.COMPETENCES et window.SUJETS_BAC (fichier competences.js du niveau ;
+   en STI2D : window.COMPETENCES_STI2D et window.SUJETS_STI2D).
    Elles ne sont jamais affichées d'emblée : un clic par compétence.
 
    Suivi (localStorage) :
@@ -34,10 +35,12 @@ const BUTS = [['Assurer les bases', 'Seulement les indispensables', 1], ['Prépa
 const n = s => `<span class="nw">${s}</span>`;                                          // ne se coupe pas
 const l = (...t) => `<span class="lig">${t.map(x => `<span class="calc">${x}</span>`).join('')}</span>`;   // un calcul par ligne
 const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;      // fraction
+const nuc = (A, Z, X) => `<span class="nuc"><span class="az"><span>${A}</span><span>${Z}</span></span>${X}</span>`;   // noyau : A au-dessus de Z
 
 function lancer(CH) {
 const EX = CH.exercices;
-const chapBac = (window.COMPETENCES || []).find(c => c.n === CH.numero);
+// compétences et sujets du niveau : la page ne charge que le competences.js de son niveau (TSpé ou STI2D)
+const chapBac = (window.COMPETENCES || window.COMPETENCES_STI2D || []).find(c => c.n === CH.numero);
 const COMP = regler(CH.competences);
 const C = id => COMP.find(c => c.id === id);
 const $ = s => document.querySelector(s);
@@ -101,7 +104,7 @@ const TEST = PALIERS.map((_, i) => { const t = CH.test.filter(id => C(id) && C(i
 /* Fréquence en 4 pastilles : part des sujets où la compétence apparaît, parmi ceux où elle pouvait tomber.
    1 pastille en dessous du premier seuil, 4 au-dessus du dernier ; aucune si elle n'est jamais tombée. */
 const FREQ = [0.05, 0.10, 0.20], FREQ_MOTS = ['jamais', 'rarement', 'parfois', 'souvent', 'très souvent'];
-const ANNEES = [...new Set((window.SUJETS_BAC || []).map(s => s.annee))].sort();      // années des sujets comptés
+const ANNEES = [...new Set((window.SUJETS_BAC || window.SUJETS_STI2D || []).map(s => s.annee))].sort();      // années des sujets comptés
 // [2021, 2024, 2025, 2026] → « de 2021 et de 2024 à 2026 »
 const periodes = t => t.reduce((g, a) => { const d = g[g.length - 1]; if (d && a === d[1] + 1) d[1] = a; else g.push([a, a]); return g; }, []).map(g => g[0] === g[1] ? 'de ' + g[0] : `de ${g[0]} à ${g[1]}`).join(', ').replace(/, ([^,]*)$/, ' et $1');
 const FV = new Set();                                         // fréquences affichées (cachées de nouveau à la prochaine ouverture)
@@ -165,7 +168,7 @@ function accueil() {
   return `<div class="tete"><div><p class="sur">${CH.chapitre}</p><h1 tabindex="-1">Parcours : ${CH.titre[0].toLowerCase() + CH.titre.slice(1)}</h1>
     <p class="lead">Monte les marches dans l'ordre. Les deux premières sont indispensables : ne les saute pas.</p></div>
     <div class="marches">${PALIERS.map((p, i) => { const t = COMP.filter(c => c.palier === i), k = t.filter(acquis).length;
-      return `<div class="marche"><i style="height:${t.length ? 100 * k / t.length : 0}%"></i><b>${p.court}</b><span>${k} / ${t.length}</span></div>`; }).join('')}</div></div>
+      return !t.length ? '' : `<div class="marche"><i style="height:${t.length ? 100 * k / t.length : 0}%"></i><b>${p.court}</b><span>${k} / ${t.length}</span></div>`; }).join('')}</div></div>
     <h2>Comment veux-tu travailler ?</h2>
     <div class="modes">
       <button type="button" data-a="mode" data-v="route"><b>Feuille de route</b><span>Tu vois toutes les compétences du chapitre, de la plus urgente à la plus difficile. Tu choisis et tu coches.</span><em>Voir la liste</em></button>
@@ -186,7 +189,7 @@ function route() {
   ${pdfs()}
   ${pr ? `<div class="cle"><b>Ta priorité maintenant :</b> ${pr.nom} (${hm(duree(pr))}).</div>` : '<div class="cle"><b>Tout est acquis.</b> Refais un sujet de bac complet dans une semaine pour vérifier que ça tient.</div>'}
   ${PALIERS.map((p, i) => { const t = parPriorite(COMP.filter(c => c.palier === i));
-    return `<section class="palier"><header><h3>${p.nom}</h3><span>${t.filter(acquis).length} / ${t.length}</span><p>${p.desc}</p></header>
+    return !t.length ? '' : `<section class="palier"><header><h3>${p.nom}</h3><span>${t.filter(acquis).length} / ${t.length}</span><p>${p.desc}</p></header>
     ${t.map(c => `<details class="c" data-cle="c-${c.id}"><summary>${point(c)}<span class="nom">${c.nom}${c === pr ? ' <span class="prio">Priorité</span>' : ''}</span><span class="dur">${hm(duree(c))}</span></summary>${detail(c)}</details>`).join('')}</section>`; }).join('')}`;
 }
 
@@ -204,7 +207,7 @@ function guide() {
   }
   const s = g.seance.map(C), fini = s.every(acquis), restent = COMP.some(c => c.palier <= BUTS[g.but][2] && !acquis(c));
   return `<h1 class="vue-t" tabindex="-1">${s.length ? 'Ta séance de ' + hm(g.temps) : 'Tout est acquis pour cet objectif'}</h1>
-  <p class="vue-s">${s.length ? g.bilan : 'Choisis un objectif plus élevé, ou refais un sujet complet dans une semaine pour vérifier que ça tient.'}</p>${etapes(g.seance, c => g.raisons[c.id] || '')}
+  <p class="vue-s">${s.length ? g.bilan : 'Choisis un objectif plus élevé, ou refais un sujet complet dans une semaine pour vérifier que ça tient.'}</p>${s.length ? pdfs() : ''}${etapes(g.seance, c => g.raisons[c.id] || '')}
   ${fini && s.length ? '<div class="cle"><b>Séance terminée.</b> Fais une pause, puis demande la suivante.</div>' : ''}
   <div class="actions">${fini && restent ? '<button type="button" class="bp" data-a="suite">Préparer la séance suivante</button>' : ''}<button type="button" class="bs" data-a="grefaire">Changer d'objectif ou de durée</button></div>`;
 }
@@ -277,7 +280,7 @@ function programme() {
       <div class="actions"><button type="button" class="${a.avis ? 'bs' : 'bp'}" data-a="avis" ${cs.length ? '' : 'disabled'}>Faire vérifier</button>${a.avis && cs.length ? '<button type="button" class="bp" data-a="apas" data-v="2">Suivre ce programme</button>' : ''}</div></section>
     <section><h3>Compétences du chapitre</h3><div class="dispo">${dispo.map(c => `<button type="button" data-a="mettre" data-id="${c.id}"><span>${c.nom}</span><span class="dur">${hm(duree(c))}</span></button>`).join('')}</div></section></div>`;
   }
-  return `<h1 class="vue-t" tabindex="-1">Ton programme</h1><p class="vue-s">${cs.every(acquis) ? 'Programme terminé. Compose le suivant.' : `${hm(total(cs.filter(c => !acquis(c))))} de travail, dans l'ordre que tu as choisi.`}</p>${fil}${etapes(a.prog)}
+  return `<h1 class="vue-t" tabindex="-1">Ton programme</h1><p class="vue-s">${cs.every(acquis) ? 'Programme terminé. Compose le suivant.' : `${hm(total(cs.filter(c => !acquis(c))))} de travail, dans l'ordre que tu as choisi.`}</p>${fil}${pdfs()}${etapes(a.prog)}
   ${cs.every(acquis) ? '<div class="actions"><button type="button" class="bp" data-a="nouveau">Composer un nouveau programme</button></div>' : ''}`;
 }
 /* Avis sur le programme : priorités oubliées, ordre, durée */
@@ -342,10 +345,9 @@ const ACTIONS = {
   voir: () => { S.g.vu = true; },
   rep: b => {
     const g = S.g; noter(g.file[g.i], +b.dataset.v); g.vu = false; g.i++;
-    if (g.i >= g.file.length) {
-      // palier réussi : on teste le suivant ; sinon la séance commence ici
-      if (TEST[g.niv].every(id => acquis(C(id))) && g.niv < BUTS[g.but][2]) g.file.push(...TEST[++g.niv]); else composer();
-    }
+    // palier réussi : on teste le suivant (un palier vide est sauté) ; sinon la séance commence ici
+    while (g.i >= g.file.length && g.niv < BUTS[g.but][2] && TEST[g.niv].every(id => acquis(C(id)))) g.file.push(...TEST[++g.niv]);
+    if (g.i >= g.file.length) composer();
     return true;
   },
   suite: () => { composer(); return true; },
@@ -374,5 +376,5 @@ addEventListener('hashchange', () => { if (demande() !== mode) { mode = demande(
 dessiner(true);
 }
 
-return { lancer, n, l, fr };
+return { lancer, n, l, fr, nuc };
 })();
