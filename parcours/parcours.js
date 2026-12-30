@@ -47,7 +47,13 @@ const $ = s => document.querySelector(s);
 function regler(liste) {
   if (!chapBac) return liste;
   const regl = (window.REGLAGES && window.REGLAGES.competences) || {};
-  const numeros = t => t.map(num => EX[num - 1] ? EX[num - 1][0] : null).filter(Boolean);
+  // numéros de la feuille (« 7 », « A ») → noms courts : par le repère ou la place dans la liste, sinon par le titre
+  const simple = t => t.replace(/<[^>]+>|^exercice \d+[^:]*:/gi, '').replace(/[\s\u00a0’']+/g, ' ').trim().toLowerCase();
+  const numeros = t => t.map(num => {
+    const f = (chapBac.feuille || []).find(x => String(x.n) === String(num));
+    const e = EX.find((x, i) => (x[3] ? (x[3].match(/\d+/) || [])[0] : String(i + 1)) === String(num)) || (f && EX.find(x => simple(x[1]) === simple(f.titre)));
+    return e ? e[0] : null;
+  }).filter(Boolean);
   const t = liste.filter(c => !c.ref || c.force || chapBac.competences.some(k => k.id === c.ref));
   t.forEach(c => {
     const m = regl[c.ref];
