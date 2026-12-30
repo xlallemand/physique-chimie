@@ -1,7 +1,8 @@
 // Applique les réglages de l'enseignant (reglages.js) aux données calculées (competences.js).
-// Ordre de chargement : competences.js, reglages.js, appliquer.js ; ensuite, lire window.COMPETENCES.
+// Commun à la TSpé et à la STI2D. Ordre de chargement : competences.js et reglages.js du niveau, puis ce fichier ;
+// ensuite, lire window.COMPETENCES (TSpé) ou window.COMPETENCES_STI2D.
 window.appliquerReglages = function (chapitres, seuils, reglages) {
-  const r = reglages || {}, s = Object.assign({}, seuils, r.seuils);
+  const r = reglages || {}, s = Object.assign({ s1a: 0.15, s2: 0.20, s3: 0.08 }, seuils, r.seuils);
   const copie = JSON.parse(JSON.stringify(chapitres));
   // niveau calculé : D ou F → 1a ou 1b, les autres → 2, 3 ou 4 selon la fréquence
   const calcul = k => 'DF'.includes(k.nature)
@@ -31,5 +32,6 @@ window.appliquerReglages = function (chapitres, seuils, reglages) {
   }
   return copie;
 };
-// modifier.html garde les données d'origine : il pose window.SANS_REGLAGES avant de charger ce fichier
-if (!window.SANS_REGLAGES) window.COMPETENCES = appliquerReglages(window.COMPETENCES, window.SEUILS_NIVEAUX, window.REGLAGES);
+// la page de relecture garde les données d'origine : elle pose window.SANS_REGLAGES avant de charger ce fichier
+if (!window.SANS_REGLAGES) for (const nom of ['COMPETENCES', 'COMPETENCES_STI2D'])
+  if (window[nom]) window[nom] = appliquerReglages(window[nom], window.SEUILS_NIVEAUX, window.REGLAGES);

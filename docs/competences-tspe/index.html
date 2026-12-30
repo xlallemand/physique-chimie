@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compétences de Terminale spé, classées par priorité</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../competences/page.css">
+</head>
+<body>
+<script>
+// Réglages de la page ; l'affichage est commun aux deux niveaux (../competences/page.js)
+window.SANS_REGLAGES = true;
+window.PAGE = {
+  code: 'tspe', nom: 'TSpé', titre: 'Compétences de Terminale spé, classées par priorité',
+  donnees: 'COMPETENCES', sujets: 'SUJETS_BAC', dossier: 'docs/competences-tspe',
+  niveaux: [['TSpé', '../competences-tspe/index.html'], ['STI2D', '../competences-sti2d/index.html']],
+  intro: ["« Au bac » donne le nombre de sujets où la compétence apparaît, parmi ceux où elle pouvait tomber. Les exercices papier sont ceux des feuilles Exercices-TSpe4.", "L'écrit était allégé de 2021 à 2023 : les notions exclues ne sont comptées que sur les autres sessions."]
+};
+</script>
+<script src="competences.js"></script>
+<script src="reglages.js"></script>
+<script src="../competences/appliquer.js"></script>
+<script src="../competences/page.js"></script>
+</body>
+</html>
