@@ -13,7 +13,6 @@
        familles: [{ id: 'MU', obj: 'C1-Produits-et-quotients', nom }, …],   grandes compétences
        comps: [{ id: 'MU1', f: 'MU', classe: '2de', titre }, …],            toutes les compétences
        modules: [['d', 'decouverte', nom, explication], …],                 ce que le professeur peut masquer
-       themes: [{ id, nom, familles: ['PU'] }, …],                          (facultatif) thèmes à noter d'un geste
        entrainement: true,      (facultatif) séances notées sur les compétences notées, entraînement sans note sur le reste
        poids: 'comp',           (facultatif) chaque compétence compte autant ; sinon chaque famille compte autant
        succes: [{ id: 'regulier', obj: 'S01-Regulier', nom }, …],

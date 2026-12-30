@@ -104,7 +104,7 @@ Décisions de l'enseignant (13/12/2026) pour `equations-physique-mobile` :
 
 Demande de l'enseignant (30/12/2026) pour `calcul-numerique` : pas de distinction entre les classes ; une note sur une famille de compétences (Puissances de 10), puis plus tard une autre note (Conversions), les élèves pouvant toujours s'entraîner sur les Puissances de 10 sans être notés.
 
-- **Une activité par note** : le carnet de Moodle n'a qu'une note par activité ; le professeur duplique l'activité et change « Ce que tu notes ». Le suivi de l'élève n'est pas partagé entre les deux (un SCORM ne lit pas les données d'une autre activité).
+- **Une activité par note** : le carnet de Moodle n'a qu'une note par activité ; le professeur duplique l'activité et change « Ce que tu notes » (tout, une des cinq familles, ou à la carte). Le suivi de l'élève n'est pas partagé entre les deux (un SCORM ne lit pas les données d'une autre activité).
 - Réglage `entrainement` de l'application (`MOBILES` dans `outil/mobile.py`) : **séances notées** (compétences notées seulement, réglages du professeur) et **entraînement** (autres compétences proposées ; toutes avec la note des meilleures séances ; aides complètes, jamais compté : notes de type `e` dans le suivi). Chaque compétence notée compte autant (`poids: 'comp'`).
 - Test : `test-moodle/deux-notes.js` (duplication, entraînement sans effet, deux notes dans le carnet).
 

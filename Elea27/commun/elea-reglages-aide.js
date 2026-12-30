@@ -110,9 +110,9 @@
       const L = G()[0].lignes.filter(l => l[0] !== 'Dupliquer l’activité' && l[0] !== 'Changer en cours de route');
       return [
         { titre: 'Avoir plusieurs notes', lignes: [
-          ['Une activité, une note', 'Le carnet n’a qu’une note par activité. Pour noter Puissances de 10, puis plus tard Conversions, il faut deux activités : règle celle-ci, duplique-la dans Éléa, renomme la copie et change ce que tu notes.'],
+          ['Une activité, une note', 'Le carnet n’a qu’une note par activité. Pour noter chaque famille à part, il faut une activité par famille : règle celle-ci, duplique-la dans Éléa, renomme la copie et change ce que tu notes.'],
           ['S’entraîner sur le reste', 'Dans l’activité « Conversions », les Puissances de 10 restent proposées : l’élève les travaille dans l’entraînement, sans effet sur sa note.'],
-          ['Suivi de l’élève', 'Il n’est pas partagé entre les deux activités : dans la copie, chacun repart de zéro. Le test de positionnement lui évite de refaire ce qu’il sait déjà.'],
+          ['Suivi de l’élève', 'Il n’est pas partagé entre les activités : dans une copie, chacun repart de zéro. Le test de positionnement lui évite de refaire ce qu’il sait déjà.'],
           ['Figer la première note', 'Tant que l’activité est ouverte, l’élève peut encore améliorer sa note. Pour l’arrêter, mets une date de fin dans les Paramètres de l’activité (Disponibilité).'],
         ] },
         { titre: 'Enregistrer et modifier', lignes: L.slice(0, 2).concat([
@@ -138,7 +138,7 @@
     seances: o => {
       const L = S(Object.assign({}, o, { comps: o.notees })), n = o.notees.length, tours = Math.ceil(n / o.nb);
       const choix = [
-        ['L’élève', 'Automatique au départ, mais il peut choisir un thème ou cocher des compétences parmi celles que tu notes. ' + (o.note === 'comp' ? 'Celles qu’il évite comptent 0.' : 'Il peut donc ne faire que ce qu’il sait déjà.')],
+        ['L’élève', 'Automatique au départ, mais il peut cocher des compétences parmi celles que tu notes (ou choisir un thème, si tu en notes plusieurs). ' + (o.note === 'comp' ? 'Celles qu’il évite comptent 0.' : 'Il peut donc ne faire que ce qu’il sait déjà.')],
         ['Automatique', 'Chacun avance à son rythme : les élèves n’ont pas tous les mêmes compétences dans une séance. Une compétence s’ouvre quand celles dont elle a besoin, parmi les notées, sont maîtrisées.'],
         ['Imposées', 'Les mêmes compétences pour tous : le bon choix pour une évaluation. Les nombres changent d’un élève à l’autre et d’une séance à l’autre.'],
       ];

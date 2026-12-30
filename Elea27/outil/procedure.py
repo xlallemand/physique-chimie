@@ -79,9 +79,7 @@ def ecrire_mobile(chemin, appli, titre, cfg, par_classe, modele):
     valeurs = {
         'TITRE': titre, 'APPLI': appli, 'DEFAUT': dict(cfg['classes'])[cfg['defaut']],
         'CLASSES': '\n'.join(ligne_classe(nom, comps) for nom, comps in par_classe),
-        'THEMES': '\n'.join(f"| {t['nom']} | {sum(c['f'] in t['familles'] for c in cfg['comps'])} | "
-                            f"{' · '.join(f['nom'] + ' (' + str(sum(c['f'] == f['id'] for c in cfg['comps'])) + ')' for f in cfg['familles'] if f['id'] in t['familles'])} |"
-                            for t in cfg.get('themes', [])),
+        'NOTEES': '\n'.join(f"| {f['nom']} | {sum(c['f'] == f['id'] for c in cfg['comps'])} |" for f in cfg['familles']),
         'FAMILLES': '\n'.join(f"| `{f['obj']}` | {f['nom']} | note sur 20 (la meilleure) |" for f in cfg['familles']),
         'SUCCES': '\n'.join(f"| `{s['obj']}` | {s['nom']} |" for s in cfg['succes']),
     }

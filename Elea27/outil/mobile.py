@@ -70,26 +70,23 @@ def niveaux(appli):
 
 
 def lire_competences(depot, appli):
-    """Thèmes (s'il y en a), familles et compétences (classe minimale, titre) lus dans modules/competences.js."""
+    """Familles et compétences (classe minimale, titre) lus dans modules/competences.js."""
     t = '\n'.join((depot / appli / 'modules' / s).read_text(encoding='utf-8') for s in MOBILES[appli]['sources'])
     bloc = re.search(r'const familles = \[(.*?)\n  \];', t, re.S).group(1)
-    familles = [{'id': i, 'theme': th, 'nom': n} for i, th, n in re.findall(r"\{ id: '(\w+)',(?: theme: '(\w+)',)? nom: '([^']+)'", bloc)]
-    m = re.search(r'const THEMES = \[(.*?)\n  \];', t, re.S)
-    themes = [{'id': i, 'nom': n, 'familles': [f['id'] for f in familles if f['theme'] == i]}
-              for i, n in re.findall(r"\{ id: '(\w+)', nom: '([^']+)'", m.group(1))] if m else []
+    familles = [{'id': i, 'nom': n} for i, n in re.findall(r"\{ id: '(\w+)',(?: theme: '\w+',)? nom: '([^']+)'", bloc)]
     comps = [{'id': i, 'f': f, 'classe': c or 'tous', 'titre': titre} for i, f, c, titre in
              re.findall(r"\{ id: '(\w+)', famille: '(\w+)', niveau: \d+, prerequis: \[[^\]]*\],(?: cle: true,)?(?: classe: '(\w+)',)? titre: '([^']+)'", t)]
     attendues = len(re.findall(r"\{ id: '\w+', famille: '\w+', niveau:", t))
     ids = [c for c, _ in niveaux(appli)[0]]
     if not familles or len(comps) != attendues or not comps or any(c['classe'] not in ids for c in comps):
         raise SystemExit(f'{appli} : familles ou compétences illisibles dans modules/competences.js')
-    return themes, familles, comps
+    return familles, comps
 
 
 def lire_succes(depot, appli):
     """Succès déclarés dans modules/mes-succes.js : [(id, nom)], dans l'ordre de la carte « Mes succès »."""
     t = (depot / appli / 'modules' / 'mes-succes.js').read_text(encoding='utf-8')
-    noms = {f['id']: f['nom'] for f in lire_competences(depot, appli)[1]}
+    noms = {f['id']: f['nom'] for f in lire_competences(depot, appli)[0]}
     # déclaré en entier, ou succès d'une famille : famille('PU', '🔟')
     s = [(i, n) if i else ('famille-' + fam, noms[fam]) for i, n, fam in
          re.findall(r"\{ id: '([\w-]+)', ic: '[^']*', nom: '([^']+)'|(?<!const )\bfamille\('(\w+)', '[^']*'\)", t)]
@@ -118,7 +115,7 @@ def visite_sans_sauvegarde(texte, fichier):
 def config(depot, appli):
     """Réglages du lanceur (window.ELEA_CONFIG) : tout ce que le professeur peut choisir."""
     m = MOBILES[appli]
-    themes, familles, comps = lire_competences(depot, appli)
+    familles, comps = lire_competences(depot, appli)
     classes, defaut = niveaux(appli)
     cfg = {
         'app': appli, 'page': f'../{appli}/index.html', 'titre': m['titre'],
@@ -130,7 +127,7 @@ def config(depot, appli):
         'nbOcc': 10, 'minOcc': 4, 'pleine': 4,
     }
     if m.get('entrainement'):
-        cfg.update({'themes': themes, 'entrainement': True, 'poids': 'comp'})
+        cfg.update({'entrainement': True, 'poids': 'comp'})
     return cfg
 
 

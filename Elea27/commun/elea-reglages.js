@@ -188,17 +188,13 @@
   const pl = (n, mot) => n + ' ' + mot + (n > 1 ? 's' : '');
   const copie = o => JSON.parse(JSON.stringify(o));
 
-  // compétences d'un thème (CFG.themes : { id, nom, familles }), d'une famille
-  const THEMES = CFG.themes || [];
-  const idsTheme = t => COMPS.filter(c => t.familles.indexOf(c.f) >= 0).map(c => c.id);
-  // nom de ce qui est noté : « Puissances de 10 », « Conversions et Écriture scientifique » ; '' si ce ne sont pas des thèmes ou des familles entiers
-  // (famille du même nom que son thème : on ne la nomme pas seule)
+  const idsFamille = f => COMPS.filter(c => c.f === f.id).map(c => c.id);
+  // nom de ce qui est noté : « Puissances de 10 », « Préfixes et Conversions » ; '' si ce ne sont pas des familles entières
   function nomNotees(o) {
     let reste = o.notees.slice();
     const noms = [];
     const prendre = (nom, ids) => { if (ids.length && ids.every(id => reste.indexOf(id) >= 0)) { noms.push(nom); reste = reste.filter(id => ids.indexOf(id) < 0); } };
-    THEMES.forEach(t => prendre(t.nom, idsTheme(t)));
-    CFG.familles.filter(f => !THEMES.some(t => t.nom === f.nom)).forEach(f => prendre(f.nom, COMPS.filter(c => c.f === f.id).map(c => c.id)));
+    CFG.familles.forEach(f => prendre(f.nom, idsFamille(f)));
     return reste.length ? '' : noms.length > 1 ? noms.slice(0, -1).join(', ') + ' et ' + noms[noms.length - 1] : noms[0] || '';
   }
   // l'élève a-t-il des séances d'entraînement sans note ?
@@ -419,17 +415,17 @@
       }
 
       const s2 = section('Compétences', 'competences', LIBRE ? 'Les séances notées portent sur les compétences notées. Les autres compétences proposées servent à s’entraîner, sans note.' : o.note === 'comp' ? 'Une compétence peut être proposée sans être notée. Tu peux en ajouter d’une classe suivante.' : 'Coche celles que les séances peuvent proposer.');
-      if (THEMES.length) {
-        // raccourci : tout noter, ou un seul thème (les compétences déjà proposées le restent)
+      if (LIBRE) {
+        // raccourci : tout noter, ou une seule famille (les compétences déjà proposées le restent)
         sousTitre(s2, 'Ce que tu notes');
-        const choix = [['T', 'Tout', IDS]].concat(THEMES.map(t => [t.id, t.nom, idsTheme(t)]));
+        const choix = [['T', 'Tout', IDS]].concat(CFG.familles.map(f => [f.id, f.nom, idsFamille(f)]));
         const actuel = choix.find(x => memes(x[2], o.notees));
         segment(s2, 'Ce que tu notes', choix, actuel ? actuel[0] : '', v => {
           o.notees = choix.find(x => x[0] === v)[2].slice();
           o.comps = IDS.filter(id => o.comps.indexOf(id) >= 0 || o.notees.indexOf(id) >= 0);
         }).classList.add('epr-seg-long');
-        s2.appendChild(el('p', 'epr-petit', actuel ? (actuel[0] === 'T' ? 'Toutes les compétences sont notées.' : 'Le reste est proposé sans être noté, sauf si tu le masques ci-dessous.') : 'Choix à la carte, compétence par compétence.'));
-        sousTitre(s2, 'Compétence par compétence');
+        s2.appendChild(el('p', 'epr-petit', actuel ? (actuel[0] === 'T' ? 'Toutes les compétences sont notées.' : 'Le reste est proposé sans être noté, sauf si tu le masques ci-dessous.') : (nomNotees(o) ? 'Tu notes ' + nomNotees(o) + '.' : 'Choix à la carte, compétence par compétence.')));
+        sousTitre(s2, 'Plusieurs familles, ou compétence par compétence');
       }
       CFG.familles.forEach(f => famille(s2, f, LIBRE || o.note === 'comp'));
 
@@ -473,7 +469,7 @@
 
     const tete = el('div', 'er-card', '<span class="er-badge">PROFESSEUR</span>');
     const montrerGeneral = titreAide(tete, el('h2', 'er-titre', CFG.titre + ' : réglages'), 'general', 'enregistrer et changer les réglages');
-    tete.appendChild(el('p', 'er-contexte', 'Ces réglages valent pour tous les élèves de cette activité. ' + (LIBRE ? '<b>Une activité donne une note.</b> Pour une deuxième note (un autre thème), ou pour un autre groupe, duplique' : 'Pour un autre groupe ou un autre niveau, duplique') + ' l’activité dans Éléa et règle la copie. Les élèves ne voient pas cette page.'));
+    tete.appendChild(el('p', 'er-contexte', 'Ces réglages valent pour tous les élèves de cette activité. ' + (LIBRE ? '<b>Une activité donne une note.</b> Pour une deuxième note (une autre famille), ou pour un autre groupe, duplique' : 'Pour un autre groupe ou un autre niveau, duplique') + ' l’activité dans Éléa et règle la copie. Les élèves ne voient pas cette page.'));
     // toutes les aides à la fois
     const ligneTout = el('div', 'epr-tout', '<p class="epr-petit">Chaque partie a une aide : ce que chaque choix change pour les élèves et pour leur note.</p>');
     const CLES = Object.keys(REG_AIDE).filter(k => NIVEAUX || k !== 'niveau'), toutOuvert = () => CLES.every(k => aides[k]);

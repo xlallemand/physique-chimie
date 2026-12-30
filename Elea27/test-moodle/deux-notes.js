@@ -83,7 +83,7 @@ async function carnet(p, cours) {
   const [pp, p] = await Promise.all([connecter(b, 'prof'), connecter(b, 'eleve', { width: 390, height: 844 })]);
   console.log('1. professeur : Puissances de 10');
   let f = await ouvrir(pp, CM);
-  await seg(f, 'Ce que tu notes', 'P');
+  await seg(f, 'Ce que tu notes', 'PU');
   await seg(f, 'Séances', 1);
   await enregistrer(f);
   await pp.goto(BASE + '/mod/scorm/view.php?id=' + CM);
@@ -95,8 +95,8 @@ async function carnet(p, cours) {
   const cm2 = await pp.evaluate(av => [...document.querySelectorAll('a[href*="/mod/scorm/view.php"]')].map(a => +/id=(\d+)/.exec(a.href)[1]).find(x => av.indexOf(x) < 0), avant);
   verif('activité dupliquée', !!cm2, CM + ' → ' + cm2);
   f = await ouvrir(pp, cm2);
-  verif('copie : mêmes réglages au départ', await f.locator('[data-groupe="Ce que tu notes"] [data-v="P"]').getAttribute('aria-pressed') === 'true');
-  await seg(f, 'Ce que tu notes', 'C');
+  verif('copie : mêmes réglages au départ', await f.locator('[data-groupe="Ce que tu notes"] [data-v="PU"]').getAttribute('aria-pressed') === 'true');
+  await seg(f, 'Ce que tu notes', 'CV');
   await seg(f, 'Note', 'seances');
   await seg(f, 'Qui choisit les compétences', 'impose');
   for (const x of ['indice', 'exemple', 'solution']) await f.uncheck('[data-cle="' + x + '"]');
@@ -117,7 +117,7 @@ async function carnet(p, cours) {
   verif('entraînement sur Puissances de 10 : pas de note', /^(PU\d ?)+$/.test(c) && await note(g) === '', c);
   c = await seance(p, '', null, 3);
   const n2 = await note(g);
-  verif('séance notée sur Conversions', /^((PR|CV)\d+ ?)+$/.test(c) && +n2 >= 0 && n2 !== '', c + ' → ' + n2 + '/20');
+  verif('séance notée sur Conversions', /^(CV\d+ ?)+$/.test(c) && +n2 >= 0 && n2 !== '', c + ' → ' + n2 + '/20');
   await p.screenshot({ path: OUT + '/deux-notes.png' });
   await seance(p, '#entrainement', 'Puissances de 10', 0);
   verif('nouvel entraînement raté : note inchangée', await note(g) === n2, await note(g));
