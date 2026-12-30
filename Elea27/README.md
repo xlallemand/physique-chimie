@@ -16,6 +16,7 @@ Ce document garde les choix, les méthodes et l'état d'avancement pour reprendr
 | 4. Outil local `generer.py` (§6) | fait : Conversions complète et pH générés, testés sur Moodle 4.5 local (§7) ; **en attente de validation sur Éléa** |
 | 5. Autres applications | à faire après l'étape 4 (§8) |
 | 6. Application mobile Équations en physique (§5 bis) | faite : un seul parcours, réglé par le professeur dans Éléa (30/12/2026), testé sur Moodle 4.5 local ; **en attente de validation sur Éléa** |
+| 7. Application mobile Calcul numérique (§5 bis) | faite : pas de niveaux, séances notées et entraînement sans note, une activité par note (30/12/2026), testé sur Moodle 4.5 local ; **en attente de validation sur Éléa** |
 
 Décisions de l'enseignant (12/10/2026) : **toutes les pages** du plan deviennent des activités ; note globale = **moyenne des séries faites** ; page d'exercices **sans note** (achevée quand tous les exercices sont faits) ; appli multi-pages d'essai : **pH**.
 
@@ -91,7 +92,7 @@ Noms des activités : « Cours · <titre du module> », « Questions · …�
 - Pour un SCORM : le zip (aire `package`) **et** son contenu décompressé (aire `content`) ; Moodle ne redécompresse pas à la restauration.
 - Sans données utilisateur. Section 0 vide. Fusion dans un parcours existant : Moodle ne remplit le nom et le résumé d'une section que s'ils sont vides, et ne restaure le carnet (moyenne pondérée) que si le parcours n'a pas encore de catégorie de notes (cas du « parcours vide »).
 
-## 5 bis. Application mobile : une seule activité (Équations en physique)
+## 5 bis. Applications mobiles : une seule activité (Équations en physique, Calcul numérique)
 
 Décisions de l'enseignant (13/12/2026) pour `equations-physique-mobile` :
 
@@ -101,7 +102,13 @@ Décisions de l'enseignant (13/12/2026) pour `equations-physique-mobile` :
 - **note**, au choix du professeur : par compétences (note d'une grande compétence sur 20 = moyenne, sur ses compétences notées, de taux de réussite (10 dernières questions) × min(questions ; 4) / 4 ; meilleure note gardée ; note de l'activité = moyenne des grandes compétences) ou moyenne des N meilleures séances ; envoyée quand les séances demandées sont faites ;
 - **succès** suivis sans note (niveau de chaque succès), version papier gardée (tous deux masquables).
 
-Montage (`outil/mobile.py`, `commun/elea-appli.js`, `commun/elea-page.js`) :
+Demande de l'enseignant (30/12/2026) pour `calcul-numerique` : pas de distinction entre les classes ; une note sur une famille de compétences (Puissances de 10), puis plus tard une autre note (Conversions), les élèves pouvant toujours s'entraîner sur les Puissances de 10 sans être notés.
+
+- **Une activité par note** : le carnet de Moodle n'a qu'une note par activité ; le professeur duplique l'activité et change « Ce que tu notes ». Le suivi de l'élève n'est pas partagé entre les deux (un SCORM ne lit pas les données d'une autre activité).
+- Réglage `entrainement` de l'application (`MOBILES` dans `outil/mobile.py`) : **séances notées** (compétences notées seulement, réglages du professeur) et **entraînement** (autres compétences proposées ; toutes avec la note des meilleures séances ; aides complètes, jamais compté : notes de type `e` dans le suivi). Chaque compétence notée compte autant (`poids: 'comp'`).
+- Test : `test-moodle/deux-notes.js` (duplication, entraînement sans effet, deux notes dans le carnet).
+
+Montage (`outil/mobile.py`, `commun/elea-appli.js`, `commun/elea-page.js`) :
 
 - Le lecteur SCORM de Moodle recharge les données du serveur à chaque `LMSInitialize` : changer de page dans le SCO ferait perdre ce qui vient d'être écrit. La page lancée est donc un **lanceur** (`elea/lanceur.html`) qui reste ouvert, garde la connexion SCORM et le stockage, et affiche l'application dans un cadre (même origine). Chaque page de l'application commence par `elea/elea-page.js` : `localStorage` = stockage du lanceur, pastille Sauvegarde masquée, boutons plein écran, réglages du professeur (`EPM.prof`).
 - **Réglages du professeur** (`commun/elea-reglages.js`) : un paquet SCORM ne peut rien enregistrer pour toute la classe ; ils sont donc écrits en code court dans la **description** de l'activité (`[[reglages-appli v=1 c=1re p=* …]]`, format en tête du fichier). Écriture : le formulaire « Paramètres » de l'activité est envoyé avec la session du professeur, Moodle vérifie ses droits ; si l'envoi échoue, le code est donné à coller à la main. Lecture à chaque ouverture : `mod/scorm/view.php?preventskip=1`. Le dernier code lu est gardé avec la progression de l'élève, au cas où la page ne répondrait pas. Il suit l'activité dupliquée ou sauvegardée.
@@ -123,7 +130,7 @@ Elea27/
     mbz.py                        écriture du .mbz (format Moodle 4.1)
     procedure.py                  PROCEDURE.md de chaque application
     mobile.py                     application mobile : une activité, réglée par le professeur (§5 bis)
-    procedure_mobile.md           texte de son PROCEDURE.md
+    procedure_mobile.md           texte de son PROCEDURE.md (procedure_entrainement.md : application avec entraînement)
   commun/                         fichiers copiés dans chaque paquet (dossier elea/ du zip)
     elea-scorm.js                 pont SCORM
     elea-appli.js, elea-page.js   lanceur et pages d'une application mobile (§5 bis)
@@ -141,7 +148,7 @@ Elea27/
 
 Générer ou mettre à jour : `python3 Elea27/generer.py <application> …` (Python 3, bibliothèque standard, hors connexion). Les paquets sont reproductibles : seuls ceux dont l'application a changé ont un contenu différent. Les identifiants (`<id>-<page>`) sont ceux de l'essai : les zips de `conversions/scorm/` peuvent remplacer ceux du parcours d'essai déjà restauré sans perdre les notes.
 
-Applications prises en charge (navigation commune `SOM` avec un `PLAN`) : avancement-reaction, combustions, conversions, equations-en-physique, equilibrer-reactions, fractions-college, lecture-graphique, oxydoreduction-STI2D, ph, proportionnalite, puissance-active, puissances-10, spectres-etoiles. Application mobile (une activité) : equations-physique-mobile. Non prises en charge : cinematique et transport-electricite (navigation propre `CIN.menu`), equations-college, pile, decroissance-radioactive (pas de `PLAN`).
+Applications prises en charge (navigation commune `SOM` avec un `PLAN`) : avancement-reaction, combustions, conversions, equations-en-physique, equilibrer-reactions, fractions-college, lecture-graphique, oxydoreduction-STI2D, ph, proportionnalite, puissance-active, puissances-10, spectres-etoiles. Applications mobiles (une activité) : equations-physique-mobile, calcul-numerique. Non prises en charge : cinematique et transport-electricite (navigation propre `CIN.menu`), equations-college, pile, decroissance-radioactive (pas de `PLAN`).
 
 ## 7. Tests sur un Moodle local (environnement de Claude)
 

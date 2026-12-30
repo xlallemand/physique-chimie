@@ -11,15 +11,22 @@
    appartient à l'activité : elle est la même pour tous les élèves, elle suit l'activité
    quand on la duplique ou qu'on sauvegarde le parcours, et remplacer le zip n'y touche pas.
 
-     c  niveau (2de, 1re, tle)            p  compétences proposées (* : toutes celles du niveau)
+     c  niveau (2de, 1re, tle ; tous : application sans niveaux)
+     p  compétences proposées (* : toutes celles du niveau)
      n  compétences notées (* : toutes celles proposées)
      k  choix des compétences : eleve, auto, impose
      q  questions par séance              d  difficulté : p (progressive), 1, 2, 3
      a  aides : r rappel, i indice, e exemple, s solution   (- : aucune)
-     m  visible : d découverte, s suivi, f fiches, p version papier, g succès, v visite guidée   (- : rien)
+     m  visible : d découverte, s suivi, f fiches, g succès, v visite guidée, p version papier,
+        c défi chrono, t test de positionnement, e entraînement sans note   (- : rien) ; liste de chaque application : CFG.modules
      l  1 : l'élève peut changer de classe
      g  note : comp (compétences), seances (meilleures séances)
      s  nombre de séances demandées
+
+   Application avec entraînement (CFG.entrainement, ex. calcul-numerique) : les réglages des séances
+   (k, q, d, a, s) ne valent que pour les séances notées, qui portent sur les compétences notées (n),
+   quelle que soit la note ; les autres compétences proposées servent à l'entraînement.
+   Application sans niveaux : un seul « niveau » dans CFG.classes, la partie Niveau n'est pas affichée.
 
    Lecture (professeur et élèves) : page de l'activité (mod/scorm/view.php), avec
    « preventskip », car l'élève passe normalement directement au contenu.
@@ -42,12 +49,12 @@
   const CFG = window.ELEA_CONFIG;
   const CLASSES = CFG.classes;                                    // [['2de', '2de'], …]
   const rang = c => CLASSES.findIndex(x => x[0] === c);
+  const NIVEAUX = CLASSES.length > 1;                             // l'application a des niveaux
+  const LIBRE = !!CFG.entrainement;                               // séances notées d'un côté, entraînement de l'autre
   const COMPS = CFG.comps, IDS = COMPS.map(c => c.id);
   const AIDES = [['r', 'rappel', 'Rappel', 'La fiche de la compétence.'], ['i', 'indice', 'Indices', 'Une étape à la fois.'],
-    ['e', 'exemple', 'Exemple', 'Une autre équation, résolue.'], ['s', 'solution', 'Solution', 'La question vaut alors 0 point. Sans elle, l’élève peut passer la question (0 point).']];
-  const MODULES = [['d', 'decouverte', 'Découverte des méthodes', 'Une règle par équation, avec toutes les aides, sans note.'], ['s', 'suivi', 'Mon suivi', 'Les compétences maîtrisées et à travailler.'],
-    ['g', 'succes', 'Succès', 'Bronze, argent, or, platine : dans Mon suivi et en fin de séance.'], ['f', 'fiches', 'Fiches des compétences', 'Règle, exemple, méthode, piège.'],
-    ['p', 'papier', 'Version papier', 'Les mêmes questions, à faire sur une feuille, sans note.'], ['v', 'visite', 'Visite guidée', 'À la première ouverture.']];
+    ['e', 'exemple', 'Exemple', 'Une autre question, résolue.'], ['s', 'solution', 'Solution', 'La question vaut alors 0 point. Sans elle, l’élève peut passer la question (0 point).']];
+  const MODULES = CFG.modules;                                    // [[lettre, clé, nom, explication], …]
   const NBS = [3, 5, 8, 10];
   const MAX_SEANCES = 20;                                         // autant de meilleures notes gardées par elea-appli.js
 
@@ -58,7 +65,7 @@
   const tout = L => { const o = {}; L.forEach(x => { o[x[1]] = true; }); return o; };
   function defaut(classe) {
     const ids = idsNiveau(classe);
-    return { classe, comps: ids.slice(), notees: ids.slice(), choix: 'eleve', nb: 5, diff: 'p', aides: tout(AIDES), modules: tout(MODULES), classeLibre: true, note: 'comp', seances: 0 };
+    return { classe, comps: ids.slice(), notees: ids.slice(), choix: 'eleve', nb: 5, diff: 'p', aides: tout(AIDES), modules: tout(MODULES), classeLibre: NIVEAUX, note: 'comp', seances: 0 };
   }
   const memes = (a, b) => a.length === b.length && a.every(x => b.indexOf(x) >= 0);
   const lettres = (L, o) => L.filter(x => o[x[1]]).map(x => x[0]).join('') || '-';
@@ -85,7 +92,7 @@
     if (v.a !== undefined) AIDES.forEach(x => { o.aides[x[1]] = v.a.indexOf(x[0]) >= 0; });
     if (v.m !== undefined) MODULES.forEach(x => { o.modules[x[1]] = v.m.indexOf(x[0]) >= 0; });
     if (!o.modules.suivi) o.modules.succes = false;               // les succès se consultent dans Mon suivi
-    if (v.l !== undefined) o.classeLibre = v.l === '1';
+    if (v.l !== undefined && NIVEAUX) o.classeLibre = v.l === '1';
     if (v.g === 'seances') o.note = 'seances';
     const n = parseInt(v.s, 10);
     o.seances = Math.min(MAX_SEANCES, Math.max(o.note === 'seances' ? 1 : 0, n > 0 ? n : 0));
@@ -181,6 +188,22 @@
   const pl = (n, mot) => n + ' ' + mot + (n > 1 ? 's' : '');
   const copie = o => JSON.parse(JSON.stringify(o));
 
+  // compétences d'un thème (CFG.themes : { id, nom, familles }), d'une famille
+  const THEMES = CFG.themes || [];
+  const idsTheme = t => COMPS.filter(c => t.familles.indexOf(c.f) >= 0).map(c => c.id);
+  // nom de ce qui est noté : « Puissances de 10 », « Conversions et Écriture scientifique » ; '' si ce ne sont pas des thèmes ou des familles entiers
+  // (famille du même nom que son thème : on ne la nomme pas seule)
+  function nomNotees(o) {
+    let reste = o.notees.slice();
+    const noms = [];
+    const prendre = (nom, ids) => { if (ids.length && ids.every(id => reste.indexOf(id) >= 0)) { noms.push(nom); reste = reste.filter(id => ids.indexOf(id) < 0); } };
+    THEMES.forEach(t => prendre(t.nom, idsTheme(t)));
+    CFG.familles.filter(f => !THEMES.some(t => t.nom === f.nom)).forEach(f => prendre(f.nom, COMPS.filter(c => c.f === f.id).map(c => c.id)));
+    return reste.length ? '' : noms.length > 1 ? noms.slice(0, -1).join(', ') + ' et ' + noms[noms.length - 1] : noms[0] || '';
+  }
+  // l'élève a-t-il des séances d'entraînement sans note ?
+  const avecEntrainement = o => LIBRE && !!o.modules.entrainement && (o.note === 'seances' || o.comps.some(id => o.notees.indexOf(id) < 0));
+
   function panneau(zone, depart, opts) {
     const o = copie(depart);
     let garde = opts.enregistres ? versCode(opts.enregistres) : null;                // code enregistré dans Éléa (null : rien encore)
@@ -202,6 +225,7 @@
       const x = {
         classes: CLASSES.map(c => ({ nom: c[1], nb: idsNiveau(c[0]).length })),
         familles: CFG.familles.filter(f => COMPS.some(c => c.f === f.id && o.notees.indexOf(c.id) >= 0)).length,
+        nom: nomNotees(o), entrainement: avecEntrainement(o),
       };
       return REG_AIDE[cle](o, x).map(g => (g.titre ? '<h4 class="epr-h4">' + g.titre + '</h4>' : '') +
         '<dl>' + g.lignes.map(l => '<div' + (l[0] === 'Avec tes réglages' ? ' class="epr-toi"' : '') + '><dt>' + l[0] + '</dt><dd>' + l[1] + '</dd></div>').join('') + '</dl>').join('');
@@ -226,8 +250,10 @@
       return montrer;
     }
     // une section : titre, aide, contenu
+    let numero = 0;
     function section(titre, cle, petit) {
       const c = el('section', 'er-card');
+      titre = (++numero) + '. ' + titre;
       remplirAides.push(titreAide(c, el('h3', 'epr-h', titre), cle, titre.replace(/^\d+\. /, '')));
       if (petit) c.appendChild(el('p', 'epr-petit', petit));
       corps.appendChild(c);
@@ -290,7 +316,8 @@
         const boite = (cle, fn, lib) => {
           const lab = el('label', 'epr-b', '<input type="checkbox" aria-label="' + lib + ' : ' + texte + '"><span>' + lib + '</span>'), i = lab.firstChild;
           i.dataset.cle = cle + '-' + (ids.length > 1 ? f.id : ids[0]);
-          i.addEventListener('change', () => { fn(i.checked); majFam(); maj(); });
+          // (raccourcis des thèmes et règle de la note à jour)
+          i.addEventListener('change', () => { fn(i.checked); if (LIBRE) { dessiner(null, null, i.dataset.cle); return; } majFam(); maj(); });
           l.appendChild(lab);
           return i;
         };
@@ -323,6 +350,7 @@
     // ce qui empêche d'enregistrer
     function erreur() {
       if (!o.comps.length) return 'Propose au moins une compétence.';
+      if (LIBRE && !o.notees.length) return 'Note au moins une compétence.';
       if (o.note === 'comp' && !o.notees.length) return 'Note au moins une compétence, ou choisis la note des séances.';
       return '';
     }
@@ -331,7 +359,7 @@
     function maj(message, cls) {
       const e = erreur(), change = versCode(o) !== garde;
       etat.className = 'epr-etat' + (e ? ' ko' : cls ? ' ' + cls : '');
-      etat.textContent = e || message || (garde === null ? 'Rien n’est encore enregistré : les élèves ont les réglages par défaut (' + CLASSES[rang(CFG.defaut)][1] + ').'
+      etat.textContent = e || message || (garde === null ? 'Rien n’est encore enregistré : les élèves ont les réglages par défaut (' + (NIVEAUX ? CLASSES[rang(CFG.defaut)][1] : 'tout est noté') + ').'
         : change ? 'Modifications pas encore enregistrées.' : 'Réglages enregistrés : ce sont ceux des élèves.');
       bOk.disabled = !!e || occupe || !change;
       bVoir.disabled = !!e || occupe;
@@ -380,34 +408,49 @@
       const haut = zone.scrollTop;
       corps.innerHTML = '';
       remplirAides = [];
+      numero = 0;
 
-      const s1 = section('1. Niveau', 'niveau', 'Choisir un niveau remet toutes ses compétences, proposées et notées. Le reste ne change pas.');
-      segment(s1, 'Niveau', CLASSES, o.classe, v => { o.classe = v; o.comps = idsNiveau(v); o.notees = o.comps.slice(); });
-      const lib = el('label', 'epr-case epr-seule', '<input type="checkbox"' + (o.classeLibre ? ' checked' : '') + '><span><b>L’élève peut changer de classe</b><small>Il peut travailler les compétences des classes suivantes : elles ne sont pas notées.</small></span>');
-      lib.firstChild.addEventListener('change', e => { o.classeLibre = e.target.checked; maj(); });
-      s1.appendChild(lib);
+      if (NIVEAUX) {
+        const s1 = section('Niveau', 'niveau', 'Choisir un niveau remet toutes ses compétences, proposées et notées. Le reste ne change pas.');
+        segment(s1, 'Niveau', CLASSES, o.classe, v => { o.classe = v; o.comps = idsNiveau(v); o.notees = o.comps.slice(); });
+        const lib = el('label', 'epr-case epr-seule', '<input type="checkbox"' + (o.classeLibre ? ' checked' : '') + '><span><b>L’élève peut changer de classe</b><small>Il peut travailler les compétences des classes suivantes : elles ne sont pas notées.</small></span>');
+        lib.firstChild.addEventListener('change', e => { o.classeLibre = e.target.checked; maj(); });
+        s1.appendChild(lib);
+      }
 
-      const s2 = section('2. Compétences', 'competences', o.note === 'comp' ? 'Une compétence peut être proposée sans être notée. Tu peux en ajouter d’une classe suivante.' : 'Coche celles que les séances peuvent proposer.');
-      CFG.familles.forEach(f => famille(s2, f, o.note === 'comp'));
+      const s2 = section('Compétences', 'competences', LIBRE ? 'Les séances notées portent sur les compétences notées. Les autres compétences proposées servent à s’entraîner, sans note.' : o.note === 'comp' ? 'Une compétence peut être proposée sans être notée. Tu peux en ajouter d’une classe suivante.' : 'Coche celles que les séances peuvent proposer.');
+      if (THEMES.length) {
+        // raccourci : tout noter, ou un seul thème (les compétences déjà proposées le restent)
+        sousTitre(s2, 'Ce que tu notes');
+        const choix = [['T', 'Tout', IDS]].concat(THEMES.map(t => [t.id, t.nom, idsTheme(t)]));
+        const actuel = choix.find(x => memes(x[2], o.notees));
+        segment(s2, 'Ce que tu notes', choix, actuel ? actuel[0] : '', v => {
+          o.notees = choix.find(x => x[0] === v)[2].slice();
+          o.comps = IDS.filter(id => o.comps.indexOf(id) >= 0 || o.notees.indexOf(id) >= 0);
+        }).classList.add('epr-seg-long');
+        s2.appendChild(el('p', 'epr-petit', actuel ? (actuel[0] === 'T' ? 'Toutes les compétences sont notées.' : 'Le reste est proposé sans être noté, sauf si tu le masques ci-dessous.') : 'Choix à la carte, compétence par compétence.'));
+        sousTitre(s2, 'Compétence par compétence');
+      }
+      CFG.familles.forEach(f => famille(s2, f, LIBRE || o.note === 'comp'));
 
-      const s3 = section('3. Séances', 'seances');
+      const s3 = section(LIBRE ? 'Séances notées' : 'Séances', 'seances', LIBRE ? 'Ces réglages ne changent rien à l’entraînement : 5 questions, difficulté progressive, toutes les aides, thème au choix de l’élève.' : '');
       sousTitre(s3, 'Qui choisit les compétences ?');
       segment(s3, 'Qui choisit les compétences', [['eleve', 'L’élève'], ['auto', 'Automatique'], ['impose', 'Imposées']], o.choix, v => { o.choix = v; });
-      s3.appendChild(el('p', 'epr-petit', { eleve: 'Automatique au départ ; l’élève peut aussi cocher les compétences qu’il veut travailler.', auto: 'Toujours d’après le suivi de l’élève : ce qui lui pose problème, puis du nouveau quand les prérequis sont maîtrisés.', impose: 'Toutes les compétences proposées, à tour de rôle, sans attendre les prérequis.' }[o.choix]));
+      s3.appendChild(el('p', 'epr-petit', { eleve: 'Automatique au départ ; l’élève peut aussi cocher les compétences qu’il veut travailler.', auto: 'Toujours d’après le suivi de l’élève : ce qui lui pose problème, puis du nouveau quand les prérequis sont maîtrisés.', impose: 'Toutes les compétences ' + (LIBRE ? 'notées' : 'proposées') + ', à tour de rôle, sans attendre les prérequis.' }[o.choix]));
       sousTitre(s3, 'Questions par séance');
       segment(s3, 'Questions par séance', NBS.map(n => [n, String(n)]), o.nb, v => { o.nb = v; });
       sousTitre(s3, 'Difficulté');
       segment(s3, 'Difficulté', [['p', 'Progressive'], ['1', 'Facile'], ['2', 'Moyenne'], ['3', 'Difficile']], o.diff, v => { o.diff = v; });
       s3.appendChild(el('p', 'epr-petit', o.diff === 'p' ? 'Elle monte ou descend selon les réussites de l’élève.' : 'La même pour toutes les questions, quand la compétence en a de cette difficulté.'));
-      sousTitre(s3, 'Aides pendant les séances');
+      sousTitre(s3, LIBRE ? 'Aides' : 'Aides pendant les séances');
       cases(s3, AIDES, o.aides);
 
-      const s4 = section('4. Ce que l’élève voit', 'visible', 'Les séances sont toujours là.');
+      const s4 = section('Ce que l’élève voit', 'visible', 'Les séances sont toujours là.');
       cases(s4, MODULES, o.modules, k => k === 'succes' && !o.modules.suivi);
 
-      const s5 = section('5. Note', 'note');
+      const s5 = section('Note', 'note');
       segment(s5, 'Note', [['comp', 'Compétences'], ['seances', 'Meilleures séances']], o.note, v => { o.note = v; if (v === 'seances' && !o.seances) o.seances = 1; if (v === 'comp') o.notees = o.notees.length ? o.notees : o.comps.slice(); });
-      sousTitre(s5, 'Séances demandées');
+      sousTitre(s5, LIBRE ? 'Séances notées demandées' : 'Séances demandées');
       const st = el('div', 'epr-pas');
       const min = o.note === 'seances' ? 1 : 0;
       const regler = d => { o.seances = Math.min(MAX_SEANCES, Math.max(min, o.seances + d)); dessiner('Séances', d); };
@@ -430,10 +473,10 @@
 
     const tete = el('div', 'er-card', '<span class="er-badge">PROFESSEUR</span>');
     const montrerGeneral = titreAide(tete, el('h2', 'er-titre', CFG.titre + ' : réglages'), 'general', 'enregistrer et changer les réglages');
-    tete.appendChild(el('p', 'er-contexte', 'Ces réglages valent pour tous les élèves de cette activité. Pour un autre groupe ou un autre niveau, duplique l’activité dans Éléa et règle la copie. Les élèves ne voient pas cette page.'));
+    tete.appendChild(el('p', 'er-contexte', 'Ces réglages valent pour tous les élèves de cette activité. ' + (LIBRE ? '<b>Une activité donne une note.</b> Pour une deuxième note (un autre thème), ou pour un autre groupe, duplique' : 'Pour un autre groupe ou un autre niveau, duplique') + ' l’activité dans Éléa et règle la copie. Les élèves ne voient pas cette page.'));
     // toutes les aides à la fois
     const ligneTout = el('div', 'epr-tout', '<p class="epr-petit">Chaque partie a une aide : ce que chaque choix change pour les élèves et pour leur note.</p>');
-    const CLES = Object.keys(REG_AIDE), toutOuvert = () => CLES.every(k => aides[k]);
+    const CLES = Object.keys(REG_AIDE).filter(k => NIVEAUX || k !== 'niveau'), toutOuvert = () => CLES.every(k => aides[k]);
     const bTout = bouton('btn-small', '', () => {
       const oui = !toutOuvert();
       CLES.forEach(k => { aides[k] = oui; });
@@ -456,10 +499,17 @@
   // règle de la note, en clair (professeur)
   function regle(o) {
     const n = o.seances;
+    if (LIBRE) {
+      const nom = nomNotees(o), sur = memes(o.notees, IDS) ? 'toutes les compétences' : nom ? '<b>' + nom + '</b>' : 'les <b>compétences notées</b> (' + o.notees.length + ')';
+      const libre = avecEntrainement(o) ? ' L’entraînement ne compte pas.' : '';
+      if (o.note === 'seances') return 'Note sur 20 : ' + (n > 1 ? 'moyenne des <b>' + n + ' meilleures séances notées</b>' : '<b>meilleure séance notée</b>') + ', sur ' + sur + '. Elle arrive dans le carnet, et l’activité est achevée, ' + (n > 1 ? 'quand l’élève a terminé ' + n + ' séances notées.' : 'dès la première séance notée terminée.') + libre;
+      return 'Note sur 20 : réussite sur ' + sur + ', chaque compétence comptant autant (la meilleure note est gardée ; une compétence jamais travaillée compte 0). Elle arrive dans le carnet, et l’activité est achevée, ' +
+        (n ? 'quand l’élève a terminé ' + n + (n > 1 ? ' séances notées.' : ' séance notée.') : 'dès la première question.') + libre;
+    }
     if (o.note === 'seances') return 'Note sur 20 : ' + (n > 1 ? 'moyenne des <b>' + n + ' meilleures séances</b>' : '<b>meilleure séance</b>') + '. Elle arrive dans le carnet, et l’activité est achevée, ' + (n > 1 ? 'quand l’élève a terminé ' + n + ' séances.' : 'dès la première séance terminée.');
     return 'Note sur 20 : moyenne des familles, d’après la réussite sur les <b>compétences notées</b> (la meilleure est gardée ; une compétence jamais travaillée compte 0). Elle arrive dans le carnet, et l’activité est achevée, ' +
       (n ? 'quand l’élève a terminé ' + pl(n, 'séance') + '.' : 'dès la première question.');
   }
 
-  window.REG = { defaut, versCode, depuisCode, charger, enregistrer, panneau, pluriel: pl };
+  window.REG = { defaut, versCode, depuisCode, charger, enregistrer, panneau, pluriel: pl, nomNotees, avecEntrainement, toutes: o => memes(o.notees, IDS) };
 })();

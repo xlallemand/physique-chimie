@@ -20,6 +20,9 @@
    Séance ou test interrompu (page rechargée ou quittée) : gardé dans
      calcul-numerique-encours, avec « Reprendre à la question n » ; la question
      reprise est une nouvelle question de la même compétence.
+   Réglages du professeur (Éléa, CN.prof, voir cn.js) : deux sortes de séances,
+     choisies au début : la séance notée (compétences, nombre de questions, difficulté
+     et aides du professeur) et l'entraînement sans note (adresse seance.html#entrainement).
    Dépend de : cn.js, question.js, competences.js, conversions.js, nombre.js.
    API : CN.seance(zone)
    ============================================================ */
@@ -27,9 +30,7 @@
   'use strict';
   const CN = window.CN, C = CN.C;
   const el = CN.el, bouton = CN.bouton;
-  const NB = 5;
-  // les questions de chaque test de positionnement
-  const TESTS = { P: ['PU1', 'PU2', 'PU2', 'PU3', 'PU3', 'PU4'], R: ['ES2', 'ES3', 'ES4', 'CS1', 'CS2', 'CS3'], C: ['PR2', 'CV2', 'CV3', 'CV5', 'CV8', 'CV10'] };
+  const P = CN.prof || null, voit = CN.voit;        // réglages du professeur (Éléa), voir cn.js
   const NOM = th => (C.THEMES.find(t => t.id === th) || {}).nom;
 
   function entete(t, k, n, points, badge) {
@@ -50,13 +51,26 @@
   }
 
   function seance(zone) {
-    const demande = (/#comp=([A-Z0-9,]+)/.exec(location.hash) || [])[1];
-    const testDemande = (/#test=([PRC])/.exec(location.hash) || [])[1];
+    let demande = (/#comp=([A-Z0-9,]+)/.exec(location.hash) || [])[1];
+    let testDemande = (/#test=([PRC])/.exec(location.hash) || [])[1];
+    // sorte de séance (réglages du professeur) : 'note' ou 'libre' (entraînement) ; sans réglages, toutes les séances sont pareilles
+    let sorte = P && P.entrainement && location.hash === '#entrainement' ? 'libre' : 'note';
+    if (P) {
+      if (testDemande && !CN.testPossible(testDemande)) testDemande = null;
+      let l = (demande || '').split(',').filter(id => C.R[id] && CN.demandable(id));
+      // compétences demandées : entraînement, sauf si leur travail compte dans la note
+      if (l.length) {
+        sorte = P.entrainement && l.every(id => CN.duLot(id, 'libre')) ? 'libre' : 'note';
+        l = l.filter(id => CN.duLot(id, sorte));
+      }
+      demande = l.join(',');
+    }
+    let NB = CN.nbQuestions(sorte);
     let plan, k, points, res;
     // séance ou test en cours (une entrée par séance demandée et par test) : { quoi: état }
-    const CLE_COURS = 'calcul-numerique-encours', QUOI = testDemande ? 'test-' + testDemande : demande ? 'comp-' + demande : 'seance';
-    const enCours = () => { let v = null; try { v = JSON.parse(localStorage.getItem(CLE_COURS)); } catch (e) { /* stockage indisponible */ } return v && v.quoi === QUOI && v.res && v.res.length ? v : null; };
-    const garder = etat => { try { localStorage.setItem(CLE_COURS, JSON.stringify(Object.assign({ quoi: QUOI }, etat))); } catch (e) { /* stockage indisponible */ } };
+    const CLE_COURS = 'calcul-numerique-encours', quoi = () => (testDemande ? 'test-' + testDemande : demande ? 'comp-' + demande : sorte === 'libre' ? 'libre' : 'seance');
+    const enCours = () => { let v = null; try { v = JSON.parse(localStorage.getItem(CLE_COURS)); } catch (e) { /* stockage indisponible */ } return v && v.quoi === quoi() && v.res && v.res.length && (!P || !v.plan || v.plan.every(x => CN.duLot(x.comp, sorte))) ? v : null; };
+    const garder = etat => { try { localStorage.setItem(CLE_COURS, JSON.stringify(Object.assign({ quoi: quoi() }, etat))); } catch (e) { /* stockage indisponible */ } };
     const oublier = () => { try { localStorage.removeItem(CLE_COURS); } catch (e) { /* stockage indisponible */ } };
     // carte « Reprendre » (n : questions déjà faites, sur total)
     function carteReprise(titre, texte, n, total, fn) {
@@ -80,46 +94,72 @@
     function intro() {
       proposee = !demande;
       if (proposee) CN.noteReglages = 'Les changements de compétences s’appliquent tout de suite à la séance proposée.';
-      const auto = !demande && CN.reglages().auto;
-      const theme = CN.reglages().theme;
-      plan = CN.planSeance(demande ? demande.split(',') : null, theme);
+      NB = CN.nbQuestions(sorte);
+      const libre = sorte === 'libre';
+      const auto = !demande && CN.choixAuto(sorte);
+      // thème : celui de l'élève s'il existe dans cette sorte de séance (séance notée choisie par le professeur : tout)
+      const themes = CN.themesDe(sorte), choixTheme = CN.choixEleve(sorte) && themes.length > 1;
+      const theme = choixTheme && themes.some(t => t[0] === CN.reglages().theme) ? CN.reglages().theme : themes[0][0];
+      plan = CN.planSeance(demande ? demande.split(',') : null, theme, sorte);
       k = 0; points = 0; res = [];
       zone.innerHTML = '';
+      const tr = CN.blocTravail();
+      if (tr) zone.appendChild(tr);
+      // séance notée ou entraînement
+      if (P && P.entrainement && !demande) {
+        const g = el('div', 'cn-seg cn-sorte');
+        g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Sorte de séance');
+        [['note', 'Séance notée'], ['libre', 'Entraînement<small>sans note</small>']].forEach(x => {
+          const b = bouton('', '<span>' + x[1] + '</span>', () => {
+            if (sorte === x[0]) return;
+            sorte = x[0];
+            history.replaceState(null, '', location.pathname + (sorte === 'libre' ? '#entrainement' : ''));
+            intro();
+            zone.querySelector('.cn-sorte [aria-pressed="true"]').focus({ preventScroll: true });
+          });
+          b.setAttribute('aria-pressed', x[0] === sorte);
+          g.appendChild(b);
+        });
+        zone.appendChild(g);
+      }
       const s = enCours();
       if (s) {
-        zone.appendChild(carteReprise('Ta séance en cours', CN.pluriel(s.res.length, 'question') + ' sur ' + NB + ' · Score : ' + s.points + ' pts', s.res.length, NB, () => {
-          ({ plan, points, res } = s); k = res.length;
+        const NS = s.plan.length;
+        zone.appendChild(carteReprise(libre ? 'Ton entraînement en cours' : 'Ta séance en cours', CN.pluriel(s.res.length, 'question') + ' sur ' + NS + ' · Score : ' + s.points + ' pts', s.res.length, NS, () => {
+          ({ plan, points, res } = s); k = res.length; NB = NS;
           if (k < NB) question(); else fin();
         }));
       }
       const c = el('div', 'er-card');
-      c.appendChild(el('h3', 'cn-h3', (s ? 'Nouvelle séance' : 'Ta séance') + ' : ' + NB + ' questions'));
+      c.appendChild(el('h3', 'cn-h3', (libre ? (s ? 'Nouvel entraînement' : 'Entraînement sans note') : (s ? 'Nouvelle séance' : 'Ta séance') + (P && P.entrainement ? ' notée' : '')) + ' : ' + NB + ' questions'));
       // thème (mode automatique)
-      if (auto) {
+      if (auto && choixTheme) {
         c.appendChild(el('p', 'cn-lab', 'Thème'));
         const ch = el('div', 'cn-chips cn-themes');
         ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', 'Thème de la séance');
-        CN.THEMES.forEach(([id, nom]) => {
+        themes.forEach(([id, nom]) => {
           const b = bouton('', CN.esc(nom), () => { CN.regler('theme', id); intro(); });
           b.setAttribute('aria-pressed', id === theme);
           ch.appendChild(b);
         });
         c.appendChild(ch);
+      }
+      if (auto) {
         // test de positionnement : thèmes jamais travaillés
-        const nv = (theme === 'T' ? C.THEMES.map(t => t.id) : [theme]).filter(th => !CN.themeTravaille(th));
+        const nv = (theme === 'T' ? C.THEMES.map(t => t.id) : [theme]).filter(th => CN.testPossible(th) && themes.some(t => t[0] === th) && !CN.themeTravaille(th));
         if (nv.length) {
           const t = el('div', 'callout callout-accent cn-conseil cn-test-prop');
-          t.innerHTML = '<b>Tu connais déjà ' + (nv.length > 1 ? 'certains de ces thèmes' : '« ' + NOM(nv[0]) + ' »') + ' ?</b> Fais le test de positionnement : 6 questions, environ 3 minutes, sans aide. Ce que tu réussis est compté comme acquis, et les séances passent à la suite.';
+          t.innerHTML = '<b>Tu connais déjà ' + (nv.length > 1 ? 'certains de ces thèmes' : '« ' + NOM(nv[0]) + ' »') + ' ?</b> Fais le test de positionnement : ' + (P ? 'quelques questions' : '6 questions, environ 3 minutes') + ', sans aide. Ce que tu réussis est compté comme acquis, et les séances passent à la suite.' + (P ? ' Il ne compte pas dans ta note.' : '');
           const r = el('div', 'cn-rangee');
           nv.forEach(th => { const a = el('a', 'btn-small', 'Test : ' + CN.esc(NOM(th)) + ' →'); a.href = '#test=' + th; r.appendChild(a); });
           t.appendChild(r);
           c.appendChild(t);
         }
-        if (CN.decouverteFaits().length === 0 && !CN.notes().length) {
+        if (voit('decouverte') && CN.decouverteFaits().length === 0 && !CN.notes().length) {
           c.appendChild(el('div', 'callout cn-conseil', 'Tu pars de zéro ? La <a href="decouverte.html">Découverte</a> présente chaque notion avec un exemple et des questions guidées.'));
         }
       }
-      c.appendChild(el('p', 'cn-petit', demande ? 'Les compétences demandées :' : auto ? 'Choisies automatiquement d’après ton suivi (thème : ' + CN.NOM_THEME[theme] + ') :' : 'Les compétences cochées dans tes réglages :'));
+      c.appendChild(el('p', 'cn-petit', demande ? 'Les compétences demandées :' : auto ? 'Choisies automatiquement d’après ton suivi' + (choixTheme ? ' (thème : ' + CN.NOM_THEME[theme] + ')' : '') + ' :' : CN.choixEleve(sorte) ? 'Les compétences cochées dans tes réglages :' : 'Les compétences choisies par ton professeur :'));
       const vus = [];
       const ul = el('ul', 'cn-plan');
       plan.forEach(p => {
@@ -129,17 +169,24 @@
         ul.appendChild(el('li', '', '<b>' + C.R[p.comp].titre + '</b> <span class="cn-petit">· ' + CN.pluriel(n, 'question') + (p.raison && p.raison !== 'choisie' ? ' · ' + p.raison : '') + '</span>'));
       });
       c.appendChild(ul);
-      c.appendChild(el('div', 'cle', '<b class="cle-titre">Barème.</b> 2 points pour une question réussie sans erreur, 1 point après une erreur, 0 si tu affiches la solution. Le rappel, les indices et l’exemple sont gratuits. Note sur 20.'));
-      c.appendChild(el('p', 'cn-petit', 'Écris tes réponses avec le pavé : la touche ×10<sup>n</sup> passe à l’exposant de la puissance de 10 (pour 10<sup>−3</sup> seul, touche directement ×10<sup>n</sup>). Toute écriture juste d’un nombre est acceptée, sauf quand la question demande une écriture précise. Les premières questions d’une compétence sont guidées en plusieurs étapes.'));
+      // aides gratuites (séance notée : celles que le professeur autorise)
+      const aides = P && !libre ? P.aides : { rappel: true, indice: true, exemple: true, solution: true };
+      const G = [[aides.rappel, 'le rappel'], [aides.indice, 'les indices'], [aides.exemple, 'l’exemple']].filter(x => x[0]).map(x => x[1]);
+      const lg = G.length > 1 ? G.slice(0, -1).join(', ') + ' et ' + G[G.length - 1] : G[0] || '';
+      const gratuit = lg ? lg.charAt(0).toUpperCase() + lg.slice(1) + (G.length > 1 || G[0] === 'les indices' ? ' sont gratuits. ' : ' est gratuit. ') : '';
+      c.appendChild(el('div', 'cle', '<b class="cle-titre">Barème.</b> 2 points pour une question réussie sans erreur, 1 point après une erreur, 0 si tu ' + (aides.solution ? 'affiches la solution' : 'passes la question') + '. ' + gratuit + (libre ? 'Le résultat ne compte pas dans ta note.' : 'Note sur 20.')));
+      c.appendChild(el('p', 'cn-petit', 'Écris tes réponses avec le pavé : la touche ×10<sup>n</sup> passe à l’exposant de la puissance de 10 (pour 10<sup>−3</sup> seul, touche directement ×10<sup>n</sup>). Toute écriture juste d’un nombre est acceptée, sauf quand la question demande une écriture précise. ' + (P && !libre && P.diff !== 'p' ? '' : 'Les premières questions d’une compétence sont guidées en plusieurs étapes.')));
       const r = el('div', 'er-actions');
       r.appendChild(bouton(s ? 'btn-secondary' : 'btn-primary', 'Commencer →', () => { oublier(); question(); }));
-      r.appendChild(bReglages);
+      if (CN.choixEleve(sorte)) r.appendChild(bReglages);
       c.appendChild(r);
       zone.appendChild(c);
     }
 
     // difficulté : d'après le suivi, puis ajustée selon la question précédente de la même compétence
+    // (difficulté fixe d'une séance notée : réglage du professeur)
     function niveau(comp) {
+      if (P && sorte !== 'libre' && P.diff !== 'p') return +P.diff;
       let n = CN.niveauDe(comp);
       const avant = res.filter(x => x.comp === comp);
       if (avant.length) {
@@ -155,24 +202,26 @@
       return q;
     }
 
+    const BADGE = () => (sorte === 'libre' ? 'ENTRAÎNEMENT' : P && P.entrainement ? 'SÉANCE NOTÉE' : 'SÉANCE');
     function question() {
       commencer();
       const p = plan[k], niv = niveau(p.comp);
       const q = tirer(p.comp, niv, res.map(x => x.cle));
       zone.innerHTML = '';
       const t = el('div', 'er-card cn-entete-q');
-      entete(t, k, NB, points, 'SÉANCE');
+      entete(t, k, NB, points, BADGE());
       zone.appendChild(t);
       const c = el('div', 'er-card cn-q');
       c.appendChild(el('p', 'er-q-nom', C.R[p.comp].titre + (p.raison && p.raison !== 'choisie' ? ' <span class="cn-tag">' + p.raison + '</span>' : '') + ' <span class="cn-niv">niv. ' + niv + '</span>'));
       zone.appendChild(c);
       CN.Q.monter(c, q, {
+        aides: P && sorte !== 'libre' ? P.aides : true,
         surFin: (pts, act, info) => {
           points += pts;
           res.push({ comp: p.comp, niv, pts, cle: q.cle });
           garder({ plan, points, res });
           CN.enregistrer([{ r: p.comp, ok: pts / 2, diff: niv, aide: info.aide }], null);
-          entete(t, k, NB, points, 'SÉANCE');
+          entete(t, k, NB, points, BADGE());
           t.querySelector('.progress-fill').style.width = (100 * (k + 1) / NB) + '%';
           const dernier = k === NB - 1;
           suivant(zone, act, dernier ? 'Voir mon résultat →' : 'Question suivante →', () => { k++; if (dernier) fin(); else question(); });
@@ -185,12 +234,12 @@
       oublier();
       const note = Math.round(points / (2 * NB) * 20 * 2) / 2;
       SOM.marquer({ note });
-      CN.enregistrer([], note);
+      CN.enregistrer([], note, P ? sorte : null);
       zone.innerHTML = '';
       const c = el('div', 'er-card er-fin');
       const pct = Math.round(100 * points / (2 * NB));
-      const msg = pct === 100 ? 'Sans faute ! Bravo.' : pct >= 70 ? 'Très bien : continue comme ça.' : pct >= 50 ? 'C’est bien parti : refais une séance pour consolider.' : 'Ces compétences demandent encore du travail : relis leurs fiches et refais une séance.';
-      c.innerHTML = '<span class="er-badge">SÉANCE TERMINÉE</span><p class="er-trophee">' + msg + '</p><div class="er-score">' + CN.virg(note) + '<small>/20</small></div><p class="er-score-pct">' + pct + ' % des points</p>';
+      const msg = pct === 100 ? 'Sans faute ! Bravo.' : pct >= 70 ? 'Très bien : continue comme ça.' : pct >= 50 ? 'C’est bien parti : refais une séance pour consolider.' : 'Ces compétences demandent encore du travail : ' + (voit('fiches') ? 'relis leurs fiches et refais' : 'refais') + ' une séance.';
+      c.innerHTML = '<span class="er-badge">' + (sorte === 'libre' ? 'ENTRAÎNEMENT TERMINÉ' : BADGE() + ' TERMINÉE') + '</span><p class="er-trophee">' + msg + '</p><div class="er-score">' + CN.virg(note) + '<small>/20</small></div><p class="er-score-pct">' + pct + ' % des points' + (sorte === 'libre' ? ' · sans effet sur ta note' : '') + '</p>';
       const g = el('div', 'er-recap');
       res.forEach((x, i) => g.appendChild(el('div', x.pts === 2 ? 'ok' : x.pts === 0 ? 'ko' : '', '<b>Q' + (i + 1) + '</b>' + x.pts + ' pt' + (x.pts > 1 ? 's' : ''))));
       c.appendChild(g);
@@ -207,12 +256,15 @@
       c.appendChild(ul);
       // nouveaux succès de la séance (modules/mes-succes.js)
       const ns = CN.blocSucces ? CN.blocSucces(CN.nouveauxSucces) : null;
-      if (ns) c.appendChild(ns);
+      if (ns && voit('succes')) c.appendChild(ns);
+      // séances demandées par le professeur : où en est l'élève
+      const tr = CN.blocTravail();
+      if (tr) c.appendChild(tr);
       const a = el('div', 'er-actions');
-      a.appendChild(bouton('btn-primary', 'Nouvelle séance →', () => { if (demande) history.replaceState(null, '', location.pathname); location.reload(); }));
-      const s = el('a', 'btn-secondary', 'Mon suivi'); s.href = 'suivi.html'; a.appendChild(s);
-      const d = el('a', 'btn-secondary', 'Défi chrono'); d.href = 'defi.html'; a.appendChild(d);
-      const f = el('a', 'btn-secondary', 'Fiches des compétences'); f.href = 'fiches.html'; a.appendChild(f);
+      a.appendChild(bouton('btn-primary', (sorte === 'libre' ? 'Nouvel entraînement' : 'Nouvelle séance') + ' →', () => { if (demande) history.replaceState(null, '', location.pathname + (sorte === 'libre' ? '#entrainement' : '')); location.reload(); }));
+      const s = el('a', 'btn-secondary', 'Mon suivi'); s.href = 'suivi.html'; if (voit('suivi')) a.appendChild(s);
+      const d = el('a', 'btn-secondary', 'Défi chrono'); d.href = 'defi.html'; if (voit('defi')) a.appendChild(d);
+      const f = el('a', 'btn-secondary', 'Fiches des compétences'); f.href = 'fiches.html'; if (voit('fiches')) a.appendChild(f);
       c.appendChild(a);
       zone.appendChild(c);
       if (pct === 100) CN.confettis();
@@ -220,16 +272,17 @@
 
     /* ===================== Test de positionnement ===================== */
     function testIntro(th) {
+      const NT = CN.questionsTest(th).length;
       const ent = document.querySelector('#entete');
       if (ent) {
-        ent.querySelector('.er-badge').textContent = 'MODULE 2 · TEST DE POSITIONNEMENT';
+        ent.querySelector('.er-badge').textContent = ent.querySelector('.er-badge').textContent.split(' · ')[0] + ' · TEST DE POSITIONNEMENT';
         ent.querySelector('.er-titre').textContent = 'Test : ' + NOM(th);
-        ent.querySelector('.er-contexte').innerHTML = 'Six questions difficiles, <b>sans aide</b>, une seule réponse par question. Ce que tu réussis est compté comme <b>acquis</b>.';
+        ent.querySelector('.er-contexte').innerHTML = (NT === 6 ? 'Six questions difficiles' : 'Des questions difficiles') + ', <b>sans aide</b>, une seule réponse par question. Ce que tu réussis est compté comme <b>acquis</b>.';
       }
       zone.innerHTML = '';
       const c = el('div', 'er-card');
       c.appendChild(el('h3', 'cn-h3', 'Test de positionnement : ' + NOM(th)));
-      const ids = [...new Set(TESTS[th])];
+      const ids = [...new Set(CN.questionsTest(th))];
       c.appendChild(el('p', 'cn-petit', 'Compétences testées :'));
       const ul = el('ul', 'cn-plan');
       ids.forEach(id => ul.appendChild(el('li', '', C.R[id].titre)));
@@ -247,7 +300,7 @@
       zone.appendChild(c);
     }
     function testQuestions(th, reprise) {
-      const L = reprise ? reprise.L : CN.N.melanger(TESTS[th]), R = reprise ? reprise.res : [], deja = reprise ? reprise.deja : [];
+      const L = reprise ? reprise.L : CN.N.melanger(CN.questionsTest(th)), R = reprise ? reprise.res : [], deja = reprise ? reprise.deja : [];
       let i = R.length;
       if (i >= L.length) { testFin(th, R); return; }
       function suivante() {
@@ -283,11 +336,11 @@
       const ul = el('ul', 'cn-bilan');
       Object.keys(res).forEach(id => ul.appendChild(el('li', '', '<span class="cn-puce cn-s-' + (res[id] ? 'm' : 'n') + '" aria-hidden="true"></span><span><b>' + C.R[id].titre + '</b></span><span class="cn-pct">' + (res[id] ? 'acquise' : 'à travailler en séance') + '</span>')));
       c.appendChild(ul);
-      const autres = nouveaux.filter(id => !(id in res));
+      const autres = nouveaux.filter(id => !(id in res) && CN.permise(id));
       if (autres.length) c.appendChild(el('p', 'cn-petit', 'Comptées aussi comme acquises (elles viennent avant) : ' + autres.map(id => CN.sansBalises(C.R[id].titre)).join(' ; ') + '.'));
       const a = el('div', 'er-actions');
-      a.appendChild(bouton('btn-primary', 'Commencer une séance →', () => { CN.regler('theme', th); history.replaceState(null, '', location.pathname); location.reload(); }));
-      const s = el('a', 'btn-secondary', 'Mon suivi'); s.href = 'suivi.html'; a.appendChild(s);
+      a.appendChild(bouton('btn-primary', 'Commencer une séance →', () => { CN.regler('theme', th); history.replaceState(null, '', CN.lienSeance(th)); location.reload(); }));
+      const s = el('a', 'btn-secondary', 'Mon suivi'); s.href = 'suivi.html'; if (voit('suivi')) a.appendChild(s);
       c.appendChild(a);
       zone.appendChild(c);
       if (j === R.length) CN.confettis();

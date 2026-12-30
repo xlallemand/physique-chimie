@@ -12,6 +12,10 @@
        classes: [['2de', '2de'], …], defaut: '2de',       niveaux ; niveau tant que le professeur n'a rien réglé
        familles: [{ id: 'MU', obj: 'C1-Produits-et-quotients', nom }, …],   grandes compétences
        comps: [{ id: 'MU1', f: 'MU', classe: '2de', titre }, …],            toutes les compétences
+       modules: [['d', 'decouverte', nom, explication], …],                 ce que le professeur peut masquer
+       themes: [{ id, nom, familles: ['PU'] }, …],                          (facultatif) thèmes à noter d'un geste
+       entrainement: true,      (facultatif) séances notées sur les compétences notées, entraînement sans note sur le reste
+       poids: 'comp',           (facultatif) chaque compétence compte autant ; sinon chaque famille compte autant
        succes: [{ id: 'regulier', obj: 'S01-Regulier', nom }, …],
        nbOcc: 10,      questions prises en compte par compétence (les dernières, comme « Mon suivi »)
        minOcc: 4,      questions pour une compétence maîtrisée (statut « maîtrisée » de l'application)
@@ -20,7 +24,7 @@
 
    Réglages du professeur (elea/elea-reglages.js, objet REG) : lus dans la description de
    l'activité à chaque ouverture, gardés avec la progression de l'élève au cas où Éléa ne
-   répondrait pas la fois suivante, et donnés à l'application (EPM.prof, elea/elea-page.js).
+   répondrait pas la fois suivante, et donnés à l'application (EPM.prof, CN.prof…, elea/elea-page.js).
    Le professeur, lui, arrive sur le panneau des réglages ; « Essayer comme un élève » ouvre
    l'application avec les réglages affichés, même pas encore enregistrés.
 
@@ -37,8 +41,8 @@
      navigateur (postes partagés) ; gardé par Éléa d'une séance à l'autre
      dans cmi.suspend_data (format compact, 4 096 caractères au plus) ;
    - note de l'activité (carnet), selon les réglages du professeur :
-       « compétences » : moyenne des notes des grandes compétences (familles), sur les
-         compétences notées ; note d'une compétence = taux de réussite de ses 10 dernières
+       « compétences » : moyenne des notes des grandes compétences (familles ; poids 'comp' :
+         selon leur nombre de compétences notées), sur les compétences notées ; note d'une compétence = taux de réussite de ses 10 dernières
          questions × min(nombre de questions, 4) / 4 ; meilleure note gardée, recalculée
          si le professeur change les compétences notées ;
        « séances » : moyenne des N meilleures séances ;
@@ -93,6 +97,7 @@
      Format compact de cmi.suspend_data
      { v: 1, m: { <famille>: meilleure note }, k: { <suffixe>: valeur }   autres clés de l'application
        g: signature des compétences notées qui ont donné ces meilleures notes, p: code des réglages du professeur
+       e: test de positionnement { t: thèmes faits, a: compétences acquises } : 'PU1tttttt,…' (secondes, base 36)
        q: séances terminées { n: nombre, t: date de la dernière (secondes, base 36), h: 'note,note,…' les meilleures }
        s: suivi   { t: T0, r: { <comp>: 'ttttttO…' }, n: 'ttttttXnote,…' }
                   t : secondes depuis T0 en base 36 sur 6 caractères ; O : 0, 1 ou 2 (ok × 2) ; X : type de note
@@ -111,13 +116,13 @@
   const joursVers = l => l.filter(estJour).map(jourVers).join('');
   const joursDepuis = s => (s.match(/.{3}/g) || []).map(jourDepuis);
 
-  function empaqueterSuivi(v, nbNotes) {
+  function empaqueterSuivi(v, nbNotes, nbOcc) {
     if (!v || typeof v !== 'object') return null;
     const r = {}, notes = (Array.isArray(v.notes) ? v.notes : []).filter(x => Array.isArray(x) && x.length === 3).slice(-nbNotes);
     let t0 = Infinity;
     const L = {};
     Object.keys(v.r || {}).forEach(id => {
-      const l = (Array.isArray(v.r[id]) ? v.r[id] : []).filter(x => Array.isArray(x) && x.length === 2).slice(-NB_OCC);
+      const l = (Array.isArray(v.r[id]) ? v.r[id] : []).filter(x => Array.isArray(x) && x.length === 2).slice(-nbOcc);
       if (l.length) { L[id] = l; l.forEach(x => { t0 = Math.min(t0, x[0]); }); }
     });
     notes.forEach(x => { t0 = Math.min(t0, x[0]); });
@@ -158,20 +163,37 @@
     Object.keys(p.o || {}).forEach(k => { s.o[k] = String(p.o[k]).split(',').map(x => de36(x) * 1000); });
     return s;
   }
+  // réglages de l'élève (compétences cochées) et test de positionnement (compétences acquises, dates) : identifiants à la suite
+  function empaqueterReglages(v) {
+    if (!v || typeof v !== 'object' || !v.comps || typeof v.comps !== 'object') return v;
+    return Object.assign({}, v, { comps: Object.keys(v.comps).filter(id => v.comps[id] === true).join() });
+  }
+  function deballerReglages(v) {
+    if (!v || typeof v.comps !== 'string') return v;
+    const c = {};
+    v.comps.split(',').filter(Boolean).forEach(id => { c[id] = true; });
+    return Object.assign({}, v, { comps: c });
+  }
+  const datesVers = o => Object.keys(o || {}).map(k => k + b36(o[k] / 1000, 6)).join();
+  function datesDepuis(s) { const o = {}; String(s || '').split(',').filter(Boolean).forEach(x => { o[x.slice(0, -6)] = de36(x.slice(-6)) * 1000; }); return o; }
   // tout le stockage de l'application en une chaîne ; si c'est trop long, on garde moins d'historique
-  // (notes des séances, jours d'activité) : les niveaux de succès obtenus sont toujours gardés
+  // (notes des séances, jours d'activité), puis la séance interrompue est oubliée, puis des questions anciennes :
+  // les niveaux de succès et les meilleures notes obtenus sont toujours gardés
   function empaqueter() {
-    const essais = [[20, 400], [10, 150], [5, 60], [3, 20]];
+    const essais = [[20, 400], [10, 150], [5, 60], [3, 20], [3, 20, true], [3, 10, true, 7], [3, 5, true, 5]];
     let txt = '';
-    for (const [nbNotes, nbJours] of essais) {
+    for (const [nbNotes, nbJours, sansCours, nbOcc] of essais) {
       const P = { v: 1, m: meilleures, k: {}, g: signature(), p: REG.versCode(O).slice(17, -2), q: { n: seances.n, t: b36(seances.t), h: seances.h.join(',') } };
       stock.forEach((val, cle) => {
         if (cle.indexOf(PRE) !== 0) return;
         const suf = cle.slice(PRE.length);
         let v;
         try { v = JSON.parse(val); } catch (e) { v = val; }
-        if (suf === 'suivi') P.s = empaqueterSuivi(v, nbNotes);
+        if (sansCours && suf === 'encours') return;
+        if (suf === 'suivi') P.s = empaqueterSuivi(v, nbNotes, nbOcc || NB_OCC);
         else if (suf === 'succes') P.u = empaqueterSucces(v, nbJours);
+        else if (suf === 'reglages') P.k[suf] = empaqueterReglages(v);
+        else if (suf === 'test' && v && typeof v === 'object') P.e = { t: datesVers(v.themes), a: datesVers(v.acquis) };
         else P.k[suf] = v;
       });
       txt = JSON.stringify(P);
@@ -190,7 +212,8 @@
       seances.n = +P.q.n || 0; seances.t = de36(P.q.t);
       seances.h = String(P.q.h || '').split(',').filter(Boolean).map(Number).filter(x => !isNaN(x));
     }
-    Object.keys(P.k || {}).forEach(suf => { const v = P.k[suf]; stock.set(PRE + suf, typeof v === 'string' ? v : JSON.stringify(v)); });
+    Object.keys(P.k || {}).forEach(suf => { const v = suf === 'reglages' ? deballerReglages(P.k[suf]) : P.k[suf]; stock.set(PRE + suf, typeof v === 'string' ? v : JSON.stringify(v)); });
+    if (P.e) stock.set(PRE + 'test', JSON.stringify({ themes: datesDepuis(P.e.t), acquis: datesDepuis(P.e.a) }));
     if (P.s) stock.set(PRE + 'suivi', JSON.stringify(deballerSuivi(P.s)));
     if (P.u) stock.set(PRE + 'succes', JSON.stringify(deballerSucces(P.u)));
     if (P.m && typeof P.m === 'object') Object.keys(P.m).forEach(f => { if (typeof P.m[f] === 'number') meilleures[f] = Math.max(meilleures[f] || 0, P.m[f]); });
@@ -202,7 +225,7 @@
   const meilleures = {};                  // meilleure note de chaque famille (jamais en baisse, à compétences notées inchangées)
   const seances = { n: 0, t: 0, h: [] };  // séances terminées : nombre, date de la dernière, meilleures notes
   // compétences notées (note des séances : les compétences proposées, pour le rapport « Objectifs »)
-  const notees = () => (O.note === 'comp' ? O.notees : O.comps);
+  const notees = () => (O.note === 'comp' || CFG.entrainement ? O.notees : O.comps);
   // signature courte de la liste des compétences notées
   const signature = () => { let h = 7; notees().slice().sort().join().split('').forEach(c => { h = (h * 31 + c.charCodeAt(0)) >>> 0; }); return h.toString(36); };
   // séances terminées depuis le dernier compte (notes ajoutées au suivi par l'application)
@@ -211,7 +234,7 @@
     let der = seances.t;
     (Array.isArray(s.notes) ? s.notes : []).forEach(x => {
       const t = Array.isArray(x) ? Math.floor(x[0] / 1000) : 0;
-      if (t <= seances.t || typeof x[2] !== 'number') return;
+      if (t <= seances.t || typeof x[2] !== 'number' || x[1] === 'e') return;   // 'e' : entraînement sans note
       seances.n++; seances.h.push(x[2]); der = Math.max(der, t);
     });
     seances.t = der;
@@ -224,7 +247,8 @@
     if (s.n < O.seances) return null;
     if (O.note === 'seances') return s.n ? arrondi(s.h.slice(0, O.seances).reduce((a, x) => a + x, 0) / O.seances) : null;
     const L = F.filter(x => x.nb);
-    return L.some(x => x.statut !== 'not attempted') ? arrondi(L.reduce((a, x) => a + x.note, 0) / L.length) : null;
+    const poids = x => (CFG.poids === 'comp' ? x.nb : 1);
+    return L.some(x => x.statut !== 'not attempted') ? arrondi(L.reduce((a, x) => a + poids(x) * x.note, 0) / L.reduce((a, x) => a + poids(x), 0)) : null;
   }
   const arrondi = x => Math.round(x * 10) / 10;
   function etatFamilles() {
@@ -292,11 +316,13 @@
     O = o;
     // autres compétences notées : les meilleures notes sont recalculées
     if (garde.signature !== null && garde.signature !== signature()) Object.keys(meilleures).forEach(f => { delete meilleures[f]; });
+    // tout autre chose à noter (autre thème) : les séances déjà faites ne comptent plus
+    if (CFG.entrainement && avant && avant.notees.every(id => o.notees.indexOf(id) < 0)) { compterSeances(); seances.n = 0; seances.h = []; }
     garde.signature = signature();
     garde.code = REG.versCode(o);
     // la classe de l'élève est celle du professeur : à la première ouverture, si le professeur en change, ou s'il ne laisse pas le choix
     const r = lireJSON(PRE + 'reglages') || {};
-    if (!r.classe || !o.classeLibre || (avant && avant.classe !== o.classe)) {
+    if (CFG.classes.length > 1 && (!r.classe || !o.classeLibre || (avant && avant.classe !== o.classe))) {
       r.classe = o.classe;
       stock.set(PRE + 'reglages', JSON.stringify(r));
     }
@@ -374,6 +400,14 @@
   // ce que l'élève doit faire et comment il est noté (accueil et séances)
   function travail() {
     const N = O.seances, n = compterSeances().n, P = REG.pluriel;
+    // application avec entraînement : ce qui est noté, et ce qui ne compte pas
+    if (CFG.entrainement) {
+      const libre = REG.avecEntrainement(O), s = (n1, mot) => n1 + (n1 > 1 ? ' séances' : ' séance') + (mot ? (n1 > 1 ? ' notées' : ' notée') : '');
+      const nom = REG.toutes(O) ? 'toutes les compétences' : REG.nomNotees(O) ? '<b>' + REG.nomNotees(O) + '</b>' : O.modules.suivi && O.notees.length < O.comps.length ? 'les compétences marquées « notée » dans Mon suivi' : P(O.notees.length, 'compétence');
+      return '<b>Ton travail.</b> ' + (N ? 'Séances' + (libre ? ' notées' : '') + ' terminées : <b>' + Math.min(n, N) + ' / ' + N + '</b>' + (n >= N ? ' ✓' : '') + '. ' : '') +
+        'Ta note : ' + (O.note === 'seances' ? (N > 1 ? 'la moyenne de tes ' + s(N, libre).replace(' ', ' meilleures ') : 'ta meilleure séance' + (libre ? ' notée' : '')) + ', sur ' + nom + '.' : 'ta réussite sur ' + nom + ', la meilleure est gardée.') +
+        (N && n < N ? ' Elle arrive quand tu as terminé ' + s(N, libre) + '.' : '') + (libre ? ' L’entraînement ne compte pas.' : '');
+    }
     const compte = N ? 'Séances terminées : <b>' + Math.min(n, N) + ' / ' + N + '</b>' + (n >= N ? ' ✓' : '') + '. ' : '';
     const notees = O.notees.length === O.comps.length ? 'les compétences' : O.modules.suivi ? 'les compétences marquées « notée » dans Mon suivi' : P(O.notees.length, 'compétence');
     const regle = O.note === 'seances' ? 'Ta note : ' + (N > 1 ? 'la moyenne de tes ' + N + ' meilleures séances' : 'ta meilleure séance') + '.'
@@ -382,7 +416,8 @@
   }
   const pourAppli = () => ({
     classe: O.classe, classeLibre: O.classeLibre, comps: ensemble(O.comps),
-    notees: O.note === 'comp' ? ensemble(O.notees) : null,
+    notees: O.note === 'comp' || CFG.entrainement ? ensemble(O.notees) : null,
+    note: O.note, entrainement: REG.avecEntrainement(O),
     choix: O.choix, nb: O.nb, diff: O.diff, aides: Object.assign({}, O.aides), modules: Object.assign({}, O.modules), travail,
   });
 

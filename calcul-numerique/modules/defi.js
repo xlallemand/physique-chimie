@@ -47,9 +47,9 @@
       const c = el('div', 'er-card');
       c.appendChild(el('h3', 'cn-h3', '10 conversions, le plus vite possible'));
       c.appendChild(el('p', '', 'Des conversions <b>vers ou depuis l’unité sans préfixe</b> (km → m, mA → A, g → mg…), la compétence clé. Une seule réponse par conversion, sans aide : si c’est faux, la bonne réponse s’affiche et tu passes à la suivante.'));
-      c.appendChild(el('div', 'cle', '<b class="cle-titre">Défi réussi :</b> 10 conversions justes en moins de 2 minutes. Tes réponses comptent dans le suivi de la compétence clé.'));
+      c.appendChild(el('div', 'cle', '<b class="cle-titre">Défi réussi :</b> 10 conversions justes en moins de 2 minutes. Tes réponses comptent dans le suivi de la compétence clé' + (CN.prof ? (CN.prof.note === 'comp' && CN.notee('CV1') ? ', donc dans ta note' : ', pas dans ta note') : '') + '.'));
       c.appendChild(el('p', 'cn-petit', d.meilleur ? 'Ton record : <b>' + recordDefi() + '</b> · ' + CN.pluriel(d.n, 'défi terminé') + '.' : 'Pas encore de record : à toi de jouer.'));
-      if (CN.statut('CV1') === 'v' || CN.statut('CV1') === 'n') c.appendChild(el('div', 'callout cn-conseil', 'Tu n’as pas encore travaillé ces conversions ? Commence par l’étape « Vers ou depuis l’unité sans préfixe » de la <a href="decouverte.html#' + (CN.etapeDe('CV1') + 1) + '">Découverte</a>.'));
+      if (CN.voit('decouverte') && (CN.statut('CV1') === 'v' || CN.statut('CV1') === 'n')) c.appendChild(el('div', 'callout cn-conseil', 'Tu n’as pas encore travaillé ces conversions ? Commence par l’étape « Vers ou depuis l’unité sans préfixe » de la <a href="decouverte.html#' + (CN.etapeDe('CV1') + 1) + '">Découverte</a>.'));
       const r = el('div', 'er-actions');
       r.appendChild(bouton('btn-primary', 'C’est parti →', jouer));
       c.appendChild(r);
@@ -158,11 +158,11 @@
         res.forEach((x, i) => g.appendChild(el('div', x ? 'ok' : 'ko', '<b>' + (i + 1) + '</b>' + (x ? '✓' : '✗'))));
         f.appendChild(g);
         const bloc = ns.length && CN.blocSucces ? CN.blocSucces(ns) : null;
-        if (bloc) f.appendChild(bloc);
+        if (bloc && CN.voit('succes')) f.appendChild(bloc);
         const a = el('div', 'er-actions');
         a.appendChild(bouton('btn-primary', '↻ Rejouer', jouer));
         const s = el('a', 'btn-secondary', 'Séance'); s.href = 'seance.html'; a.appendChild(s);
-        const m = el('a', 'btn-secondary', 'Mon suivi'); m.href = 'suivi.html'; a.appendChild(m);
+        const m = el('a', 'btn-secondary', 'Mon suivi'); m.href = 'suivi.html'; if (CN.voit('suivi')) a.appendChild(m);
         f.appendChild(a);
         zone.appendChild(f);
         if (reussi) CN.confettis();

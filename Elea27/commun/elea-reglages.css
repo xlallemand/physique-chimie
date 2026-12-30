@@ -47,6 +47,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper)
 .epr-seg button[aria-pressed="true"] { background: var(--accent); color: var(--sheet); font-weight: 800; }
 @media (hover: hover) { .epr-seg button:hover:not([aria-pressed="true"]) { background: var(--cle-line); } }
 
+/* choix aux noms longs (thèmes) : deux par ligne sur téléphone */
+.epr-seg-long { max-width: none; }
+@media (max-width: 640px) { .epr-seg-long { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } }
+
 /* cases à cocher */
 .epr input[type="checkbox"] { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .epr-cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 4px 20px; }

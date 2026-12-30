@@ -33,8 +33,8 @@
   const APP = 'calcul-numerique';
   const pl = (n, mot) => n + ' ' + mot + (n > 1 ? 's' : '');
 
-  // compétences (toutes, ou celles d'une famille)
-  const ids = fam => C.liste.filter(c => !fam || c.famille === fam).map(c => c.id);
+  // compétences (toutes, ou celles d'une famille ; dans Éléa, celles que le professeur propose)
+  const ids = fam => C.liste.filter(c => (!fam || c.famille === fam) && CN.permise(c.id)).map(c => c.id);
   // compétences maîtrisées au moins une fois
   const maitrisees = (E, fam) => ids(fam).filter(id => (E.e.maitrisees || []).indexOf(id) >= 0).length;
   // seuils d'une famille : 25 %, 50 %, 75 % et toutes ses compétences
@@ -68,7 +68,9 @@
     ] },
     { nom: 'Compétences', succes: [
       { id: 'maitrise', ic: '🏅', nom: 'Maîtrise', cond: 'Compétences maîtrisées au moins une fois (Platine : toutes)',
-        seuils: () => { const n = ids().length; return [4, 9, 15, n]; }, val: E => maitrisees(E) },
+
+        // moins de 18 compétences (choix du professeur dans Éléa) : le quart, la moitié, les trois quarts, toutes
+        seuils: () => { const n = ids().length; return n >= 18 ? [4, 9, 15, n] : [0.25, 0.5, 0.75, 1].map(x => Math.max(1, Math.ceil(x * n))); }, val: E => maitrisees(E) },
       famille('PU', '🔟'), famille('ES', '🔬'), famille('CS', '🎯'), famille('PR', '🔤'), famille('CV', '🔁')
     ] },
     { nom: 'Défi chrono', succes: [
@@ -82,6 +84,14 @@
       { id: 'explorateur', ic: '🧭', nom: 'Explorateur', cond: 'Étapes de la Découverte faites', seuils: () => [6, 12, 18, CN.ETAPES.length], val: () => CN.decouverteFaits().length }
     ] }
   ];
+
+  // réglages du professeur (Éléa) : sans les succès de ce qu'il a masqué ou retiré
+  if (CN.prof) {
+    const garde = s => (s.id === 'explorateur' ? CN.voit('decouverte') : ['defis', 'eclair', 'fusee'].indexOf(s.id) >= 0 ? CN.voit('defi')
+      : /^famille-/.test(s.id) ? ids(s.id.slice(8)).length > 0 : true);
+    categories.forEach(c => { c.succes = c.succes.filter(garde); });
+    for (let i = categories.length - 1; i >= 0; i--) if (!categories[i].succes.length) categories.splice(i, 1);
+  }
 
   // état de départ (première fois) : calculé d'après le suivi et le défi déjà enregistrés
   function depart() {

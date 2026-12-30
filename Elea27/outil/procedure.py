@@ -70,19 +70,22 @@ Nouvelle page ajoutée au plan de l'application : ajoute l'activité avec son zi
 ''', encoding='utf-8')
 
 
-def ecrire_mobile(chemin, appli, titre, cfg, par_classe):
+def ecrire_mobile(chemin, appli, titre, cfg, par_classe, modele):
     """PROCEDURE.md d'une application mobile : une seule activité, réglée par le professeur dans Éléa
-    (texte : outil/procedure_mobile.md, où les mots entre @ sont remplacés)."""
+    (texte : outil/<modele>, procedure_mobile.md ou procedure_entrainement.md, où les mots entre @ sont remplacés)."""
     def ligne_classe(nom, comps):
         detail = ' · '.join(f"{f['nom']} ({sum(c['f'] == f['id'] for c in comps)})" for f in cfg['familles'])
         return f'| {nom} | {len(comps)} | {detail} |'
     valeurs = {
         'TITRE': titre, 'APPLI': appli, 'DEFAUT': dict(cfg['classes'])[cfg['defaut']],
         'CLASSES': '\n'.join(ligne_classe(nom, comps) for nom, comps in par_classe),
+        'THEMES': '\n'.join(f"| {t['nom']} | {sum(c['f'] in t['familles'] for c in cfg['comps'])} | "
+                            f"{' · '.join(f['nom'] + ' (' + str(sum(c['f'] == f['id'] for c in cfg['comps'])) + ')' for f in cfg['familles'] if f['id'] in t['familles'])} |"
+                            for t in cfg.get('themes', [])),
         'FAMILLES': '\n'.join(f"| `{f['obj']}` | {f['nom']} | note sur 20 (la meilleure) |" for f in cfg['familles']),
         'SUCCES': '\n'.join(f"| `{s['obj']}` | {s['nom']} |" for s in cfg['succes']),
     }
-    texte = (Path(__file__).parent / 'procedure_mobile.md').read_text(encoding='utf-8')
+    texte = (Path(__file__).parent / modele).read_text(encoding='utf-8')
     for mot, v in valeurs.items():
         texte = texte.replace(f'@{mot}@', v)
     chemin.write_text(texte, encoding='utf-8')
