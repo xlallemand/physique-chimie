@@ -1,0 +1,184 @@
+# Compétences de Terminale STI2D, chapitre par chapitre (source à modifier ; competences.js et apercu.html sont générés par generer.py)
+# numéro | nature | compétence (sans la formule) | numéros des exercices de la feuille (feuilles.txt) séparés par ; | formule (facultatif) | même compétence dans un autre chapitre (facultatif)
+# nature : D définition ou connaissance, F formule à connaître, M méthode, X démonstration, E expérimental
+# Deux compétences reliées (dernière colonne) partagent le même comptage au bac.
+@chap 1 Énergie et puissance
+1.1 | D | Connaître les formes d'énergie et compléter une chaîne énergétique | 14
+1.2 | F | Connaître l'expression du rendement en fonction de l'énergie (ou de la puissance) utile et de l'énergie (ou de la puissance) absorbée ; isoler l'une des grandeurs | 11 ; 12 ; 13 ; 14 | η = Pu/Pa = Eu/Ea
+1.3 | F | Connaître l'expression de la puissance perdue en fonction de la puissance absorbée et de la puissance utile |  | Pperdue = Pa − Pu
+1.4 | F | Connaître l'expression de l'énergie en fonction de la puissance et de la durée ; en déduire une puissance moyenne ou une durée | 16 | E = P × Δt
+1.5 | M | Convertir une énergie entre J, Wh et kWh | 16
+1.6 | F | Connaître l'expression de la puissance instantanée en fonction de l'énergie (dérivée) | 9 ; 8 ; 10 | P = dE/dt
+1.7 | M | Calculer une énergie avec l'aire sous la courbe de la puissance en fonction du temps | 7 ; 15 ; 16
+@chap 2 Piles et accumulateurs
+2.1 | D | Distinguer une pile (non réversible) d'un accumulateur (réversible) |
+2.2 | D | Définir la tension à vide et la capacité | 10 ; 11 ; Activité 2
+2.3 | F | Connaître l'expression de la capacité en fonction de l'intensité et de la durée, en Ah ou en C (durée de fonctionnement, temps de charge) | 14 | Q = I × Δt | 15.7
+2.4 | F | Connaître l'expression de l'énergie disponible en fonction de la tension et de la capacité | 7 ; 10 ; 11 ; 14 | E = U × Q | 15.8
+2.5 | F | Connaître les expressions de l'énergie massique en fonction de l'énergie et de la masse, et de l'énergie volumique en fonction de l'énergie et du volume | 14 ; Activité 2 | Em = E/m ; Ev = E/V
+2.6 | D | Associer des piles : en série les tensions s'additionnent, en dérivation les intensités | 10 ; 11 ; Activité 2
+2.7 | M | Choisir une technologie à partir d'un tableau de caractéristiques | 14 ; Activité 2
+@chap 3 Puissances active et apparente
+3.1 | F | Lire une période sur un signal et connaître l'expression de la fréquence en fonction de la période | 15 | f = 1/T | 17.1
+3.2 | F | Lire une valeur maximale et connaître l'expression de la valeur efficace en fonction de la valeur maximale (signal sinusoïdal) | 15 | Ueff = Umax/√2
+3.3 | F | Connaître l'expression de la pulsation en fonction de la fréquence et l'expression d'une tension sinusoïdale en fonction du temps | 15 | ω = 2πf ; u(t) = Umax × cos(ωt)
+3.4 | M | Mesurer un déphasage sur un graphique, en fonction du décalage temporel et de la période | 15 | φ = 2πΔt/T
+3.5 | F | Connaître l'expression de la puissance apparente en fonction de la tension et de l'intensité efficaces | 7 ; 17 ; 18 ; 19 ; 20 ; 21 | S = U × I
+3.6 | F | Connaître l'expression de la puissance active en fonction de la tension, de l'intensité et du déphasage | 7 ; 18 ; 19 | P = U × I × cos φ
+3.7 | F | Connaître l'expression du facteur de puissance en fonction de la puissance active et de la puissance apparente | 16 ; 17 ; 20 ; 21 | k = cos φ = P/S
+@chap 4 Transport et distribution de l'électricité
+4.1 | F | Connaître l'expression des pertes par effet Joule en fonction de la résistance et de l'intensité | 8 | PJ = R × I²
+4.2 | M | Expliquer pourquoi on élève la tension pour transporter l'électricité | 8
+4.3 | M | Relier le facteur de puissance aux pertes en ligne et à la valeur minimale imposée | 9 | cos φ ≥ 0,93
+4.4 | F | Connaître l'expression du rapport de transformation en fonction des nombres de spires, des tensions ou des intensités | 8 ; 9 ; 10 ; 11 | m = N2/N1 = U2/U1 = I1/I2
+4.5 | D | Reconnaître un transformateur élévateur ou abaisseur | 9 ; 10 ; 11
+4.6 | D | Connaître les protections des personnes et des biens (terre, différentiel, disjoncteur) | 12 ; 14 ; 16 ; 17
+@chap 5 Flux et transferts thermiques
+5.1 | F | Connaître l'expression de la température en kelvins en fonction de la température en degrés Celsius |  | T = θ + 273
+5.2 | D | Connaître et reconnaître les trois modes de transfert thermique | 13
+5.3 | D | Donner le sens d'un transfert thermique (du chaud vers le froid) | 6 ; 8 ; 13 ; 19
+5.4 | F | Définir un flux thermique et connaître son expression en fonction de l'énergie transférée et de la durée | 7 ; 8 ; 14 ; 16 ; 19 | Φ = Q/Δt
+5.5 | F | Connaître l'expression du flux thermique en fonction de l'écart de température et de la résistance thermique | 6 ; 7 ; 8 ; 13 ; 14 ; 15 ; 16 ; 19 | Φ = ΔT/Rth
+5.6 | F | Connaître l'expression de la résistance thermique en fonction de l'épaisseur, de la conductivité thermique et de la surface | 6 ; 7 ; 8 ; 13 ; 14 ; 15 ; 17 ; 18 ; 19 | Rth = e/(λ × S)
+5.7 | F | Connaître l'expression de la résistance thermique totale d'une paroi en fonction de celles de ses couches | 6 ; 13 ; 14 ; 18 ; 19 | Rtot = R1 + R2 + …
+5.8 | M | Déterminer ou comparer des conductivités thermiques pour identifier un matériau, isolant ou non | 15 ; 16 ; 17
+5.9 | M | Proposer ou dimensionner une amélioration de l'isolation | 18 ; 19
+@chap 6 Principe fondamental de la dynamique
+6.1 | D | Définir un référentiel et un référentiel galiléen |
+6.2 | M | Faire le bilan des forces et les représenter sur un schéma | 2 ; 11 ; 5 ; 14
+6.3 | F | Connaître l'expression du poids en fonction de la masse et de l'intensité de la pesanteur ; le représenter | 5 ; 19 | P = m × g
+6.4 | F | Énoncer et écrire le principe fondamental de la dynamique | 1 ; 3 ; 5 ; 14 ; 19 | ΣF = m × a
+6.5 | M | Passer des forces à l'accélération, ou de l'accélération aux forces | 1 ; 2 ; 3 ; 9 ; 10 ; 11 ; 5 ; 13 ; 14 ; 19
+6.6 | D | Énoncer et utiliser le principe d'inertie | 19
+6.7 | F | Connaître l'expression de l'accélération en fonction de la vitesse et du temps (dérivée ou variation) | 1 ; 2 ; 3 | a = dv/dt ; a = Δv/Δt
+6.8 | M | Reconnaître un mouvement (uniforme, accéléré, ralenti) à partir d'une courbe | 7
+6.9 | X | Établir l'équation différentielle de la vitesse d'une chute avec frottement |
+@chap 7 Théorème de l'énergie cinétique
+7.1 | D | Distinguer frottements solides et fluides (traînée) |
+7.2 | F | Connaître l'expression du travail d'une force en fonction de la force, du déplacement et de l'angle | 18 ; 19 ; 1 ; 2 ; 3 ; 4 | W = F × AB × cos α
+7.3 | D | Reconnaître un travail moteur, résistant ou nul | 18 ; 19
+7.4 | F | Connaître l'expression du travail du poids en fonction de la masse, de l'intensité de la pesanteur et de la différence d'altitude | 1 ; 2 | W = ± m × g × h
+7.5 | F | Connaître l'expression de l'énergie cinétique en fonction de la masse et de la vitesse | 18 ; 19 ; 1 ; 2 ; 3 ; 4 | Ec = ½ × m × v²
+7.6 | F | Énoncer et écrire le théorème de l'énergie cinétique | 18 ; 19 ; 1 ; 2 ; 3 ; 4 | ΔEc = ΣW
+7.7 | M | Trouver une vitesse, une distance ou une force avec ce théorème | 18 ; 19 ; 1 ; 2 ; 3 ; 4
+7.8 | M | Calculer une traînée avec la formule donnée |
+@chap 8 Mouvements de rotation
+8.1 | F | Connaître l'expression de la vitesse angulaire en fonction de l'angle et de la durée | 9 ; 8 | ω = θ/Δt
+8.2 | M | Convertir des tr/min en rad/s et inversement | 9 ; 12
+8.3 | F | Connaître l'expression de la vitesse d'un point en fonction du rayon et de la vitesse angulaire | 9 ; 12 | v = R × ω
+8.4 | F | Connaître l'expression du moment d'une force en fonction de la force et du bras de levier | 1 ; 2 ; 15 | M = F × d
+8.5 | F | Connaître l'expression du moment d'un couple de forces en fonction de la force et de la distance entre les deux forces | 11 ; 1 ; 2 | M = F × D
+8.6 | M | Trouver le point de fonctionnement d'un moteur sur sa caractéristique | 16 ; 17
+@chap 9 Statique des fluides
+9.1 | D | Expliquer l'origine de la pression |
+9.2 | M | Convertir Pa, hPa et bar | 8 ; 22 ; 20
+9.3 | F | Connaître l'expression de la pression en fonction de la force pressante et de la surface | 7 ; 8 ; 11 ; 14 ; 21 | P = F/S
+9.4 | F | Distinguer pression absolue et pression relative ; connaître l'expression de la pression relative en fonction des pressions absolue et atmosphérique | 18 | Prel = Pabs − Patm
+9.5 | F | Connaître le principe de l'hydrostatique : expression de la pression en bas en fonction de la pression en haut, de la masse volumique et de la hauteur | 18 ; 15 ; 22 ; 20 | Pbas = Phaut + ρ × g × h
+9.6 | M | Trouver une hauteur ou une pression dans une installation d'eau | 22 ; 20
+@chap 10 Énergie transportée par la lumière
+10.1 | D | Distinguer conversion photothermique et conversion photoélectrique | 14 ; 10
+10.2 | F | Connaître l'expression de la longueur d'onde en fonction de la célérité et de la fréquence | 8 | λ = c/f | 19.2
+10.3 | F | Connaître l'expression de l'énergie d'un photon en fonction de la fréquence ; interpréter absorption et émission | 7 ; 8 | ΔE = h × f
+10.4 | F | Connaître l'expression de l'énergie d'un échauffement en fonction de la masse, de la capacité thermique massique et des températures | 14 | Q = m × c × (Tf − Ti) | 11.2
+10.5 | M | Lire la caractéristique intensité-tension d'un panneau et trouver le point de puissance maximale | 15
+10.6 | F | Connaître l'expression de la puissance électrique en fonction de la tension et de l'intensité | 15 | P = U × I
+10.7 | F | Connaître l'expression de la puissance lumineuse reçue en fonction de la puissance surfacique et de la surface | 14 ; 15 | P = Psurfacique × S
+10.8 | M | Calculer le rendement d'un panneau ou d'un capteur solaire | 15
+@chap 11 Changements d'état et transferts thermiques
+11.1 | F | Connaître l'expression de l'énergie d'un changement d'état en fonction de la masse et de l'énergie massique de changement d'état | 13 ; 14 ; 15 ; Bac | E = m × L
+11.2 | F | Connaître l'expression de l'énergie d'un changement de température en fonction de la masse, de la capacité thermique massique et des températures | 14 ; 15 ; 17 ; Bac | Q = m × c × (Tf − Ti) | 10.4
+11.3 | M | Décomposer une transformation en étapes et additionner les énergies | 14 ; 15 ; Bac
+11.4 | D | Connaître la liaison hydrogène et ses effets pour l'eau | 13 ; 7
+11.5 | M | Trouver un état physique sur un diagramme (P, T) | 10
+11.6 | D | Nommer les changements d'état | 13 ; 8
+@chap 12 Radioactivité
+12.1 | D | Donner la composition d'un noyau à partir de son symbole | 7 ; 6 ; 17 ; 18 ; 19
+12.2 | D | Connaître les types de radioactivité (α, β⁻, β⁺), la particule émise et le rayonnement γ | 1 ; 2 ; 16 ; Bac ; 17 ; 18 ; 19
+12.3 | M | Écrire une équation de désintégration (conservation de A et Z) | 6 ; 16 ; Bac ; 17 ; 18 ; 19
+12.4 | D | Définir l'activité (Bq) et la lire sur une courbe | 10 ; Bac
+12.5 | D | Définir la demi-vie | 17 ; 19
+12.6 | M | Mesurer une demi-vie sur un graphique et l'exploiter | 6 ; 16 ; Bac ; 19
+12.7 | M | Utiliser la loi de décroissance radioactive | 11 | N(t) = N0 × e^(−λt)
+12.8 | M | Calculer une durée avec la fonction ln (datation) |
+12.9 | D | Distinguer radioactivité naturelle et artificielle |
+@chap 13 Énergie nucléaire
+13.1 | D | Reconnaître une fission et une fusion | 1 ; 3 ; 5 ; 6
+13.2 | M | Compléter une équation de réaction nucléaire | 1 ; 4 ; 5
+13.3 | F | Connaître l'expression de l'énergie libérée en fonction du défaut de masse | 2 ; 3 ; 4 ; 5 ; 7 | E = |Δm| × c²
+13.4 | M | Calculer un défaut de masse | 2 ; 3 ; 4 ; 5 ; 7
+13.5 | M | Convertir des joules en MeV | 3 ; 4 ; 5
+13.6 | M | Calculer un nombre de noyaux et l'énergie libérée par un échantillon | 3 ; 4 ; 5
+@chap 14 Combustions
+14.1 | M | Écrire et ajuster une équation de combustion | 3 ; 16 ; 15 ; 21 ; A ; B
+14.2 | F | Connaître l'expression de la quantité de matière en fonction de la masse et de la masse molaire | 2 ; 3 ; 16 ; 15 ; 21 ; A ; B | n = m/M
+14.3 | F | Calculer une masse molaire | 1 ; 2 ; 3 ; 15 ; B
+14.4 | M | Utiliser les proportions de l'équation pour relier deux quantités de matière | 3 ; 16 ; 15 ; 21 ; A ; B | nA/a = nB/b
+14.5 | M | Calculer la masse de CO₂ formée par une combustion | 3 ; 15 ; A ; B
+14.6 | F | Connaître l'expression de l'énergie libérée en fonction de la masse et du pouvoir calorifique | 3 ; 4 ; 16 ; 15 ; 21 ; B | E = m × PC
+14.7 | F | Connaître l'expression de la masse en fonction de la masse volumique et du volume | 2 | m = ρ × V
+14.8 | F | Connaître l'expression de la quantité de matière en fonction de la concentration et du volume |  | n = c × V | 16.7
+@chap 15 Oxydoréduction
+15.1 | D | Définir et reconnaître un oxydant, un réducteur et un couple | 10
+15.2 | D | Définir et reconnaître une oxydation et une réduction | 8 ; 9 ; 11
+15.3 | M | Écrire une demi-équation d'oxydoréduction | 10
+15.4 | M | Écrire l'équation d'une réaction à partir de deux demi-équations | 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10 ; 11
+15.5 | D | Définir pile, batterie et pile à combustible | 10
+15.6 | M | Schématiser une pile : anode, cathode, bornes, sens du courant et des électrons | 8 ; 9 ; 10 ; 11
+15.7 | F | Connaître l'expression de la capacité en fonction de l'intensité et de la durée | 11 | Q = I × Δt | 2.3
+15.8 | F | Connaître l'expression de l'énergie d'une pile en fonction de la capacité et de la tension | 11 | E = Q × U | 2.4
+15.9 | M | Relier la charge à la quantité d'électrons échangés et à la masse consommée | 10 ; 11 | Q = n(e⁻) × F
+15.10 | M | Calculer une masse ou une concentration consommée ou formée par une réaction d'oxydoréduction | 1 ; 2 ; 3 ; 4 ; 9
+@chap 16 Acides et bases
+16.1 | D | Définir un acide et une base | 17 ; A ; B
+16.2 | D | Reconnaître un couple acide/base et écrire sa demi-équation | 7 ; 8 ; 11 ; 13 ; 17 ; A
+16.3 | M | Écrire une réaction acide-base | 10 ; 11 ; 13 ; 17 ; B
+16.4 | F | Connaître l'expression du pH en fonction de la concentration en ions oxonium | 9 ; A | pH = −log[H₃O⁺]
+16.5 | F | Connaître l'expression de la concentration en ions oxonium en fonction du pH | 9 ; 20 ; A ; B | [H₃O⁺] = 10^(−pH)
+16.6 | D | Prévoir l'évolution du pH (ajout d'acide, de base, dilution) et l'échelle de pH | 20 ; A ; B
+16.7 | F | Connaître l'expression d'une quantité de matière d'ions en fonction de la concentration et du volume | 20 ; A | n = c × V | 14.8
+16.8 | E | Mesurer un pH (pH-mètre, papier pH) | A
+@chap 17 Spectre d'un signal périodique
+17.1 | F | Mesurer une période et connaître l'expression de la fréquence en fonction de la période | 9 ; 6 ; 13 | f = 1/T | 3.1
+17.2 | D | Connaître la décomposition d'un signal périodique : composante continue, fondamental, harmoniques | 9 ; 6
+17.3 | F | Connaître l'expression de la fréquence d'une harmonique en fonction de son rang et de la fréquence du fondamental | 9 ; 6 ; 11 ; 12 ; 13 ; 14 | fn = n × f1
+17.4 | M | Lire un spectre : fondamental, harmoniques, amplitudes, fréquence du signal | 9 ; 6 ; 11 ; 12 ; 13 ; 14
+17.5 | D | Relier signal et spectre : un signal sinusoïdal n'a qu'un pic |
+17.6 | M | Trouver la bande de fréquences nécessaire pour transmettre un signal | 11 ; 12
+17.7 | M | Calculer un taux de distorsion harmonique avec la formule donnée |
+@chap 18 Ondes sonores
+18.1 | D | Définir une onde et une onde mécanique ; le son ne se propage pas dans le vide |
+18.2 | D | Distinguer sons audibles et ultrasons (20 Hz à 20 kHz) |
+18.3 | D | Distinguer un son pur d'un son complexe | 6 ; 8 ; A ; 16
+18.4 | D | Définir et comparer la hauteur et le timbre | 16 ; Bac
+18.5 | M | Identifier une note à partir d'un signal ou d'un spectre | 8
+18.6 | M | Calculer un niveau sonore en fonction de l'intensité sonore (formule donnée) | 6 ; 10 | L = 10 × log(I/I0)
+18.7 | M | Calculer une intensité sonore en fonction du niveau sonore (formule donnée) | 6 ; 11 | I = I0 × 10^(L/10)
+18.8 | D | Savoir que les intensités s'additionnent, pas les niveaux (+3 dB quand I double) | 6
+18.9 | M | Exploiter une courbe de sensibilité ou d'atténuation en fréquence | 17 ; A
+18.10 | D | Connaître les ondes incidente, réfléchie, transmise et absorbée |
+18.11 | F | Connaître l'expression de l'atténuation en fonction des niveaux sonores incident et transmis |  | A = Lincident − Ltransmis
+18.12 | M | Relier distance, durée et vitesse du son, y compris en aller-retour |
+18.13 | F | Connaître l'expression de la longueur d'onde d'un son en fonction de la vitesse du son et de la fréquence |  | λ = v/f
+18.14 | M | Relier intensité, puissance et distance (formule donnée) |  | I = P/(4πR²) | 19.7
+@chap 19 Ondes électromagnétiques
+19.1 | D | Savoir qu'une onde électromagnétique se propage dans le vide à 3,00 × 10⁸ m/s |
+19.2 | F | Connaître la relation entre longueur d'onde, fréquence et célérité de la lumière | 9 ; 10 ; 11 ; 17 ; Bac 1 ; Bac 2 | c = λ × f | 10.2
+19.3 | M | Situer une onde dans un domaine de fréquences ou de longueurs d'onde | 9 ; 10 ; 17 ; Bac 1
+19.4 | D | Expliquer la transposition de fréquence (modulation) et son intérêt | 12
+19.5 | M | Dimensionner une antenne (demi-onde, quart d'onde) | 11 ; Bac 1 ; Bac 2
+19.6 | M | Vérifier qu'une bande de fréquences suffit pour transmettre un signal | Bac 2
+19.7 | M | Relier intensité, puissance et distance (formule donnée) | Bac 2 | I = P/(4πR²) | 18.14
+@chap 0 Compétences transversales vues au bac, hors chapitres du cours
+0.1 | M | Calculer une incertitude-type à partir de la précision donnée par une notice et écrire le résultat |  | u = Δ/√3
+0.2 | M | Calculer une moyenne, un écart-type et l'incertitude-type d'une série de mesures |
+0.3 | M | Comparer une mesure à une référence en nombre d'incertitudes-types |
+0.4 | E | Placer ou reconnaître un voltmètre et un ampèremètre (borne COM) |
+0.5 | M | Résoudre une équation différentielle du premier ordre dans un problème de physique |  | y' = ay + b
+0.6 | M | Calculer une limite et l'interpréter en physique |
+0.7 | M | Résoudre une équation avec ln ou l'exponentielle dans un problème de physique |
+0.8 | D | Connaître les pictogrammes de sécurité |
+0.9 | M | Reconnaître un groupe caractéristique (programme de 1re) |
+0.10 | M | Préparer ou calculer une dilution |
+0.11 | M | Dériver ou intégrer une fonction dans un problème de physique |
+0.12 | E | Proposer un protocole ou une démarche expérimentale |
