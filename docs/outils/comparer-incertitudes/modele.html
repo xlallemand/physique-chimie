@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incertitudes : comparer les 4 applications</title>
+<!-- Page produite par docs/outils/comparer-incertitudes/generer.js : ne pas la modifier à la main. -->
+<link rel="stylesheet" href="../assets/theme.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; line-height: 1.45; font-size: 15px; background: var(--paper); }
+  .page { max-width: 1720px; margin: 0 auto; padding: 28px 24px 80px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 6px; }
+  h2 { font-size: 1.35rem; margin: 52px 0 6px; scroll-margin-top: 12px; }
+  h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  p { margin: 0 0 10px; max-width: 78ch; }
+  .doux { color: var(--ink-2); }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; background: var(--paper-2); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+  a { color: var(--accent); }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .aller { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 22px; font-weight: 600; }
+  /* essentiel */
+  .haut { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; background: var(--sheet); border-radius: 18px; padding: 22px 26px; }
+  .haut h2 { margin-top: 0; }
+  .haut ul { margin: 0; padding-left: 20px; } .haut li { margin: 0 0 8px; }
+  .mat { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .mat th, .mat td { padding: 9px 8px; text-align: center; border: 2px solid var(--sheet); }
+  .mat th { font-weight: 600; font-size: .9rem; } .mat th[scope=row] { text-align: left; white-space: nowrap; }
+  .mat td { font-weight: 700; border-radius: 6px; }
+  /* commandes */
+  .cmd { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; margin: 16px 0 12px; }
+  .cmd .grp { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  .cmd .nom { font-weight: 600; font-size: .9rem; color: var(--ink-2); margin-right: 2px; }
+  .cmd button, .cmd select, .cmd input[type=search] { background: var(--sheet); border: 1px solid var(--line-strong); border-radius: 9px; padding: 7px 12px; min-height: 38px; cursor: pointer; }
+  .cmd input[type=search] { cursor: text; width: 220px; }
+  .cmd button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .cmd button b { font-variant-numeric: tabular-nums; margin-left: 4px; }
+  .cmd label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; min-height: 38px; padding-right: 6px; }
+  .cmd input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+  /* grand tableau */
+  .cadre { background: var(--sheet); border-radius: 16px; }
+  .grand { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  .grand > thead th { position: sticky; top: 0; z-index: 3; background: var(--ink); color: #fff; text-align: left; padding: 11px 14px; font-size: .95rem; }
+  .grand > thead th:first-child { width: 21%; border-radius: 16px 0 0 0; } .grand > thead th:last-child { border-radius: 0 16px 0 0; }
+  .grand td, .grand tbody th { vertical-align: top; text-align: left; padding: 12px 14px; border-top: 1px solid var(--line); font-weight: 400; }
+  .grand .theme th { background: var(--paper-2); font-weight: 700; font-size: 1rem; padding: 10px 14px; }
+  .grand .li { cursor: pointer; } .grand .li:hover > * { background: var(--paper); }
+  .grand .li.ouvert > * { background: var(--cle-bg); }
+  .plier { display: flex; gap: 8px; align-items: flex-start; background: none; border: 0; padding: 0; text-align: left; font-weight: 700; cursor: pointer; line-height: 1.3; }
+  .plier::before { content: ''; flex: none; width: 8px; height: 8px; margin: 5px 3px 0 0; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+  [aria-expanded=true].plier::before, details[open] > summary::before { transform: rotate(45deg); }
+  .statut { display: inline-block; margin: 7px 0 0 19px; font-size: .8rem; font-weight: 600; border-radius: 6px; padding: 2px 8px; border: 1px solid transparent; }
+  .s-id { background: var(--accent); color: #fff; } .s-ad { background: var(--cle-bg); color: var(--accent-ink); border-color: var(--cle-line); }
+  .s-di { background: var(--sheet); color: var(--ink); border-color: var(--ink-3); } .s-pr { background: var(--paper-3); color: var(--ink); }
+  .manque { margin: 5px 0 0 19px; font-size: .82rem; color: var(--ink-2); }
+  .ou { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 3px; } .ou a { display: inline-block; text-decoration: none; margin-right: 8px; white-space: nowrap; } .ou a:hover { text-decoration: underline; }
+  .rel { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+  .rel span { font-size: .78rem; font-weight: 600; border-radius: 5px; padding: 1px 7px; white-space: nowrap; }
+  .r-eg { background: var(--accent); color: #fff; } .r-pr { background: var(--cle-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--cle-line); }
+  .abs { color: var(--ink-2); font-size: .92rem; } .tiret { color: var(--ink-3); }
+  /* détail */
+  .grand .det > td { padding: 4px 18px 20px; background: var(--paper); border-top: 0; }
+  .volets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 30px; padding: 12px 0 8px; }
+  .volets h4 { margin: 0 0 4px; font-size: .92rem; } .volets ul { margin: 0; padding-left: 18px; } .volets li { margin-bottom: 4px; }
+  .volets p { margin: 0 0 6px; } .avis { border-left: 3px solid var(--accent); padding-left: 10px; margin-top: 8px !important; }
+  .det h4.pas { margin: 12px 0 6px; font-size: .92rem; }
+  .det details { background: var(--sheet); border: 1px solid var(--line-strong); border-radius: 10px; margin-top: 6px; }
+  summary { cursor: pointer; list-style: none; padding: 9px 14px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-weight: 600; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: ''; flex: none; width: 7px; height: 7px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); margin-right: 4px; }
+  summary .statut { margin: 0; } summary .quoi { font-weight: 400; font-size: .85rem; color: var(--ink-2); }
+  .cote { display: grid; gap: 0; border-top: 1px solid var(--line-strong); }
+  .cote > div { padding: 12px 14px; min-width: 0; font-size: .9rem; } .cote > div + div { border-left: 1px solid var(--line-strong); }
+  .cote h5 { margin: 0 0 8px; font-size: .92rem; } .cote h5 a { font-weight: 600; margin-left: 6px; font-size: .85rem; }
+  .bl { margin-bottom: 8px; border-radius: 7px; padding: 5px 8px 6px; overflow-wrap: anywhere; }
+  .bl > i { display: block; font-style: normal; font-size: .76rem; font-weight: 700; margin-bottom: 2px; }
+  .bl p { margin: 0 0 3px; } .bl p.q { font-weight: 700; margin-top: 5px; } .bl p.r { padding-left: 14px; } .bl p.s { color: var(--ink-2); padding-left: 14px; } .bl p.t { font-weight: 700; margin-top: 8px; }
+  .b-tous { background: var(--paper); } .b-tous > i { color: var(--ink-2); }
+  .b-part { background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line-strong); } .b-part > i { color: var(--ink-2); }
+  .b-seul { background: var(--cle-bg); } .b-seul > i { color: var(--accent-ink); }
+  .b-seul mark { background: var(--sheet); color: var(--accent-ink); font-weight: 700; border-radius: 3px; padding: 0 2px; box-shadow: 0 0 0 1px var(--cle-line); }
+  .rien { padding: 26px; color: var(--ink-2); }
+  .legende { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px 26px; margin: 10px 0 4px; font-size: .9rem; } .legende .statut { margin: 0 6px 0 0; }
+  /* tableaux simples */
+  .defile { overflow: auto; background: var(--sheet); border-radius: 14px; }
+  .tab { width: 100%; border-collapse: collapse; } .tab th, .tab td { text-align: left; vertical-align: top; padding: 10px 14px; border-top: 1px solid var(--line); }
+  .tab thead th { border-top: 0; background: var(--paper-2); font-size: .9rem; } .tab tbody th { font-weight: 700; } .tab .n { text-align: center; font-variant-numeric: tabular-nums; }
+  .egal { table-layout: fixed; } .egal th:first-child { width: 14%; } .egal th:last-child { width: 27%; }
+  .tab .prio { font-weight: 700; white-space: nowrap; }
+  .etiq { display: inline-block; font-size: .8rem; font-weight: 600; border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+  .plus { background: var(--sheet); border-radius: 14px; margin-top: 14px; } .plus .defile { border-radius: 0 0 14px 14px; }
+  @media (max-width: 900px) {
+    .page { padding: 18px 14px 60px; } h1 { font-size: 1.5rem; } .haut { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; }
+    .mat th, .mat td { padding: 8px 3px; font-size: .85rem; }
+    .egal th:first-child, .egal th:last-child { width: 100%; } .cartes > tbody > tr:first-child > th { border-top: 0; }
+    .cmd input[type=search] { width: 100%; } .cmd .grp { width: 100%; }
+    /* chaque ligne devient une fiche, chaque colonne porte le nom de son application */
+    .cartes, .cartes > tbody, .cartes > tbody > tr, .cartes > tbody > tr > * { display: block; width: 100%; } .cartes > thead { display: none; }
+    .cartes > tbody > tr > td[data-app] { border-top: 1px solid var(--line); padding: 8px 14px; } .cartes td[data-app]::before { content: attr(data-app); display: block; font-weight: 700; font-size: .85rem; }
+    .cartes > tbody > tr > th { border-top: 2px solid var(--line-strong); }
+    .grand .det > td { padding: 4px 10px 16px; } .volets { grid-template-columns: minmax(0, 1fr); }
+    .cote { grid-template-columns: minmax(0, 1fr) !important; } .cote > div + div { border-left: 0; border-top: 1px solid var(--line-strong); }
+  }
+  @media (max-width: 900px) { .cartes .vide { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Incertitudes : comparer les 4 applications</h1>
+  <p class="doux" id="date"></p>
+  <nav class="aller"><a href="#tableau">Le grand tableau</a><a href="#ecarts">Écarts entre les applications</a><a href="#reporter">Reporter une modification</a><a href="#mutualiser">Mutualiser</a></nav>
+  <section class="haut" id="haut"></section>
+  <h2 id="tableau">Le grand tableau</h2>
+  <p>Une ligne par notion. Touche une ligne pour voir ce qui est commun, ce qui diffère et où modifier, puis les textes côte à côte.</p>
+  <div class="legende">
+    <div><span class="statut s-id">Identique</span>mot pour mot, ou mêmes questions</div>
+    <div><span class="statut s-ad">Adaptée</span>même trame, exemples ou mots changés</div>
+    <div><span class="statut s-di">Versions différentes</span>la notion est traitée autrement</div>
+    <div><span class="statut s-pr">Propre à une application</span>absente des autres</div>
+  </div>
+  <div class="cmd" id="cmd"></div>
+  <div class="cadre" id="grand"></div>
+  <h2 id="ecarts">Écarts entre les applications</h2>
+  <div id="ec"></div>
+  <h2 id="reporter">Reporter une modification</h2>
+  <div id="re"></div>
+  <h2 id="mutualiser">Mutualiser</h2>
+  <div id="mu"></div>
+</div>
+<script>const D = /*DONNEES*/null;</script>
+<script>
+'use strict';
+/* ---------- Applications ---------- */
+const APPS = ['spe', 'sti', 'pre', 'sec'];
+const NOM = { spe: 'Tle spé', sti: 'Tle STI2D', pre: '1re', sec: '2de' };
+const EN = { spe: 'en spé', sti: 'en STI2D', pre: 'en 1re', sec: 'en 2de' };
+const DOSSIER = { spe: 'incertitudes', sti: 'incertitudes-sti2d', pre: 'incertitudes-1re', sec: 'incertitudes-2de' };
+const STATUT = { id: 'Identique', ad: 'Adaptée', di: 'Versions différentes', pr: 'Propre à une application' };
+const $ = s => document.querySelector(s);
+const etat = { apps: new Set(APPS), filtre: 'tout', plan: '', mot: '', ouverts: new Set() };
+const liste = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1];
+const nu = s => s.replace(/<[^>]+>/g, '');
+
+/* ---------- Pages et passages ---------- */
+// module_3b2_cours -> « M3 · cours 3b2 »
+function nomPage(p) {
+  let m = /^fiche_(\d)/.exec(p); if (m) return `Fiche ${m[1]}`;
+  m = /^module_(\d)(\w*?)(?:_(cours|questions|calculatrice|tableur|simulation|outil))?$/.exec(p);
+  const quoi = { cours: 'cours', questions: 'questions', calculatrice: 'ma calculatrice', tableur: 'tableur', simulation: 'simulateur', outil: 'outil' }[m[3]] || 'exercices';
+  return `M${m[1]} · ${quoi}${m[2] ? ` ${m[1]}${m[2]}` : ''}`;
+}
+const lienPage = (a, p) => `<a href="../${DOSSIER[a]}/modules/${p}.html" target="_blank">${nomPage(p)}</a>`;
+// lignes de texte d'un passage : cours, puis « À toi »
+function texte(e, a) {
+  const r = e[a]; if (!r) return null;
+  if (r.l) return r.l;
+  const b = D.textes[a][r[0]].blocs[r[1]];
+  return b.l.concat((b.q || []).flatMap(q => ['¶ À toi : ' + q.t, ...q.l]));
+}
+const cle = l => l.replace(/[\s\u00a0]+/g, ' ').trim();
+const memes = (x, y) => x.length === y.length && x.every((l, i) => cle(l) === cle(y[i]));
+const version = (r, e, a) => (e.v || r.v)[APPS.indexOf(a)];
+// deux applications sur un même passage : 'eg' identique, 'pr' même trame, '' autre version
+function relEtape(r, e, a, b) {
+  if (version(r, e, a) !== version(r, e, b)) return '';
+  if (e.e) return e.e === '=' ? 'eg' : 'pr';
+  return memes(texte(e, a), texte(e, b)) ? 'eg' : 'pr';
+}
+// deux applications sur toute la ligne du tableau
+function relLigne(r, a, b) {
+  const v = r.v, i = APPS.indexOf(a), j = APPS.indexOf(b);
+  if (v[i] === '-' || v[j] === '-' || v[i] !== v[j]) return '';
+  return r.etapes.some(e => e[a] || e[b]) && r.etapes.every(e => (!e[a] && !e[b]) || (e[a] && e[b] && relEtape(r, e, a, b) === 'eg')) ? 'eg' : 'pr';
+}
+const presentes = r => APPS.filter((a, i) => etat.apps.has(a) && r.v[i] !== '-');
+function statut(P, rel) {
+  if (!P.length) return '';
+  if (P.length === 1) return 'pr';
+  const c = []; P.forEach((a, i) => P.slice(i + 1).forEach(b => c.push(rel(a, b))));
+  return c.every(x => x === 'eg') ? 'id' : c.every(Boolean) ? 'ad' : 'di';
+}
+const statutLigne = r => statut(presentes(r), (a, b) => relLigne(r, a, b));
+const etiquette = s => `<span class="statut s-${s}">${STATUT[s]}</span>`;
+// étiquettes « = STI2D », « ≈ 1re »
+function relations(P, a, rel) {
+  const h = P.filter(b => b !== a).map(b => [b, rel(a, b)]).filter(x => x[1]).map(([b, x]) => `<span class="r-${x}">${x === 'eg' ? 'identique' : 'adapté'} ${EN[b]}</span>`).join('');
+  return h && `<div class="rel">${h}</div>`;
+}
+
+/* ---------- Textes côte à côte ---------- */
+// mots absents de la ligne la plus proche (plus longue suite commune)
+function motsDifferents(l, m) {
+  const A = l.split(' '), B = m.split(' '), T = Array.from({ length: A.length + 1 }, () => new Uint16Array(B.length + 1));
+  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) T[i][j] = cle(A[i]) === cle(B[j]) ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+  const r = []; let i = 0, j = 0;
+  while (i < A.length) { if (j < B.length && cle(A[i]) === cle(B[j])) { r.push(0); i++; j++; } else if (j < B.length && T[i][j + 1] >= T[i + 1][j]) j++; else { r.push(1); i++; } }
+  return { A, r, part: 2 * T[0][0] / (A.length + B.length) };
+}
+function ligneHtml(l, html) {
+  const c = l[0], t = html || l;
+  const sans = /^[?✓○•➤▦¶] /.test(l) ? t.slice(2) : t;
+  return c === '¶' ? `<p class="t">${sans}</p>` : c === '?' ? `<p class="q">${sans}</p>` : c === '➤' ? `<p class="s">${sans}</p>` : c === '▦' ? `<p class="s">Figure : ${sans}</p>`
+    : c === '✓' ? `<p class="r">✓ ${sans}</p>` : c === '○' || c === '•' ? `<p class="r">${c} ${sans}</p>` : `<p>${sans}</p>`;
+}
+function colonnes(r, e, P) {
+  const T = Object.fromEntries(P.map(a => [a, texte(e, a)])), S = Object.fromEntries(P.map(a => [a, new Set(T[a].map(cle))]));
+  return P.map(a => {
+    const blocs = [];
+    T[a].forEach(l => {
+      const av = P.filter(b => b !== a && S[b].has(cle(l)));
+      let genre = 'seul', nom = `Seulement ${EN[a]}`, html = '';
+      if (P.length === 1) { genre = 'tous'; nom = ''; }
+      else if (av.length === P.length - 1) { genre = 'tous'; nom = P.length > 2 ? 'Identique partout' : `Identique ${EN[av[0]]}`; }
+      else if (av.length) { genre = 'part'; nom = `Identique ${liste(av.map(b => EN[b]))}`; }
+      else {
+        // ligne presque identique ailleurs : on surligne les mots qui changent
+        let mieux = null;
+        P.filter(b => b !== a).forEach(b => T[b].forEach(m => { if (m[0] !== l[0] && /[?✓○•➤▦¶]/.test(m[0] + l[0])) return; const d = motsDifferents(l, m); if (d.part >= .55 && (!mieux || d.part > mieux.part)) mieux = { ...d, b }; }));
+        if (mieux) { nom = `Proche du texte ${EN[mieux.b]}`; html = mieux.A.map((x, i) => mieux.r[i] && i ? `<mark>${x}</mark>` : mieux.r[i] && !/^[?✓○•➤▦¶]$/.test(x) ? `<mark>${x}</mark>` : x).join(' '); }
+      }
+      const d = blocs[blocs.length - 1];
+      if (d && d.nom === nom) d.h += ligneHtml(l, html); else blocs.push({ genre, nom, h: ligneHtml(l, html) });
+    });
+    return `<div><h5>${NOM[a]}${Array.isArray(e[a]) ? lienPage(a, e[a][0]) : ''}</h5>${blocs.map(b => `<div class="bl b-${b.genre}">${b.nom ? `<i>${b.nom}</i>` : ''}${b.h}</div>`).join('')}</div>`;
+  }).join('');
+}
+
+/* ---------- Une ligne et son détail ---------- */
+function pages(r, a) {
+  if (r.lien && r.lien[a]) return [r.lien[a]];
+  return [...new Set(r.etapes.filter(e => Array.isArray(e[a])).map(e => e[a][0]))];
+}
+function cellule(r, a) {
+  const P = presentes(r), t = r.c[a];
+  if (r.v[APPS.indexOf(a)] === '-') return `<td data-app="${NOM[a]}" class="abs${t ? '' : ' vide'}">${t || '<span class="tiret">Absent</span>'}</td>`;
+  return `<td data-app="${NOM[a]}"><span class="ou">${pages(r, a).map(p => lienPage(a, p)).join('')}</span>${t}${relations(P, a, (x, y) => relLigne(r, x, y))}</td>`;
+}
+const ul = l => l.length ? `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>` : '<p class="doux">Rien à signaler.</p>';
+const contient = (r, e, mot) => APPS.some(a => etat.apps.has(a) && e[a] && texte(e, a).some(l => nu(l).toLowerCase().includes(mot)));
+function detail(r, n) {
+  const tr = document.createElement('tr'), td = document.createElement('td'); tr.className = 'det'; tr.id = 'det' + n; tr.append(td); td.colSpan = 1 + etat.apps.size;
+  td.innerHTML = `<div class="volets"><div><h4>En commun</h4>${ul(r.commun)}</div><div><h4>Ce qui diffère</h4>${ul(r.diff)}</div><div><h4>Où modifier</h4><p>${r.ou}</p>${r.conseil ? `<p class="avis"><b>Conseil</b><br>${r.conseil}</p>` : ''}</div></div>`;
+  const E = r.etapes.filter(e => APPS.some(a => etat.apps.has(a) && e[a]));
+  if (!E.length) return tr;
+  td.insertAdjacentHTML('beforeend', `<h4 class="pas">Les textes, côte à côte</h4>${r.alea ? '<p class="doux">Les valeurs sont tirées au hasard dans les applications : tu vois un tirage par question.</p>' : ''}`);
+  E.forEach(e => {
+    const P = APPS.filter(a => etat.apps.has(a) && e[a]), d = document.createElement('details');
+    d.innerHTML = `<summary>${e.t} ${etiquette(statut(P, (a, b) => relEtape(r, e, a, b)))}<span class="quoi">${liste(P.map(a => NOM[a]))}${etat.mot && contient(r, e, etat.mot) ? ` · contient « ${etat.mot.replace(/</g, '&lt;')} »` : ''}</span></summary>`;
+    // textes construits seulement à l'ouverture
+    d.addEventListener('toggle', () => { if (d.open && !d.querySelector('.cote')) d.insertAdjacentHTML('beforeend', `<div class="cote" style="grid-template-columns:repeat(${P.length},minmax(0,1fr))">${colonnes(r, e, P)}</div>`); });
+    td.append(d);
+  });
+  return tr;
+}
+
+/* ---------- Grand tableau ---------- */
+// place d'une ligne dans le plan d'une application : module, puis page et étape
+function place(r, a) {
+  const l = r.etapes.filter(e => Array.isArray(e[a])).map(e => e[a]);
+  if (r.lien && r.lien[a]) l.unshift([r.lien[a], 0]);
+  if (!l.length) return null;
+  const [p, i] = l[0], f = /^fiche_(\d)/.exec(p); if (f) return { m: 9, k: +f[1] + i / 100 };
+  const m = /^module_(\d)(\w*)/.exec(p), page = Object.keys(D.textes[a]).filter(x => /^module/.test(x)).sort((x, y) => (x.split('_')[1] < y.split('_')[1] ? -1 : 1)), rang = /_questions/.test(p) ? 90 : /_(simulation|outil|tableur|calculatrice)/.test(p) ? 80 : page.indexOf(p);
+  return { m: +m[1], k: rang + i / 100 };
+}
+function lignes() {
+  const L = D.LIGNES.map((r, n) => ({ r, n, s: statutLigne(r) })).filter(x => x.s);
+  if (!etat.plan) return L.map(x => ({ ...x, g: x.r.th }));
+  const a = etat.plan;
+  return L.map(x => { const p = x.r.v[APPS.indexOf(a)] === '-' ? null : place(x.r, a); return { ...x, m: p ? p.m : 10, k: p ? p.k : x.n, g: !p ? `Absent ${EN[a]}` : p.m === 9 ? 'Fiches et « À retenir »' : `Module ${p.m} : ${D.MODULES[a][p.m - 1]}` }; })
+    .map(x => (/À retenir/.test(x.r.t) && x.m < 9 ? { ...x, m: 9, k: 99, g: 'Fiches et « À retenir »' } : x)).sort((x, y) => x.m - y.m || x.k - y.k);
+}
+const manques = r => APPS.filter((a, i) => etat.apps.has(a) && r.v[i] === '-');
+const passe = (x, f) => f === 'tout' || (f === 'ma' ? manques(x.r).length > 0 : x.s === f);
+const trouve = x => !etat.mot || nu([x.r.t, ...Object.values(x.r.c), ...x.r.commun, ...x.r.diff].join(' ')).toLowerCase().includes(etat.mot) || x.r.etapes.some(e => contient(x.r, e, etat.mot));
+let visibles = [];
+function dessiner() {
+  const L = lignes(), A = APPS.filter(a => etat.apps.has(a));
+  document.querySelectorAll('#filtres button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.f === etat.filtre); b.querySelector('b').textContent = L.filter(x => passe(x, b.dataset.f)).length; });
+  visibles = L.filter(x => passe(x, etat.filtre) && trouve(x));
+  $('#deplier').textContent = visibles.length && visibles.every(x => etat.ouverts.has(x.n)) ? 'Tout replier' : 'Tout déplier';
+  if (!visibles.length) { $('#grand').innerHTML = `<p class="rien">Aucune ligne ne correspond. Change le filtre${etat.mot ? ' ou le mot cherché' : ''}.</p>`; return; }
+  const t = document.createElement('table'); t.className = 'grand cartes';
+  t.innerHTML = `<thead><tr><th scope="col">Notion</th>${A.map(a => `<th scope="col">${NOM[a]}</th>`).join('')}</tr></thead>`;
+  const b = document.createElement('tbody'); t.append(b); let g = '';
+  visibles.forEach(({ r, n, s, g: gr }) => {
+    if (gr !== g) { g = gr; b.insertAdjacentHTML('beforeend', `<tr class="theme"><th colspan="${1 + A.length}" scope="colgroup">${g}</th></tr>`); }
+    const tr = document.createElement('tr'), ma = manques(r); tr.className = 'li';
+    tr.innerHTML = `<th scope="row"><button class="plier" type="button" aria-controls="det${n}"><span>${r.t}</span></button>${etiquette(s)}${ma.length && s !== 'pr' ? `<div class="manque">Absent ${liste(ma.map(a => EN[a]))}</div>` : ''}</th>${A.map(a => cellule(r, a)).join('')}`;
+    const bt = tr.querySelector('.plier');
+    const ouvrir = o => { bt.setAttribute('aria-expanded', o); tr.classList.toggle('ouvert', o); if (o) tr.after(detail(r, n)); else if (tr.nextElementSibling && tr.nextElementSibling.classList.contains('det')) tr.nextElementSibling.remove(); };
+    tr.onclick = ev => { if (ev.target.closest('a') || String(getSelection())) return; const o = !etat.ouverts.has(n); etat.ouverts[o ? 'add' : 'delete'](n); ouvrir(o); $('#deplier').textContent = visibles.every(x => etat.ouverts.has(x.n)) ? 'Tout replier' : 'Tout déplier'; };
+    b.append(tr); ouvrir(etat.ouverts.has(n));
+  });
+  $('#grand').replaceChildren(t);
+}
+
+/* ---------- Commandes ---------- */
+$('#cmd').innerHTML = `
+  <div class="grp" id="filtres"><span class="nom">Afficher</span>${[['tout', 'Tout'], ['id', 'Identiques'], ['ad', 'Adaptées'], ['di', 'Versions différentes'], ['pr', 'Propres à une application'], ['ma', 'Absentes quelque part']].map(([f, t]) => `<button type="button" data-f="${f}">${t} <b></b></button>`).join('')}</div>
+  <div class="grp" id="choix"><span class="nom">Comparer</span>${APPS.map(a => `<label><input type="checkbox" value="${a}" checked>${NOM[a]}</label>`).join('')}</div>
+  <div class="grp"><label class="nom" for="plan">Ranger</label><select id="plan"><option value="">par thème</option>${APPS.map(a => `<option value="${a}">selon les modules ${a === 'spe' ? 'de la spé' : a === 'sti' ? 'de la STI2D' : a === 'pre' ? 'de la 1re' : 'de la 2de'}</option>`).join('')}</select></div>
+  <div class="grp"><label class="nom" for="mot">Chercher</label><input type="search" id="mot" placeholder="un mot, une valeur : 343"></div>
+  <div class="grp"><button type="button" id="deplier">Tout déplier</button></div>`;
+$('#filtres').onclick = e => { const b = e.target.closest('button'); if (b) { etat.filtre = b.dataset.f; dessiner(); } };
+$('#choix').onchange = e => { const i = e.target; if (!i.checked && etat.apps.size === 1) { i.checked = true; return; } etat.apps[i.checked ? 'add' : 'delete'](i.value); dessiner(); };
+$('#plan').onchange = e => { etat.plan = e.target.value; dessiner(); };
+$('#mot').oninput = e => { etat.mot = e.target.value.trim().toLowerCase(); dessiner(); };
+$('#deplier').onclick = () => { const tout = visibles.every(x => etat.ouverts.has(x.n)); visibles.forEach(x => etat.ouverts[tout ? 'delete' : 'add'](x.n)); dessiner(); };
+
+/* ---------- L'essentiel : part du texte commun ---------- */
+const corpus = Object.fromEntries(APPS.map(a => [a, Object.entries(D.textes[a]).filter(([p]) => /cours|fiche|calculatrice|tableur/.test(p)).flatMap(([, o]) => o.blocs.flatMap(b => b.l.concat((b.q || []).flatMap(q => q.l)))).map(cle)]));
+function commun(a, b) { const S = new Set(corpus[b]), n = l => l.reduce((s, x) => s + x.length, 0); return Math.round(100 * n(corpus[a].filter(l => S.has(l))) / n(corpus[a])); }
+const teinte = p => `background:color-mix(in srgb, var(--accent) ${Math.round(p * .9)}%, var(--paper));color:var(--ink)`;
+$('#date').innerHTML = `Textes relevés dans les pages le ${D.date.split('-').reverse().join('/')}. À relancer après une modification : <code>node docs/outils/comparer-incertitudes/generer.js</code>`;
+$('#haut').innerHTML = `<div><h2>L'essentiel</h2><ul>
+  <li><b>Deux paires d'applications.</b> Tle spé et STI2D partagent leur trame, 1re et 2de aussi.</li>
+  <li><b>1re et 2de : bien mutualisées.</b> Les étapes de cours et les questions viennent des mêmes fichiers. Une modification passe dans les deux.</li>
+  <li><b>Spé et STI2D : recopiées.</b> Une modification du cours, des séries ou des fiches se fait deux fois. Des écarts apparaissent déjà.</li>
+  <li><b>Commun aux 4 :</b> l'étape « Obtenir u(x) », les calculatrices, la présentation, les séries sur 20, le critère de compatibilité à 2 u(x).</li>
+  <li><b>Mutualiser davantage : oui</b>, surtout entre la spé et la STI2D. Commence par la page d'exercices et « Ma calculatrice », écrites 3 fois.</li></ul></div>
+  <div><h2>Texte commun, mot pour mot</h2><table class="mat"><thead><tr><td></td>${APPS.map(b => `<th scope="col">${NOM[b]}</th>`).join('')}</tr></thead><tbody>${APPS.map(a => `<tr><th scope="row">${NOM[a]}</th>${APPS.map(b => a === b ? '<td class="tiret">–</td>' : `<td style="${teinte(commun(a, b))}">${commun(a, b)} %</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <p class="doux" style="margin-top:8px;font-size:.9rem">Lecture : ${commun('spe', 'sti')} % du texte de la spé se retrouve à l'identique en STI2D. Cours, fiches, calculatrice et tableur ; sans les séries ni les exercices.</p></div>`;
+
+/* ---------- Écarts ---------- */
+const tabEcarts = n => `<div class="defile"><table class="tab egal cartes"><thead><tr><th scope="col">Sujet</th>${APPS.map(a => `<th scope="col">${NOM[a]}</th>`).join('')}<th scope="col">Proposition</th></tr></thead><tbody>${D.ECARTS.filter(x => x.n === n).map(x => `<tr><th scope="row">${x.t}</th>${APPS.map(a => `<td data-app="${NOM[a]}">${x[a]}</td>`).join('')}<td data-app="Proposition">${x.p}</td></tr>`).join('')}</tbody></table></div>`;
+$('#ec').innerHTML = `<h3>À accorder</h3>${tabEcarts('accorder')}<h3>À garder : adaptés au niveau</h3>${tabEcarts('garder')}`;
+
+/* ---------- Reporter une modification ---------- */
+const partage = Object.entries(D.fichiers).filter(([f, o]) => /^incertitudes\/modules/.test(f) && Object.keys(o.n).length > 1).sort((x, y) => Object.keys(y[1].n).length - Object.keys(x[1].n).length);
+$('#re').innerHTML = `<div class="defile"><table class="tab cartes"><thead><tr><th scope="col">Si tu modifies…</th><th scope="col">Report</th><th scope="col">Où reporter</th></tr></thead><tbody>${D.PROPAGER.map(x => `<tr><th scope="row">${x.q}</th><td>${x.n === 'auto' ? '<span class="etiq s-id">Automatique</span>' : '<span class="etiq s-pr">À la main</span>'}</td><td>${x.r}</td></tr>`).join('')}</tbody></table></div>
+  <h3>Fichiers déjà partagés</h3><p>Tous sont dans <code>incertitudes/modules/</code>. Le nombre indique combien de pages chargent le fichier : après une modification, vérifie chaque application concernée.</p>
+  <div class="defile"><table class="tab"><thead><tr><th scope="col">Fichier</th><th scope="col">Rôle</th>${APPS.map(a => `<th scope="col" class="n">${NOM[a]}</th>`).join('')}</tr></thead><tbody>${partage.map(([f, o]) => `<tr><th scope="row"><code>${f.split('/').pop()}</code></th><td>${D.ROLES[f] || ''}</td>${APPS.map(a => `<td class="n">${o.n[a] || '<span class="tiret">–</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+/* ---------- Mutualiser ---------- */
+const PRIO = { 1: 'En premier', 2: 'Ensuite', 3: 'Au passage' };
+const total = D.copies.reduce((s, c) => s + c.ko, 0);
+$('#mu').innerHTML = `<p><b>Oui, entre la spé et la STI2D.</b> Leurs pages contiennent ${Math.round(total)} Ko de code en double. Le modèle existe déjà : <code>etapes.js</code> et <code>banque.js</code> pour la 1re et la 2de.</p>
+  <h3>À mutualiser</h3><div class="defile"><table class="tab cartes"><thead><tr><th scope="col">Quoi</th><th scope="col">Quand</th><th scope="col">Travail</th><th scope="col">Constat</th><th scope="col">Comment</th></tr></thead><tbody>${D.MUTUALISER.filter(x => x.av !== 'non').map(x => `<tr><th scope="row">${x.t}</th><td class="prio">${x.av === 'option' ? 'Si tu le souhaites' : PRIO[x.a]}</td><td>${x.ef}</td><td>${x.d}</td><td>${x.f}</td></tr>`).join('')}</tbody></table></div>
+  <h3>À laisser séparé</h3><div class="defile"><table class="tab cartes"><thead><tr><th scope="col">Quoi</th><th scope="col">Constat</th><th scope="col">Avis</th></tr></thead><tbody>${D.MUTUALISER.filter(x => x.av === 'non').map(x => `<tr><th scope="row">${x.t}</th><td>${x.d}</td><td>${x.f}</td></tr>`).join('')}</tbody></table></div>
+  <details class="plus"><summary>Code en double entre la spé et la STI2D, page par page</summary><div class="defile"><table class="tab"><thead><tr><th scope="col">Page de la spé</th><th scope="col">Page de la STI2D</th><th scope="col" class="n">Code identique</th><th scope="col" class="n">Part de la page</th></tr></thead><tbody>${D.copies.slice().sort((x, y) => y.pct - x.pct).map(c => `<tr><td>${lienPage('spe', c.a)}</td><td>${lienPage('sti', c.b)}</td><td class="n">${String(c.ko).replace('.', ',')} Ko</td><td class="n">${c.pct} %</td></tr>`).join('')}</tbody></table></div></details>`;
+dessiner();
+</script>
+</body>
+</html>
