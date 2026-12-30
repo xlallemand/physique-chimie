@@ -81,8 +81,6 @@ const courtEx = c => c.ex.map((x, i) => i ? minus(refEx(x).txt) : refEx(x).txt).
 const texteEx = t => t.replace(/\{([a-z0-9-]+)\}/g, (_, nom) => minus(exercice(nom).nom));
 
 /* ---------- Fréquences au bac ---------- */
-const sujetsChap = new Set();                                 // sujets où le chapitre apparaît
-if (chapBac) chapBac.competences.forEach(k => k.sujets.forEach(s => sujetsChap.add(s[0])));
 const donneeBac = c => c.ref && chapBac ? chapBac.competences.find(k => k.id === c.ref) : null;
 
 /* ---------- Palier de chaque compétence ----------
@@ -100,15 +98,19 @@ const POURQUOI = ['C\'est à connaître par cœur : le reste du chapitre s\'app
 COMP.forEach(c => { if (!c.pq || cat({ palier: ecrit.get(c.id) }) !== cat(c)) { console.info('Palier modifié, explication à réécrire :', c.id); c.pq = POURQUOI[c.palier]; } });
 // questions du guide, rangées par palier (au moins une par palier, si possible)
 const TEST = PALIERS.map((_, i) => { const t = CH.test.filter(id => C(id) && C(id).palier === i); return t.length ? t : COMP.filter(c => c.palier === i && c.q).slice(0, 1).map(c => c.id); });
-const depuis = Math.min(...(window.SUJETS_BAC || []).map(s => s.annee));
+/* Fréquence en 4 pastilles : part des sujets où la compétence apparaît, parmi ceux où elle pouvait tomber.
+   1 pastille en dessous du premier seuil, 4 au-dessus du dernier ; aucune si elle n'est jamais tombée. */
+const FREQ = [0.05, 0.10, 0.20], FREQ_MOTS = ['jamais', 'rarement', 'parfois', 'souvent', 'très souvent'];
+const ANNEES = [...new Set((window.SUJETS_BAC || []).map(s => s.annee))].sort();      // années des sujets comptés
+// [2021, 2024, 2025, 2026] → « de 2021 et de 2024 à 2026 »
+const periodes = t => t.reduce((g, a) => { const d = g[g.length - 1]; if (d && a === d[1] + 1) d[1] = a; else g.push([a, a]); return g; }, []).map(g => g[0] === g[1] ? 'de ' + g[0] : `de ${g[0]} à ${g[1]}`).join(', ').replace(/, ([^,]*)$/, ' et $1');
 const FV = new Set();                                         // fréquences affichées (cachées de nouveau à la prochaine ouverture)
 function freq(c) {
   const k = donneeBac(c);
   if (!k || k.nb == null) return '';                          // compétence ajoutée à la main : pas comptée dans les sujets
   if (!FV.has(c.id)) return `<button type="button" class="fq" data-a="freq" data-id="${c.id}">Voir la fréquence au bac</button>`;
-  // toutes les années comptées : on rapporte aux sujets du chapitre ; sinon (programme allégé), aux sujets où elle pouvait tomber
-  const tout = k.sur === (window.SUJETS_BAC || []).length;
-  return `<p class="freq" role="status">Au bac depuis ${depuis} : <b>${tout ? `${k.nb} des ${sujetsChap.size} sujets qui portent sur ce chapitre</b> (${k.sur} sujets en tout)` : `${k.nb} sujets sur ${k.sur}</b> où elle pouvait tomber`}.${c.refAvec ? ` ${c.refAvec[0].toUpperCase() + c.refAvec.slice(1)}.` : ''}</p>`;
+  const f = k.nb / k.sur, p = k.nb ? 1 + FREQ.filter(x => f >= x).length : 0;      // nombre de pastilles colorées
+  return `<p class="freq" role="status"><span class="past" aria-hidden="true">${[1, 2, 3, 4].map(i => `<i class="${i <= p ? 'p' : ''}"></i>`).join('')}</span>Au bac : <b>${FREQ_MOTS[p]}</b> <span class="nw">(sujets ${periodes(k.annees || ANNEES)})</span>${c.refAvec ? ` <span class="avec">${c.refAvec[0].toUpperCase() + c.refAvec.slice(1)}.</span>` : ''}</p>`;
 }
 
 /* ---------- Suivi de l'élève, commun aux trois modes ---------- */

@@ -33,6 +33,7 @@ Les `id` ne changent jamais : le suivi de l'élève y est attaché.
 ## Règles d'écriture
 
 - La fréquence au bac n'est jamais visible d'emblée : un clic par compétence. Elle vient de `docs/competences-tspe/competences.js` (numéro `ref`), jamais recopiée ici.
+- Elle s'affiche en 4 pastilles, sans nombre de sujets, avec les années comptées (lues dans les données). Seuils et mots : `FREQ` et `FREQ_MOTS` dans `parcours.js` (moins de 5 % des sujets : 1 pastille, puis 5, 10 et 20 %).
 - Un nom de compétence, une question, un titre d'exercice affiché ou une explication ne montre jamais la formule à connaître : écrire « expression de … en fonction de … ».
 - Le cours et les exercices papier d'abord, une page du site en complément.
 

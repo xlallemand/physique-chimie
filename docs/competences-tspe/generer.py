@@ -71,6 +71,7 @@ for i, k in toutes.items():
     ok = [r for r, s in enumerate(sujets) if i not in exclu.get(s['annee'], ())]    # sujets où la compétence était évaluable
     vus = [[r, e['n']] for r in ok for e in sujets[r]['exercices'] if i in e['ids']]  # [rang du sujet, exercice]
     k['nb'] = len({r for r, _ in vus}); k['sur'] = len(ok); k['freq'] = round(k['nb'] / k['sur'], 3)
+    if len(ok) < len(sujets): k['annees'] = sorted({sujets[r]['annee'] for r in ok})    # années comptées, si ce ne sont pas toutes
     if k['nature'] in 'DF': k['niveau'] = 1; k['rang'] = 'a' if k['freq'] >= SEUIL_1A else 'b'
     else: k['niveau'] = 2 if k['freq'] >= SEUIL_2 else 3 if k['freq'] >= SEUIL_3 else 4
     k['sujets'] = vus

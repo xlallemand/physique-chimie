@@ -90,6 +90,7 @@ for c in chaps:
         ou = [[k, x['n']] for k, s in enumerate(sujets) if s in base for x in s['exercices'] if ids & set(x['competences'])]
         vus = {k for k, _ in ou}
         d['nb'], d['sur'], d['freq'], d['sujets'] = len(vus), len(base), round(len(vus) / len(base), 2), ou
+        if len(base) < len(sujets): d['annees'] = sorted({s['annee'] for s in base})    # années comptées, si ce ne sont pas toutes
         f = len(vus) / len(base)
         d['niveau'] = 1 if d['nature'] in 'DF' else 2 if f >= SEUIL_2 else 3 if f >= SEUIL_3 else 4
         if d['niveau'] == 1: d['rang'] = 'a' if f >= SEUIL_1A else 'b'

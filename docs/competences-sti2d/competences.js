@@ -962,6 +962,11 @@ window.COMPETENCES_STI2D = [
     "sur": 14,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -981,6 +986,11 @@ window.COMPETENCES_STI2D = [
       30,
       "2"
      ]
+    ],
+    "annees": [
+     2024,
+     2025,
+     2026
     ],
     "niveau": 4
    },
@@ -1006,6 +1016,11 @@ window.COMPETENCES_STI2D = [
       "4"
      ]
     ],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 3
    },
    {
@@ -1027,6 +1042,11 @@ window.COMPETENCES_STI2D = [
       "2"
      ]
     ],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -1041,6 +1061,11 @@ window.COMPETENCES_STI2D = [
     "sur": 14,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -1055,6 +1080,11 @@ window.COMPETENCES_STI2D = [
     "sur": 14,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    }
@@ -2205,6 +2235,13 @@ window.COMPETENCES_STI2D = [
     "sur": 23,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2021,
+     2022,
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -2223,6 +2260,13 @@ window.COMPETENCES_STI2D = [
       1,
       "2"
      ]
+    ],
+    "annees": [
+     2021,
+     2022,
+     2024,
+     2025,
+     2026
     ],
     "niveau": 4
    },
@@ -2248,6 +2292,13 @@ window.COMPETENCES_STI2D = [
       "1"
      ]
     ],
+    "annees": [
+     2021,
+     2022,
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -2265,6 +2316,13 @@ window.COMPETENCES_STI2D = [
     "sur": 23,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2021,
+     2022,
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -2280,6 +2338,13 @@ window.COMPETENCES_STI2D = [
     "sur": 23,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2021,
+     2022,
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -2295,6 +2360,13 @@ window.COMPETENCES_STI2D = [
     "sur": 23,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2021,
+     2022,
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 4
    }
   ],
@@ -2379,6 +2451,11 @@ window.COMPETENCES_STI2D = [
     "sur": 14,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -2393,6 +2470,11 @@ window.COMPETENCES_STI2D = [
     "sur": 14,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 4
    },
    {
@@ -2408,6 +2490,11 @@ window.COMPETENCES_STI2D = [
     "sur": 14,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -2423,6 +2510,11 @@ window.COMPETENCES_STI2D = [
     "sur": 14,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -2440,6 +2532,11 @@ window.COMPETENCES_STI2D = [
     "sur": 14,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -2456,6 +2553,11 @@ window.COMPETENCES_STI2D = [
     "sur": 14,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 4
    }
   ],
@@ -3211,6 +3313,11 @@ window.COMPETENCES_STI2D = [
     "sur": 14,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -3242,6 +3349,11 @@ window.COMPETENCES_STI2D = [
       "4"
      ]
     ],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "a"
    },
@@ -3263,6 +3375,11 @@ window.COMPETENCES_STI2D = [
       30,
       "4"
      ]
+    ],
+    "annees": [
+     2024,
+     2025,
+     2026
     ],
     "niveau": 4
    },
@@ -3290,6 +3407,11 @@ window.COMPETENCES_STI2D = [
       "1"
      ]
     ],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "a"
    },
@@ -3312,6 +3434,11 @@ window.COMPETENCES_STI2D = [
       30,
       "4"
      ]
+    ],
+    "annees": [
+     2024,
+     2025,
+     2026
     ],
     "niveau": 1,
     "rang": "b"
@@ -3346,6 +3473,11 @@ window.COMPETENCES_STI2D = [
       "4"
      ]
     ],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 2
    },
    {
@@ -3369,6 +3501,11 @@ window.COMPETENCES_STI2D = [
       "1"
      ]
     ],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 3
    },
    {
@@ -3388,6 +3525,11 @@ window.COMPETENCES_STI2D = [
       "1"
      ]
     ],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 4
    },
    {
@@ -3399,6 +3541,11 @@ window.COMPETENCES_STI2D = [
     "sur": 14,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    }
@@ -3487,6 +3634,11 @@ window.COMPETENCES_STI2D = [
       "4"
      ]
     ],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -3501,6 +3653,11 @@ window.COMPETENCES_STI2D = [
     "sur": 14,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 4
    },
    {
@@ -3525,6 +3682,11 @@ window.COMPETENCES_STI2D = [
       "4"
      ]
     ],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 1,
     "rang": "b"
    },
@@ -3546,6 +3708,11 @@ window.COMPETENCES_STI2D = [
       "4"
      ]
     ],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 4
    },
    {
@@ -3560,6 +3727,11 @@ window.COMPETENCES_STI2D = [
     "sur": 14,
     "freq": 0.0,
     "sujets": [],
+    "annees": [
+     2024,
+     2025,
+     2026
+    ],
     "niveau": 4
    },
    {
@@ -3586,6 +3758,11 @@ window.COMPETENCES_STI2D = [
       30,
       "4"
      ]
+    ],
+    "annees": [
+     2024,
+     2025,
+     2026
     ],
     "niveau": 2
    }
