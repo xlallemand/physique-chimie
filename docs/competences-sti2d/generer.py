@@ -6,8 +6,8 @@ import re, sys, json, html, pathlib
 ici = pathlib.Path(__file__).parent
 src = pathlib.Path(sys.argv[1]) / 'TSTI2D/Exercices-progressifs/_sources/chapitres'
 
-# Seuils de fréquence, alignés sur le fil TSpé quand ils y seront fixés
-SEUIL_2, SEUIL_3 = 0.20, 0.08
+# Seuils de fréquence, les mêmes qu'en TSpé (SEUIL_1A : définitions et formules de rang a)
+SEUIL_1A, SEUIL_2, SEUIL_3 = 0.15, 0.20, 0.08
 # Parties exclues de l'écrit par les notes de service : on ne compte que les sessions où elles étaient évaluables
 TOUTES = {2021, 2022, 2023, 2024, 2025, 2026}
 SESSIONS = {4: {2024, 2025, 2026}, 9: {2024, 2025, 2026}, 12: {2024, 2025, 2026}, 13: {2024, 2025, 2026},
@@ -54,11 +54,12 @@ sujets = []
 for l in lignes('sujets.txt'):
     p = champs(l)
     if l.startswith('@sujet'):
-        sujets.append({'id': p[0].split()[1], 'annee': int(p[1]), 'centre': p[2], 'jour': p[3], 'url': p[4], 'exercices': []}); continue
+        sujets.append({'id': p[0].split()[1], 'annee': int(p[1]), 'centre': p[2], 'jour': p[3],
+                       'nom': p[2] + ('' if p[3].isdigit() else ', ' + p[3]), 'url': p[4], 'exercices': []}); continue
     q = {}
     for t in p[2].split():
         i, qs = t.split(':'); assert i in comp and i not in q, (sujets[-1]['id'], t); q[i] = qs.split(',')
-    sujets[-1]['exercices'].append({'n': p[0], 'titre': p[1], 'competences': list(q), 'questions': q})
+    sujets[-1]['exercices'].append({'n': p[0], 'titre': p[1], 'url': '', 'competences': list(q), 'questions': q})
 
 # Fréquences et niveaux
 for c in chaps:
@@ -66,17 +67,20 @@ for c in chaps:
         ids = {d['id'], d.get('lien', d['id'])}
         ans = set().union(*(SESSIONS.get(int(i.split('.')[0]), TOUTES) for i in ids))
         base = [s for s in sujets if s['annee'] in ans]
-        vus = [s['id'] for s in base if any(ids & set(e['competences']) for e in s['exercices'])]
-        d['nb'], d['sur'], d['freq'], d['sujets'] = len(vus), len(base), round(len(vus) / len(base), 2), vus
+        # même format qu'en TSpé : [rang du sujet dans SUJETS_STI2D à partir de 0, numéro d'exercice]
+        ou = [[k, x['n']] for k, s in enumerate(sujets) if s in base for x in s['exercices'] if ids & set(x['competences'])]
+        vus = {k for k, _ in ou}
+        d['nb'], d['sur'], d['freq'], d['sujets'] = len(vus), len(base), round(len(vus) / len(base), 2), ou
         f = len(vus) / len(base)
         d['niveau'] = 1 if d['nature'] in 'DF' else 2 if f >= SEUIL_2 else 3 if f >= SEUIL_3 else 4
+        if d['niveau'] == 1: d['rang'] = 'a' if f >= SEUIL_1A else 'b'
 print(len(chaps) - 1, 'chapitres,', len(comp), 'compétences,', len(sujets), 'sujets')
-print({k: sum(d['niveau'] == k for d in comp.values()) for k in (1, 2, 3, 4)})
+print({k: sum(d['niveau'] == k for d in comp.values()) for k in (1, 2, 3, 4)}, 'rang a :', sum(d.get('rang') == 'a' for d in comp.values()))
 (ici / 'competences.js').write_text('// Généré par generer.py : ne pas modifier à la main\nwindow.COMPETENCES_STI2D = '
     + json.dumps(chaps, ensure_ascii=False, indent=1) + ';\nwindow.SUJETS_STI2D = ' + json.dumps(sujets, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
 
 # Aperçu à relire
-NIV = {1: 'Indispensable : définitions et formules', 2: 'Indispensable : méthodes fréquentes au bac', 3: 'Réussir au bac', 4: 'Aller plus loin'}
+NIV = {'1a': 'Indispensable : définitions et formules fréquentes au bac', '1b': 'Indispensable : autres définitions et formules', 2: 'Indispensable : méthodes fréquentes au bac', 3: 'Réussir au bac', 4: 'Aller plus loin'}
 NAT = {'D': 'définition', 'F': 'formule', 'M': 'méthode', 'X': 'démonstration', 'E': 'expérimental'}
 def e(t):  # texte affiché, avec les espaces insécables
     return re.sub(r' ([:;?!=/»])', '\u00a0\\1', re.sub(r'([=/«]) ', '\\1\u00a0', html.escape(t, quote=False)))
@@ -85,9 +89,9 @@ for c in chaps:
     titre = f"{c['n']}. {c['titre']}" if c['n'] else c['titre']
     h.append(f"<details id='c{c['n']}'><summary>{e(titre)}</summary>")
     for k in NIV:
-        l = sorted((d for d in c['competences'] if d['niveau'] == k), key=lambda d: -d['freq'])
+        l = sorted((d for d in c['competences'] if (d['niveau'] if d['niveau'] > 1 else '1' + d['rang']) == k), key=lambda d: -d['freq'])
         if not l: continue
-        h.append(f"<h3 class='n{k}'>{e(NIV[k])}</h3><table><tr><th>Compétence</th><th>Nature</th><th>Au bac</th><th>Exercices papier</th></tr>")
+        h.append(f"<h3 class='n{str(k)[0]}'>{e(NIV[k])}</h3><table><tr><th>Compétence</th><th>Nature</th><th>Au bac</th><th>Exercices papier</th></tr>")
         for d in l:
             ex = ', '.join(map(str, d['exercices'])) or ('–' if not c['n'] else 'aucun')
             h.append(f"<tr><td>{e(d['texte'])}</td><td>{NAT[d['nature']]}</td><td>{d['nb']} sur {d['sur']}</td><td>{ex}</td></tr>")
