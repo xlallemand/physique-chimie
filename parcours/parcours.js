@@ -36,6 +36,7 @@ const n = s => `<span class="nw">${s}</span>`;                                  
 const l = (...t) => `<span class="lig">${t.map(x => `<span class="calc">${x}</span>`).join('')}</span>`;   // un calcul par ligne
 const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;      // fraction
 const nuc = (A, Z, X) => `<span class="nuc"><span class="az"><span>${A}</span><span>${Z}</span></span>${X}</span>`;   // noyau : A au-dessus de Z
+const vec = s => `<span class="vec-nom">${s}</span>`;                                   // nom d'un vecteur, avec sa flèche
 
 function lancer(CH) {
 const EX = CH.exercices;
@@ -376,5 +377,5 @@ addEventListener('hashchange', () => { if (demande() !== mode) { mode = demande(
 dessiner(true);
 }
 
-return { lancer, n, l, fr, nuc };
+return { lancer, n, l, fr, nuc, vec };
 })();

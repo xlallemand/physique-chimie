@@ -4,7 +4,7 @@ Une page par chapitre (`spe-14.html`), un fichier de données par chapitre (`don
 
 ## Changer les exercices
 
-Tle spé, chapitres 1 à 10 : feuille reprise dans l'application du chapitre (`<application>/modules/exercices.js`), avec les mêmes numéros. À partir du chapitre 11 : feuilles les plus récentes, `Exercices-TSpe4` du dépôt Cours-TSpe ; le fichier de données porte alors `feuille: 'Exercices-TSpe4'` à côté de `exercices`. Tle STI2D (`sti-NN`) : feuilles progressives, `TSTI2D/Exercices-progressifs` du dépôt cours-tsti2d, listées dans `docs/competences-sti2d/feuilles.txt`. Tout est dans `donnees/<chapitre>.js`, liste `EXERCICES`, dans l'ordre de la feuille.
+Tle spé, chapitres 1 à 10 : feuille reprise dans l'application du chapitre (listée dans `docs/competences-tspe/feuilles.txt`), avec les mêmes numéros. Pour un numéro comme « 1 bis », écrire le repère en quatrième élément (voir `donnees/spe-08.js`). À partir du chapitre 11 : feuilles les plus récentes, `Exercices-TSpe4` du dépôt Cours-TSpe ; le fichier de données porte alors `feuille: 'Exercices-TSpe4'` à côté de `exercices`. Tle STI2D (`sti-NN`) : feuilles progressives, `TSTI2D/Exercices-progressifs` du dépôt cours-tsti2d, listées dans `docs/competences-sti2d/feuilles.txt`. Tout est dans `donnees/<chapitre>.js`, liste `EXERCICES`, dans l'ordre de la feuille.
 
 - Le numéro affiché est la place dans la liste. Un exercice ajouté, retiré ou déplacé dans la feuille se change de la même façon dans la liste : tous les numéros suivent.
 - Les compétences citent un exercice par son nom court : `ex: ['decharge:questions 1 et 2']`. Dans une question ou une réponse, `{defibrillateur}` écrit « exercice 21 ».
@@ -37,7 +37,7 @@ Les `id` ne changent jamais : le suivi de l'élève y est attaché.
 - Un nom de compétence, une question, un titre d'exercice affiché ou une explication ne montre jamais la formule à connaître : écrire « expression de … en fonction de … ».
 - Le cours et les exercices papier d'abord, une page du site en complément.
 
-Aides d'écriture (`PARCOURS`) : `n` (ne se coupe pas), `l` (un calcul par ligne), `fr` (fraction), `nuc('14', '6', 'C')` (symbole d'un noyau).
+Aides d'écriture (`PARCOURS`) : `n` (ne se coupe pas), `l` (un calcul par ligne), `fr` (fraction), `nuc('14', '6', 'C')` (symbole d'un noyau), `vec('F')` (nom d'un vecteur, avec sa flèche).
 
 ## Ajouter un chapitre
 
