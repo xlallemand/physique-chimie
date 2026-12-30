@@ -1,5 +1,5 @@
 # Compétences de Terminale spé, chapitre par chapitre (source à modifier ; competences.js est généré par generer.py)
-# numéro | nature | compétence | notions des exercices papier Exercices-TSpe4 qui la travaillent (séparées par ;)
+# numéro | nature | compétence (sans la formule) | notions d'Exercices-TSpe4 séparées par ; | formule à connaître (facultatif)
 # nature : D définition ou connaissance, F formule à connaître, M méthode, X démonstration, E expérimental, N programme Python
 @chap 0 Compétences transversales
 0.1 | M | Calculer une incertitude-type et écrire correctement un résultat de mesure |
@@ -9,12 +9,12 @@
 0.5 | M | Identifier oxydant et réducteur, écrire une demi-équation puis une équation d'oxydoréduction |
 0.6 | M | Résoudre un problème ouvert (« prendre des initiatives ») |
 @chap 1 Révisions de chimie
-1.1 | F | Utiliser n = m/M et calculer une masse molaire | Masse molaire
-1.2 | F | Utiliser la masse volumique et la densité (ρ = m/V) | Masse volumique et densité ; Masse volumique
-1.3 | F | Utiliser la concentration massique cm = m/V, sans la confondre avec ρ | Concentration massique ; Concentration massique ou masse volumique ?
-1.4 | F | Utiliser le volume molaire d'un gaz (n = V/Vm) | Volume molaire
-1.5 | F | Utiliser la concentration molaire c = n/V | Concentration molaire
-1.6 | F | Passer de la concentration massique à la concentration molaire (cm = c × M) | Concentration massique et concentration molaire
+1.1 | F | Calculer une quantité de matière en fonction de la masse et de la masse molaire ; calculer une masse molaire | Masse molaire | n = m/M
+1.2 | F | Utiliser la masse volumique et la densité | Masse volumique et densité ; Masse volumique | ρ = m/V ; d = ρ/ρ(eau)
+1.3 | F | Utiliser la concentration en masse, sans la confondre avec la masse volumique | Concentration massique ; Concentration massique ou masse volumique ? | cm = m(soluté)/V(solution)
+1.4 | F | Calculer une quantité de matière de gaz en fonction du volume et du volume molaire | Volume molaire | n = V/Vm
+1.5 | F | Utiliser la concentration en quantité de matière | Concentration molaire | c = n/V
+1.6 | F | Passer de la concentration en masse à la concentration en quantité de matière | Concentration massique et concentration molaire | cm = c × M
 1.7 | F | Exploiter un pourcentage massique (titre massique) | Pourcentage massique
 1.8 | M | Calculer une dilution (facteur de dilution, conservation de la quantité de matière) et choisir la verrerie | Dilution
 1.9 | M | Écrire une équation de dissolution et calculer la concentration de chaque ion | Dissolution d'un solide ionique
@@ -34,7 +34,7 @@
 3.1 | D | Reconnaître un spectre UV-visible ou infrarouge (axes, forme, nombre d'onde) | Spectre infrarouge
 3.2 | M | Identifier un groupe caractéristique ou une espèce avec un spectre infrarouge et une table | Identifier un groupe par spectroscopie IR ; Liaison hydrogène en IR
 3.3 | M | Relier le spectre UV-visible à la couleur et choisir la longueur d'onde de travail | Spectre UV-visible et couleur
-3.4 | F | Énoncer et utiliser la loi de Beer-Lambert (A = ε × l × c) et son domaine de validité | Loi de Beer-Lambert ; Domaine de validité et dilution
+3.4 | F | Énoncer et utiliser la loi de Beer-Lambert et son domaine de validité | Loi de Beer-Lambert ; Domaine de validité et dilution | A = ε × l × c
 3.5 | F | Énoncer et utiliser la loi de Kohlrausch et son domaine de validité | Conductance et conductivité ; Loi de Kohlrausch
 3.6 | M | Exploiter un dosage par étalonnage spectrophotométrique | Dosage spectrophotométrique par étalonnage
 3.7 | M | Exploiter un dosage par étalonnage conductimétrique | Dosage conductimétrique par étalonnage
@@ -44,12 +44,12 @@
 4.3 | D | Reconnaître une espèce amphotère | Espèce amphotère
 4.4 | M | Écrire une réaction acide-base et identifier le transfert d'ion H⁺ | Réaction acide-base
 4.5 | M | Représenter un schéma de Lewis et justifier le caractère acide ou basique | Schéma de Lewis et caractère acide ou basique
-4.6 | F | Calculer un pH à partir de [H₃O⁺] (pH = −log([H₃O⁺]/c°)) | Fonction logarithme ; Calculer un pH
-4.7 | F | Calculer [H₃O⁺] à partir du pH | Du pH à la concentration
+4.6 | F | Calculer un pH en fonction de la concentration en ions oxonium | Fonction logarithme ; Calculer un pH | pH = −log([H₃O⁺]/c°)
+4.7 | F | Calculer la concentration en ions oxonium en fonction du pH | Du pH à la concentration | [H₃O⁺] = c° × 10^(−pH)
 4.8 | M | Prévoir l'effet d'une dilution sur le pH | pH et dilution
 @chap 5 Cinématique
 5.1 | D | Choisir et nommer un référentiel | Référentiel
-5.2 | F | Définir les vecteurs position, vitesse (v = dOM/dt) et accélération (a = dv/dt) | Vecteur position ; Vecteur vitesse ; Vecteur accélération
+5.2 | F | Définir les vecteurs position, vitesse et accélération | Vecteur position ; Vecteur vitesse ; Vecteur accélération | v = dOM/dt ; a = dv/dt
 5.3 | M | Obtenir les coordonnées de la vitesse et de l'accélération en dérivant ; calculer une norme | Dériver par rapport au temps ; Vecteur vitesse ; Vecteur accélération
 5.4 | M | Exploiter une chronophotographie ou un pointage : calculer et tracer vitesse et accélération | Tracé du vecteur vitesse ; Tracé du vecteur accélération
 5.5 | F | Connaître la vitesse et l'accélération dans le repère de Frenet (mouvement circulaire) | Repère de Frenet et mouvement circulaire
@@ -82,16 +82,16 @@
 8.2 | X | Établir l'accélération, puis les équations horaires, dans le champ de pesanteur | Champ de pesanteur ; Chute sans vitesse initiale ; Vitesse initiale horizontale ; Vitesse initiale quelconque
 8.3 | X | Établir l'équation de la trajectoire et justifier que le mouvement est plan | Équation de la trajectoire
 8.4 | M | Exploiter les équations du mouvement (hauteur maximale, portée, durée, vitesse) | Hauteur maximale et portée ; Chute sans vitesse initiale ; Vitesse initiale horizontale
-8.5 | F | Connaître la force électrique F = qE et tracer champ et force | Champ et force électriques
-8.6 | M | Exploiter le champ d'un condensateur plan (E = U/L donnée) | Champ d'un condensateur plan
+8.5 | F | Connaître l'expression de la force électrique en fonction de la charge et du champ ; tracer champ et force | Champ et force électriques | F = q × E
+8.6 | M | Exploiter le champ d'un condensateur plan (relation donnée) | Champ d'un condensateur plan | E = U/L
 8.7 | X | Établir et exploiter le mouvement d'une particule chargée dans un champ électrique | Déviation dans un champ électrique
 8.8 | M | Décrire un accélérateur linéaire et calculer la vitesse de sortie | Accélérateur linéaire
 @chap 9 Énergie, travail
-9.1 | F | Connaître l'énergie cinétique (Ec = ½mv²) | Énergie cinétique
-9.2 | F | Connaître l'énergie potentielle de pesanteur (Epp = mgz) et l'énergie mécanique | Énergie potentielle et énergie mécanique
-9.3 | F | Calculer le travail d'une force constante (W = F × AB × cos α) | Travail d'une force constante ; Force perpendiculaire au mouvement
+9.1 | F | Connaître l'expression de l'énergie cinétique en fonction de la masse et de la vitesse | Énergie cinétique | Ec = ½ × m × v²
+9.2 | F | Connaître l'expression de l'énergie potentielle de pesanteur en fonction de l'altitude, et celle de l'énergie mécanique | Énergie potentielle et énergie mécanique | Epp = m × g × z ; Em = Ec + Epp
+9.3 | F | Calculer le travail d'une force constante | Travail d'une force constante ; Force perpendiculaire au mouvement | W = F × AB × cos α
 9.4 | F | Calculer le travail du poids | Travail du poids
-9.5 | F | Calculer le travail d'une force électrique (W = qU) | Travail d'une force électrique
+9.5 | F | Calculer le travail d'une force électrique en fonction de la charge et de la tension | Travail d'une force électrique | W = q × U
 9.6 | F | Énoncer le théorème de l'énergie cinétique | Théorème de l'énergie cinétique
 9.7 | M | Exploiter le théorème de l'énergie cinétique (vitesse, distance, force) | Théorème de l'énergie cinétique ; Accélérateur de particules
 9.8 | M | Exploiter la conservation de l'énergie mécanique | Conservation de l'énergie mécanique
@@ -112,10 +112,10 @@
 10.13 | M | Exploiter un indicateur coloré comme couple acide-base | Indicateur coloré
 @chap 11 Ondes sonores
 11.1 | D | Définir une onde, la période temporelle et la période spatiale, et les mesurer | Période et longueur d'onde
-11.2 | F | Calculer une célérité ou un retard (v = d/Δt) | Retard et célérité
-11.3 | F | Utiliser c = λ × f = λ/T | Relation c = λf
-11.4 | F | Utiliser l'intensité sonore I = P/S | Intensité sonore
-11.5 | F | Passer de l'intensité au niveau sonore (L = 10 log(I/I₀)) et inversement | Niveau sonore
+11.2 | F | Calculer une célérité ou un retard | Retard et célérité | v = d/Δt
+11.3 | F | Relier longueur d'onde, célérité et fréquence (ou période) | Relation c = λf | c = λ × f = λ/T
+11.4 | F | Connaître l'expression de l'intensité sonore en fonction de la puissance et de la surface | Intensité sonore | I = P/S
+11.5 | F | Passer de l'intensité sonore au niveau sonore et inversement | Niveau sonore | L = 10 × log(I/I₀)
 11.6 | M | Additionner des sons (additionner les intensités, jamais les niveaux) | Addition de sons
 11.7 | M | Définir et calculer les atténuations géométrique et par absorption | Atténuation géométrique ; Atténuation par absorption
 11.8 | D | Décrire et interpréter l'effet Doppler | Effet Doppler
@@ -123,11 +123,11 @@
 11.10 | M | Exploiter le décalage Doppler (son, radar, étoile) | Décalage Doppler ; Effet Doppler et ondes électromagnétiques
 @chap 12 Diffraction, interférences
 12.1 | D | Définir la diffraction et sa condition d'observation | Diffraction ; Applications de la diffraction
-12.2 | F | Utiliser θ = λ/a | Relation θ = λ/a
+12.2 | F | Connaître l'expression de l'angle de diffraction en fonction de la longueur d'onde et de la largeur de la fente | Relation θ = λ/a | θ = λ/a
 12.3 | M | Schématiser le montage de diffraction et relier l'angle à la tache centrale | Angle de diffraction
 12.4 | M | Mesurer une longueur d'onde ou une taille avec la diffraction (droite, étalonnage) | Mesurer avec la diffraction
 12.5 | D | Définir les interférences et décrire la figure obtenue | Conditions d'interférences
-12.6 | F | Connaître les conditions d'interférences constructives (δ = kλ) et destructives (δ = (k + ½)λ) | Conditions d'interférences
+12.6 | F | Connaître les conditions d'interférences constructives et destructives | Conditions d'interférences | constructives : δ = k × λ ; destructives : δ = (k + ½) × λ
 12.7 | M | Calculer une différence de marche et conclure | Différence de marche ; Applications des interférences
 12.8 | M | Mesurer un interfrange et exploiter sa relation | Interfrange ; Relation de l'interfrange
 12.9 | X | Établir l'expression de l'interfrange | Établir l'interfrange
@@ -143,16 +143,16 @@
 13.8 | M | Exploiter la troisième loi de Kepler (période, distance, masse d'un astre) | Troisième loi de Kepler ; Établir la troisième loi
 13.9 | D | Connaître le satellite géostationnaire | Satellite géostationnaire
 @chap 14 Circuit RC
-14.1 | F | Relier intensité et charge (i = dq/dt) | Intensité et charge
-14.2 | F | Connaître q = C × u | Condensateur
-14.3 | F | Connaître ou retrouver i = C × du/dt | Relation intensité–tension
+14.1 | F | Connaître l'expression de l'intensité en fonction de la charge | Intensité et charge | i = dq/dt
+14.2 | F | Connaître l'expression de la charge d'un condensateur en fonction de la tension à ses bornes | Condensateur | q = C × u
+14.3 | F | Connaître ou retrouver l'expression de l'intensité en fonction de la tension aux bornes du condensateur | Relation intensité–tension | i = C × du/dt
 14.4 | D | Connaître l'effet de la géométrie sur la capacité et les ordres de grandeur | Capacité et géométrie
 14.5 | M | Expliquer un capteur capacitif et exploiter son étalonnage | Capteur capacitif
 14.6 | M | Appliquer la loi des mailles et la loi d'Ohm au circuit RC | Loi des mailles
 14.7 | X | Établir l'équation différentielle de la charge ou de la décharge | Charge ; Décharge
 14.8 | X | Résoudre l'équation différentielle ou vérifier une solution | Charge ; Décharge
-14.9 | F | Connaître le temps caractéristique τ = RC | Temps caractéristique
-14.10 | M | Déterminer τ sur une courbe (63 %, 37 %, tangente) | Temps caractéristique
+14.9 | F | Connaître l'expression du temps caractéristique en fonction de la résistance et de la capacité | Temps caractéristique | τ = R × C
+14.10 | M | Déterminer le temps caractéristique sur une courbe (pourcentage de la valeur finale, tangente à l'origine) | Temps caractéristique | u(τ) = 63 % de E à la charge ; 37 % de E à la décharge
 14.11 | M | Exploiter u(t) pour calculer une tension, une date ou un composant | Exploiter u(t)
 14.12 | M | Calculer l'énergie stockée dans un condensateur (relation donnée) |
 @chap 15 Cinétique chimique
@@ -173,20 +173,20 @@
 16.2 | M | Exploiter un diagramme (N, Z) | Diagramme (N, Z)
 16.3 | D | Connaître les types de radioactivité α, β⁻, β⁺ et γ | Types de radioactivité ; Rayonnement gamma
 16.4 | M | Écrire une équation de désintégration avec les lois de conservation | Lois de conservation
-16.5 | F | Relier activité et nombre de noyaux (A = λ × N) | Activité
+16.5 | F | Connaître l'expression de l'activité en fonction du nombre de noyaux | Activité | A = λ × N
 16.6 | X | Établir et résoudre l'équation différentielle de la décroissance | Loi de décroissance
-16.7 | F | Connaître et utiliser la loi de décroissance N = N₀ × exp(−λt) | Loi de décroissance
-16.8 | F | Définir la demi-vie, la lire et la relier à λ (t½ = ln 2/λ) | Demi-vie
+16.7 | F | Connaître et utiliser la loi de décroissance radioactive | Loi de décroissance | N = N₀ × exp(−λt)
+16.8 | F | Définir la demi-vie, la lire et la relier à la constante radioactive | Demi-vie | t½ = ln 2/λ
 16.9 | M | Dater un événement | Datation
 16.10 | D | Citer des applications médicales | Applications médicales
 16.11 | D | Citer les moyens de protection contre les rayonnements | Protection
 @chap 17 Thermodynamique
-17.1 | F | Connaître et utiliser l'équation d'état du gaz parfait PV = nRT | Équation d'état du gaz parfait ; Volume molaire d'un gaz ; Masse volumique d'un gaz
+17.1 | F | Connaître et utiliser l'équation d'état du gaz parfait | Équation d'état du gaz parfait ; Volume molaire d'un gaz ; Masse volumique d'un gaz | P × V = n × R × T
 17.2 | D | Relier P, T et ρ au comportement microscopique, citer les limites du gaz parfait | Du microscopique au macroscopique
-17.3 | F | Énoncer le premier principe ΔU = W + Q et faire un bilan d'énergie | Bilan d'énergie
-17.4 | F | Utiliser la capacité thermique (ΔU = m × c × ΔT) | Énergie interne
+17.3 | F | Énoncer le premier principe et faire un bilan d'énergie | Bilan d'énergie | ΔU = W + Q
+17.4 | F | Connaître l'expression de la variation d'énergie interne en fonction de la variation de température | Énergie interne | ΔU = m × c × ΔT
 17.5 | D | Prévoir le sens d'un transfert thermique et reconnaître les trois modes | Transferts thermiques
-17.6 | F | Relier flux thermique, énergie et durée (Φ = Q/Δt) | Flux thermique
+17.6 | F | Relier flux thermique, énergie et durée | Flux thermique | Φ = Q/Δt
 17.7 | M | Exploiter la résistance thermique | Résistance thermique
 17.8 | M | Faire le bilan radiatif de la Terre (Stefan-Boltzmann, albédo, effet de serre) | Température terrestre
 17.9 | X | Établir l'équation différentielle de la loi de Newton | Loi de Newton
@@ -201,7 +201,7 @@
 18.6 | D | Citer des oxydants et des réducteurs usuels | Oxydants et réducteurs usuels
 18.7 | D | Décrire une pile : demi-piles, pont salin, anode, cathode | Constitution d'une pile
 18.8 | M | Écrire les réactions aux électrodes et trouver les bornes d'une pile | Fonctionnement ; Sens de fonctionnement
-18.9 | F | Relier capacité, intensité, durée et électrons (Q = I × Δt = n(e⁻) × F) | Capacité d'une pile
+18.9 | F | Relier capacité, intensité, durée et quantité d'électrons | Capacité d'une pile | Q = I × Δt = n(e⁻) × F
 18.10 | M | Déterminer la capacité d'une pile à partir de sa constitution | Capacité à partir de la constitution
 @chap 19 Lunette astronomique
 19.1 | D | Connaître une lentille convergente (centre, foyers, distance focale, vergence) | Lentille convergente
@@ -210,15 +210,15 @@
 19.4 | D | Connaître le lien entre l'infini et les plans focaux | L'infini et les plans focaux ; Image à l'infini
 19.5 | D | Reconnaître objectif et oculaire et définir une lunette afocale | Constitution d'une lunette
 19.6 | M | Schématiser une lunette afocale et tracer le faisceau émergent | Construction dans une lunette
-19.7 | F | Définir le grossissement (G = α'/α) | Grossissement ; Diamètre apparent
-19.8 | X | Établir G = f'₁/f'₂ | Grossissement
+19.7 | F | Définir le grossissement | Grossissement ; Diamètre apparent | G = α'/α
+19.8 | X | Établir l'expression du grossissement en fonction des distances focales | Grossissement | G = f'₁/f'₂
 19.9 | M | Exploiter une lunette réelle : grossissement, pouvoir séparateur, diamètre apparent | Lunette commerciale ; Diamètre apparent
 19.10 | M | Placer et calculer le cercle oculaire | Cercle oculaire
 @chap 20 Mouvements d'un fluide
-20.1 | F | Utiliser la force de pression F = P × S | Force de pression
+20.1 | F | Connaître l'expression de la force de pression en fonction de la pression et de la surface | Force de pression | F = P × S
 20.2 | D | Expliquer l'origine de la poussée d'Archimède | Poussée d'Archimède
 20.3 | F | Utiliser l'expression de la poussée d'Archimède | Poussée d'Archimède ; Flotter ou couler
-20.4 | F | Utiliser le débit volumique (D = V/Δt = S × v) | Débit volumique
+20.4 | F | Connaître les expressions du débit volumique (en fonction du volume et de la durée, de la section et de la vitesse) | Débit volumique | D = V/Δt = S × v
 20.5 | M | Exploiter la conservation du débit volumique | Conservation du débit
 20.6 | M | Exploiter la relation de Bernoulli (fournie) | Relation de Bernoulli ; Vidange d'un réservoir
 20.7 | M | Expliquer l'effet Venturi | Effet Venturi
@@ -235,7 +235,7 @@
 21.9 | M | Discuter l'impact environnemental d'une synthèse (chimie verte) | Chimie verte
 21.10 | M | Trouver le motif d'un polymère et écrire une polymérisation | Polymères
 @chap 22 Photons
-22.1 | F | Connaître le photon et calculer son énergie (E = hν = hc/λ) | Énergie d'un photon
+22.1 | F | Connaître le photon et l'expression de son énergie en fonction de la fréquence ou de la longueur d'onde | Énergie d'un photon | E = h × ν = h × c/λ
 22.2 | M | Relier puissance lumineuse et nombre de photons | Flux de photons
 22.3 | D | Décrire et interpréter l'effet photoélectrique | Effet photoélectrique
 22.4 | M | Utiliser le travail d'extraction (fréquence ou longueur d'onde seuil) | Travail d'extraction
@@ -247,6 +247,6 @@
 23.1 | D | Distinguer transformation spontanée et transformation forcée | Transformation forcée
 23.2 | D | Connaître la constitution et le fonctionnement d'un électrolyseur | Électrolyseur
 23.3 | M | Écrire les réactions aux électrodes d'un électrolyseur | Réactions aux électrodes
-23.4 | F | Relier charge, intensité, durée et électrons (Q = I × Δt = n(e⁻) × F) | Charge électrique
+23.4 | F | Relier charge, intensité, durée et quantité d'électrons | Charge électrique | Q = I × Δt = n(e⁻) × F
 23.5 | M | Relier durée, intensité et quantité formée (masse déposée, volume de gaz) | Masse déposée ; Durée ou intensité ; Volume de gaz
 23.6 | D | Citer des dispositifs de stockage et de conversion d'énergie chimique | Accumulateurs ; Pile à combustible ; Organismes chlorophylliens ; Conversions d'énergie

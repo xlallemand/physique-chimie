@@ -25,13 +25,13 @@ for l in (ici / 'competences.txt').read_text(encoding='utf-8').splitlines():
             else: ex.setdefault(m[2].split(' – ')[0].strip(), []).append(k)
         c = {'n': int(n), 'titre': t, 'competences': [], 'bac': bac}; c['_ex'] = ex; c['_vus'] = set()
         chaps.append(c); continue
-    i, nat, txt, notions = [x.strip() for x in l.split('|')]
+    i, nat, txt, notions, formule = ([x.strip() for x in l.split('|')] + [''])[:5]
     assert nat in 'DFMXEN' and i.startswith(f"{c['n']}."), l
     nums = []
     for no in filter(None, (x.strip() for x in notions.split(' ; '))):
         if no not in c['_ex']: print('notion inconnue', i, repr(no)); continue
         c['_vus'].add(no); nums += c['_ex'][no]
-    c['competences'].append({'id': i, 'nature': nat, 'texte': txt, 'exercices': sorted(set(nums))})
+    c['competences'].append({'id': i, 'nature': nat, 'texte': txt, 'exercices': sorted(set(nums))} | ({'formule': formule} if formule else {}))
 for c in chaps:
     for no in c.pop('_ex').keys() - c.pop('_vus'): print('notion sans compétence', c['n'], no)
 # --- sujets de bac ---
@@ -73,4 +73,4 @@ def typo(x):
     return re.sub(r'« ', '«\u00a0', re.sub(r' ([=/]) ', '\u00a0\\1\u00a0', re.sub(r' ([:;?!»])', '\u00a0\\1', x)))
 js = lambda x: json.dumps(typo(x), ensure_ascii=False, separators=(',', ':'))
 lignes = ',\n'.join('{"n":%d,"titre":%s,"bac":%s,"competences":[\n %s\n]}' % (c['n'], js(c['titre']), js(c['bac']), ',\n '.join(map(js, c['competences']))) for c in chaps)
-(ici / 'competences.js').write_text('// Généré par generer.py : ne pas modifier à la main\nwindow.COMPETENCES = [\n' + lignes + '\n];\nwindow.SUJETS_BAC = [\n' + ',\n'.join(map(js, sujets)) + '\n];\n', encoding='utf-8')
+(ici / 'competences.js').write_text('// Généré par generer.py : ne pas modifier à la main\nwindow.COMPETENCES = [\n' + lignes + '\n];\nwindow.SEUILS_NIVEAUX = ' + js({'s1a': SEUIL_1A, 's2': SEUIL_2, 's3': SEUIL_3}) + ';\nwindow.SUJETS_BAC = [\n' + ',\n'.join(map(js, sujets)) + '\n];\n', encoding='utf-8')
