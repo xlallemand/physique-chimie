@@ -11,15 +11,17 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      3
     ],
-    "nb": 8,
-    "sur": 25,
+    "nb": 10,
+    "sur": 31,
     "freq": 0.32,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-reunion",
      "2023-metropole-sept",
+     "2023-nouvelle-caledonie-rattrapage",
+     "2024-polynesie-rattrapage",
      "2026-metropole-juin",
      "2026-antilles-guyane",
      "2026-metropole-sept"
@@ -38,11 +40,11 @@ window.COMPETENCES_STI2D = [
      9,
      10
     ],
-    "nb": 11,
-    "sur": 25,
-    "freq": 0.44,
+    "nb": 14,
+    "sur": 31,
+    "freq": 0.45,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-juin",
      "2021-metropole-sept",
      "2022-metropole-mai",
@@ -50,6 +52,9 @@ window.COMPETENCES_STI2D = [
      "2022-polynesie",
      "2023-nouvelle-caledonie",
      "2023-metropole-sept",
+     "2023-nouvelle-caledonie-rattrapage",
+     "2023-polynesie-rattrapage",
+     "2024-polynesie-rattrapage",
      "2025-metropole-juin",
      "2026-antilles-guyane",
      "2026-metropole-sept"
@@ -64,7 +69,7 @@ window.COMPETENCES_STI2D = [
      1
     ],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -78,17 +83,18 @@ window.COMPETENCES_STI2D = [
      5,
      9
     ],
-    "nb": 12,
-    "sur": 25,
-    "freq": 0.48,
+    "nb": 13,
+    "sur": 31,
+    "freq": 0.42,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-juin",
      "2022-metropole-mai",
      "2022-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-reunion",
      "2023-metropole-sept",
+     "2023-polynesie-rattrapage",
      "2024-metropole-sept",
      "2025-metropole-juin",
      "2025-metropole-sept",
@@ -107,13 +113,13 @@ window.COMPETENCES_STI2D = [
      11
     ],
     "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "sur": 31,
+    "freq": 0.06,
     "sujets": [
      "2023-polynesie",
      "2025-metropole-juin"
     ],
-    "niveau": 3
+    "niveau": 4
    },
    {
     "id": "1.6",
@@ -125,7 +131,7 @@ window.COMPETENCES_STI2D = [
      10
     ],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -140,13 +146,13 @@ window.COMPETENCES_STI2D = [
      11
     ],
     "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "sur": 31,
+    "freq": 0.06,
     "sujets": [
      "2021-metropole-sept",
      "2025-metropole-sept"
     ],
-    "niveau": 3
+    "niveau": 4
    }
   ],
   "bac": [
@@ -176,7 +182,7 @@ window.COMPETENCES_STI2D = [
      1
     ],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -189,7 +195,7 @@ window.COMPETENCES_STI2D = [
      1
     ],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -205,14 +211,15 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "lien": "15.7",
-    "nb": 6,
-    "sur": 25,
-    "freq": 0.24,
+    "nb": 7,
+    "sur": 31,
+    "freq": 0.23,
     "sujets": [
      "2022-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-metropole-sept",
      "2024-polynesie",
+     "2024-polynesie-rattrapage",
      "2026-metropole-juin",
      "2026-metropole-sept"
     ],
@@ -229,11 +236,11 @@ window.COMPETENCES_STI2D = [
     ],
     "lien": "15.8",
     "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
      "2021-metropole-juin",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2022-polynesie",
      "2023-metropole-sept",
      "2026-antilles-guyane"
@@ -250,8 +257,8 @@ window.COMPETENCES_STI2D = [
      10
     ],
     "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "sur": 31,
+    "freq": 0.06,
     "sujets": [
      "2023-mexique",
      "2023-metropole-sept"
@@ -267,10 +274,10 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 1,
-    "sur": 25,
-    "freq": 0.04,
+    "sur": 31,
+    "freq": 0.03,
     "sujets": [
-     "2022-mayotte-liban"
+     "2022-la-reunion"
     ],
     "niveau": 1
    },
@@ -283,13 +290,13 @@ window.COMPETENCES_STI2D = [
      10
     ],
     "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "sur": 31,
+    "freq": 0.06,
     "sujets": [
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-mexique"
     ],
-    "niveau": 3
+    "niveau": 4
    }
   ],
   "bac": [
@@ -321,19 +328,23 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "lien": "17.1",
-    "nb": 14,
-    "sur": 25,
-    "freq": 0.56,
+    "nb": 18,
+    "sur": 31,
+    "freq": 0.58,
     "sujets": [
      "2021-metropole-juin",
      "2022-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2022-polynesie",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-metropole-mars",
      "2023-reunion",
      "2023-nouvelle-caledonie",
+     "2023-nouvelle-caledonie-rattrapage",
      "2024-metropole-juin",
      "2024-polynesie",
+     "2024-nouvelle-caledonie-rattrapage",
+     "2024-polynesie-rattrapage",
      "2025-metropole-sept",
      "2025-nouvelle-caledonie",
      "2025-polynesie",
@@ -352,8 +363,8 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "sur": 31,
+    "freq": 0.1,
     "sujets": [
      "2025-metropole-juin",
      "2025-metropole-sept",
@@ -370,7 +381,7 @@ window.COMPETENCES_STI2D = [
      3
     ],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -384,7 +395,7 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 4
@@ -401,8 +412,8 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "sur": 31,
+    "freq": 0.1,
     "sujets": [
      "2023-reunion",
      "2025-metropole-juin",
@@ -421,10 +432,12 @@ window.COMPETENCES_STI2D = [
      8,
      9
     ],
-    "nb": 0,
-    "sur": 25,
-    "freq": 0.0,
-    "sujets": [],
+    "nb": 1,
+    "sur": 31,
+    "freq": 0.03,
+    "sujets": [
+     "2023-nouvelle-caledonie-rattrapage"
+    ],
     "niveau": 1
    },
    {
@@ -437,8 +450,8 @@ window.COMPETENCES_STI2D = [
      10
     ],
     "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "sur": 31,
+    "freq": 0.1,
     "sujets": [
      "2023-reunion",
      "2025-metropole-juin",
@@ -477,7 +490,7 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 0,
-    "sur": 11,
+    "sur": 14,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -491,12 +504,12 @@ window.COMPETENCES_STI2D = [
      8
     ],
     "nb": 1,
-    "sur": 11,
-    "freq": 0.09,
+    "sur": 14,
+    "freq": 0.07,
     "sujets": [
      "2026-metropole-sept"
     ],
-    "niveau": 3
+    "niveau": 4
    },
    {
     "id": "4.3",
@@ -507,8 +520,8 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 2,
-    "sur": 11,
-    "freq": 0.18,
+    "sur": 14,
+    "freq": 0.14,
     "sujets": [
      "2025-metropole-juin",
      "2025-metropole-sept"
@@ -525,8 +538,8 @@ window.COMPETENCES_STI2D = [
      8
     ],
     "nb": 1,
-    "sur": 11,
-    "freq": 0.09,
+    "sur": 14,
+    "freq": 0.07,
     "sujets": [
      "2026-metropole-sept"
     ],
@@ -540,7 +553,7 @@ window.COMPETENCES_STI2D = [
      3
     ],
     "nb": 0,
-    "sur": 11,
+    "sur": 14,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -553,7 +566,7 @@ window.COMPETENCES_STI2D = [
      7
     ],
     "nb": 0,
-    "sur": 11,
+    "sur": 14,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -586,8 +599,8 @@ window.COMPETENCES_STI2D = [
      1
     ],
     "nb": 1,
-    "sur": 25,
-    "freq": 0.04,
+    "sur": 31,
+    "freq": 0.03,
     "sujets": [
      "2023-polynesie"
     ],
@@ -601,8 +614,8 @@ window.COMPETENCES_STI2D = [
      1
     ],
     "nb": 7,
-    "sur": 25,
-    "freq": 0.28,
+    "sur": 31,
+    "freq": 0.23,
     "sujets": [
      "2022-metropole-mai",
      "2022-polynesie",
@@ -622,8 +635,8 @@ window.COMPETENCES_STI2D = [
      1
     ],
     "nb": 6,
-    "sur": 25,
-    "freq": 0.24,
+    "sur": 31,
+    "freq": 0.19,
     "sujets": [
      "2021-metropole-sept",
      "2022-metropole-mai",
@@ -643,10 +656,10 @@ window.COMPETENCES_STI2D = [
      8
     ],
     "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-sept",
      "2022-nouvelle-caledonie",
      "2022-polynesie",
@@ -664,8 +677,8 @@ window.COMPETENCES_STI2D = [
      8
     ],
     "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
      "2021-metropole-sept",
      "2023-metropole-mars",
@@ -684,10 +697,10 @@ window.COMPETENCES_STI2D = [
      5
     ],
     "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-sept",
      "2023-metropole-mars",
      "2025-metropole-sept",
@@ -705,10 +718,10 @@ window.COMPETENCES_STI2D = [
      8
     ],
     "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "sur": 31,
+    "freq": 0.06,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2026-metropole-juin"
     ],
     "niveau": 1
@@ -722,16 +735,16 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-sept",
      "2023-reunion",
      "2024-polynesie",
      "2026-antilles-guyane"
     ],
-    "niveau": 2
+    "niveau": 3
    },
    {
     "id": "5.9",
@@ -743,10 +756,10 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "sur": 31,
+    "freq": 0.1,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2025-metropole-sept",
      "2026-metropole-juin"
     ],
@@ -778,7 +791,7 @@ window.COMPETENCES_STI2D = [
     "texte": "Définir un référentiel et un référentiel galiléen",
     "exercices": [],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -792,15 +805,17 @@ window.COMPETENCES_STI2D = [
      6,
      7
     ],
-    "nb": 7,
-    "sur": 25,
-    "freq": 0.28,
+    "nb": 9,
+    "sur": 31,
+    "freq": 0.29,
     "sujets": [
-     "2022-mayotte-liban",
+     "2022-la-reunion",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-metropole-mars",
      "2023-reunion",
      "2023-mexique",
      "2024-metropole-sept",
+     "2024-nouvelle-caledonie",
      "2025-metropole-juin",
      "2025-polynesie"
     ],
@@ -813,12 +828,14 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      1
     ],
-    "nb": 4,
-    "sur": 25,
-    "freq": 0.16,
+    "nb": 6,
+    "sur": 31,
+    "freq": 0.19,
     "sujets": [
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-metropole-mars",
      "2024-metropole-sept",
+     "2024-nouvelle-caledonie-rattrapage",
      "2025-metropole-juin",
      "2026-polynesie"
     ],
@@ -831,12 +848,14 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      5
     ],
-    "nb": 4,
-    "sur": 25,
-    "freq": 0.16,
+    "nb": 6,
+    "sur": 31,
+    "freq": 0.19,
     "sujets": [
-     "2022-mayotte-liban",
+     "2021-metropole-sept",
+     "2022-la-reunion",
      "2022-nouvelle-caledonie",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-metropole-mars",
      "2025-metropole-sept"
     ],
@@ -853,17 +872,17 @@ window.COMPETENCES_STI2D = [
      8
     ],
     "nb": 6,
-    "sur": 25,
-    "freq": 0.24,
+    "sur": 31,
+    "freq": 0.19,
     "sujets": [
      "2021-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-metropole-mars",
      "2024-metropole-sept",
      "2025-polynesie",
      "2026-polynesie"
     ],
-    "niveau": 2
+    "niveau": 3
    },
    {
     "id": "6.6",
@@ -874,8 +893,8 @@ window.COMPETENCES_STI2D = [
      10
     ],
     "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "sur": 31,
+    "freq": 0.06,
     "sujets": [
      "2023-mexique",
      "2025-metropole-juin"
@@ -892,10 +911,10 @@ window.COMPETENCES_STI2D = [
      8
     ],
     "nb": 6,
-    "sur": 25,
-    "freq": 0.24,
+    "sur": 31,
+    "freq": 0.19,
     "sujets": [
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-mexique",
      "2024-metropole-sept",
      "2025-metropole-juin",
@@ -912,13 +931,14 @@ window.COMPETENCES_STI2D = [
      4,
      8
     ],
-    "nb": 6,
-    "sur": 25,
-    "freq": 0.24,
+    "nb": 7,
+    "sur": 31,
+    "freq": 0.23,
     "sujets": [
      "2022-nouvelle-caledonie",
      "2023-mexique",
      "2024-metropole-sept",
+     "2024-nouvelle-caledonie-rattrapage",
      "2025-metropole-juin",
      "2025-metropole-sept",
      "2025-polynesie"
@@ -932,11 +952,12 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      9
     ],
-    "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "nb": 3,
+    "sur": 31,
+    "freq": 0.1,
     "sujets": [
      "2022-nouvelle-caledonie",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-metropole-mars"
     ],
     "niveau": 3
@@ -969,7 +990,7 @@ window.COMPETENCES_STI2D = [
      5
     ],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -982,13 +1003,15 @@ window.COMPETENCES_STI2D = [
      1,
      2
     ],
-    "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "nb": 5,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
      "2023-mexique",
      "2023-metropole-sept",
-     "2024-metropole-juin"
+     "2024-metropole-juin",
+     "2024-nouvelle-caledonie",
+     "2024-nouvelle-caledonie-rattrapage"
     ],
     "niveau": 1
    },
@@ -1000,12 +1023,13 @@ window.COMPETENCES_STI2D = [
      1,
      6
     ],
-    "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "nb": 4,
+    "sur": 31,
+    "freq": 0.13,
     "sujets": [
      "2022-metropole-sept",
      "2023-metropole-sept",
+     "2024-nouvelle-caledonie",
      "2025-metropole-sept"
     ],
     "niveau": 1
@@ -1018,8 +1042,8 @@ window.COMPETENCES_STI2D = [
      3
     ],
     "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "sur": 31,
+    "freq": 0.06,
     "sujets": [
      "2022-metropole-sept",
      "2023-reunion"
@@ -1033,13 +1057,16 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      4
     ],
-    "nb": 4,
-    "sur": 25,
-    "freq": 0.16,
+    "nb": 7,
+    "sur": 31,
+    "freq": 0.23,
     "sujets": [
      "2023-mexique",
      "2023-metropole-sept",
+     "2023-polynesie-rattrapage",
      "2024-metropole-juin",
+     "2024-nouvelle-caledonie",
+     "2024-nouvelle-caledonie-rattrapage",
      "2025-metropole-sept"
     ],
     "niveau": 1
@@ -1052,12 +1079,14 @@ window.COMPETENCES_STI2D = [
      6,
      7
     ],
-    "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "nb": 5,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
      "2023-mexique",
      "2023-metropole-sept",
+     "2024-nouvelle-caledonie",
+     "2024-nouvelle-caledonie-rattrapage",
      "2025-metropole-sept"
     ],
     "niveau": 1
@@ -1072,12 +1101,14 @@ window.COMPETENCES_STI2D = [
      9,
      10
     ],
-    "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "nb": 5,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
      "2023-mexique",
      "2023-metropole-sept",
+     "2024-nouvelle-caledonie",
+     "2024-nouvelle-caledonie-rattrapage",
      "2025-metropole-sept"
     ],
     "niveau": 3
@@ -1090,8 +1121,8 @@ window.COMPETENCES_STI2D = [
      5
     ],
     "nb": 1,
-    "sur": 25,
-    "freq": 0.04,
+    "sur": 31,
+    "freq": 0.03,
     "sujets": [
      "2023-mexique"
     ],
@@ -1126,7 +1157,7 @@ window.COMPETENCES_STI2D = [
      2
     ],
     "nb": 0,
-    "sur": 19,
+    "sur": 23,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -1139,8 +1170,8 @@ window.COMPETENCES_STI2D = [
      3
     ],
     "nb": 1,
-    "sur": 19,
-    "freq": 0.05,
+    "sur": 23,
+    "freq": 0.04,
     "sujets": [
      "2021-metropole-juin"
     ],
@@ -1155,8 +1186,8 @@ window.COMPETENCES_STI2D = [
      10
     ],
     "nb": 2,
-    "sur": 19,
-    "freq": 0.11,
+    "sur": 23,
+    "freq": 0.09,
     "sujets": [
      "2021-metropole-juin",
      "2026-polynesie"
@@ -1173,7 +1204,7 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 0,
-    "sur": 19,
+    "sur": 23,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -1186,7 +1217,7 @@ window.COMPETENCES_STI2D = [
      7
     ],
     "nb": 0,
-    "sur": 19,
+    "sur": 23,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -1200,7 +1231,7 @@ window.COMPETENCES_STI2D = [
      11
     ],
     "nb": 0,
-    "sur": 19,
+    "sur": 23,
     "freq": 0.0,
     "sujets": [],
     "niveau": 4
@@ -1231,7 +1262,7 @@ window.COMPETENCES_STI2D = [
     "texte": "Expliquer l'origine de la pression",
     "exercices": [],
     "nb": 0,
-    "sur": 11,
+    "sur": 14,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -1244,7 +1275,7 @@ window.COMPETENCES_STI2D = [
      1
     ],
     "nb": 0,
-    "sur": 11,
+    "sur": 14,
     "freq": 0.0,
     "sujets": [],
     "niveau": 4
@@ -1258,7 +1289,7 @@ window.COMPETENCES_STI2D = [
      7
     ],
     "nb": 0,
-    "sur": 11,
+    "sur": 14,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -1271,7 +1302,7 @@ window.COMPETENCES_STI2D = [
      3
     ],
     "nb": 0,
-    "sur": 11,
+    "sur": 14,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -1286,7 +1317,7 @@ window.COMPETENCES_STI2D = [
      6
     ],
     "nb": 0,
-    "sur": 11,
+    "sur": 14,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -1301,7 +1332,7 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 0,
-    "sur": 11,
+    "sur": 14,
     "freq": 0.0,
     "sujets": [],
     "niveau": 4
@@ -1334,7 +1365,7 @@ window.COMPETENCES_STI2D = [
      5
     ],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -1348,8 +1379,8 @@ window.COMPETENCES_STI2D = [
     ],
     "lien": "19.2",
     "nb": 8,
-    "sur": 25,
-    "freq": 0.32,
+    "sur": 31,
+    "freq": 0.26,
     "sujets": [
      "2022-metropole-mai",
      "2022-metropole-sept",
@@ -1371,8 +1402,8 @@ window.COMPETENCES_STI2D = [
      3
     ],
     "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "sur": 31,
+    "freq": 0.1,
     "sujets": [
      "2022-metropole-mai",
      "2024-metropole-juin",
@@ -1390,19 +1421,21 @@ window.COMPETENCES_STI2D = [
      10
     ],
     "lien": "11.2",
-    "nb": 13,
-    "sur": 25,
-    "freq": 0.52,
+    "nb": 15,
+    "sur": 31,
+    "freq": 0.48,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-juin",
      "2021-metropole-sept",
      "2022-metropole-mai",
-     "2022-mayotte-liban",
+     "2022-metropole-sept",
+     "2022-la-reunion",
      "2023-metropole-mars",
      "2023-nouvelle-caledonie",
      "2023-polynesie",
      "2023-metropole-sept",
+     "2023-polynesie-rattrapage",
      "2025-metropole-juin",
      "2025-metropole-sept",
      "2025-nouvelle-caledonie",
@@ -1418,13 +1451,14 @@ window.COMPETENCES_STI2D = [
      7,
      9
     ],
-    "nb": 4,
-    "sur": 25,
+    "nb": 5,
+    "sur": 31,
     "freq": 0.16,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-juin",
      "2023-metropole-sept",
+     "2024-polynesie-rattrapage",
      "2026-antilles-guyane"
     ],
     "niveau": 3
@@ -1438,12 +1472,12 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 7,
-    "sur": 25,
-    "freq": 0.28,
+    "sur": 31,
+    "freq": 0.23,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2022-metropole-mai",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2022-nouvelle-caledonie",
      "2023-metropole-sept",
      "2026-antilles-guyane",
@@ -1459,15 +1493,16 @@ window.COMPETENCES_STI2D = [
      4,
      8
     ],
-    "nb": 6,
-    "sur": 25,
-    "freq": 0.24,
+    "nb": 7,
+    "sur": 31,
+    "freq": 0.23,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2022-metropole-mai",
      "2023-nouvelle-caledonie",
      "2023-metropole-sept",
      "2024-metropole-sept",
+     "2024-polynesie-rattrapage",
      "2026-antilles-guyane"
     ],
     "niveau": 1
@@ -1480,17 +1515,18 @@ window.COMPETENCES_STI2D = [
      5,
      9
     ],
-    "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "nb": 6,
+    "sur": 31,
+    "freq": 0.19,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2022-metropole-mai",
      "2023-nouvelle-caledonie",
      "2023-metropole-sept",
+     "2024-polynesie-rattrapage",
      "2026-antilles-guyane"
     ],
-    "niveau": 2
+    "niveau": 3
    }
   ],
   "bac": [
@@ -1520,12 +1556,12 @@ window.COMPETENCES_STI2D = [
      4
     ],
     "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2025-nouvelle-caledonie",
      "2026-metropole-juin"
     ],
@@ -1539,19 +1575,21 @@ window.COMPETENCES_STI2D = [
      3
     ],
     "lien": "10.4",
-    "nb": 13,
-    "sur": 25,
-    "freq": 0.52,
+    "nb": 15,
+    "sur": 31,
+    "freq": 0.48,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-juin",
      "2021-metropole-sept",
      "2022-metropole-mai",
-     "2022-mayotte-liban",
+     "2022-metropole-sept",
+     "2022-la-reunion",
      "2023-metropole-mars",
      "2023-nouvelle-caledonie",
      "2023-polynesie",
      "2023-metropole-sept",
+     "2023-polynesie-rattrapage",
      "2025-metropole-juin",
      "2025-metropole-sept",
      "2025-nouvelle-caledonie",
@@ -1570,11 +1608,11 @@ window.COMPETENCES_STI2D = [
      8
     ],
     "nb": 4,
-    "sur": 25,
-    "freq": 0.16,
+    "sur": 31,
+    "freq": 0.13,
     "sujets": [
      "2021-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2025-nouvelle-caledonie",
      "2026-metropole-juin"
     ],
@@ -1588,7 +1626,7 @@ window.COMPETENCES_STI2D = [
      1
     ],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -1601,13 +1639,13 @@ window.COMPETENCES_STI2D = [
      2
     ],
     "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "sur": 31,
+    "freq": 0.06,
     "sujets": [
      "2025-metropole-juin",
      "2026-antilles-guyane"
     ],
-    "niveau": 3
+    "niveau": 4
    },
    {
     "id": "11.6",
@@ -1617,7 +1655,7 @@ window.COMPETENCES_STI2D = [
      1
     ],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -1650,7 +1688,7 @@ window.COMPETENCES_STI2D = [
      1
     ],
     "nb": 0,
-    "sur": 11,
+    "sur": 14,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -1662,11 +1700,12 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      2
     ],
-    "nb": 3,
-    "sur": 11,
-    "freq": 0.27,
+    "nb": 4,
+    "sur": 14,
+    "freq": 0.29,
     "sujets": [
      "2024-metropole-juin",
+     "2024-nouvelle-caledonie-rattrapage",
      "2025-nouvelle-caledonie",
      "2026-metropole-sept"
     ],
@@ -1683,12 +1722,12 @@ window.COMPETENCES_STI2D = [
      10
     ],
     "nb": 1,
-    "sur": 11,
-    "freq": 0.09,
+    "sur": 14,
+    "freq": 0.07,
     "sujets": [
      "2026-metropole-sept"
     ],
-    "niveau": 3
+    "niveau": 4
    },
    {
     "id": "12.4",
@@ -1697,11 +1736,12 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      4
     ],
-    "nb": 2,
-    "sur": 11,
-    "freq": 0.18,
+    "nb": 3,
+    "sur": 14,
+    "freq": 0.21,
     "sujets": [
      "2024-metropole-juin",
+     "2024-nouvelle-caledonie",
      "2025-nouvelle-caledonie"
     ],
     "niveau": 1
@@ -1714,8 +1754,8 @@ window.COMPETENCES_STI2D = [
      5
     ],
     "nb": 2,
-    "sur": 11,
-    "freq": 0.18,
+    "sur": 14,
+    "freq": 0.14,
     "sujets": [
      "2025-nouvelle-caledonie",
      "2026-metropole-sept"
@@ -1731,11 +1771,12 @@ window.COMPETENCES_STI2D = [
      8,
      10
     ],
-    "nb": 3,
-    "sur": 11,
-    "freq": 0.27,
+    "nb": 4,
+    "sur": 14,
+    "freq": 0.29,
     "sujets": [
      "2024-metropole-juin",
+     "2024-nouvelle-caledonie",
      "2025-nouvelle-caledonie",
      "2026-metropole-sept"
     ],
@@ -1748,10 +1789,11 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      6
     ],
-    "nb": 1,
-    "sur": 11,
-    "freq": 0.09,
+    "nb": 2,
+    "sur": 14,
+    "freq": 0.14,
     "sujets": [
+     "2024-nouvelle-caledonie",
      "2025-nouvelle-caledonie"
     ],
     "niveau": 3
@@ -1764,10 +1806,12 @@ window.COMPETENCES_STI2D = [
      7,
      9
     ],
-    "nb": 0,
-    "sur": 11,
-    "freq": 0.0,
-    "sujets": [],
+    "nb": 1,
+    "sur": 14,
+    "freq": 0.07,
+    "sujets": [
+     "2024-nouvelle-caledonie"
+    ],
     "niveau": 4
    },
    {
@@ -1776,7 +1820,7 @@ window.COMPETENCES_STI2D = [
     "texte": "Distinguer radioactivité naturelle et artificielle",
     "exercices": [],
     "nb": 0,
-    "sur": 11,
+    "sur": 14,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -1809,8 +1853,8 @@ window.COMPETENCES_STI2D = [
      1
     ],
     "nb": 1,
-    "sur": 11,
-    "freq": 0.09,
+    "sur": 14,
+    "freq": 0.07,
     "sujets": [
      "2025-metropole-juin"
     ],
@@ -1824,7 +1868,7 @@ window.COMPETENCES_STI2D = [
      2
     ],
     "nb": 0,
-    "sur": 11,
+    "sur": 14,
     "freq": 0.0,
     "sujets": [],
     "niveau": 4
@@ -1838,8 +1882,8 @@ window.COMPETENCES_STI2D = [
      4
     ],
     "nb": 2,
-    "sur": 11,
-    "freq": 0.18,
+    "sur": 14,
+    "freq": 0.14,
     "sujets": [
      "2025-metropole-juin",
      "2026-metropole-sept"
@@ -1856,12 +1900,12 @@ window.COMPETENCES_STI2D = [
      7
     ],
     "nb": 1,
-    "sur": 11,
-    "freq": 0.09,
+    "sur": 14,
+    "freq": 0.07,
     "sujets": [
      "2026-metropole-sept"
     ],
-    "niveau": 3
+    "niveau": 4
    },
    {
     "id": "13.5",
@@ -1872,7 +1916,7 @@ window.COMPETENCES_STI2D = [
      4
     ],
     "nb": 0,
-    "sur": 11,
+    "sur": 14,
     "freq": 0.0,
     "sujets": [],
     "niveau": 4
@@ -1885,14 +1929,15 @@ window.COMPETENCES_STI2D = [
      5,
      7
     ],
-    "nb": 2,
-    "sur": 11,
-    "freq": 0.18,
+    "nb": 3,
+    "sur": 14,
+    "freq": 0.21,
     "sujets": [
+     "2024-nouvelle-caledonie",
      "2025-metropole-juin",
      "2026-metropole-sept"
     ],
-    "niveau": 3
+    "niveau": 2
    }
   ],
   "bac": [
@@ -1921,15 +1966,16 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      4
     ],
-    "nb": 7,
-    "sur": 25,
-    "freq": 0.28,
+    "nb": 8,
+    "sur": 31,
+    "freq": 0.26,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2022-metropole-mai",
      "2022-polynesie",
      "2023-reunion",
      "2023-nouvelle-caledonie",
+     "2023-polynesie-rattrapage",
      "2025-metropole-juin",
      "2025-nouvelle-caledonie"
     ],
@@ -1942,18 +1988,19 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      2
     ],
-    "nb": 14,
-    "sur": 25,
-    "freq": 0.56,
+    "nb": 15,
+    "sur": 31,
+    "freq": 0.48,
     "sujets": [
      "2022-metropole-mai",
      "2022-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2022-polynesie",
      "2023-metropole-mars",
      "2023-reunion",
      "2023-mexique",
      "2023-polynesie",
+     "2023-nouvelle-caledonie-rattrapage",
      "2024-metropole-juin",
      "2025-metropole-sept",
      "2025-nouvelle-caledonie",
@@ -1970,15 +2017,16 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      1
     ],
-    "nb": 6,
-    "sur": 25,
-    "freq": 0.24,
+    "nb": 7,
+    "sur": 31,
+    "freq": 0.23,
     "sujets": [
      "2022-metropole-mai",
      "2022-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2022-polynesie",
      "2023-polynesie",
+     "2023-nouvelle-caledonie-rattrapage",
      "2025-polynesie"
     ],
     "niveau": 1
@@ -1991,15 +2039,16 @@ window.COMPETENCES_STI2D = [
      5,
      8
     ],
-    "nb": 8,
-    "sur": 25,
-    "freq": 0.32,
+    "nb": 9,
+    "sur": 31,
+    "freq": 0.29,
     "sujets": [
      "2022-metropole-sept",
      "2022-polynesie",
      "2023-metropole-mars",
      "2023-reunion",
      "2023-mexique",
+     "2023-nouvelle-caledonie-rattrapage",
      "2024-metropole-juin",
      "2025-metropole-sept",
      "2025-nouvelle-caledonie"
@@ -2015,8 +2064,8 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 4,
-    "sur": 25,
-    "freq": 0.16,
+    "sur": 31,
+    "freq": 0.13,
     "sujets": [
      "2022-metropole-mai",
      "2022-polynesie",
@@ -2034,15 +2083,16 @@ window.COMPETENCES_STI2D = [
      8,
      9
     ],
-    "nb": 6,
-    "sur": 25,
-    "freq": 0.24,
+    "nb": 7,
+    "sur": 31,
+    "freq": 0.23,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-sept",
      "2022-metropole-mai",
      "2023-reunion",
      "2023-mexique",
+     "2023-polynesie-rattrapage",
      "2025-metropole-juin"
     ],
     "niveau": 1
@@ -2054,16 +2104,17 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      3
     ],
-    "nb": 10,
-    "sur": 25,
-    "freq": 0.4,
+    "nb": 11,
+    "sur": 31,
+    "freq": 0.35,
     "sujets": [
      "2021-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2022-polynesie",
      "2023-reunion",
      "2023-nouvelle-caledonie",
      "2023-metropole-sept",
+     "2023-nouvelle-caledonie-rattrapage",
      "2024-metropole-juin",
      "2024-metropole-sept",
      "2025-metropole-juin",
@@ -2078,8 +2129,8 @@ window.COMPETENCES_STI2D = [
     "exercices": [],
     "lien": "16.7",
     "nb": 4,
-    "sur": 25,
-    "freq": 0.16,
+    "sur": 31,
+    "freq": 0.13,
     "sujets": [
      "2022-metropole-mai",
      "2022-metropole-sept",
@@ -2115,14 +2166,15 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      1
     ],
-    "nb": 8,
-    "sur": 25,
-    "freq": 0.32,
+    "nb": 9,
+    "sur": 31,
+    "freq": 0.29,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2022-metropole-mai",
      "2023-mexique",
      "2023-metropole-sept",
+     "2024-polynesie-rattrapage",
      "2025-metropole-juin",
      "2026-metropole-juin",
      "2026-antilles-guyane",
@@ -2137,16 +2189,17 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      1
     ],
-    "nb": 10,
-    "sur": 25,
-    "freq": 0.4,
+    "nb": 11,
+    "sur": 31,
+    "freq": 0.35,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-juin",
      "2022-metropole-mai",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2022-nouvelle-caledonie",
      "2022-polynesie",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-mexique",
      "2024-polynesie",
      "2026-metropole-juin",
@@ -2161,16 +2214,19 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      1
     ],
-    "nb": 4,
-    "sur": 25,
-    "freq": 0.16,
+    "nb": 7,
+    "sur": 31,
+    "freq": 0.23,
     "sujets": [
      "2021-metropole-juin",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-metropole-sept",
+     "2023-nouvelle-caledonie-rattrapage",
+     "2024-polynesie-rattrapage",
      "2026-antilles-guyane",
      "2026-polynesie"
     ],
-    "niveau": 3
+    "niveau": 2
    },
    {
     "id": "15.4",
@@ -2180,19 +2236,20 @@ window.COMPETENCES_STI2D = [
      2,
      3
     ],
-    "nb": 14,
-    "sur": 25,
-    "freq": 0.56,
+    "nb": 15,
+    "sur": 31,
+    "freq": 0.48,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2022-metropole-mai",
      "2022-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2022-nouvelle-caledonie",
      "2022-polynesie",
      "2023-mexique",
      "2023-metropole-sept",
      "2024-polynesie",
+     "2024-polynesie-rattrapage",
      "2025-metropole-juin",
      "2026-metropole-juin",
      "2026-antilles-guyane",
@@ -2209,7 +2266,7 @@ window.COMPETENCES_STI2D = [
      7
     ],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -2221,14 +2278,16 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      6
     ],
-    "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "nb": 7,
+    "sur": 31,
+    "freq": 0.23,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2022-metropole-sept",
      "2022-nouvelle-caledonie",
      "2022-polynesie",
+     "2022-nouvelle-caledonie-rattrapage",
+     "2023-nouvelle-caledonie-rattrapage",
      "2026-antilles-guyane"
     ],
     "niveau": 2
@@ -2242,14 +2301,15 @@ window.COMPETENCES_STI2D = [
      8
     ],
     "lien": "2.3",
-    "nb": 6,
-    "sur": 25,
-    "freq": 0.24,
+    "nb": 7,
+    "sur": 31,
+    "freq": 0.23,
     "sujets": [
      "2022-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-metropole-sept",
      "2024-polynesie",
+     "2024-polynesie-rattrapage",
      "2026-metropole-juin",
      "2026-metropole-sept"
     ],
@@ -2265,11 +2325,11 @@ window.COMPETENCES_STI2D = [
     ],
     "lien": "2.4",
     "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
      "2021-metropole-juin",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2022-polynesie",
      "2023-metropole-sept",
      "2026-antilles-guyane"
@@ -2286,10 +2346,10 @@ window.COMPETENCES_STI2D = [
      8
     ],
     "nb": 4,
-    "sur": 25,
-    "freq": 0.16,
+    "sur": 31,
+    "freq": 0.13,
     "sujets": [
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2022-polynesie",
      "2026-metropole-juin",
      "2026-antilles-guyane"
@@ -2304,13 +2364,13 @@ window.COMPETENCES_STI2D = [
      4
     ],
     "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "sur": 31,
+    "freq": 0.06,
     "sujets": [
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-mexique"
     ],
-    "niveau": 3
+    "niveau": 4
    }
   ],
   "bac": [
@@ -2340,8 +2400,8 @@ window.COMPETENCES_STI2D = [
      1
     ],
     "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "sur": 31,
+    "freq": 0.06,
     "sujets": [
      "2021-metropole-sept",
      "2023-polynesie"
@@ -2357,8 +2417,8 @@ window.COMPETENCES_STI2D = [
      2
     ],
     "nb": 1,
-    "sur": 25,
-    "freq": 0.04,
+    "sur": 31,
+    "freq": 0.03,
     "sujets": [
      "2023-polynesie"
     ],
@@ -2374,8 +2434,8 @@ window.COMPETENCES_STI2D = [
      8
     ],
     "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
      "2021-metropole-sept",
      "2022-metropole-mai",
@@ -2383,7 +2443,7 @@ window.COMPETENCES_STI2D = [
      "2024-metropole-sept",
      "2025-polynesie"
     ],
-    "niveau": 2
+    "niveau": 3
    },
    {
     "id": "16.4",
@@ -2394,11 +2454,12 @@ window.COMPETENCES_STI2D = [
      8,
      9
     ],
-    "nb": 4,
-    "sur": 25,
+    "nb": 5,
+    "sur": 31,
     "freq": 0.16,
     "sujets": [
      "2021-metropole-juin",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-polynesie",
      "2025-polynesie",
      "2026-polynesie"
@@ -2414,12 +2475,13 @@ window.COMPETENCES_STI2D = [
      8,
      9
     ],
-    "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "nb": 6,
+    "sur": 31,
+    "freq": 0.19,
     "sujets": [
      "2021-metropole-juin",
      "2021-metropole-sept",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-polynesie",
      "2024-metropole-sept",
      "2025-polynesie"
@@ -2434,13 +2496,14 @@ window.COMPETENCES_STI2D = [
      4,
      6
     ],
-    "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "nb": 6,
+    "sur": 31,
+    "freq": 0.19,
     "sujets": [
      "2021-metropole-sept",
      "2022-metropole-mai",
      "2022-metropole-sept",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-polynesie",
      "2025-polynesie"
     ],
@@ -2456,8 +2519,8 @@ window.COMPETENCES_STI2D = [
     ],
     "lien": "14.8",
     "nb": 4,
-    "sur": 25,
-    "freq": 0.16,
+    "sur": 31,
+    "freq": 0.13,
     "sujets": [
      "2022-metropole-mai",
      "2022-metropole-sept",
@@ -2472,8 +2535,8 @@ window.COMPETENCES_STI2D = [
     "texte": "Mesurer un pH (pH-mètre, papier pH)",
     "exercices": [],
     "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "sur": 31,
+    "freq": 0.1,
     "sujets": [
      "2021-metropole-juin",
      "2023-polynesie",
@@ -2511,19 +2574,23 @@ window.COMPETENCES_STI2D = [
      8
     ],
     "lien": "3.1",
-    "nb": 14,
-    "sur": 25,
-    "freq": 0.56,
+    "nb": 18,
+    "sur": 31,
+    "freq": 0.58,
     "sujets": [
      "2021-metropole-juin",
      "2022-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2022-polynesie",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-metropole-mars",
      "2023-reunion",
      "2023-nouvelle-caledonie",
+     "2023-nouvelle-caledonie-rattrapage",
      "2024-metropole-juin",
      "2024-polynesie",
+     "2024-nouvelle-caledonie-rattrapage",
+     "2024-polynesie-rattrapage",
      "2025-metropole-sept",
      "2025-nouvelle-caledonie",
      "2025-polynesie",
@@ -2540,10 +2607,11 @@ window.COMPETENCES_STI2D = [
      4,
      6
     ],
-    "nb": 1,
-    "sur": 25,
-    "freq": 0.04,
+    "nb": 2,
+    "sur": 31,
+    "freq": 0.06,
     "sujets": [
+     "2023-nouvelle-caledonie-rattrapage",
      "2024-polynesie"
     ],
     "niveau": 1
@@ -2557,12 +2625,15 @@ window.COMPETENCES_STI2D = [
      9,
      10
     ],
-    "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "nb": 5,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
      "2022-polynesie",
-     "2023-reunion"
+     "2022-nouvelle-caledonie-rattrapage",
+     "2023-reunion",
+     "2024-nouvelle-caledonie-rattrapage",
+     "2024-polynesie-rattrapage"
     ],
     "niveau": 1
    },
@@ -2574,15 +2645,18 @@ window.COMPETENCES_STI2D = [
      4,
      5
     ],
-    "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "nb": 8,
+    "sur": 31,
+    "freq": 0.26,
     "sujets": [
      "2021-metropole-juin",
      "2022-metropole-mai",
      "2022-metropole-sept",
      "2022-polynesie",
-     "2024-polynesie"
+     "2022-nouvelle-caledonie-rattrapage",
+     "2023-nouvelle-caledonie-rattrapage",
+     "2024-polynesie",
+     "2024-polynesie-rattrapage"
     ],
     "niveau": 2
    },
@@ -2594,11 +2668,12 @@ window.COMPETENCES_STI2D = [
      5,
      6
     ],
-    "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "nb": 4,
+    "sur": 31,
+    "freq": 0.13,
     "sujets": [
      "2021-metropole-juin",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-reunion",
      "2026-metropole-sept"
     ],
@@ -2613,10 +2688,10 @@ window.COMPETENCES_STI2D = [
      10
     ],
     "nb": 1,
-    "sur": 25,
-    "freq": 0.04,
+    "sur": 31,
+    "freq": 0.03,
     "sujets": [
-     "2022-mayotte-liban"
+     "2022-la-reunion"
     ],
     "niveau": 4
    },
@@ -2628,8 +2703,8 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 1,
-    "sur": 25,
-    "freq": 0.04,
+    "sur": 31,
+    "freq": 0.03,
     "sujets": [
      "2023-reunion"
     ],
@@ -2661,8 +2736,8 @@ window.COMPETENCES_STI2D = [
     "texte": "Définir une onde et une onde mécanique ; le son ne se propage pas dans le vide",
     "exercices": [],
     "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "sur": 31,
+    "freq": 0.06,
     "sujets": [
      "2023-metropole-mars",
      "2023-nouvelle-caledonie"
@@ -2674,12 +2749,13 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Distinguer sons audibles et ultrasons (20 Hz à 20 kHz)",
     "exercices": [],
-    "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "nb": 4,
+    "sur": 31,
+    "freq": 0.13,
     "sujets": [
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-metropole-mars",
+     "2024-nouvelle-caledonie-rattrapage",
      "2026-polynesie"
     ],
     "niveau": 1
@@ -2691,14 +2767,17 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      3
     ],
-    "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "nb": 8,
+    "sur": 31,
+    "freq": 0.26,
     "sujets": [
      "2021-metropole-juin",
      "2022-metropole-sept",
+     "2022-nouvelle-caledonie-rattrapage",
      "2024-metropole-juin",
      "2024-polynesie",
+     "2024-nouvelle-caledonie-rattrapage",
+     "2024-polynesie-rattrapage",
      "2025-polynesie"
     ],
     "niveau": 1
@@ -2711,14 +2790,17 @@ window.COMPETENCES_STI2D = [
      3,
      10
     ],
-    "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "nb": 8,
+    "sur": 31,
+    "freq": 0.26,
     "sujets": [
      "2022-metropole-mai",
      "2022-polynesie",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-nouvelle-caledonie",
      "2024-polynesie",
+     "2024-nouvelle-caledonie-rattrapage",
+     "2024-polynesie-rattrapage",
      "2025-polynesie"
     ],
     "niveau": 1
@@ -2730,15 +2812,18 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      10
     ],
-    "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "nb": 8,
+    "sur": 31,
+    "freq": 0.26,
     "sujets": [
      "2022-metropole-mai",
      "2022-metropole-sept",
      "2023-nouvelle-caledonie",
+     "2023-nouvelle-caledonie-rattrapage",
      "2024-metropole-juin",
-     "2024-polynesie"
+     "2024-polynesie",
+     "2024-nouvelle-caledonie-rattrapage",
+     "2024-polynesie-rattrapage"
     ],
     "niveau": 2
    },
@@ -2750,17 +2835,18 @@ window.COMPETENCES_STI2D = [
      4,
      9
     ],
-    "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "nb": 6,
+    "sur": 31,
+    "freq": 0.19,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2022-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-mexique",
      "2025-polynesie"
     ],
-    "niveau": 2
+    "niveau": 3
    },
    {
     "id": "18.7",
@@ -2770,16 +2856,18 @@ window.COMPETENCES_STI2D = [
      5,
      9
     ],
-    "nb": 6,
-    "sur": 25,
-    "freq": 0.24,
+    "nb": 8,
+    "sur": 31,
+    "freq": 0.26,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-juin",
      "2022-metropole-sept",
      "2024-metropole-juin",
      "2024-metropole-sept",
-     "2024-polynesie"
+     "2024-polynesie",
+     "2024-nouvelle-caledonie",
+     "2024-nouvelle-caledonie-rattrapage"
     ],
     "niveau": 2
    },
@@ -2791,10 +2879,10 @@ window.COMPETENCES_STI2D = [
      6
     ],
     "nb": 1,
-    "sur": 25,
-    "freq": 0.04,
+    "sur": 31,
+    "freq": 0.03,
     "sujets": [
-     "2021-metropole-mars"
+     "2021-sujet-libere"
     ],
     "niveau": 1
    },
@@ -2805,12 +2893,13 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      8
     ],
-    "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "nb": 3,
+    "sur": 31,
+    "freq": 0.1,
     "sujets": [
      "2021-metropole-juin",
-     "2022-metropole-mai"
+     "2022-metropole-mai",
+     "2022-nouvelle-caledonie-rattrapage"
     ],
     "niveau": 3
    },
@@ -2819,10 +2908,11 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Connaître les ondes incidente, réfléchie, transmise et absorbée",
     "exercices": [],
-    "nb": 1,
-    "sur": 25,
-    "freq": 0.04,
+    "nb": 2,
+    "sur": 31,
+    "freq": 0.06,
     "sujets": [
+     "2023-metropole-mars",
      "2024-polynesie"
     ],
     "niveau": 1
@@ -2834,12 +2924,13 @@ window.COMPETENCES_STI2D = [
     "exercices": [
      8
     ],
-    "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "nb": 4,
+    "sur": 31,
+    "freq": 0.13,
     "sujets": [
      "2021-metropole-juin",
      "2024-polynesie",
+     "2024-nouvelle-caledonie",
      "2025-polynesie"
     ],
     "niveau": 1
@@ -2852,16 +2943,16 @@ window.COMPETENCES_STI2D = [
      2
     ],
     "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
      "2021-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-metropole-mars",
      "2023-polynesie",
      "2026-polynesie"
     ],
-    "niveau": 2
+    "niveau": 3
    },
    {
     "id": "18.13",
@@ -2871,10 +2962,10 @@ window.COMPETENCES_STI2D = [
      1
     ],
     "nb": 1,
-    "sur": 25,
-    "freq": 0.04,
+    "sur": 31,
+    "freq": 0.03,
     "sujets": [
-     "2022-mayotte-liban"
+     "2022-la-reunion"
     ],
     "niveau": 1
    },
@@ -2886,12 +2977,13 @@ window.COMPETENCES_STI2D = [
      7
     ],
     "lien": "19.7",
-    "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "nb": 3,
+    "sur": 31,
+    "freq": 0.1,
     "sujets": [
      "2022-metropole-sept",
-     "2022-mayotte-liban"
+     "2022-la-reunion",
+     "2024-nouvelle-caledonie"
     ],
     "niveau": 3
    }
@@ -2923,7 +3015,7 @@ window.COMPETENCES_STI2D = [
      3
     ],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -2937,8 +3029,8 @@ window.COMPETENCES_STI2D = [
     ],
     "lien": "10.2",
     "nb": 8,
-    "sur": 25,
-    "freq": 0.32,
+    "sur": 31,
+    "freq": 0.26,
     "sujets": [
      "2022-metropole-mai",
      "2022-metropole-sept",
@@ -2960,8 +3052,8 @@ window.COMPETENCES_STI2D = [
      8
     ],
     "nb": 4,
-    "sur": 25,
-    "freq": 0.16,
+    "sur": 31,
+    "freq": 0.13,
     "sujets": [
      "2022-metropole-mai",
      "2022-nouvelle-caledonie",
@@ -2978,7 +3070,7 @@ window.COMPETENCES_STI2D = [
      4
     ],
     "nb": 0,
-    "sur": 25,
+    "sur": 31,
     "freq": 0.0,
     "sujets": [],
     "niveau": 1
@@ -2992,8 +3084,8 @@ window.COMPETENCES_STI2D = [
      9
     ],
     "nb": 4,
-    "sur": 25,
-    "freq": 0.16,
+    "sur": 31,
+    "freq": 0.13,
     "sujets": [
      "2022-metropole-sept",
      "2022-nouvelle-caledonie",
@@ -3010,8 +3102,8 @@ window.COMPETENCES_STI2D = [
      5
     ],
     "nb": 1,
-    "sur": 25,
-    "freq": 0.04,
+    "sur": 31,
+    "freq": 0.03,
     "sujets": [
      "2022-metropole-sept"
     ],
@@ -3025,12 +3117,13 @@ window.COMPETENCES_STI2D = [
      7
     ],
     "lien": "18.14",
-    "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "nb": 3,
+    "sur": 31,
+    "freq": 0.1,
     "sujets": [
      "2022-metropole-sept",
-     "2022-mayotte-liban"
+     "2022-la-reunion",
+     "2024-nouvelle-caledonie"
     ],
     "niveau": 3
    }
@@ -3060,28 +3153,29 @@ window.COMPETENCES_STI2D = [
     "texte": "Calculer une incertitude-type à partir d'une notice (u = Δ/√3) et écrire le résultat",
     "exercices": [],
     "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "sur": 31,
+    "freq": 0.16,
     "sujets": [
      "2021-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-reunion",
      "2023-nouvelle-caledonie",
      "2026-metropole-juin"
     ],
-    "niveau": 2
+    "niveau": 3
    },
    {
     "id": "0.2",
     "nature": "M",
     "texte": "Calculer une moyenne, un écart-type et l'incertitude-type d'une série de mesures",
     "exercices": [],
-    "nb": 3,
-    "sur": 25,
-    "freq": 0.12,
+    "nb": 4,
+    "sur": 31,
+    "freq": 0.13,
     "sujets": [
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-mexique",
+     "2024-nouvelle-caledonie",
      "2026-antilles-guyane"
     ],
     "niveau": 3
@@ -3092,11 +3186,11 @@ window.COMPETENCES_STI2D = [
     "texte": "Comparer une mesure à une référence en nombre d'incertitudes-types",
     "exercices": [],
     "nb": 8,
-    "sur": 25,
-    "freq": 0.32,
+    "sur": 31,
+    "freq": 0.26,
     "sujets": [
      "2021-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-reunion",
      "2023-mexique",
      "2023-nouvelle-caledonie",
@@ -3111,16 +3205,18 @@ window.COMPETENCES_STI2D = [
     "nature": "E",
     "texte": "Placer ou reconnaître un voltmètre et un ampèremètre (borne COM)",
     "exercices": [],
-    "nb": 9,
-    "sur": 25,
-    "freq": 0.36,
+    "nb": 11,
+    "sur": 31,
+    "freq": 0.35,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-juin",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2022-nouvelle-caledonie",
      "2023-reunion",
      "2023-mexique",
+     "2023-nouvelle-caledonie-rattrapage",
+     "2024-polynesie-rattrapage",
      "2025-metropole-sept",
      "2026-antilles-guyane",
      "2026-metropole-sept"
@@ -3132,17 +3228,19 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Résoudre une équation différentielle y' = ay + b dans un problème de physique",
     "exercices": [],
-    "nb": 10,
-    "sur": 25,
-    "freq": 0.4,
+    "nb": 12,
+    "sur": 31,
+    "freq": 0.39,
     "sujets": [
      "2021-metropole-juin",
      "2022-nouvelle-caledonie",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-metropole-mars",
      "2023-reunion",
      "2023-nouvelle-caledonie",
      "2024-metropole-sept",
      "2024-polynesie",
+     "2024-nouvelle-caledonie-rattrapage",
      "2025-nouvelle-caledonie",
      "2026-metropole-juin",
      "2026-polynesie"
@@ -3154,17 +3252,20 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Calculer une limite et l'interpréter en physique",
     "exercices": [],
-    "nb": 10,
-    "sur": 25,
-    "freq": 0.4,
+    "nb": 13,
+    "sur": 31,
+    "freq": 0.42,
     "sujets": [
      "2021-metropole-juin",
      "2022-metropole-mai",
      "2022-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
+     "2022-nouvelle-caledonie-rattrapage",
      "2023-metropole-mars",
      "2023-polynesie",
      "2024-polynesie",
+     "2024-nouvelle-caledonie-rattrapage",
+     "2024-polynesie-rattrapage",
      "2026-metropole-juin",
      "2026-antilles-guyane",
      "2026-polynesie"
@@ -3176,9 +3277,9 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Résoudre une équation avec ln ou l'exponentielle dans un problème de physique",
     "exercices": [],
-    "nb": 9,
-    "sur": 25,
-    "freq": 0.36,
+    "nb": 12,
+    "sur": 31,
+    "freq": 0.39,
     "sujets": [
      "2021-metropole-juin",
      "2022-metropole-mai",
@@ -3186,9 +3287,12 @@ window.COMPETENCES_STI2D = [
      "2023-nouvelle-caledonie",
      "2023-polynesie",
      "2023-metropole-sept",
+     "2023-polynesie-rattrapage",
      "2024-metropole-juin",
      "2024-metropole-sept",
-     "2024-polynesie"
+     "2024-polynesie",
+     "2024-nouvelle-caledonie",
+     "2024-polynesie-rattrapage"
     ],
     "niveau": 2
    },
@@ -3197,12 +3301,13 @@ window.COMPETENCES_STI2D = [
     "nature": "D",
     "texte": "Connaître les pictogrammes de sécurité",
     "exercices": [],
-    "nb": 8,
-    "sur": 25,
-    "freq": 0.32,
+    "nb": 9,
+    "sur": 31,
+    "freq": 0.29,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2021-metropole-juin",
+     "2021-metropole-sept",
      "2022-metropole-mai",
      "2022-metropole-sept",
      "2022-polynesie",
@@ -3218,8 +3323,8 @@ window.COMPETENCES_STI2D = [
     "texte": "Reconnaître un groupe caractéristique (programme de 1re)",
     "exercices": [],
     "nb": 4,
-    "sur": 25,
-    "freq": 0.16,
+    "sur": 31,
+    "freq": 0.13,
     "sujets": [
      "2021-metropole-sept",
      "2022-metropole-mai",
@@ -3233,11 +3338,12 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Préparer ou calculer une dilution",
     "exercices": [],
-    "nb": 2,
-    "sur": 25,
-    "freq": 0.08,
+    "nb": 3,
+    "sur": 31,
+    "freq": 0.1,
     "sujets": [
      "2022-metropole-sept",
+     "2022-nouvelle-caledonie-rattrapage",
      "2025-polynesie"
     ],
     "niveau": 3
@@ -3247,15 +3353,16 @@ window.COMPETENCES_STI2D = [
     "nature": "M",
     "texte": "Dériver ou intégrer une fonction dans un problème de physique",
     "exercices": [],
-    "nb": 10,
-    "sur": 25,
-    "freq": 0.4,
+    "nb": 11,
+    "sur": 31,
+    "freq": 0.35,
     "sujets": [
      "2021-metropole-sept",
-     "2022-mayotte-liban",
+     "2022-la-reunion",
      "2023-mexique",
      "2023-metropole-sept",
      "2024-metropole-juin",
+     "2024-nouvelle-caledonie",
      "2025-metropole-juin",
      "2025-metropole-sept",
      "2025-polynesie",
@@ -3269,17 +3376,18 @@ window.COMPETENCES_STI2D = [
     "nature": "E",
     "texte": "Proposer un protocole ou une démarche expérimentale",
     "exercices": [],
-    "nb": 5,
-    "sur": 25,
-    "freq": 0.2,
+    "nb": 6,
+    "sur": 31,
+    "freq": 0.19,
     "sujets": [
-     "2021-metropole-mars",
+     "2021-sujet-libere",
      "2023-nouvelle-caledonie",
      "2023-polynesie",
+     "2023-polynesie-rattrapage",
      "2024-polynesie",
      "2025-polynesie"
     ],
-    "niveau": 2
+    "niveau": 3
    }
   ],
   "bac": []
@@ -3287,9 +3395,9 @@ window.COMPETENCES_STI2D = [
 ];
 window.SUJETS_STI2D = [
  {
-  "id": "2021-metropole-mars",
+  "id": "2021-sujet-libere",
   "annee": 2021,
-  "centre": "Métropole",
+  "centre": "National, sujet libéré",
   "jour": "mars",
   "url": "https://site.ac-martinique.fr/physique-chimie/wp-content/uploads/sites/22/2021/04/STI2D_EDS_PCM.pdf",
   "exercices": [
@@ -3632,12 +3740,16 @@ window.SUJETS_STI2D = [
     "n": "2",
     "titre": "Profondeur d'un trou de forage",
     "competences": [
+     "6.4",
      "6.5",
      "0.1",
      "0.3",
      "18.12"
     ],
     "questions": {
+     "6.4": [
+      "1"
+     ],
      "6.5": [
       "1"
      ],
@@ -3662,7 +3774,8 @@ window.SUJETS_STI2D = [
      "5.3",
      "5.5",
      "5.4",
-     "0.9"
+     "0.9",
+     "0.8"
     ],
     "questions": {
      "5.6": [
@@ -3682,6 +3795,9 @@ window.SUJETS_STI2D = [
      ],
      "0.9": [
       "8"
+     ],
+     "0.8": [
+      "10"
      ]
     }
    },
@@ -4025,7 +4141,8 @@ window.SUJETS_STI2D = [
      "14.8",
      "14.2",
      "14.4",
-     "16.3"
+     "16.3",
+     "11.2"
     ],
     "questions": {
      "0.8": [
@@ -4052,15 +4169,18 @@ window.SUJETS_STI2D = [
      ],
      "16.3": [
       "2.1"
+     ],
+     "11.2": [
+      "2.3"
      ]
     }
    }
   ]
  },
  {
-  "id": "2022-mayotte-liban",
+  "id": "2022-la-reunion",
   "annee": 2022,
-  "centre": "Mayotte, Liban",
+  "centre": "La Réunion, Mayotte, Liban",
   "jour": "mai",
   "url": "https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-physique-chimie-et-math-matiques-mayottepdf-96192.pdf",
   "exercices": [
@@ -4480,6 +4600,139 @@ window.SUJETS_STI2D = [
   ]
  },
  {
+  "id": "2022-nouvelle-caledonie-rattrapage",
+  "annee": 2022,
+  "centre": "Nouvelle-Calédonie",
+  "jour": "rattrapage",
+  "url": "https://github.com/xlallemand/cours-tsti2d/blob/main/TSTI2D/annales/2022-Nouvelle_Caledonie-rattrapage.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Saut en parachute",
+    "competences": [
+     "6.2",
+     "6.4",
+     "6.9",
+     "0.5",
+     "0.6"
+    ],
+    "questions": {
+     "6.2": [
+      "1",
+      "2"
+     ],
+     "6.4": [
+      "3"
+     ],
+     "6.9": [
+      "3"
+     ],
+     "0.5": [
+      "4"
+     ],
+     "0.6": [
+      "5"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Préparation d'une solution au laboratoire",
+    "competences": [
+     "0.10",
+     "16.4",
+     "16.6",
+     "16.5"
+    ],
+    "questions": {
+     "0.10": [
+      "1",
+      "2",
+      "3"
+     ],
+     "16.4": [
+      "4",
+      "6"
+     ],
+     "16.6": [
+      "5"
+     ],
+     "16.5": [
+      "7"
+     ]
+    }
+   },
+   {
+    "n": "4A",
+    "titre": "Accorder un piano",
+    "competences": [
+     "18.6",
+     "18.9",
+     "17.1",
+     "17.3",
+     "17.4",
+     "18.3",
+     "17.5",
+     "18.4"
+    ],
+    "questions": {
+     "18.6": [
+      "1"
+     ],
+     "18.9": [
+      "2"
+     ],
+     "17.1": [
+      "3"
+     ],
+     "17.3": [
+      "4"
+     ],
+     "17.4": [
+      "4"
+     ],
+     "18.3": [
+      "5"
+     ],
+     "17.5": [
+      "5"
+     ],
+     "18.4": [
+      "6"
+     ]
+    }
+   },
+   {
+    "n": "4B",
+    "titre": "Solar Impulse 2",
+    "competences": [
+     "6.3",
+     "6.2",
+     "15.6",
+     "15.2",
+     "15.3"
+    ],
+    "questions": {
+     "6.3": [
+      "1"
+     ],
+     "6.2": [
+      "2"
+     ],
+     "15.6": [
+      "5"
+     ],
+     "15.2": [
+      "6"
+     ],
+     "15.3": [
+      "7"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "2023-metropole-mars",
   "annee": 2023,
   "centre": "Métropole",
@@ -4529,6 +4782,7 @@ window.SUJETS_STI2D = [
      "18.1",
      "17.1",
      "18.2",
+     "18.10",
      "18.12"
     ],
     "questions": {
@@ -4540,6 +4794,9 @@ window.SUJETS_STI2D = [
      ],
      "18.2": [
       "2"
+     ],
+     "18.10": [
+      "3"
      ],
      "18.12": [
       "6"
@@ -5194,6 +5451,165 @@ window.SUJETS_STI2D = [
   ]
  },
  {
+  "id": "2023-nouvelle-caledonie-rattrapage",
+  "annee": 2023,
+  "centre": "Nouvelle-Calédonie",
+  "jour": "rattrapage",
+  "url": "https://github.com/xlallemand/cours-tsti2d/blob/main/TSTI2D/annales/2023-Nouvelle_Caledonie-rattrapage.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Analyse d'un son",
+    "competences": [
+     "17.1",
+     "18.5",
+     "17.2",
+     "17.4"
+    ],
+    "questions": {
+     "17.1": [
+      "1"
+     ],
+     "18.5": [
+      "2"
+     ],
+     "17.2": [
+      "3"
+     ],
+     "17.4": [
+      "5"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "La pompe à chaleur",
+    "competences": [
+     "1.1",
+     "0.4",
+     "3.6",
+     "1.2"
+    ],
+    "questions": {
+     "1.1": [
+      "1",
+      "2"
+     ],
+     "0.4": [
+      "3"
+     ],
+     "3.6": [
+      "4"
+     ],
+     "1.2": [
+      "10"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Transports en commun à hydrogène",
+    "competences": [
+     "14.2",
+     "14.3",
+     "15.3",
+     "15.6",
+     "14.4",
+     "14.7"
+    ],
+    "questions": {
+     "14.2": [
+      "2",
+      "6"
+     ],
+     "14.3": [
+      "2",
+      "6"
+     ],
+     "15.3": [
+      "4"
+     ],
+     "15.6": [
+      "5"
+     ],
+     "14.4": [
+      "6"
+     ],
+     "14.7": [
+      "6"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2023-polynesie-rattrapage",
+  "annee": 2023,
+  "centre": "Polynésie",
+  "jour": "rattrapage",
+  "url": "https://github.com/xlallemand/cours-tsti2d/blob/main/TSTI2D/annales/2023-Polynesie-rattrapage.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Portée d'une télécommande de drone",
+    "competences": [
+     "0.7"
+    ],
+    "questions": {
+     "0.7": [
+      "4"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Consommation d'un moteur selon son carburant",
+    "competences": [
+     "14.1",
+     "11.2",
+     "14.6",
+     "0.12"
+    ],
+    "questions": {
+     "14.1": [
+      "1"
+     ],
+     "11.2": [
+      "3"
+     ],
+     "14.6": [
+      "5"
+     ],
+     "0.12": [
+      "6"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Stocker la production électrique d'une éolienne",
+    "competences": [
+     "1.4",
+     "7.5",
+     "1.2"
+    ],
+    "questions": {
+     "1.4": [
+      "3",
+      "4",
+      "8"
+     ],
+     "7.5": [
+      "5"
+     ],
+     "1.2": [
+      "7"
+     ]
+    }
+   }
+  ]
+ },
+ {
   "id": "2024-metropole-juin",
   "annee": 2024,
   "centre": "Métropole",
@@ -5503,6 +5919,317 @@ window.SUJETS_STI2D = [
      "18.11": [
       "10",
       "11"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2024-nouvelle-caledonie",
+  "annee": 2024,
+  "centre": "Nouvelle-Calédonie",
+  "jour": "session normale",
+  "url": "https://github.com/xlallemand/cours-tsti2d/blob/main/TSTI2D/annales/2024-Nouvelle_Caledonie.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Détecteur de fumée à l'américium 241",
+    "competences": [
+     "12.4",
+     "13.6",
+     "12.6",
+     "12.7",
+     "12.8",
+     "0.7",
+     "0.11"
+    ],
+    "questions": {
+     "12.4": [
+      "1"
+     ],
+     "13.6": [
+      "2"
+     ],
+     "12.6": [
+      "3"
+     ],
+     "12.7": [
+      "4",
+      "7"
+     ],
+     "12.8": [
+      "5"
+     ],
+     "0.7": [
+      "5"
+     ],
+     "0.11": [
+      "6"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Niveau sonore lors du passage d'un train",
+    "competences": [
+     "0.2",
+     "18.7",
+     "18.14",
+     "18.11"
+    ],
+    "questions": {
+     "0.2": [
+      "2",
+      "3",
+      "4"
+     ],
+     "18.7": [
+      "6"
+     ],
+     "18.14": [
+      "7"
+     ],
+     "18.11": [
+      "9"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Distance de sécurité sur autoroute",
+    "competences": [
+     "6.2",
+     "7.2",
+     "7.3",
+     "7.5",
+     "7.6",
+     "7.7"
+    ],
+    "questions": {
+     "6.2": [
+      "2"
+     ],
+     "7.2": [
+      "3",
+      "5"
+     ],
+     "7.3": [
+      "4"
+     ],
+     "7.5": [
+      "6",
+      "7"
+     ],
+     "7.6": [
+      "8"
+     ],
+     "7.7": [
+      "9"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2024-nouvelle-caledonie-rattrapage",
+  "annee": 2024,
+  "centre": "Nouvelle-Calédonie",
+  "jour": "rattrapage",
+  "url": "https://github.com/xlallemand/cours-tsti2d/blob/main/TSTI2D/annales/2024-Nouvelle_Caledonie-rattrapage.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Radium et production de radon",
+    "competences": [
+     "12.2",
+     "0.5",
+     "0.6"
+    ],
+    "questions": {
+     "12.2": [
+      "1"
+     ],
+     "0.5": [
+      "3"
+     ],
+     "0.6": [
+      "4"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Choix d'une tête de flûte traversière",
+    "competences": [
+     "17.1",
+     "18.5",
+     "18.3",
+     "17.3",
+     "18.7",
+     "18.2",
+     "18.4"
+    ],
+    "questions": {
+     "17.1": [
+      "1"
+     ],
+     "18.5": [
+      "2"
+     ],
+     "18.3": [
+      "4"
+     ],
+     "17.3": [
+      "5"
+     ],
+     "18.7": [
+      "6"
+     ],
+     "18.2": [
+      "9"
+     ],
+     "18.4": [
+      "10"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Efficacité d'un freinage d'urgence",
+    "competences": [
+     "6.8",
+     "7.5",
+     "7.2",
+     "7.6",
+     "7.7",
+     "6.3"
+    ],
+    "questions": {
+     "6.8": [
+      "1"
+     ],
+     "7.5": [
+      "3",
+      "4"
+     ],
+     "7.2": [
+      "6"
+     ],
+     "7.6": [
+      "7"
+     ],
+     "7.7": [
+      "7"
+     ],
+     "6.3": [
+      "8"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "2024-polynesie-rattrapage",
+  "annee": 2024,
+  "centre": "Polynésie",
+  "jour": "rattrapage",
+  "url": "https://github.com/xlallemand/cours-tsti2d/blob/main/TSTI2D/annales/2024-Polynesie-rattrapage.pdf",
+  "exercices": [
+   {
+    "n": "1",
+    "titre": "Peroxyde d'hydrogène et ions iodure",
+    "competences": [
+     "15.1",
+     "15.3",
+     "15.4",
+     "0.6",
+     "0.7"
+    ],
+    "questions": {
+     "15.1": [
+      "1"
+     ],
+     "15.3": [
+      "2"
+     ],
+     "15.4": [
+      "3"
+     ],
+     "0.6": [
+      "5"
+     ],
+     "0.7": [
+      "6"
+     ]
+    }
+   },
+   {
+    "n": "2",
+    "titre": "Borne solaire",
+    "competences": [
+     "1.1",
+     "10.7",
+     "10.8",
+     "1.2",
+     "0.4",
+     "10.5",
+     "2.3"
+    ],
+    "questions": {
+     "1.1": [
+      "1"
+     ],
+     "10.7": [
+      "2"
+     ],
+     "10.8": [
+      "3"
+     ],
+     "1.2": [
+      "3"
+     ],
+     "0.4": [
+      "4"
+     ],
+     "10.5": [
+      "6"
+     ],
+     "2.3": [
+      "7"
+     ]
+    }
+   },
+   {
+    "n": "4",
+    "titre": "Choix d'une contrebasse",
+    "competences": [
+     "17.1",
+     "18.5",
+     "17.4",
+     "18.3",
+     "18.4",
+     "17.3"
+    ],
+    "questions": {
+     "17.1": [
+      "1",
+      "2"
+     ],
+     "18.5": [
+      "3"
+     ],
+     "17.4": [
+      "4",
+      "7"
+     ],
+     "18.3": [
+      "5"
+     ],
+     "18.4": [
+      "6"
+     ],
+     "17.3": [
+      "7"
      ]
     }
    }

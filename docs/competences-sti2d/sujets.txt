@@ -1,7 +1,7 @@
 # Sujets de bac STI2D (physique-chimie et mathématiques) reliés aux compétences
 # @sujet identifiant | année | centre | mois | adresse du sujet
 # exercice | titre | compétence:questions ... (l'exercice 3, de mathématiques pures, n'est pas compté)
-@sujet 2021-metropole-mars | 2021 | Métropole | mars | https://site.ac-martinique.fr/physique-chimie/wp-content/uploads/sites/22/2021/04/STI2D_EDS_PCM.pdf
+@sujet 2021-sujet-libere | 2021 | National, sujet libéré | mars | https://site.ac-martinique.fr/physique-chimie/wp-content/uploads/sites/22/2021/04/STI2D_EDS_PCM.pdf
 1 | Le son | 18.6:A 18.7:B1,B2,B4 18.8:B3
 2 | Voiture solaire miniature | 0.4:1 1.1:3 10.5:4,6,7 10.6:5 10.7:9 10.8:9 1.2:9 15.2:11 15.6:10,12 15.1:13 15.4:14
 4A | Combustibles solides pour randonner léger | 14.1:1 14.6:2 11.2:3a 1.4:3b 1.2:4 11.1:6 0.8:7
@@ -13,8 +13,8 @@
 4B | Casque audio à réduction de bruit active | 18.3:1.1 17.1:1.2,1.3 17.5:1.4 18.7:2.2,4 18.9:3.1,3.3 17.4:3.2 18.11:4
 @sujet 2021-metropole-sept | 2021 | Métropole | septembre | https://eduscol.education.gouv.fr/sites/default/files/document/21-2dpcmame3pdf-91356.pdf
 1 | Ice Memory | 14.7:1 11.2:2 11.1:2 11.3:2 1.7:3.1,3.2,4 0.11:3.3
-2 | Profondeur d'un trou de forage | 6.5:1 0.1:4,5 0.3:5 18.12:7
-4A | Stockage d'une carotte de glace | 5.6:1 5.8:3 5.3:4 5.5:6 5.4:7 0.9:8
+2 | Profondeur d'un trou de forage | 6.4:1 6.5:1 0.1:4,5 0.3:5 18.12:7
+4A | Stockage d'une carotte de glace | 5.6:1 5.8:3 5.3:4 5.5:6 5.4:7 0.9:8 0.8:10
 4B | Analyse de l'eau d'un échantillon de glace | 16.1:1 16.3:2 16.5:3 16.6:4 1.1:7 14.6:8 14.7:8 1.2:8
 @sujet 2022-metropole-mai | 2022 | Métropole | mai | https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-physique-chimie-et-math-matiquespdf-96147.pdf
 1 | Refroidissement d'un lait écrémé | 5.2:1 5.3:2 11.2:3 0.6:5 0.7:6
@@ -25,8 +25,8 @@
 1 | Une horloge au jus d'orange | 15.6:A1 15.4:A2 16.6:A3 2.3:A4 0.7:B2 0.6:B3
 2 | Le talkie-walkie | 19.2:1.1 19.5:1.1,1.2 18.3:2.1 17.1:2.2 18.5:2.2 17.4:2.3,2.4 19.6:2.5 18.7:3.1 18.6:3.2 18.14:3.1,3.2
 4A | VTT à assistance électrique | 7.4:2.1,2.2 7.3:2.2 1.4:3.1,3.2
-4B | Produits ménagers | 0.8:1.1 0.10:1.2,1.3 14.3:1.3 0.9:1.4 14.8:1.5 14.2:1.5 14.4:1.5 16.3:2.1
-@sujet 2022-mayotte-liban | 2022 | Mayotte, Liban | mai | https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-physique-chimie-et-math-matiques-mayottepdf-96192.pdf
+4B | Produits ménagers | 0.8:1.1 0.10:1.2,1.3 14.3:1.3 0.9:1.4 14.8:1.5 14.2:1.5 14.4:1.5 16.3:2.1 11.2:2.3
+@sujet 2022-la-reunion | 2022 | La Réunion, Mayotte, Liban | mai | https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2022-sti2d-physique-chimie-et-math-matiques-mayottepdf-96192.pdf
 1 | Avion A320 | 0.6:1 6.7:3 0.11:3 6.2:4,5 6.4:6 6.5:6,7
 2 | Le robot Romeo | 2.6:1 2.4:3 2.7:4 2.3:5 15.4:6 15.2:7 15.9:8,9 15.10:9 14.2:9 14.3:9 0.2:10,11,12 0.3:13
 4A | Effaroucheur d'oiseaux | 10.6:1 17.6:2 18.2:3,5 18.13:4 17.1:5 18.12:6 18.14:8 18.6:9
@@ -41,9 +41,14 @@
 2 | Étude du son d'un violon | 17.1:1,2 17.4:3,4 17.3:5,6 18.4:7,8
 4A | Pile à combustible au méthanol | 15.2:1 15.6:1,2 15.4:3 14.3:4 14.2:5 14.7:5 15.9:6,7 2.4:8,9 1.2:8
 4B | Avion Solar Impulse 2 | 0.8:1 14.1:2 14.2:3,5 14.4:4 14.5:4,5
+@sujet 2022-nouvelle-caledonie-rattrapage | 2022 | Nouvelle-Calédonie | rattrapage | https://github.com/xlallemand/cours-tsti2d/blob/main/TSTI2D/annales/2022-Nouvelle_Caledonie-rattrapage.pdf
+1 | Saut en parachute | 6.2:1,2 6.4:3 6.9:3 0.5:4 0.6:5
+2 | Préparation d'une solution au laboratoire | 0.10:1,2,3 16.4:4,6 16.6:5 16.5:7
+4A | Accorder un piano | 18.6:1 18.9:2 17.1:3 17.3:4 17.4:4 18.3:5 17.5:5 18.4:6
+4B | Solar Impulse 2 | 6.3:1 6.2:2 15.6:5 15.2:6 15.3:7
 @sujet 2023-metropole-mars | 2023 | Métropole | mars | https://eduscol.education.gouv.fr/sites/default/files/document/baccalaur-technologique-2023-sti2d-physique-chimie-et-math-matiques-1338560pdf-98679.pdf
 1 | Viscosimètre à chute de bille | 6.2:1 6.3:1 6.4:2 6.5:2 6.9:3 0.5:4 0.6:5
-2 | Aide au stationnement | 18.1:1 17.1:2 18.2:2 18.12:6
+2 | Aide au stationnement | 18.1:1 17.1:2 18.2:2 18.10:3 18.12:6
 4 | Boissons en randonnée | 11.2:1 5.4:2 5.5:3 5.6:4 5.2:5 14.2:6,7 14.4:7
 @sujet 2023-reunion | 2023 | La Réunion | mars | https://eduscol.education.gouv.fr/sites/default/files/document/23-2dpcmalr1pdf-105837.pdf
 1 | Bouteille isotherme avec indicateur de température | 5.3:1 5.5:3,4 5.8:5 0.5:6,7
@@ -65,6 +70,14 @@
 1 | Température dans un lave-linge | 14.7:1 11.2:1 1.4:2,3 0.7:5 0.11:6
 2 | Moteur alimenté par un panneau photovoltaïque | 1.1:1 10.7:2 10.8:2 1.2:2,5 10.5:3 2.3:5 15.3:6 2.4:7 2.5:8 10.6:9 1.4:9
 4 | Défaut sur un roulement à billes | 15.1:1 15.3:2 15.4:3 7.2:6,7 7.3:6 7.5:9 7.6:9 7.7:9
+@sujet 2023-nouvelle-caledonie-rattrapage | 2023 | Nouvelle-Calédonie | rattrapage | https://github.com/xlallemand/cours-tsti2d/blob/main/TSTI2D/annales/2023-Nouvelle_Caledonie-rattrapage.pdf
+1 | Analyse d'un son | 17.1:1 18.5:2 17.2:3 17.4:5
+2 | La pompe à chaleur | 1.1:1,2 0.4:3 3.6:4 1.2:10
+4 | Transports en commun à hydrogène | 14.2:2,6 14.3:2,6 15.3:4 15.6:5 14.4:6 14.7:6
+@sujet 2023-polynesie-rattrapage | 2023 | Polynésie | rattrapage | https://github.com/xlallemand/cours-tsti2d/blob/main/TSTI2D/annales/2023-Polynesie-rattrapage.pdf
+1 | Portée d'une télécommande de drone | 0.7:4
+2 | Consommation d'un moteur selon son carburant | 14.1:1 11.2:3 14.6:5 0.12:6
+4 | Stocker la production électrique d'une éolienne | 1.4:3,4,8 7.5:5 1.2:7
 @sujet 2024-metropole-juin | 2024 | Métropole | juin | https://eduscol.education.gouv.fr/sites/default/files/document/24-2dpcmame1v1-0pdf-106305.pdf
 1 | Concert musical | 17.1:1 18.5:1,3 18.3:2 18.7:4 0.11:5 0.7:6
 2 | Le cobalt 60 en médecine | 12.2:1 10.3:2 10.2:2 12.4:3 12.6:4,5
@@ -77,6 +90,18 @@
 1 | Température d'un soda | 5.2:1 0.5:2 0.6:3 0.7:4 5.8:5
 2 | Protection cathodique par anode sacrificielle | 15.4:1 15.2:3,5 0.12:4 2.3:6
 4 | Installation d'un piano | 17.1:1,2 17.2:3 18.3:4 18.5:5 17.4:5 18.4:6 18.7:8 18.10:9 18.11:10,11
+@sujet 2024-nouvelle-caledonie | 2024 | Nouvelle-Calédonie | session normale | https://github.com/xlallemand/cours-tsti2d/blob/main/TSTI2D/annales/2024-Nouvelle_Caledonie.pdf
+1 | Détecteur de fumée à l'américium 241 | 12.4:1 13.6:2 12.6:3 12.7:4,7 12.8:5 0.7:5 0.11:6
+2 | Niveau sonore lors du passage d'un train | 0.2:2,3,4 18.7:6 18.14:7 18.11:9
+4 | Distance de sécurité sur autoroute | 6.2:2 7.2:3,5 7.3:4 7.5:6,7 7.6:8 7.7:9
+@sujet 2024-nouvelle-caledonie-rattrapage | 2024 | Nouvelle-Calédonie | rattrapage | https://github.com/xlallemand/cours-tsti2d/blob/main/TSTI2D/annales/2024-Nouvelle_Caledonie-rattrapage.pdf
+1 | Radium et production de radon | 12.2:1 0.5:3 0.6:4
+2 | Choix d'une tête de flûte traversière | 17.1:1 18.5:2 18.3:4 17.3:5 18.7:6 18.2:9 18.4:10
+4 | Efficacité d'un freinage d'urgence | 6.8:1 7.5:3,4 7.2:6 7.6:7 7.7:7 6.3:8
+@sujet 2024-polynesie-rattrapage | 2024 | Polynésie | rattrapage | https://github.com/xlallemand/cours-tsti2d/blob/main/TSTI2D/annales/2024-Polynesie-rattrapage.pdf
+1 | Peroxyde d'hydrogène et ions iodure | 15.1:1 15.3:2 15.4:3 0.6:5 0.7:6
+2 | Borne solaire | 1.1:1 10.7:2 10.8:3 1.2:3 0.4:4 10.5:6 2.3:7
+4 | Choix d'une contrebasse | 17.1:1,2 18.5:3 17.4:4,7 18.3:5 18.4:6 17.3:7
 @sujet 2025-metropole-juin | 2025 | Métropole | juin | https://eduscol.education.gouv.fr/sites/default/files/document/25-2dpcmame1v1pdf-112497.pdf
 1 | Pertes d'énergie dans le réseau électrique | 3.2:1 3.5:2 3.7:3 1.4:4 4.3:5 0.11:6,7 0.3:8
 2 | La flamme des Jeux olympiques | 14.1:1 14.7:2 11.2:2 14.6:3 1.5:5 6.8:6 6.7:9 6.3:10 6.6:11 6.2:11
