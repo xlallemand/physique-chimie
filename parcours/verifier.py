@@ -8,7 +8,7 @@ ici = pathlib.Path(__file__).resolve().parent
 cours = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ici.parent.parent / 'Cours-TSpe'
 niveaux = {'spe': 'tspe', 'sti': 'sti2d'}          # début du nom du fichier → dossier des compétences
 # lit un fichier de données avec Node : PARCOURS.lancer est remplacé par une fonction qui affiche les données
-LIRE = "globalThis.window=globalThis;globalThis.PARCOURS={n:x=>x,l:(...x)=>x.join(' '),fr:(a,b)=>a+'/'+b,vec:x=>x,lancer:d=>console.log(JSON.stringify(d))};require(process.argv[1])"
+LIRE = "globalThis.window=globalThis;globalThis.PARCOURS={n:x=>x,nuc:(a,z,x)=>x,l:(...x)=>x.join(' '),fr:(a,b)=>a+'/'+b,vec:x=>x,lancer:d=>console.log(JSON.stringify(d))};require(process.argv[1])"
 # titre comparable : sans « Exercice 5 p. 12 : », sans majuscules
 def titre(t): return re.sub(r'^exercice \w+( p\. \d+)? ?: ?', '', simple(t).casefold())
 def simple(t): return re.sub(r'\s+', ' ', t.replace('\u00a0', ' ').replace('’', "'")).strip()
