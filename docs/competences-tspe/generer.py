@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Contrôle competences.txt, feuilles.txt et bac.txt, relie chaque compétence aux exercices des feuilles suivies par les applications,
+# Contrôle competences.txt, feuilles.txt et bac.txt, relie chaque compétence aux exercices de la feuille de son chapitre,
 # compte sa fréquence dans les sujets de bac et lui donne un niveau de priorité.
 # Usage : python3 generer.py
 import re, json, pathlib
@@ -15,17 +15,18 @@ for l in (ici / 'feuilles.txt').read_text(encoding='utf-8').splitlines():
     if not l.strip() or l.startswith('#'): continue
     p = [x.strip() for x in l.split('|')]
     if l.startswith('@chap'):
-        f = feuilles[int(p[0].split()[1])] = {'app': p[1], 'page': p[2], 'feuille': [], 'bac': []}
-        # exercices de l'application, pour contrôler les id
-        code = (depot / p[1] / 'modules/exercices.js').read_text(encoding='utf-8')
-        app = set(re.findall(r"\bid: '([^']+)'", code)) | set(re.findall(r"[{,] (\d+): '", code))
+        f = feuilles[int(p[0].split()[1])] = {'app': p[1]} | ({'page': p[2]} if len(p) > 2 and p[2] else {}) | {'feuille': [], 'bac': []}
+        app = None   # feuille que l'application ne reprend pas : pas d'id à contrôler
+        if 'page' in f:
+            code = (depot / p[1] / 'modules/exercices.js').read_text(encoding='utf-8')
+            app = set(re.findall(r"\bid: '([^']+)'", code)) | set(re.findall(r"[{,] (\d+): '", code))
         continue
     n, titre, comp, ids, marques = (p + ['', ''])[:5]
     e = {'n': n, 'titre': titre}
     assert n not in [x['n'] for x in f['feuille']], ('numéro en double', l)
     if ids: e['ids'] = [] if ids == '-' else ids.split()
     for i in e.get('ids', [n]):
-        if i not in app: print('exercice absent de l\'application', p, i)
+        if app is not None and i not in app: print('exercice absent de l\'application', p, i)
     if 'hors' in marques.split(): e['hors'] = True
     if 'bac' in marques.split(): f['bac'].append({'n': n, 'titre': titre})
     f['feuille'].append(e)

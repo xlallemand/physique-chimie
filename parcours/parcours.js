@@ -67,14 +67,16 @@ function regler(liste) {
 }
 
 /* ---------- Exercices : numéro = place dans la liste ---------- */
+// énoncé et correction en PDF (5e élément facultatif d'un exercice) : { enonce: 'feuilles/….pdf', correction: 'feuilles/….pdf' }
+const liensPdf = f => !f ? '' : [['enonce', 'Énoncé (PDF)'], ['correction', 'Correction (PDF)']].filter(x => f[x[0]]).map(x => `<a class="pdf" href="${f[x[0]]}" target="_blank" rel="noopener">${x[1]}</a>`).join('');
 function exercice(nom) {
   const i = EX.findIndex(e => e[0] === nom);
-  if (i < 0) { console.warn('Exercice inconnu :', nom); return { nom: 'Exercice ?', titre: '' }; }
-  return { nom: EX[i][3] || 'Exercice ' + (i + 1), titre: EX[i][2] || EX[i][1].split(' – ').pop() };
+  if (i < 0) { console.warn('Exercice inconnu :', nom); return { nom: 'Exercice ?', titre: '', pdf: '' }; }
+  return { nom: EX[i][3] || 'Exercice ' + (i + 1), titre: EX[i][2] || EX[i][1].split(' – ').pop(), pdf: liensPdf(EX[i][4]) };
 }
 const minus = t => t[0].toLowerCase() + t.slice(1);
-const refEx = r => { const [nom, qu] = r.split(':'), x = exercice(nom); return { txt: x.nom + (qu ? ', ' + qu : ''), titre: x.titre }; };
-const listeEx = c => !c.ex.length ? `<li>Pas d'exercice sur la feuille : ${c.app ? 'fais la question ci-dessous, puis la page du site' : 'fais la question ci-dessous'}.</li>` : c.ex.map(refEx).map(x => `<li>${x.txt} <small>(${x.titre})</small></li>`).join('');
+const refEx = r => { const [nom, qu] = r.split(':'), x = exercice(nom); return { txt: x.nom + (qu ? ', ' + qu : ''), titre: x.titre, pdf: x.pdf }; };
+const listeEx = c => !c.ex.length ? `<li>Pas d'exercice sur la feuille : ${c.app ? 'fais la question ci-dessous, puis la page du site' : 'fais la question ci-dessous'}.</li>` : c.ex.map(refEx).map(x => `<li>${x.txt} <small>(${x.titre})</small>${x.pdf}</li>`).join('');
 const courtEx = c => c.ex.map((x, i) => i ? minus(refEx(x).txt) : refEx(x).txt).join(' ; ');
 const texteEx = t => t.replace(/\{([a-z0-9-]+)\}/g, (_, nom) => minus(exercice(nom).nom));
 
@@ -172,10 +174,14 @@ function accueil() {
     ${Object.keys(E).length || S.a.prog.length || S.g.pas !== 'but' ? `<div class="actions">${effacer ? '<button type="button" class="bp" data-a="zero">Oui, tout effacer</button><button type="button" class="bs" data-a="nonzero">Garder mon suivi</button>' : '<button type="button" class="bs" data-a="demzero">Effacer mon suivi</button>'}</div>` : ''}`;
 }
 
+/* Feuille d'exercices et correction en PDF, quand le chapitre en a (champs pdf et pdfCorrection de docs/competences-…/competences.js) */
+const pdfs = () => chapBac && chapBac.pdf ? `<p class="pdf"><a href="../${chapBac.pdf}" download>Télécharger les exercices (PDF)</a> <a href="../${chapBac.pdfCorrection}" download>Télécharger la correction (PDF)</a></p>` : '';
+
 /* ---------- Mode 1 : feuille de route ---------- */
 function route() {
   const pr = priorite();
   return `<h1 class="vue-t" tabindex="-1">Feuille de route</h1><p class="vue-s">Ouvre une compétence pour savoir quoi travailler sur papier, puis vérifie-toi et dis où tu en es.</p>
+  ${pdfs()}
   ${pr ? `<div class="cle"><b>Ta priorité maintenant :</b> ${pr.nom} (${hm(duree(pr))}).</div>` : '<div class="cle"><b>Tout est acquis.</b> Refais un sujet de bac complet dans une semaine pour vérifier que ça tient.</div>'}
   ${PALIERS.map((p, i) => { const t = parPriorite(COMP.filter(c => c.palier === i));
     return `<section class="palier"><header><h3>${p.nom}</h3><span>${t.filter(acquis).length} / ${t.length}</span><p>${p.desc}</p></header>

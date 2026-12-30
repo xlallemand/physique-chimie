@@ -145,8 +145,11 @@ const nomChap = c => (c.n ? c.n + '. ' : '') + c.titre;
 // exercice de l'application qui n'est pas sur la feuille papier
 const horsPapier = (c, n) => (c.feuille || []).some(e => e.n === n && e.hors);
 const SITE = 'https://xlallemand.github.io/applications-physique/';
+// feuille d'exercices et correction en PDF (chemins depuis la racine du dépôt)
+const lienPdf = (chemin, texte) => el('a', { href: '../../' + chemin, download: '', textContent: texte });
 function lecture(c) {
   const blocs = [];
+  if (c.pdf) blocs.push(el('p', { className: 'pdf' }, lienPdf(c.pdf, 'Télécharger les exercices (PDF)'), ' ', lienPdf(c.pdfCorrection, 'Télécharger la correction (PDF)')));
   for (const n of ORDRE) {
     const ks = c.competences.filter(k => cleNiveau(k) === n).sort((a, b) => (b.freq ?? -1) - (a.freq ?? -1));
     if (!ks.length) continue;

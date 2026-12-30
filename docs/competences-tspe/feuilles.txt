@@ -1,5 +1,7 @@
-# Feuilles d'exercices de Terminale spé suivies par les applications (source à modifier, puis relancer generer.py)
-# @chap numéro | dossier de l'application | page des exercices
+# Feuilles d'exercices de Terminale spé (source à modifier, puis relancer generer.py)
+# Chapitres 1 à 10 : feuilles suivies par les applications. Chapitres 11 à 23 : dossier Exercices-TSpe4 du dépôt Cours-TSpe.
+# Chapitre 10 : Bac 1 et Bac 2 sont les exercices 26 et 27 du chapitre 10 d'Exercices-TSpe4.
+# @chap numéro | dossier de l'application | page des exercices (vide si l'application ne reprend pas cette feuille)
 # numéro sur la feuille | titre | compétences travaillées | id dans l'application, s'il est différent du numéro (« - » : pas dans l'application) | marques
 # marques : bac (exercice type bac), hors (exercice de l'application qui n'est pas sur papier)
 # Feuille d'un chapitre changée : corrige ici ses lignes ; l'ordre des lignes est celui de la feuille.
@@ -184,204 +186,367 @@ K5 | Le jus de citron | 4.7 | | hors
 16 | Tampon ammoniacal | 10.11 | E16
 17 | Acide faible et équation du second degré | 10.3 10.10 | E17
 18 | Conservateur alimentaire | 10.2 10.3 10.8 10.10 | E18
+Bac 1 | Le pH d'une piscine | 10.3 10.4 10.6 10.7 10.8 10.9 10.11 10.13 | - | bac
+Bac 2 | L'effort musculaire | 10.1 10.2 10.3 10.5 10.6 10.8 10.9 10.11 10.12 | - | bac
 
-@chap 11 | ondes-doppler | modules/module_4.html
-1 | Durées de propagation | 11.2
-2 | Exploitation d'un oscillogramme | 11.1 11.3
-3 | Sismogramme | 11.2
-4 | Niveau sonore de deux saxophones | 11.5 11.6
-5 | Niveau sonore en milieu industriel | 11.5 11.6
-6 | Bouchons anti-bruit | 11.7
-7 | Corne de brume | 11.5 11.7
-8 | Résolution de problème (atténuation) | 11.7
-9 | Schématiser l'effet Doppler | 11.8
-10 | Comparer des fréquences | 11.8 11.10
-11 | Décalage Doppler en fréquence | 11.10
-12 | Expérience historique | 11.8 11.10
-13 | Établir l'expression du décalage Doppler | 11.9
-14 | L'effet Doppler-Fizeau | 11.8
-15 | Spectre d'une étoile lointaine | 11.10
+@chap 11 | ondes-doppler
+1 | Retard et célérité : L'orage et le train | 11.2
+2 | Retard et célérité : Salve d'ultrasons | 11.2
+3 | Période et longueur d'onde : Deux graphiques | 11.1
+4 | Période et longueur d'onde : Oscillogramme | 11.1
+5 | Relation c = λf : Calculs directs | 11.3
+6 | Relation c = λf : Changement de milieu | 11.3
+7 | Intensité sonore : Puissance et surface | 11.4
+8 | Intensité sonore : Source qui émet dans toutes les directions | 11.4
+9 | Niveau sonore : Passer de I à L | 11.5
+10 | Niveau sonore : Durée d'exposition | 11.5
+11 | Addition de sons : Saxophones | 11.6
+12 | Addition de sons : Sources différentes | 11.6
+13 | Atténuation géométrique : Doubler la distance | 11.7
+14 | Atténuation géométrique : Corne de brume | 11.7
+15 | Atténuation par absorption : Mur et vitrage | 11.7
+16 | Atténuation par absorption : Bouchons d'oreilles | 11.7
+17 | Effet Doppler : Interpréter des fronts d'onde | 11.8
+18 | Effet Doppler : Signe du décalage | 11.8
+19 | Décalage Doppler : Démonstration | 11.9
+20 | Décalage Doppler : Klaxon et ambulance | 11.10
+21 | Effet Doppler et ondes électromagnétiques : Radar routier | 11.10
+22 | Effet Doppler et ondes électromagnétiques : Vitesse d'une étoile | 11.10
+23 | Concert en plein air | 11.1 11.2 11.3 11.4 11.5 11.6 11.7 11.8 11.10 | | bac
+24 | L'écholocation des chauves-souris | 11.2 11.3 11.4 11.5 11.7 11.9 11.10 | | bac
+25 | Détecter une exoplanète | 11.2 11.3 11.8 11.9 11.10 | | bac
+26 | La fusée au vinaigre | 11.5 11.7 11.8 11.10 | | bac
 
-@chap 12 | diffraction-interferences | modules/module_4.html
-1 | Objet diffractant | 12.1
-2 | Conditions de diffraction | 12.1
-3 | Calculer un demi-angle de diffraction | 12.2 12.3
-4 | Largeur d'une tache centrale | 12.2 12.3
-5 | Caractère ondulatoire de la lumière | 12.1 12.2 12.3 12.4
-6 | Détermination expérimentale d'une longueur d'onde | 12.1 12.2 12.3 12.4
-7 | Connaître le phénomène d'interférence | 12.5
-8 | Conditions d'interférences | 12.5 12.6
-9 | Connaître les conditions d'interférences | 12.6 12.7
-10 | Interfrange | 12.8
-11 | Figure d'interférence | 12.3 12.8
-12 | Expression de l'interfrange | 12.6 12.8 12.9
-13 | Largeur de la fente source | 12.6 12.7 12.8
-14 | Interférences lumineuses | 12.6 12.7 12.9
-15 | Couche antireflet | 12.6 12.7
-16 | Bulle de savon | 12.6 12.7
+@chap 12 | diffraction-interferences
+1 | Diffraction : Condition d'observation | 12.1
+2 | Diffraction : Figures et objets | 12.1
+3 | Angle de diffraction : Montage à connaître | 12.3
+4 | Angle de diffraction : Influence de D | 12.3
+5 | Relation θ = λ/a : Calculs directs | 12.2
+6 | Relation θ = λ/a : Largeur de la tache centrale | 12.2
+7 | Mesurer avec la diffraction : Longueur d'onde d'un laser | 12.4
+8 | Mesurer avec la diffraction : Épaisseur d'un cheveu | 12.4
+9 | Applications de la diffraction : Entendre derrière une porte | 12.1
+10 | Applications de la diffraction : Lumière blanche | 12.1
+11 | Conditions d'interférences : Constructives ou destructives | 12.5 12.6
+12 | Conditions d'interférences : Établir les conditions | 12.5 12.6
+13 | Différence de marche : Cuve à ondes | 12.7
+14 | Différence de marche : Émetteurs ultrasonores | 12.7
+15 | Interfrange : Mesurer avec précision | 12.8
+16 | Interfrange : Diffraction et interférences sur la même figure | 12.8
+17 | Relation de l'interfrange : Calculs directs | 12.8
+18 | Relation de l'interfrange : Vérifier par les unités | 12.8
+19 | Établir l'interfrange : À partir de δ | 12.9
+20 | Établir l'interfrange : Franges sombres | 12.9
+21 | Programme Python : Somme de deux signaux | 12.10
+22 | Programme Python : Du décalage à la différence de marche | 12.10
+23 | Applications des interférences : Couche antireflet | 12.7
+24 | Applications des interférences : Bulle de savon | 12.7
+25 | Du DVD au Blu-ray | 12.1 12.2 12.3 12.4 12.6 12.7 | | bac
+26 | L'expérience de Young | 12.1 12.2 12.4 12.5 12.6 12.8 12.9 | | bac
+27 | Zones de silence | 12.1 12.5 12.6 12.7 12.10 | | bac
+28 | Gouttes d'eau et météo | 12.2 12.4 | | bac
 
-@chap 13 | satellites-planetes | modules/module_3.html
-1 | Indiquer la réponse exacte | 13.2 13.3 13.5 13.6 13.9
-2 | Mouvement de la Terre autour du Soleil | 13.1 13.2 13.3 13.4
-3 | Période de révolution de la Lune | 13.4
-4 | Trajectoires de satellites | 13.9
-5 | Satellites de Mars | 13.8
-6 | Satellite en orbite rasante | 13.6 13.8
-7 | Train de satellites Starlink | 13.1 13.3
-8 | Orbite de la Terre et solstices | 13.6
-9 | Transfert vers l'orbite géostationnaire | 13.8 13.9
-10 | Modèle de Bohr de l'atome d'hydrogène | 13.2
-A | Satellite géostationnaire (bac 2013) | 13.2 13.3 13.4 13.9 | | bac
-B | Masse de Mars par deux méthodes | 13.1 13.8 | | hors
-C | Transit d'une exoplanète | 13.8 | | hors
-D | Reconstruis la démonstration | 13.7 | | hors
+@chap 13 | satellites-planetes
+1 | Repère de Frenet : Mouvement circulaire uniforme | 13.2
+2 | Repère de Frenet : Mouvement circulaire accéléré | 13.2
+3 | Loi de gravitation : Terre et Lune | 13.1
+4 | Loi de gravitation : Dans la station spatiale | 13.1
+5 | Mouvement circulaire uniforme : Démonstration à connaître | 13.2
+6 | Mouvement circulaire uniforme : Exploiter l'accélération | 13.2
+7 | Vitesse d'un satellite : Établir et calculer | 13.3
+8 | Vitesse d'un satellite : Trouver une altitude | 13.3
+9 | Période de révolution : Établir et calculer | 13.4
+10 | Période de révolution : La Lune | 13.4
+11 | Première loi de Kepler : Orbite elliptique | 13.5 13.6
+12 | Première loi de Kepler : Trajectoires possibles | 13.5 13.6
+13 | Deuxième loi de Kepler : Loi des aires | 13.5 13.6
+14 | Deuxième loi de Kepler : Vitesses extrêmes | 13.5 13.6
+15 | Troisième loi de Kepler : Vérification | 13.5 13.8
+16 | Troisième loi de Kepler : Trouver une période | 13.5 13.8
+17 | Établir la troisième loi : Cas circulaire | 13.7 13.8
+18 | Établir la troisième loi : Peser une planète | 13.7 13.8
+19 | Satellite géostationnaire : Altitude | 13.9
+20 | Satellite géostationnaire : Télévision | 13.9
+21 | Le système Galileo | 13.1 13.2 13.3 13.4 13.5 13.8 13.9 | | bac
+22 | Jupiter, ses lunes et la sonde Juno | 13.3 13.5 13.6 13.7 13.8 | | bac
+23 | Voyage vers Mars | 13.2 13.3 13.4 13.6 13.8 13.9 | | bac
+24 | Le trou noir au centre de la Galaxie | 13.5 13.6 13.8 | | bac
 
-@chap 14 | circuit-rc | modules/module_4.html
-1 | Formation des éclairs | 14.2
-2 | Les charges des armatures | 14.2
-3 | Reconnaître un condensateur | 14.4
-4 | Durée de charge maximale | 14.1 14.2
-5 | Le condensateur d'un flash | 14.2
-6 | Capteur capacitif de pression | 14.4 14.5
-7 | Équation différentielle de la charge | 14.3 14.6 14.7
-8 | Équation différentielle de la décharge | 14.3 14.6 14.7
-9 | Lire l'expression de uC(t) | 14.11
-10 | Charge : constantes A et B | 14.6 14.7 14.8
-11 | Interrupteur trois voies | 14.11
-12 | Constante d'intégration K | 14.8 14.11
-13 | Capacité inconnue | 14.9 14.10
-14 | Décharge : τ et 5τ | 14.3 14.6 14.7 14.8 14.9
-15 | Le flash d'un appareil photo | 14.6 14.7 14.8 14.9 14.11
-16 | Alarme d'appartement | 14.7 14.8 14.9 14.11
-17 | Défibrillateur cardiaque | 14.7 14.9 14.10
-A | L'airbag (bac 2022, Amérique du Sud) | 14.3 14.5 14.7 14.8 14.9 14.10 | | bac
+@chap 14 | circuit-rc
+1 | Intensité et charge : Courant constant | 14.1
+2 | Intensité et charge : Courant variable | 14.1
+3 | Condensateur : Charge et tension | 14.2
+4 | Condensateur : La foudre | 14.2
+5 | Relation intensité–tension : Démontrer | 14.3
+6 | Relation intensité–tension : Charge à courant constant | 14.3
+7 | Capacité et géométrie : Condensateur plan | 14.4
+8 | Capacité et géométrie : Ordres de grandeur | 14.4
+9 | Capteur capacitif : Capteur de pression | 14.5
+10 | Capteur capacitif : Niveau dans une cuve | 14.5
+11 | Loi des mailles : Circuit de charge | 14.6
+12 | Loi des mailles : Charge ou décharge ? | 14.6
+13 | Décharge : Établir et résoudre l'équation différentielle | 14.7 14.8
+14 | Décharge : Vérifier une solution | 14.8
+15 | Charge : Établir et résoudre l'équation différentielle | 14.7 14.8
+16 | Charge : Solution de la forme A·exp(–t/τ) + B | 14.8
+17 | Temps caractéristique : Unité et calcul | 14.9
+18 | Temps caractéristique : Lecture graphique | 14.9 14.10
+19 | Exploiter u(t) : Tension à une date donnée | 14.11
+20 | Exploiter u(t) : Alarme d'appartement | 14.11
+21 | Le défibrillateur | 14.2 14.6 14.7 14.8 14.9 14.10 14.11 14.12 | | bac
+22 | Le flash d'un appareil photo | 14.4 14.6 14.7 14.8 14.9 14.11 | | bac
+23 | Mesurer l'humidité avec un microcontrôleur | 14.1 14.2 14.3 14.4 14.5 14.6 14.7 14.8 14.9 14.10 14.11 | | bac
+24 | L'imprimante à jet d'encre | 14.7 14.8 14.9 | | bac
 
-@chap 15 | cinetique-chimique | modules/module_5.html
-1 | Temps de demi-réaction (eau de Javel) | 15.1 15.5
-2 | Temps de demi-réaction (ions argent) | 15.5
-3 | Temps de demi-réaction (chloroéthane) | 15.5
-4 | Catalyse | 15.3
-5 | Catalyse et sélectivité | 15.3
-6 | Facteurs cinétiques (eau de Javel) | 15.2
-7 | Absorbance, facteurs cinétiques | 15.2 15.5
-8 | Lien avancement - absorbance | 15.1 15.5
-9 | Lien avancement - conductivité | 15.1 15.5
-10 | Calcul d'une vitesse volumique (diiode) | 15.6 15.7
-11 | Calcul d'une vitesse volumique (fer III) | 15.6 15.7
-12 | Calcul d'une vitesse volumique (N2O5) | 15.6 15.7
-13 | Vitesses volumiques (acide nitreux) | 15.6 15.7
-14 | Ordre de réaction (arsenic) | 15.5 15.8
-15 | Ordre de réaction (N2O5) | 15.8
-16 | Vitesse volumique (diiode) | 15.5 15.6 15.7
-17 | Vitesse volumique, ordre (RBr) | 15.1 15.5 15.6 15.7 15.8 15.9
-18 | Équation différentielle (N2O5) | 15.5 15.8 15.9
-19 | Décomposition de l'eau oxygénée | |
-20 | Mécanisme : butanoate d'éthyle | 15.10
-21 | Mécanisme : monoxyde d'azote et dihydrogène | 15.10
-22 | Mécanisme : ouverture d'un époxyde | 15.10 15.11
-23 | Mécanisme : eau oxygénée et ions fer | 15.10
-24 | Mécanisme : hémiacétal | 15.10 15.11
-25 | Mécanisme : ion phosphonium | 15.10 15.11
-26 | Mécanisme : diméthyléther | 15.2 15.10 15.11
-27 | Mécanisme : arôme de banane | 15.11
-28 | Mécanisme SN1 | 15.10 15.11
-P | Vitesse et concentration avec Python | 15.8 15.12 | | hors
+@chap 15 | cinetique-chimique
+1 | Réactions lentes et rapides : Reconnaître | 15.1
+2 | Réactions lentes et rapides : Choisir un capteur | 15.1
+3 | Suivi par une mesure physique : Absorbance | 15.1
+4 | Suivi par une mesure physique : Conductivité | 15.1
+5 | Facteurs cinétiques : Au quotidien | 15.2
+6 | Facteurs cinétiques : Exploiter des expériences | 15.2
+7 | Interprétation microscopique : Chocs efficaces | 15.4
+8 | Interprétation microscopique : Lire deux courbes | 15.4
+9 | Catalyse : Définition et types | 15.3
+10 | Catalyse : Dans un protocole | 15.3
+11 | Temps de demi-réaction : Définition et lecture | 15.5
+12 | Temps de demi-réaction : Réactif en excès | 15.5
+13 | Vitesse volumique d'apparition : Calculs simples | 15.6 15.7
+14 | Vitesse volumique d'apparition : Avec une tangente | 15.6 15.7
+15 | Vitesse volumique de disparition : Le signe moins | 15.6 15.7
+16 | Vitesse volumique de disparition : Avec une tangente | 15.6 15.7
+17 | Loi de vitesse d'ordre 1 : Vitesse et concentration | 15.8
+18 | Loi de vitesse d'ordre 1 : Oui ou non ? | 15.8
+19 | Ordre 1 : loi exponentielle : Équation différentielle | 15.8 15.9
+20 | Ordre 1 : loi exponentielle : Droite de ln | 15.8 15.9
+21 | Mécanisme réactionnel : Équation, intermédiaires, catalyseur | 15.10
+22 | Mécanisme réactionnel : Destruction de l'ozone | 15.10
+23 | Flèches courbes : Deux actes élémentaires | 15.11
+24 | Flèches courbes : Le diméthyléther | 15.11
+25 | Un colorant dans l'eau de Javel | 15.1 15.2 15.4 15.5 15.6 15.7 15.8 15.9 | | bac
+26 | L'hydrolyse du chlorure de tertiobutyle | 15.1 15.2 15.5 15.6 15.10 15.11 | | bac
+27 | La décomposition de l'eau oxygénée | 15.1 15.3 15.5 15.7 15.8 15.10 15.12 | | bac
+28 | La conservation de l'aspirine | 15.1 15.2 15.5 15.6 15.8 | | bac
 
-@chap 16 | transformations-nucleaires | modules/module_5.html
-1 | Lire le diagramme (N, Z) | 16.1 16.2
-2 | Transitions dans le diagramme (N, Z) | 16.2 16.3
-3 | Lois de conservation | 16.3 16.4
-4 | Le phosphore 32 | 16.3 16.4
-5 | Étiquettes de désintégrations | 16.3
-6 | Champignons de Fukushima | 16.7 16.8
-7 | Le radium 226 | 16.7 16.8
-8 | Le plutonium 241 | 16.7 16.8
-9 | Le bois de la tombe égyptienne | 16.9
-10 | Le polonium 210 | 16.7 16.8
-11 | Le cobalt 60 | 16.5 16.6 16.8
-12 | Le radon 222 | 16.3 16.4 16.8
+@chap 16 | transformations-nucleaires
+1 | Noyau et isotopes : Composition | 16.1
+2 | Noyau et isotopes : Stabilité | 16.1
+3 | Diagramme (N, Z) : Lire le diagramme | 16.2
+4 | Diagramme (N, Z) : Trouver le noyau fils | 16.2
+5 | Lois de conservation : Compléter des équations | 16.4
+6 | Lois de conservation : Écrire des équations | 16.4
+7 | Types de radioactivité : Reconnaître | 16.3
+8 | Types de radioactivité : Désintégrations successives | 16.3
+9 | Rayonnement gamma : Noyau excité | 16.3
+10 | Rayonnement gamma : Longueur d'onde | 16.3
+11 | Activité : Calculer A et N | 16.5
+12 | Activité : Le radium de Marie Curie | 16.5
+13 | Loi de décroissance : Démonstration à connaître | 16.6 16.7
+14 | Loi de décroissance : Calculs | 16.6 16.7
+15 | Demi-vie : Lecture graphique | 16.8
+16 | Demi-vie : Relation avec la constante radioactive | 16.8
+17 | Datation : Bois d'une tombe égyptienne | 16.9
+18 | Datation : Choisir le bon noyau | 16.9
+19 | Applications médicales : Scintigraphie | 16.10
+20 | Applications médicales : Traiter la thyroïde | 16.10
+21 | Protection : Écrans et comportements | 16.11
+22 | Protection : Irradiation et contamination | 16.11
+23 | Le radon dans les maisons | 16.1 16.2 16.3 16.4 16.5 16.6 16.7 16.8 16.11 | | bac
+24 | Ötzi, l'homme des glaces | 16.1 16.4 16.5 16.6 16.8 16.9 | | bac
+25 | La tomographie par émission de positons | 16.2 16.3 16.4 16.5 16.6 16.7 16.8 16.10 16.11 | | bac
+26 | Curiosity, un robot nucléaire sur Mars | 16.4 16.5 16.7 16.8 | | bac
 
-@chap 17 | thermodynamique | modules/module_6.html
-1 | Le ballon de volley | 17.1
-2 | Le ballon de baudruche | 17.1
-3 | Propane et butane | 17.1 17.2
-4 | Masse volumique d'un gaz | 17.1 17.2
-5 | La montgolfière | 17.1 17.2
-6 | Le thé au micro-ondes | 17.4 17.6
-7 | Pompe à chaleur | 17.3
-8 | Pompe à chaleur de piscine | 17.3 17.4
-9 | Résistance thermique d'un mur | 17.5 17.7
-10 | Une paroi en trois couches | 17.5 17.7
-11 | Le laiton des instruments | 17.3 17.4 17.5
-12 | Isoler le sol d'un grenier | 17.5 17.7
-13 | Chauffer une pièce | 17.5 17.6 17.7 17.9 17.10 17.11
-14 | Le bac à glaçons (bac 2021, Liban) | 17.3 17.4 17.5 17.6 17.9 17.11 | | bac
+@chap 17 | thermodynamique
+1 | Du microscopique au macroscopique : Trois boîtes de gaz | 17.2
+2 | Du microscopique au macroscopique : Unités | 17.2
+3 | Équation d'état du gaz parfait : Ballon de volley | 17.1
+4 | Équation d'état du gaz parfait : Bouteille d'hélium | 17.1
+5 | Volume molaire d'un gaz : Loi d'Avogadro-Ampère | 17.1
+6 | Masse volumique d'un gaz : Air chaud et air froid | 17.1
+7 | Énergie interne : Chauffer de l'eau | 17.4
+8 | Énergie interne : Température finale | 17.4
+9 | Transferts thermiques : Sens et modes | 17.5
+10 | Transferts thermiques : La bouteille isotherme | 17.5
+11 | Bilan d'énergie : La bouilloire | 17.3
+12 | Bilan d'énergie : Mesurer une capacité thermique | 17.3
+13 | Flux thermique : Four à micro-ondes | 17.6
+14 | Flux thermique : Au congélateur | 17.6
+15 | Résistance thermique : Relation avec le flux | 17.7
+16 | Résistance thermique : Mur isolé | 17.7
+17 | Température terrestre : Calcul à connaître | 17.8
+18 | Température terrestre : Albédo et effet de serre | 17.8
+19 | Loi de Newton : Établir l'équation différentielle | 17.9 17.10
+20 | Loi de Newton : Résoudre l'équation différentielle | 17.9 17.10
+21 | Exploiter la loi de Newton : Le café | 17.11
+22 | Exploiter la loi de Newton : Une canette | 17.11
+23 | Un vol en montgolfière | 17.1 17.2 17.3 17.4 17.5 17.6 17.7 | | bac
+24 | Rénover une maison | 17.3 17.4 17.5 17.7 17.9 17.10 17.11 | | bac
+25 | La Terre se réchauffe | 17.1 17.4 17.6 17.8 | | bac
+26 | Un ballon-sonde dans la stratosphère | 17.1 17.9 17.11 | | bac
 
-@chap 18 | equilibre-piles | modules/module_4.html
-1 | Déterminer un taux d'avancement final | 18.1
-2 | Exprimer un quotient de réaction | 18.2
-3 | Calculer une constante d'équilibre | 18.3
-4 | Avancement final à partir de K | 18.3 18.5
-5 | Prévoir le sens d'évolution (1) | 18.2 18.4
-6 | Prévoir le sens d'évolution (2) | 18.2 18.4
-7 | Exprimer une constante d'équilibre | 18.3
-8 | Prévoir le sens d'évolution (3) | 18.1 18.2 18.4
-9 | Durée de fonctionnement d'une pile | 18.8 18.9
-10 | Étude d'une pile cuivre-aluminium | 18.2 18.4 18.7 18.8 18.9 18.10
+@chap 18 | equilibre-piles
+1 | Équilibre dynamique : Taux d'avancement final | 18.1
+2 | Équilibre dynamique : Interprétation microscopique | 18.1
+3 | Quotient de réaction : Écrire l'expression | 18.2
+4 | Quotient de réaction : Calculer après un mélange | 18.2
+5 | Constante d'équilibre : La mesurer | 18.3
+6 | Constante d'équilibre : Réactions inverses et valeur de K | 18.3
+7 | Composition à l'équilibre : Cas simple | 18.5
+8 | Composition à l'équilibre : Équation du second degré | 18.5
+9 | Sens d'évolution : Comparer Qr et K | 18.4
+10 | Sens d'évolution : Extraire l'argent | 18.4
+11 | Oxydants et réducteurs usuels : Les connaître | 18.6
+12 | Oxydants et réducteurs usuels : Métaux du bloc s | 18.6
+13 | Constitution d'une pile : Séparer les réactifs | 18.7
+14 | Constitution d'une pile : Légender un schéma | 18.7
+15 | Fonctionnement : On connaît la réaction | 18.8
+16 | Fonctionnement : On connaît les bornes | 18.8
+17 | Sens de fonctionnement : Avec un voltmètre | 18.8
+18 | Sens de fonctionnement : Avec le quotient de réaction | 18.8
+19 | Capacité d'une pile : Charge et durée | 18.9
+20 | Capacité d'une pile : Charge et quantité d'électrons | 18.9
+21 | Capacité à partir de la constitution : Pile nickel–argent | 18.10
+22 | Capacité à partir de la constitution : Pile diiode–zinc | 18.10
+23 | La pile Daniell | 18.2 18.4 18.7 18.8 18.9 18.10 | | bac
+24 | Un équilibre qui voit rouge | 18.1 18.2 18.3 18.4 18.5 | | bac
+25 | Rouler à l'hydrogène | 18.6 18.7 18.8 18.9 | | bac
+26 | Une pile au citron | 18.8 18.9 | | bac
 
-@chap 19 | lunette-astronomique | modules/module_4.html
-1 | Faisceau issu d'un point à l'infini | 19.2 19.4
-2 | Point objet dans le plan focal objet | 19.4
-3 | Schématisation d'une lunette afocale | 19.5
-4 | Faisceau émergent d'une lunette afocale | 19.4 19.6
-5 | Le montage 4f | 19.2 19.3
-6 | Grossissement d'une lunette afocale | 19.7 19.8
-7 | Schéma d'une lunette à l'échelle | 19.5 19.6
-8 | L'étoile double Albireo | 19.7 19.9
-9 | Maquette de lunette pour observer la Lune | 19.6 19.7 19.9
-10 | Luminosité et grossissement | 19.9
-11 | Le cercle oculaire | 19.3 19.6 19.10
+@chap 19 | lunette-astronomique
+1 | Lentille convergente : Distance focale et vergence | 19.1
+2 | Lentille convergente : Trois rayons particuliers | 19.1
+3 | Construire une image : Image réelle | 19.2
+4 | Construire une image : Retrouver l'objet, effet loupe | 19.2
+5 | Relation de conjugaison : Position et taille d'une image | 19.3
+6 | Relation de conjugaison : Vidéoprojecteur | 19.3
+7 | L'infini et les plans focaux : Compléter les rayons | 19.4
+8 | L'infini et les plans focaux : Vrai ou faux | 19.4
+9 | Objet à l'infini : Construire l'image | 19.2
+10 | Objet à l'infini : Photographier la Lune | 19.2
+11 | Image à l'infini : Placer l'objet | 19.4
+12 | Image à l'infini : Observer sans fatigue | 19.4
+13 | Diamètre apparent : La Lune et le Soleil | 19.7 19.9
+14 | Diamètre apparent : Ce que l'œil distingue | 19.7 19.9
+15 | Constitution d'une lunette : Reconnaître une lunette afocale | 19.5
+16 | Constitution d'une lunette : Choisir et placer les lentilles | 19.5
+17 | Construction dans une lunette : Compléter le schéma | 19.6
+18 | Construction dans une lunette : Schéma complet à l'échelle | 19.6
+19 | Grossissement : Démonstration | 19.7 19.8
+20 | Grossissement : Applications directes | 19.7 19.8
+21 | Lunette commerciale : Lire une fiche technique | 19.9
+22 | Lunette commerciale : Luminosité | 19.9
+23 | Cercle oculaire : Position et diamètre | 19.10
+24 | Cercle oculaire : Lien avec le grossissement | 19.10
+25 | La grande lunette de Meudon | 19.4 19.5 19.6 19.7 19.8 19.9 19.10 | | bac
+26 | Une maquette de lunette en classe | 19.1 19.3 19.4 19.5 19.6 19.7 | | bac
+27 | Choisir une lunette pour voir Jupiter | 19.3 19.7 19.9 19.10 | | bac
+28 | Les satellites de Jupiter | 19.6 19.7 19.9 | | bac
 
-@chap 20 | mecanique-fluides | modules/module_4.html
-1 | La couronne du roi Hiéron | 20.3
-2 | La montgolfière | 20.3
-3 | Le jet d'eau du roi Fahd | 20.6
-4 | La conduite forcée | 20.5 20.6
-5 | Le vent entre les immeubles | 20.1 20.4 20.5 20.7
-6 | Le tube de Pitot | 20.6 20.8
+@chap 20 | mecanique-fluides
+1 | Force de pression : Application directe | 20.1
+2 | Force de pression : Hublot d'avion | 20.1
+3 | Poussée d'Archimède : Son origine | 20.2 20.3
+4 | Poussée d'Archimède : La couronne du roi Hiéron | 20.2 20.3
+5 | Flotter ou couler : L'iceberg | 20.3
+6 | Flotter ou couler : Charger une péniche | 20.3
+7 | Débit volumique : Volume et durée | 20.4
+8 | Débit volumique : Section et vitesse | 20.4
+9 | Conservation du débit : Tuyau d'arrosage | 20.5
+10 | Conservation du débit : La circulation sanguine | 20.5
+11 | Relation de Bernoulli : L'écrire et la simplifier | 20.6
+12 | Relation de Bernoulli : Calculer une pression | 20.6
+13 | Vidange d'un réservoir : Formule de Torricelli | 20.6
+14 | Vidange d'un réservoir : Le récupérateur d'eau | 20.6
+15 | Effet Venturi : Tube horizontal | 20.7
+16 | Effet Venturi : Vitres et tempête | 20.7
+17 | Statique des fluides : Plongée | 20.8
+18 | Statique des fluides : Surface libre et vases reliés | 20.8
+19 | Mesurer une pression : Le baromètre à mercure | 20.8
+20 | Mesurer une pression : Le crève-tonneau de Pascal | 20.8
+21 | Le château d'eau | 20.1 20.4 20.5 20.6 20.7 20.8 | | bac
+22 | Un avion de tourisme | 20.1 20.5 20.6 20.7 20.8 | | bac
+23 | Un sous-marin d'exploration | 20.1 20.2 20.3 20.4 20.6 20.8 | | bac
+24 | La lance à incendie | 20.4 20.5 20.6 | | bac
 
-@chap 21 | synthese-organique | modules/module_4.html
-1 | Conditions expérimentales pour la synthèse d'un arôme de banane | 21.1 21.3
-2 | Protocoles | 21.1 21.2 21.4
-3 | L'acide méthanoïque (Métropole, septembre 2022) | 21.2 21.3 21.4 21.5 | | bac
-4 | Catégories de réaction | 21.6
-5 | Catégories de réactions | 21.6
-6 | Identifier une étape de protection / déprotection | 21.7
-7 | Synthèse d'un alcène | 21.1 21.6
-8 | Élaborer une séquence réactionnelle | 21.7 21.8
-9 | Élaborer une séquence réactionnelle | 21.8
-10 | Séquence réactionnelle | 21.7
-11 | Élaborer une séquence réactionnelle | 21.6 21.8
-12 | Compléter une séquence réactionnelle | 21.6 21.8
+@chap 21 | synthese-organique
+1 | Vitesse de formation : Repérer les choix d'un protocole | 21.1
+2 | Vitesse de formation : Comparer des expériences | 21.1
+3 | Quantités de matière : Avec des grandeurs variées | 21.2
+4 | Quantités de matière : Préparer un mélange | 21.2
+5 | Rendement : Synthèse d'un ester | 21.2
+6 | Rendement : Fabriquer un savon | 21.2
+7 | Améliorer le rendement : Un réactif en excès | 21.3
+8 | Améliorer le rendement : Éliminer un produit | 21.3
+9 | Transformation : Le chauffage à reflux | 21.4
+10 | Étapes d'une synthèse : Classer les opérations | 21.4
+11 | Traitement : Ampoule à décanter et filtration | 21.4
+12 | Traitement : Recristallisation | 21.4
+13 | Analyse : Suivre une synthèse par CCM | 21.5
+14 | Analyse : Température de fusion et spectre infrarouge | 21.5
+15 | Catégories de réactions : Avec des formules topologiques | 21.6
+16 | Catégories de réactions : Avec la banque de réactions | 21.6
+17 | Oxydoréduction et acide-base : Reconnaître le type d'échange | 21.6
+18 | Oxydoréduction et acide-base : Classer les étapes d'une synthèse | 21.6
+19 | Protection et déprotection : Protéger une cétone | 21.7
+20 | Protection et déprotection : Protéger une amine | 21.7
+21 | Séquence réactionnelle : Un arôme de fraise | 21.8
+22 | Séquence réactionnelle : Trouver le chemin | 21.8
+23 | Polymères : Polyéthylène et PVC | 21.10
+24 | Polymères : Un plastique biosourcé | 21.10
+25 | Chimie verte : Utilisation atomique | 21.9
+26 | Chimie verte : Améliorer un procédé | 21.9
+27 | L'arôme de banane | 21.1 21.2 21.3 21.4 21.5 21.6 21.9 | | bac
+28 | Le paracétamol | 21.2 21.4 21.5 21.6 21.7 21.9 | | bac
+29 | L'ibuprofène, une synthèse plus verte | 21.2 21.5 21.6 21.7 21.8 21.9 21.10 | | bac
+30 | L'aspirine, de la synthèse à l'estomac | 21.1 21.2 21.5 21.6 | | bac
 
-@chap 22 | photons | modules/module_3.html
-1 | La bassine en cuivre | 22.3 22.4 22.5
-2 | Lampe UV-C et plaque de zinc | 22.1 22.3 22.4 22.5
-3 | Une plaque de césium | 22.1 22.3 22.4 22.5
-4 | Un projet photovoltaïque | 22.8
-5 | L'expérience de Lenard | 22.1 22.3 22.4 22.5
-A | Panneaux photovoltaïques (bac 2025) | 22.1 22.4 22.8 | | bac
-B | Chargeur solaire | 22.4 22.6 22.8 | | bac
+@chap 22 | photons
+1 | Énergie d'un photon : À partir de la fréquence | 22.1
+2 | Énergie d'un photon : À partir de la longueur d'onde | 22.1
+3 | Flux de photons : Un pointeur laser | 22.2
+4 | Flux de photons : Comparer deux sources | 22.2
+5 | Effet photoélectrique : Interpréter les observations | 22.3
+6 | Effet photoélectrique : Vrai ou faux | 22.3
+7 | Travail d'extraction : Fréquence seuil | 22.4
+8 | Travail d'extraction : Longueur d'onde seuil | 22.4
+9 | Bilan d'énergie : Énergie cinétique des électrons | 22.5
+10 | Bilan d'énergie : Retrouver le métal | 22.5
+11 | Courbe de l'énergie cinétique : Lire le graphique | 22.5
+12 | Courbe de l'énergie cinétique : Modéliser une droite | 22.5
+13 | Cellule photoélectrique : Principe | 22.6
+14 | Cellule photoélectrique : Calculer un courant | 22.6
+15 | Interaction photon-matière : Reconnaître les dispositifs | 22.7
+16 | Interaction photon-matière : Une DEL et une photopile au silicium | 22.7
+17 | Rendement d'une photopile : Calcul direct | 22.8
+18 | Rendement d'une photopile : Exploiter une caractéristique | 22.8
+19 | L'expérience de Millikan | 22.1 22.3 22.4 22.5 | | bac
+20 | Un projet photovoltaïque | 22.1 22.2 22.4 22.6 22.7 22.8 | | bac
+21 | Voir la nuit | 22.1 22.2 22.3 22.4 22.5 22.6 | | bac
+22 | Des électrons arrachés par un laser | 22.1 22.2 22.5 | | bac
 
-@chap 23 | electrolyse | modules/module_5.html
-1 | Transformation spontanée et forcée | 23.1
-2 | Électrolyse d'une solution d'acide sulfurique | 23.2 23.3
-3 | Argenture : masse et volume | 23.4 23.5
-4 | Rhodiage d'une bague | 23.4 23.5
-5 | Stocker l'électricité | 23.1 23.6
-6 | Étamage des circuits imprimés | 23.2 23.3 23.4 23.5
-7 | Le dioxygène de la station spatiale | 23.2 23.4 23.5
-8 | Traitement d'un effluent cuivré | 23.3 23.4 23.5
-9 | Recharger une batterie au plomb | 23.1 23.3 23.4 23.5
-10 | Une bague en vermeil | 23.4 23.5
-11 | Le sel pour traiter l'eau d'une piscine | 23.4 23.5
+@chap 23 | electrolyse
+1 | Transformation forcée : Comparer Qr et K | 23.1
+2 | Transformation forcée : Décharger et recharger | 23.1
+3 | Électrolyseur : Légender un schéma | 23.2
+4 | Électrolyseur : Recharger une pile | 23.2
+5 | Réactions aux électrodes : Électrolyse de l'eau | 23.3
+6 | Réactions aux électrodes : Une solution de sulfate de cuivre | 23.3
+7 | Charge électrique : Relation Q = I × Δt | 23.4
+8 | Charge électrique : Charger un téléphone | 23.4
+9 | Masse déposée : Un dépôt d'argent | 23.5
+10 | Masse déposée : Le rhodiage d'une bague | 23.5
+11 | Durée ou intensité : Le nickelage d'une pièce | 23.5
+12 | Durée ou intensité : L'étamage d'un circuit | 23.5
+13 | Volume de gaz : Produire du dihydrogène | 23.5
+14 | Volume de gaz : Produire du dichlore | 23.5
+15 | Accumulateurs : La batterie au plomb | 23.6
+16 | Accumulateurs : La batterie d'une voiture électrique | 23.6
+17 | Pile à combustible : Fonctionnement | 23.6
+18 | Pile à combustible : Stocker l'électricité | 23.6
+19 | Organismes chlorophylliens : La photosynthèse | 23.6
+20 | Conversions d'énergie : Comparer les dispositifs | 23.6
+21 | Respirer dans la station spatiale | 23.1 23.2 23.3 23.4 23.5 | | bac
+22 | Déposer et récupérer des métaux | 23.2 23.3 23.4 23.5 | | bac
+23 | L'hydrogène, du vent à la route | 23.1 23.3 23.4 23.5 23.6 | | bac
+24 | Le chlore d'une piscine | 23.2 23.3 23.4 23.5 | | bac
