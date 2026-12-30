@@ -69,7 +69,7 @@
       const r = el('div', 'er-card pm-regle');
       r.innerHTML = '<h3 class="cours-titre">La règle</h3><p>' + comp.regle + '</p>' + comp.illus +
         '<div class="cle"><b class="cle-titre">Méthode.</b> ' + comp.methode + '</div>' +
-        '<p class="pm-petit"><a class="pm-lien-fiche" href="fiches.html#' + comp.id + '" target="_blank" rel="noopener">Fiche : ' + comp.titre + ' ↗</a></p>';
+        (EPM.voit('fiches') ? '<p class="pm-petit"><a class="pm-lien-fiche" href="fiches.html#' + comp.id + '" target="_blank" rel="noopener">Fiche : ' + comp.titre + ' ↗</a></p>' : '');
       zone.appendChild(r);
       EPM.monterCalc(r);
       // l'équation à résoudre
@@ -84,7 +84,7 @@
           const nouveaux = EPM.succesApres ? EPM.succesApres([{ r: p.comp, ok: pts / 2, diff: info.diff, aide: info.aide }], null) : [];
           // nouveaux succès obtenus avec cette équation (modules/mes-succes.js), au-dessus des boutons
           const ns = EPM.blocSucces ? EPM.blocSucces(nouveaux) : null;
-          if (ns) act.parentNode.insertBefore(ns, act);
+          if (ns && EPM.voit('succes')) act.parentNode.insertBefore(ns, act);
           if (f.length >= N) SOM.marquer({ fait: true });
           if (k < N - 1) {
             const b = bouton('btn-primary', 'Équation suivante →', () => {

@@ -275,6 +275,7 @@ html.pm-tiroir-ouvert { overflow: hidden; }
 
 /* ---------- accueil : conseil (la Découverte d'abord) et compteur ---------- */
 .pm-conseil { margin: 0 0 14px; line-height: 1.5; }
+.er-card .pm-travail { margin: 14px 0; text-align: left; }   /* travail demandé par le professeur (Éléa), dans une séance */
 .pm-conseil a { color: var(--accent-ink); font-weight: 700; }
 .som-compte { flex: none; font-size: .82rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 

@@ -537,7 +537,9 @@
   function choisir(comp, niv, deja) {
     deja = deja || [];
     const cl = EPM.reglages ? EPM.reglages().classe : 'tle';
-    let L = questions(comp).filter(q => RANG[q.classe] <= RANG[cl || 'tle']);
+    // compétence d'une classe suivante ajoutée par le professeur (Éléa) : questions de cette classe
+    const rang = Math.max(RANG[cl || 'tle'], EPM.prof ? RANG[EPM.C.R[comp].classe] : 0);
+    let L = questions(comp).filter(q => RANG[q.classe] <= rang);
     if (!L.length) L = questions(comp);
     const libres = L.filter(q => deja.indexOf(q.id) < 0);
     const base = libres.length ? libres : L;

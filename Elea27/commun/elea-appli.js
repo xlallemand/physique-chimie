@@ -9,14 +9,20 @@
        app: 'equations-physique-mobile',          préfixe des clés de stockage de l'application
        page: '../equations-physique-mobile/index.html',   accueil de l'application (cadre)
        titre: 'Équations en physique',
-       classe: '1re',                              classe choisie par le professeur (compétences notées)
-       familles: [{ id: 'MU', obj: 'C1-Produits-et-quotients' }, …],   grandes compétences notées
-       comps: [{ id: 'MU1', f: 'MU' }, …],         compétences de la classe (les seules notées)
-       succes: [{ id: 'regulier', obj: 'S01-Regulier' }, …],
+       classes: [['2de', '2de'], …], defaut: '2de',       niveaux ; niveau tant que le professeur n'a rien réglé
+       familles: [{ id: 'MU', obj: 'C1-Produits-et-quotients', nom }, …],   grandes compétences
+       comps: [{ id: 'MU1', f: 'MU', classe: '2de', titre }, …],            toutes les compétences
+       succes: [{ id: 'regulier', obj: 'S01-Regulier', nom }, …],
        nbOcc: 10,      questions prises en compte par compétence (les dernières, comme « Mon suivi »)
        minOcc: 4,      questions pour une compétence maîtrisée (statut « maîtrisée » de l'application)
        pleine: 4       questions à partir desquelles le taux de réussite n'est plus réduit
      }
+
+   Réglages du professeur (elea/elea-reglages.js, objet REG) : lus dans la description de
+   l'activité à chaque ouverture, gardés avec la progression de l'élève au cas où Éléa ne
+   répondrait pas la fois suivante, et donnés à l'application (EPM.prof, elea/elea-page.js).
+   Le professeur, lui, arrive sur le panneau des réglages ; « Essayer comme un élève » ouvre
+   l'application avec les réglages affichés, même pas encore enregistrés.
 
    Pourquoi un lanceur : l'application a plusieurs pages (accueil, séance,
    suivi, fiches…). Le lecteur SCORM de Moodle recharge les données du
@@ -30,17 +36,21 @@
      ELEA.stockage, elea/elea-page.js) : en mémoire, rien n'est écrit dans le
      navigateur (postes partagés) ; gardé par Éléa d'une séance à l'autre
      dans cmi.suspend_data (format compact, 4 096 caractères au plus) ;
-   - notes (meilleure note gardée) : une par grande compétence (famille) sur
-     les compétences de la classe, note d'une compétence = taux de réussite
-     de ses 10 dernières questions × min(nombre de questions, 4) / 4 ;
-     note de l'activité (carnet) = moyenne des notes des grandes compétences ;
+   - note de l'activité (carnet), selon les réglages du professeur :
+       « compétences » : moyenne des notes des grandes compétences (familles), sur les
+         compétences notées ; note d'une compétence = taux de réussite de ses 10 dernières
+         questions × min(nombre de questions, 4) / 4 ; meilleure note gardée, recalculée
+         si le professeur change les compétences notées ;
+       « séances » : moyenne des N meilleures séances ;
+     elle n'est envoyée que quand les séances demandées sont faites (N, 0 : tout de suite) ;
    - suivi du professeur (rapport « Objectifs » de l'activité) :
        C1-…, C2-… : grandes compétences, score = note sur 20 (la meilleure),
-                    statut : not attempted (rien fait), incomplete, passed
-                    (toutes ses compétences de la classe maîtrisées en ce moment) ;
+                    statut : not attempted (rien fait, ou aucune compétence notée), incomplete,
+                    passed (toutes ses compétences notées maîtrisées en ce moment) ;
        S01-…      : succès, score = niveau (0 aucun, 1 bronze, 2 argent,
                     3 or, 4 platine), statut : not attempted (0), incomplete
                     (1 à 3), passed (platine) ;
+       T1-Seances-terminees : score = nombre de séances, passed quand le compte est bon ;
    - statut de l'activité toujours « incomplete » : Moodle ne rouvre jamais
      l'activité en « révision » et garde la même tentative (suivi continu) ;
    - plein écran (ELEA.pleinEcran) : tout le lanceur, depuis un bouton des pages ;
@@ -54,6 +64,8 @@
   const NB_OCC = CFG.nbOcc || 10, MIN_OCC = CFG.minOcc || 4, PLEINE = CFG.pleine || 4;
   const LIMITE = 4000;                    // cmi.suspend_data : 4 096 caractères au plus en SCORM 1.2 strict
   const debut = Date.now();
+  const NB_SEANCES = 20;                  // meilleures notes de séance gardées (autant que de séances demandées au plus)
+  let O = REG.defaut(CFG.defaut);         // réglages du professeur, lus avant d'ouvrir l'application
 
   /* =====================================================================
      Stockage en mémoire (partagé par toutes les pages du cadre)
@@ -80,6 +92,8 @@
   /* =====================================================================
      Format compact de cmi.suspend_data
      { v: 1, m: { <famille>: meilleure note }, k: { <suffixe>: valeur }   autres clés de l'application
+       g: signature des compétences notées qui ont donné ces meilleures notes, p: code des réglages du professeur
+       q: séances terminées { n: nombre, t: date de la dernière (secondes, base 36), h: 'note,note,…' les meilleures }
        s: suivi   { t: T0, r: { <comp>: 'ttttttO…' }, n: 'ttttttXnote,…' }
                   t : secondes depuis T0 en base 36 sur 6 caractères ; O : 0, 1 ou 2 (ok × 2) ; X : type de note
        u: succès  { c, j: 'jjj…', e: { <ensemble>: [ids] ou '~jjj…' }, o: { <succès>: 't,t,t,t' } }
@@ -150,7 +164,7 @@
     const essais = [[20, 400], [10, 150], [5, 60], [3, 20]];
     let txt = '';
     for (const [nbNotes, nbJours] of essais) {
-      const P = { v: 1, m: meilleures, k: {} };
+      const P = { v: 1, m: meilleures, k: {}, g: signature(), p: REG.versCode(O).slice(17, -2), q: { n: seances.n, t: b36(seances.t), h: seances.h.join(',') } };
       stock.forEach((val, cle) => {
         if (cle.indexOf(PRE) !== 0) return;
         const suf = cle.slice(PRE.length);
@@ -165,10 +179,17 @@
     }
     return txt;
   }
+  const garde = { signature: null, code: null };          // ce que contenait la progression de l'élève
   function deballer(txt) {
     let P;
     try { P = JSON.parse(txt); } catch (e) { return; }
     if (!P || P.v !== 1) return;
+    if (typeof P.g === 'string') garde.signature = P.g;
+    if (typeof P.p === 'string') garde.code = '[[reglages-appli ' + P.p + ']]';
+    if (P.q && typeof P.q === 'object') {
+      seances.n = +P.q.n || 0; seances.t = de36(P.q.t);
+      seances.h = String(P.q.h || '').split(',').filter(Boolean).map(Number).filter(x => !isNaN(x));
+    }
     Object.keys(P.k || {}).forEach(suf => { const v = P.k[suf]; stock.set(PRE + suf, typeof v === 'string' ? v : JSON.stringify(v)); });
     if (P.s) stock.set(PRE + 'suivi', JSON.stringify(deballerSuivi(P.s)));
     if (P.u) stock.set(PRE + 'succes', JSON.stringify(deballerSucces(P.u)));
@@ -178,12 +199,38 @@
   /* =====================================================================
      Notes des grandes compétences, niveaux des succès
      ===================================================================== */
-  const meilleures = {};                  // meilleure note de chaque famille (jamais en baisse)
+  const meilleures = {};                  // meilleure note de chaque famille (jamais en baisse, à compétences notées inchangées)
+  const seances = { n: 0, t: 0, h: [] };  // séances terminées : nombre, date de la dernière, meilleures notes
+  // compétences notées (note des séances : les compétences proposées, pour le rapport « Objectifs »)
+  const notees = () => (O.note === 'comp' ? O.notees : O.comps);
+  // signature courte de la liste des compétences notées
+  const signature = () => { let h = 7; notees().slice().sort().join().split('').forEach(c => { h = (h * 31 + c.charCodeAt(0)) >>> 0; }); return h.toString(36); };
+  // séances terminées depuis le dernier compte (notes ajoutées au suivi par l'application)
+  function compterSeances() {
+    const s = lireJSON(PRE + 'suivi') || {};
+    let der = seances.t;
+    (Array.isArray(s.notes) ? s.notes : []).forEach(x => {
+      const t = Array.isArray(x) ? Math.floor(x[0] / 1000) : 0;
+      if (t <= seances.t || typeof x[2] !== 'number') return;
+      seances.n++; seances.h.push(x[2]); der = Math.max(der, t);
+    });
+    seances.t = der;
+    seances.h.sort((a, b) => b - a).splice(NB_SEANCES);
+    return seances;
+  }
+  // note de l'activité (null : pas encore)
+  function noteActivite(F) {
+    const s = compterSeances();
+    if (s.n < O.seances) return null;
+    if (O.note === 'seances') return s.n ? arrondi(s.h.slice(0, O.seances).reduce((a, x) => a + x, 0) / O.seances) : null;
+    const L = F.filter(x => x.nb);
+    return L.some(x => x.statut !== 'not attempted') ? arrondi(L.reduce((a, x) => a + x.note, 0) / L.length) : null;
+  }
   const arrondi = x => Math.round(x * 10) / 10;
   function etatFamilles() {
-    const s = lireJSON(PRE + 'suivi') || {}, r = s.r || {};
+    const s = lireJSON(PRE + 'suivi') || {}, r = s.r || {}, N = notees();
     return CFG.familles.map(f => {
-      const L = CFG.comps.filter(c => c.f === f.id);
+      const L = CFG.comps.filter(c => c.f === f.id && N.indexOf(c.id) >= 0);
       let somme = 0, vues = 0, maitrisees = 0;
       L.forEach(c => {
         const l = (Array.isArray(r[c.id]) ? r[c.id] : []).slice(-NB_OCC);
@@ -194,7 +241,7 @@
       });
       const note = L.length ? arrondi(20 * somme / L.length) : 0;
       meilleures[f.id] = Math.max(meilleures[f.id] || 0, note);
-      return { f, note: meilleures[f.id], statut: !vues ? 'not attempted' : maitrisees === L.length ? 'passed' : 'incomplete' };
+      return { f, nb: L.length, note: meilleures[f.id], statut: !vues ? 'not attempted' : maitrisees === L.length ? 'passed' : 'incomplete' };
     });
   }
   function niveauxSucces() {
@@ -229,7 +276,9 @@
     const statut = lire('cmi.core.lesson_status');
     if (statut === '' || statut === 'not attempted') ecrire('cmi.core.lesson_status', 'incomplete');
     deballer(lire('cmi.suspend_data'));
-    // meilleures notes déjà transmises (objectifs), au cas où le stockage aurait été perdu
+  }
+  // meilleures notes déjà transmises (objectifs), au cas où la progression aurait été perdue
+  function meilleuresTransmises() {
     const nb = parseInt(lire('cmi.objectives._count'), 10) || 0;
     for (let i = 0; i < nb; i++) {
       const id = lire('cmi.objectives.' + i + '.id'), f = CFG.familles.find(x => x.obj === id);
@@ -237,8 +286,22 @@
       if (f && !isNaN(s)) meilleures[f.id] = Math.max(meilleures[f.id] || 0, s);
     }
   }
-  // première ouverture : la classe de l'élève est d'abord celle du professeur (il peut la changer dans les réglages)
-  if (!stock.has(PRE + 'reglages')) stock.set(PRE + 'reglages', JSON.stringify({ classe: CFG.classe }));
+  // réglages du professeur appliqués à la progression de l'élève
+  function appliquer(o) {
+    const avant = garde.code && REG.depuisCode(garde.code);
+    O = o;
+    // autres compétences notées : les meilleures notes sont recalculées
+    if (garde.signature !== null && garde.signature !== signature()) Object.keys(meilleures).forEach(f => { delete meilleures[f]; });
+    garde.signature = signature();
+    garde.code = REG.versCode(o);
+    // la classe de l'élève est celle du professeur : à la première ouverture, si le professeur en change, ou s'il ne laisse pas le choix
+    const r = lireJSON(PRE + 'reglages') || {};
+    if (!r.classe || !o.classeLibre || (avant && avant.classe !== o.classe)) {
+      r.classe = o.classe;
+      stock.set(PRE + 'reglages', JSON.stringify(r));
+    }
+    compterSeances();
+  }
 
   // envoie à Éléa : objectifs (grandes compétences puis succès), note de l'activité, stockage
   function synchroniser() {
@@ -258,11 +321,13 @@
     };
     F.forEach(x => objectif(x.f.obj, x.note, 20, x.statut));
     S.forEach(x => objectif(x.x.obj, x.niv, 4, x.niv === 0 ? 'not attempted' : x.niv === 4 ? 'passed' : 'incomplete'));
-    // note de l'activité : moyenne des grandes compétences (dès la première question)
-    if (F.some(x => x.statut !== 'not attempted')) {
+    const note = noteActivite(F), n = Math.min(100, seances.n);
+    objectif('T1-Seances-terminees', n, 100, !n ? 'not attempted' : O.seances && n >= O.seances ? 'passed' : 'incomplete');
+    // note de l'activité (selon les réglages du professeur, quand les séances demandées sont faites)
+    if (note !== null) {
       ecrire('cmi.core.score.min', 0);
       ecrire('cmi.core.score.max', 20);
-      ecrire('cmi.core.score.raw', arrondi(F.reduce((a, x) => a + x.note, 0) / F.length));
+      ecrire('cmi.core.score.raw', note);
     }
     ecrire('cmi.suspend_data', empaqueter());
     api.LMSCommit('');
@@ -302,20 +367,72 @@
   const ecoutesPE = [];
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => D.addEventListener(ev, () => ecoutesPE.forEach(fn => { try { fn(enPleinEcran()); } catch (e) { /* page du cadre déjà quittée */ } })));
 
+  /* =====================================================================
+     Réglages du professeur donnés à l'application (EPM.prof : modules/epm.js)
+     ===================================================================== */
+  const ensemble = l => { const s = {}; l.forEach(id => { s[id] = true; }); return s; };
+  // ce que l'élève doit faire et comment il est noté (accueil et séances)
+  function travail() {
+    const N = O.seances, n = compterSeances().n, P = REG.pluriel;
+    const compte = N ? 'Séances terminées : <b>' + Math.min(n, N) + ' / ' + N + '</b>' + (n >= N ? ' ✓' : '') + '. ' : '';
+    const notees = O.notees.length === O.comps.length ? 'les compétences' : O.modules.suivi ? 'les compétences marquées « notée » dans Mon suivi' : P(O.notees.length, 'compétence');
+    const regle = O.note === 'seances' ? 'Ta note : ' + (N > 1 ? 'la moyenne de tes ' + N + ' meilleures séances' : 'ta meilleure séance') + '.'
+      : 'Ta note : ta réussite sur ' + notees + ', la meilleure est gardée.';
+    return '<b>Ton travail.</b> ' + compte + regle + (N && n < N ? ' Elle arrive quand tu as terminé ' + P(N, 'séance') + '.' : '');
+  }
+  const pourAppli = () => ({
+    classe: O.classe, classeLibre: O.classeLibre, comps: ensemble(O.comps),
+    notees: O.note === 'comp' ? ensemble(O.notees) : null,
+    choix: O.choix, nb: O.nb, diff: O.diff, aides: Object.assign({}, O.aides), modules: Object.assign({}, O.modules), travail,
+  });
+
   window.ELEA = {
-    stockage, classe: CFG.classe, pleinEcran, enPleinEcran, pleinEcranPossible,
+    stockage, get prof() { return pourAppli(); }, get reglages() { return O; }, pleinEcran, enPleinEcran, pleinEcranPossible,
     // une page du cadre suit le plein écran (elle se désinscrit en partant)
     surPleinEcran: fn => { ecoutesPE.push(fn); return () => { const k = ecoutesPE.indexOf(fn); if (k >= 0) ecoutesPE.splice(k, 1); }; },
   };
 
-  /* ---------- Le cadre de l'application ---------- */
-  function ouvrir() {
+  /* ---------- L'application dans son cadre, ou le panneau du professeur ---------- */
+  const zone = D.getElementById('lanceur');
+  function ouvrir(essai) {
+    zone.innerHTML = '';
+    // professeur : barre pour revenir aux réglages
+    if (essai) {
+      const barre = D.createElement('div');
+      barre.className = 'epr-barre';
+      barre.innerHTML = '<span>Essai : ce que voit un élève</span>';
+      const b = D.createElement('button');
+      b.type = 'button'; b.className = 'btn-small'; b.textContent = '⚙ Réglages du professeur';
+      b.addEventListener('click', essai);
+      barre.appendChild(b);
+      zone.appendChild(barre);
+    }
     const f = D.createElement('iframe');
     f.id = 'appli';
     f.title = CFG.titre;
     f.setAttribute('allow', 'fullscreen');
     f.src = CFG.page;
-    D.body.appendChild(f);
+    zone.appendChild(f);
   }
-  if (D.body) ouvrir(); else D.addEventListener('DOMContentLoaded', ouvrir);
+  // o : réglages affichés ; enregistres : ceux qu'Éléa a gardés (null : rien encore)
+  function panneau(o, enregistres) {
+    zone.innerHTML = '<div id="reglages"></div>';
+    let dernier = enregistres;
+    REG.panneau(zone.firstChild, o, {
+      enregistres,
+      surEnregistre: x => { dernier = x; },
+      surEssai: x => { appliquer(x); ouvrir(() => panneau(x, dernier)); },
+    });
+  }
+
+  // réglages lus dans Éléa ; sinon les derniers connus de l'élève ; sinon ceux du niveau par défaut
+  REG.charger().then(r => {
+    if (garde.signature === null) meilleuresTransmises();
+    const o = r.o || (garde.code && REG.depuisCode(garde.code)) || REG.defaut(CFG.defaut);
+    appliquer(o);
+    if (r.prof) { panneau(o, r.o); return; }
+    ouvrir();
+    // note et objectifs à jour si les réglages ont changé depuis la dernière fois
+    if (stock.has(PRE + 'suivi')) { sale = true; synchroniser(); }
+  });
 })();

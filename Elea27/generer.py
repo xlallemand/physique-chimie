@@ -11,7 +11,7 @@ Pour chaque application, écrit Elea27/<application>/ :
   - PROCEDURE.md        import, vérifications, mise à jour.
 Le plan est lu dans l'application (const PLAN, SOM.init) : rien d'autre à décrire.
 Application mobile (outil/mobile.py : equations-physique-mobile) : une seule activité (toute l'application),
-un parcours par classe : <application>-2de.mbz, -1re.mbz, -tle.mbz.
+le même parcours pour toutes les classes ; le professeur le règle dans Éléa en ouvrant l'activité.
 Python 3 et sa bibliothèque standard uniquement, aucune connexion nécessaire.
 Choix et réglages : Elea27/README.md.
 """
@@ -26,7 +26,7 @@ DEPOT = ELEA.parent
 
 
 def generer(appli):
-    if appli in mobile.MOBILES:                      # application mobile : une activité, un parcours par classe
+    if appli in mobile.MOBILES:                      # application mobile : une activité, réglée par le professeur dans Éléa
         mobile.generer(DEPOT, ELEA, appli, mbz, procedure.ecrire_mobile)
         return
     app = plan.lire_application(DEPOT, appli)

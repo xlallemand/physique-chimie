@@ -296,3 +296,12 @@ Modèles : `modules/mes-succes.js` de `equations-college/` et `fractions-college
 3. Pages : `../../assets/succes.css` après le CSS de l'application, `../../assets/succes.js` après `sommaire.js`, `mes-succes.js` après le moteur.
 4. `sw.js` : ajouter `../assets/succes.js`, `../assets/succes.css` et `./modules/mes-succes.js` à `FICHIERS`, changer `VERSION`.
 5. `sauvegarde.js` : la clé `<id>-succes` prend le type `succes` (même nettoyage et même fusion que `assets/progression.js`, qui la reconnaît déjà pour toutes les applications).
+
+## 13. Réglages du professeur dans Éléa (`XX.prof`)
+
+Dans Éléa (dossier `Elea27/`, §5 bis de son README), le professeur règle l'application en ouvrant l'activité. Le lanceur donne ses choix à l'application **avant** le moteur, dans `XX.prof` (forme décrite en tête de `equations-physique-mobile/modules/epm.js`, première application concernée). Partout ailleurs `XX.prof` n'existe pas et l'application doit rester exactement la même.
+
+- Une page ne lit pas la classe ou le nombre de questions en dur : `XX.NB`, `XX.permise(id)`, `XX.voit('fiches')`, `XX.choixAuto()`, `XX.choixEleve()`.
+- Tout lien vers un module masquable passe par `XX.voit(…)` (`decouverte`, `suivi`, `fiches`, `papier`, `succes`, `visite`), et les textes qui le citent aussi.
+- Aides d'une séance : `opts.aides` de la question ; sans la solution, un bouton « Passer » (0 point) évite d'être bloqué.
+- Nouvelle compétence, nouveau module ou nouvelle aide : vérifier le panneau (`Elea27/commun/elea-reglages.js`), régénérer (`python3 Elea27/generer.py <application>`) et relancer `Elea27/test-moodle/reglages-prof.js`.

@@ -23,11 +23,14 @@
   'use strict';
   const EPM = window.EPM, C = EPM.C;
   const el = EPM.el, bouton = EPM.bouton;
-  const NB = 5;
+  const NB = EPM.NB;                                // 5, ou le choix du professeur (Éléa)
+  const P = EPM.prof || null, voit = EPM.voit;      // réglages du professeur (Éléa), voir epm.js
   const RAISONS = { 'à travailler': 'à travailler', fragile: 'fragile', 'en cours': 'en cours', nouvelle: 'nouvelle', 'révision': 'révision' };
 
   function seance(zone) {
-    const demande = (/#comp=([A-Z0-9,]+)/.exec(location.hash) || [])[1];
+    // compétences demandées par l'adresse (sans effet si le professeur a choisi)
+    let demande = EPM.choixEleve() ? (/#comp=([A-Z0-9,]+)/.exec(location.hash) || [])[1] : null;
+    if (demande && P) demande = demande.split(',').filter(id => C.R[id] && EPM.permise(id)).join(',');
     let plan, k, points, res;
     const NOTE_SUITE = 'Les changements de classe et de compétences s’appliquent à la prochaine séance.';
     // séance pas encore commencée (sauf compétences demandées par l'adresse) : un changement de compétences refait aussitôt la proposition
@@ -44,13 +47,15 @@
       k = 0; points = 0; res = [];
       zone.innerHTML = '';
       const c = el('div', 'er-card');
-      const auto = !demande && EPM.reglages().auto;
+      const auto = !demande && EPM.choixAuto();
       c.appendChild(el('h3', 'pm-h3', 'Ta séance : ' + NB + ' équations'));
       // conseil : la Découverte d'abord
-      if (EPM.decouverteFaits().length < EPM.DECOUVERTE.length) {
+      const tr = EPM.blocTravail();
+      if (tr) c.appendChild(tr);
+      if (voit('decouverte') && EPM.decouverteFaits().length < EPM.DECOUVERTE.length) {
         c.appendChild(el('div', 'callout callout-accent pm-conseil', 'Tu découvres l’application ? Commence par la <a href="decouverte.html">Découverte des méthodes</a> : une règle par équation, dans l’ordre. Reviens ensuite t’entraîner ici.'));
       }
-      c.appendChild(el('p', 'pm-petit', demande ? 'Les compétences demandées :' : auto ? 'Choisies automatiquement d’après ton suivi (classe : ' + EPM.NOM_CLASSE[EPM.reglages().classe] + ') :' : 'Les compétences cochées dans tes réglages :'));
+      c.appendChild(el('p', 'pm-petit', demande ? 'Les compétences demandées :' : auto ? 'Choisies automatiquement d’après ton suivi (classe : ' + EPM.NOM_CLASSE[EPM.reglages().classe] + ') :' : EPM.choixEleve() ? 'Les compétences cochées dans tes réglages :' : 'Les compétences choisies par ton professeur :'));
       const vus = [];
       const ul = el('ul', 'pm-plan');
       plan.forEach(p => {
@@ -60,18 +65,25 @@
         ul.appendChild(el('li', '', '<b>' + C.R[p.comp].titre + '</b> <span class="pm-petit">· ' + EPM.pluriel(n, 'question') + (r ? ' · ' + r : '') + '</span>'));
       });
       c.appendChild(ul);
-      c.appendChild(el('div', 'cle', '<b class="cle-titre">Barème.</b> 2 points pour une équation résolue sans erreur, 1 point après une erreur (étape fausse ou déplacement refusé), 0 si tu affiches la solution. Le rappel, les indices et l’exemple sont gratuits. Note sur 20.'));
+      // aides gratuites (celles que le professeur autorise)
+      const aides = P ? P.aides : { rappel: true, indice: true, exemple: true, solution: true };
+      const G = [[aides.rappel, 'le rappel'], [aides.indice, 'les indices'], [aides.exemple, 'l’exemple']].filter(x => x[0]).map(x => x[1]);
+      const lg = G.length > 1 ? G.slice(0, -1).join(', ') + ' et ' + G[G.length - 1] : G[0] || '';
+      const gratuit = lg ? lg.charAt(0).toUpperCase() + lg.slice(1) + (G.length > 1 || G[0] === 'les indices' ? ' sont gratuits. ' : ' est gratuit. ') : '';
+      c.appendChild(el('div', 'cle', '<b class="cle-titre">Barème.</b> 2 points pour une équation résolue sans erreur, 1 point après une erreur (étape fausse ou déplacement refusé), 0 si tu ' + (aides.solution ? 'affiches la solution' : 'passes la question') + '. ' + gratuit + 'Note sur 20.'));
       c.appendChild(el('p', 'pm-petit', 'Déplace les grandeurs dans l’équation et utilise les outils de la réserve, puis touche « Vérifier l’étape ». La question est finie quand la grandeur demandée est seule, à gauche du signe =.'));
       const r = el('div', 'er-actions');
       r.appendChild(bouton('btn-primary', 'Commencer →', () => question()));
-      r.appendChild(bReglages);
-      r.appendChild(bouton('btn-small pm-a-droite', '📄 Version papier', () => papier()));
+      if (!P || P.classeLibre || EPM.choixEleve()) r.appendChild(bReglages);
+      if (voit('papier')) r.appendChild(bouton('btn-small pm-a-droite', '📄 Version papier', () => papier()));
       c.appendChild(r);
       zone.appendChild(c);
     }
 
     // difficulté : d'après le suivi, puis ajustée selon la question précédente de la même compétence
+    // (difficulté fixe : réglage du professeur)
     function niveau(comp) {
+      if (P && P.diff !== 'p') return +P.diff;
       let n = EPM.niveauDe(comp);
       const avant = res.filter(x => x.comp === comp);
       if (avant.length) {
@@ -98,6 +110,7 @@
       c.appendChild(el('p', 'er-q-nom', C.R[p.comp].titre + (r ? ' <span class="pm-tag">' + r + '</span>' : '')));
       zone.appendChild(c);
       (co ? EPM.QC : EPM.Q).monter(c, q, {
+        aides: P ? P.aides : null,
         surFin: (pts, act, info) => {
           points += pts;
           res.push({ comp: p.comp, niv: q.diff, pts, cle: q.cle });
@@ -202,7 +215,7 @@
       zone.innerHTML = '';
       const n = res.filter(x => x.pts).length;
       const c = el('div', 'er-card er-fin');
-      const msg = n === NB ? 'Tout trouvé ! Bravo.' : n >= 3 ? 'Très bien : continue comme ça.' : 'Relis les fiches de ces compétences, puis refais une séance.';
+      const msg = n === NB ? 'Tout trouvé ! Bravo.' : n >= 0.6 * NB ? 'Très bien : continue comme ça.' : (voit('fiches') ? 'Relis les fiches de ces compétences, puis refais' : 'Revois les résolutions, puis refais') + ' une séance.';
       c.innerHTML = '<span class="er-badge">VERSION PAPIER TERMINÉE</span><p class="er-trophee">' + msg + '</p><div class="er-score">' + n + '<small>/' + NB + '</small></div><p class="er-score-pct">' + (n > 1 ? 'questions trouvées' : 'question trouvée') + '</p>';
       const g = el('div', 'er-recap');
       res.forEach((x, i) => g.appendChild(el('div', x.pts ? 'ok' : 'ko', '<b>Q' + (i + 1) + '</b>' + (x.pts ? '✓' : '✗'))));
@@ -211,12 +224,12 @@
       // succès « Version papier » (modules/mes-succes.js)
       if (EPM.succesPapier) {
         const ns = EPM.blocSucces(EPM.succesPapier(n, NB));
-        if (ns) c.appendChild(ns);
+        if (ns && voit('succes')) c.appendChild(ns);
       }
       const a = el('div', 'er-actions');
       a.appendChild(bouton('btn-primary', 'Nouvelle séance →', () => { if (demande) history.replaceState(null, '', location.pathname); location.reload(); }));
-      const s = el('a', 'btn-secondary', 'Mon suivi'); s.href = 'suivi.html'; a.appendChild(s);
-      const f = el('a', 'btn-secondary', 'Fiches des compétences'); f.href = 'fiches.html'; a.appendChild(f);
+      const s = el('a', 'btn-secondary', 'Mon suivi'); s.href = 'suivi.html'; if (voit('suivi')) a.appendChild(s);
+      const f = el('a', 'btn-secondary', 'Fiches des compétences'); f.href = 'fiches.html'; if (voit('fiches')) a.appendChild(f);
       c.appendChild(a);
       zone.appendChild(c);
     }
@@ -228,7 +241,7 @@
       zone.innerHTML = '';
       const c = el('div', 'er-card er-fin');
       const pct = Math.round(100 * points / (2 * NB));
-      const msg = pct === 100 ? 'Sans faute ! Bravo.' : pct >= 70 ? 'Très bien : continue comme ça.' : pct >= 50 ? 'C’est bien parti : refais une séance pour consolider.' : 'Ces compétences demandent encore du travail : relis leurs fiches et refais une séance.';
+      const msg = pct === 100 ? 'Sans faute ! Bravo.' : pct >= 70 ? 'Très bien : continue comme ça.' : pct >= 50 ? 'C’est bien parti : refais une séance pour consolider.' : 'Ces compétences demandent encore du travail : ' + (voit('fiches') ? 'relis leurs fiches et refais' : 'refais') + ' une séance.';
       c.innerHTML = '<span class="er-badge">SÉANCE TERMINÉE</span><p class="er-trophee">' + msg + '</p><div class="er-score">' + EPM.virg(note) + '<small>/20</small></div><p class="er-score-pct">' + pct + ' % des points</p>';
       const g = el('div', 'er-recap');
       res.forEach((x, i) => g.appendChild(el('div', x.pts === 2 ? 'ok' : x.pts === 0 ? 'ko' : '', '<b>Q' + (i + 1) + '</b>' + x.pts + ' pt' + (x.pts > 1 ? 's' : ''))));
@@ -246,11 +259,14 @@
       c.appendChild(ul);
       // nouveaux succès de la séance (modules/mes-succes.js)
       const ns = EPM.blocSucces ? EPM.blocSucces(EPM.nouveauxSucces) : null;
-      if (ns) c.appendChild(ns);
+      if (ns && voit('succes')) c.appendChild(ns);
+      // séances demandées par le professeur : où en est l'élève
+      const tr = EPM.blocTravail();
+      if (tr) c.appendChild(tr);
       const a = el('div', 'er-actions');
       a.appendChild(bouton('btn-primary', 'Nouvelle séance →', () => { if (demande) history.replaceState(null, '', location.pathname); location.reload(); }));
-      const s = el('a', 'btn-secondary', 'Mon suivi'); s.href = 'suivi.html'; a.appendChild(s);
-      const f = el('a', 'btn-secondary', 'Fiches des compétences'); f.href = 'fiches.html'; a.appendChild(f);
+      const s = el('a', 'btn-secondary', 'Mon suivi'); s.href = 'suivi.html'; if (voit('suivi')) a.appendChild(s);
+      const f = el('a', 'btn-secondary', 'Fiches des compétences'); f.href = 'fiches.html'; if (voit('fiches')) a.appendChild(f);
       c.appendChild(a);
       zone.appendChild(c);
       if (pct === 100) EPM.confettis();

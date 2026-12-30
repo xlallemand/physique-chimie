@@ -15,7 +15,7 @@ Ce document garde les choix, les méthodes et l'état d'avancement pour reprendr
 | 3. Validation de l'import sur Éléa par l'enseignant | **validée** (12/10/2026) : restauration du `.mbz` réussie, notes remontées dans Éléa |
 | 4. Outil local `generer.py` (§6) | fait : Conversions complète et pH générés, testés sur Moodle 4.5 local (§7) ; **en attente de validation sur Éléa** |
 | 5. Autres applications | à faire après l'étape 4 (§8) |
-| 6. Application mobile Équations en physique (§5 bis) | faite : un parcours par classe, testé sur Moodle 4.5 local ; **en attente de validation sur Éléa** |
+| 6. Application mobile Équations en physique (§5 bis) | faite : un seul parcours, réglé par le professeur dans Éléa (30/12/2026), testé sur Moodle 4.5 local ; **en attente de validation sur Éléa** |
 
 Décisions de l'enseignant (12/10/2026) : **toutes les pages** du plan deviennent des activités ; note globale = **moyenne des séries faites** ; page d'exercices **sans note** (achevée quand tous les exercices sont faits) ; appli multi-pages d'essai : **pH**.
 
@@ -97,16 +97,18 @@ Décisions de l'enseignant (13/12/2026) pour `equations-physique-mobile` :
 
 - **une seule activité** qui contient toute l'application (accueil, découverte, séances, suivi, fiches) ; **sans la sauvegarde** (zone, pastille, rappel, écrans de la visite guidée, installation) ;
 - **plein écran** : bouton ⛶ dans l'application (barre de l'accueil, sommaire de l'ordinateur, bandeau du téléphone ; masqué si le navigateur ne le permet pas : Safari sur iPhone) ;
-- **classe fixée par le professeur** : un parcours par classe (`-2de`, `-1re`, `-tle`) ; l'élève garde le réglage « Ma classe » (la classe du parcours au départ), les compétences des classes suivantes ne sont pas notées ;
-- **note d'une grande compétence** (famille) sur 20 : moyenne, sur ses compétences de la classe, de taux de réussite (10 dernières questions) × min(questions ; 4) / 4 ; **meilleure note gardée** ; note de l'activité = moyenne des grandes compétences ; pas d'autre réglage ;
-- **succès** suivis sans note (niveau de chaque succès), version papier gardée.
+- **réglages faits dans Éléa par le professeur** (30/12/2026, remplace « un parcours par classe ») : un seul `.mbz` ; le professeur ouvre l'activité, arrive sur « Réglages », choisit le niveau et ajuste compétences (proposées, notées), choix des compétences, questions par séance, difficulté, aides, modules visibles, note et séances demandées ; « Essayer comme un élève », puis « Enregistrer pour les élèves ». Sans réglage enregistré : 2de, tout proposé, tout noté ;
+- **note**, au choix du professeur : par compétences (note d'une grande compétence sur 20 = moyenne, sur ses compétences notées, de taux de réussite (10 dernières questions) × min(questions ; 4) / 4 ; meilleure note gardée ; note de l'activité = moyenne des grandes compétences) ou moyenne des N meilleures séances ; envoyée quand les séances demandées sont faites ;
+- **succès** suivis sans note (niveau de chaque succès), version papier gardée (tous deux masquables).
 
 Montage (`outil/mobile.py`, `commun/elea-appli.js`, `commun/elea-page.js`) :
 
-- Le lecteur SCORM de Moodle recharge les données du serveur à chaque `LMSInitialize` : changer de page dans le SCO ferait perdre ce qui vient d'être écrit. La page lancée est donc un **lanceur** (`elea/lanceur.html`) qui reste ouvert, garde la connexion SCORM et le stockage, et affiche l'application dans un cadre (même origine). Chaque page de l'application commence par `elea/elea-page.js` : `localStorage` = stockage du lanceur, pastille Sauvegarde masquée, boutons plein écran, phrase des réglages sur la classe notée.
+- Le lecteur SCORM de Moodle recharge les données du serveur à chaque `LMSInitialize` : changer de page dans le SCO ferait perdre ce qui vient d'être écrit. La page lancée est donc un **lanceur** (`elea/lanceur.html`) qui reste ouvert, garde la connexion SCORM et le stockage, et affiche l'application dans un cadre (même origine). Chaque page de l'application commence par `elea/elea-page.js` : `localStorage` = stockage du lanceur, pastille Sauvegarde masquée, boutons plein écran, réglages du professeur (`EPM.prof`).
+- **Réglages du professeur** (`commun/elea-reglages.js`) : un paquet SCORM ne peut rien enregistrer pour toute la classe ; ils sont donc écrits en code court dans la **description** de l'activité (`[[reglages-appli v=1 c=1re p=* …]]`, format en tête du fichier). Écriture : le formulaire « Paramètres » de l'activité est envoyé avec la session du professeur, Moodle vérifie ses droits ; si l'envoi échoue, le code est donné à coller à la main. Lecture à chaque ouverture : `mod/scorm/view.php?preventskip=1`. Le dernier code lu est gardé avec la progression de l'élève, au cas où la page ne répondrait pas. Il suit l'activité dupliquée ou sauvegardée.
+- L'application reçoit ces réglages dans `EPM.prof` (docs/applications-mobiles.md §13) ; absents ailleurs qu'à Éléa, l'application est alors complète.
 - Stockage de l'application gardé dans `cmi.suspend_data` (format compact : 10 dernières questions par compétence à la seconde près, notes et jours d'activité réduits si besoin) : **moins de 4 000 caractères** même pour un élève très actif (limite SCORM 1.2 stricte ; Moodle en accepte 64 000 si le mode « standard SCORM » est désactivé).
 - Statut toujours `incomplete`, nouvelle tentative jamais forcée : même tentative d'une séance à l'autre, jamais de mode « révision ». Achèvement : quand l'élève a une note. Note : `cmi.core.score.raw` (méthode « note la plus haute », sur 20).
-- Suivi du professeur : **rapport « Objectifs »** de l'activité (option « Show objective score ») : `C1-…` à `C4-…` (grandes compétences, score = note sur 20, statut `passed` si toutes maîtrisées), `S01-…` à `S18-…` (succès, score = niveau 0 à 4). Index d'objectifs fixes, toujours écrits dans le même ordre.
+- Suivi du professeur : **rapport « Objectifs »** de l'activité (option « Show objective score ») : `C1-…` à `C4-…` (grandes compétences, score = note sur 20, statut `passed` si toutes maîtrisées), `S01-…` à `S18-…` (succès, score = niveau 0 à 4), `T1-Seances-terminees`. Index d'objectifs fixes, toujours écrits dans le même ordre.
 - Le paquet ne contient ni `modules/sauvegarde.js`, ni service worker, ni manifeste ; la visite guidée (`modules/tutoriel.js`) est modifiée dans la copie du paquet (remplacements vérifiés : l'outil s'arrête si l'application a changé).
 
 ## 6. Organisation du dossier
@@ -120,10 +122,12 @@ Elea27/
     paquet.py                     paquets SCORM 1.2 (fichiers, pont, Tailwind et police embarqués, manifeste)
     mbz.py                        écriture du .mbz (format Moodle 4.1)
     procedure.py                  PROCEDURE.md de chaque application
-    mobile.py                     application mobile : une activité, un parcours par classe (§5 bis)
+    mobile.py                     application mobile : une activité, réglée par le professeur (§5 bis)
+    procedure_mobile.md           texte de son PROCEDURE.md
   commun/                         fichiers copiés dans chaque paquet (dossier elea/ du zip)
     elea-scorm.js                 pont SCORM
     elea-appli.js, elea-page.js   lanceur et pages d'une application mobile (§5 bis)
+    elea-reglages.js, .css        réglages du professeur d'une application mobile (§5 bis)
     vendor/                       Tailwind embarqué + licence
     police/                       police embarquée + licence
   conversions/, ph/               SORTIES de l'outil (ne pas modifier à la main) :
@@ -168,11 +172,19 @@ Remonter l'environnement de test (session Claude) :
 
 Fait pour Équations en physique (`test-moodle/appli-mobile.js`, élève neuf), tout est passé :
 
-- restauration de `equations-physique-mobile-1re.mbz` : une activité, note sur 20, nouvelle tentative jamais forcée, achèvement à la note ;
+- restauration de `equations-physique-mobile.mbz` : une activité, note sur 20, nouvelle tentative jamais forcée, achèvement à la note ;
 - visite guidée en 9 écrans (sans sauvegarde ni installation), aucune mention de la sauvegarde ; plein écran dans le lecteur Moodle (ordinateur et Android émulé), retour avec le même bouton ;
 - séance jouée (solutions affichées) puis suivi complété : objectifs C1 7,5 ; C2 4 ; C3 0 ; C4 0, note **2,9** au carnet, activité achevée ; « Quitter l'activité » puis retour : visite non rouverte, suivi, succès et classe retrouvés ;
 - rapport « Objectifs » : une colonne statut et une colonne score par grande compétence et par succès ;
 - avec un faux lecteur SCORM (limite 4 096) : élève très actif (24 compétences × 30 questions, 100 séances, 300 jours, 18 succès) → 3 533 caractères, relecture exacte ; la meilleure note reste après des erreurs.
+
+Réglages du professeur (`test-moodle/reglages-prof.js`, activité fraîchement restaurée), tout est passé :
+
+- professeur : panneau à l'ouverture, essai comme un élève, enregistrement, réouverture ; élève : application directement, réglages appliqués, écriture refusée par Moodle ;
+- note des meilleures séances envoyée seulement quand les séances demandées sont faites ; réglages changés après le travail de l'élève : progression et tentative gardées, note recalculée ;
+- activité dupliquée : la copie garde les réglages, puis se règle sans toucher à l'original ;
+- page de l'activité inaccessible : derniers réglages connus de l'élève.
+- À vérifier sur Éléa : l'enregistrement depuis le panneau (thème et version différents), l'ouverture sur iPhone (Safari).
 
 ## 8. Suite prévue
 
