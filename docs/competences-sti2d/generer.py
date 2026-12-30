@@ -40,7 +40,8 @@ for l in lignes('competences.txt'):
     assert nat in 'DFMXEN' and i.startswith(f"{c['n']}.") and i not in comp, l
     c['_vus'] |= set(ex)
     d = {'id': i, 'nature': nat, 'texte': txt, 'exercices': sorted(ex)}
-    if len(p) > 4 and p[4]: d['lien'] = p[4]
+    if len(p) > 4 and p[4]: d['formule'] = p[4]
+    if len(p) > 5 and p[5]: d['lien'] = p[5]
     comp[i] = d; c['competences'].append(d)
 for c in chaps:
     bac = {b['n'] for b in c['bac']}
