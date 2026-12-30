@@ -1,0 +1,387 @@
+# Feuilles d'exercices de Terminale spé suivies par les applications (source à modifier, puis relancer generer.py)
+# @chap numéro | dossier de l'application | page des exercices
+# numéro sur la feuille | titre | compétences travaillées | id dans l'application, s'il est différent du numéro (« - » : pas dans l'application) | marques
+# marques : bac (exercice type bac), hors (exercice de l'application qui n'est pas sur papier)
+# Feuille d'un chapitre changée : corrige ici ses lignes ; l'ordre des lignes est celui de la feuille.
+
+@chap 1 | rappels-chimie | modules/module_7.html
+1 | Cinq tableaux d'avancement | 1.10 1.11
+2 | Choisir le matériel | 1.8
+3 | Dilution d'une solution de saccharose | 1.6 1.8
+4 | Fer et acide chlorhydrique | 1.1 1.5 1.10 1.11
+5 | Préparation du cuivre | 1.1 1.10 1.11
+6 | Décomposition de l'eau oxygénée | 1.4 1.5 1.10 1.11
+7 | Combustion du fer | 1.1 1.10 1.11 1.12
+8 | Solution commerciale d'ammoniac | 1.2 1.3 1.6 1.7
+A | Magnésium et montgolfière | 1.1 1.4 1.5 1.10 1.11
+
+@chap 2 | nomenclature | modules/module_4.html
+1 | Exercices interactifs | 2.2 | -
+2 | De la formule topologique à la semi-développée | 2.1
+3 | De la formule semi-développée à la topologique | 2.1
+4 | Reconnaître un groupe caractéristique | 2.2 | 2 3
+5 | Reconnaître un groupe caractéristique | 2.2
+6 | Écrire une formule semi-développée à partir d'un nom | 2.4 2.5 2.6
+7 | Écrire une formule topologique à partir d'un nom | 2.4 2.5 2.6
+8 | Isomères de constitution | 2.7
+9 | Compléter le tableau | 2.1 2.3 2.4 2.5 2.6 | 9a 9b 9c
+10 | Alcanes cycliques | 2.3
+11 | Polyéthylèneglycol | 2.8 | -
+12 | Réaction de polymérisation | 2.8 | -
+
+@chap 3 | analyse-physique | modules/module_5.html
+1 | Phrases à choisir : UV-visible | 3.1 3.3 3.4
+2 | Couleur du complexe [Fe(SCN)]2+ | 3.3
+3 | Vert de bromocrésol | 3.3
+4 | Phrases à choisir : infrarouge | 3.1
+5 | Spectre de l'hexan-2-ol | 3.2
+6 | Propan-1-ol : solution ou gaz | 3.2
+7 | Identifier l'espèce E | 3.2
+8 | Le géraniol | 3.2
+9 | Concentration d'une solution de BBT | 3.4
+10 | Spectre de la propanone | 3.1 3.3
+11 | Mots manquants et QCM : conductivité | 3.5 3.7
+12 | Dosage d'une solution de diiode | 3.3 3.6
+13 | Conductivité d'une solution de sulfate de sodium | 3.5
+14 | Iodure de potassium et chlorure de cuivre | 3.5
+15 | Solution de chlorure de magnésium | 3.5
+16 | Le sucre vanillé | 3.6
+17 | Dichromate de potassium | 3.6
+18 | Le phosphore dans les eaux de rivière | 3.6
+19 | Le chlorure de sodium de l'AOSEPT® | 3.5 3.7
+20 | Le sérum physiologique | 3.7
+A | Conductivité et concentration en soluté apporté | 3.5 | | hors
+
+@chap 4 | transformations-acide-base | modules/module_7.html
+1 | Évolution des notions d'acide et de base | 4.1 | E1
+2 | Couples acide/base | 4.1 4.2 | E2
+3 | Couples d'une réaction | 4.1 | E3
+4 | Reconnaître les couples acide-base | 4.1 | E4
+5 | Aspirine et engrais | 4.1 4.2 | E5
+6 | Comprimé effervescent | 4.4 | E6
+7 | Le venin des fourmis | 4.1 4.2 4.4 | E7
+8 | Sel d'oseille et ammoniac | 4.1 4.3 4.4 | E8
+9 | La pyridine | 4.1 4.5 | E9
+10 | Acide dans l'huile | 4.1 4.5 | E10
+11 | Tableau de pH, avec et sans calculatrice | 4.6 4.7 | E11a E11b
+12 | La digestion | 4.6 4.7 | E12
+13 | Le sang | 4.6 4.7 | E13
+14 | PH après dilution | 4.6 4.8 | E14
+15 | Le soda | 4.6 4.7 | E15
+16 | L'acide sulfurique | 4.6 4.8 | E16
+17 | L'acide iodhydrique | 4.4 4.5 4.6 | E17
+18 | Le « point maths » | 4.6 4.7 | L3
+L1 | Utiliser les propriétés | 4.6 | | hors
+L2 | Avec log 2 ≈ 0,30 | 4.6 | | hors
+L4 | Exprimer une grandeur | 4.7 | | hors
+K1 | Calculer un pH sans calculatrice | 4.6 | | hors
+K2 | Concentration multipliée ou divisée | 4.8 | | hors
+K3 | Comparer deux solutions | 4.7 | | hors
+K4 | Exprimer la concentration d'un acide | 4.7 | | hors
+K5 | Le jus de citron | 4.7 | | hors
+
+@chap 5 | cinematique | modules/module_6.html
+1 | Choisir un référentiel | 5.1
+2 | Dériver par rapport au temps | 5.3
+3 | Un point dans un plan | 5.2 5.3
+4 | Un mouvement plan | 5.2 5.3
+5 | Équations horaires | 5.3
+6 | Un mouvement dans l'espace | 5.2 5.3
+7 | Analyse dimensionnelle | 5.3
+8 | Objet lancé vers le haut | 5.2 5.3
+9 | Six graphiques, trois mouvements | 5.6 5.7
+10 | Saut à ski | 5.5 5.6
+11 | Caractéristiques des vecteurs | 5.5 5.6
+12 | Trouver les erreurs | 5.5 5.6
+13 | Le manège | 5.5
+14 | La rotation de la Terre | 5.5 5.6
+15 | Le saut en parachute | 5.6 5.7
+16 | La grande roue | 5.4 5.5
+
+@chap 6 | titrages | modules/module_4.html
+1 | Mots manquants et QCM | 6.1 6.3 6.4 6.5 6.10
+2 | Acide lactique | 6.2 6.3 6.4
+3 | Éthanoate de sodium | 6.2 6.3 6.4
+4 | Ions thiosulfate | 6.2 6.3 6.4
+5 | Extraits de protocoles | 6.1 6.2 6.3 6.4
+6 | Interpréter des graphiques | 6.6
+7 | Déterminer une concentration | 6.2 6.4 6.6
+8 | Titrage de l'éthylamine | 6.1 6.2 6.3 6.4 6.6 6.10
+9 | Aspirine 500 ou 1000 ? | 6.3 6.4
+10 | Interpréter un changement de pente | 6.8
+11 | Exploiter une courbe | 6.2 6.4 6.7 6.8
+12 | Réaction de précipitation | 6.2 6.4 6.7 6.8
+
+@chap 7 | lois-newton | modules/module_5.html
+1 | Bilans des forces | 7.2
+2 | Deux skieurs | 7.2
+3 | Livre sur un plan incliné | 7.2 7.8
+4 | Roues d'une voiture | 7.2
+5 | Coordonnées de vecteurs | 7.5
+6 | Projections de v₀ | 7.5
+7 | Centre de masse | 7.3
+8 | Avion de chasse | 7.2 7.6
+9 | Chute d'un parachutiste | 7.6 7.9
+10 | Balle de golf qui ralentit | 7.7
+11 | Caddie poussé | 7.2 7.6
+12 | Parachutiste en soufflerie | 7.1 7.8
+13 | Balle dans un train | 7.1 7.4
+14 | Course d'élan d'une perchiste | |
+15 | Skieur sans frottements | 7.2 7.6
+16 | Chute de l'atterrisseur Philae | 7.6
+17 | Voiture-jouet sur une rampe | 7.1 7.7
+18 | Voiture-jouet : version guidée | 7.7
+19 | Bille dans le glycérol | 7.2 7.8 7.9
+20 | Sujet de bac : vol d'un parapente | 7.5 7.7 7.8 | | bac
+
+@chap 8 | champ-uniforme | modules/module_6.html
+1 | Chute libre | 8.1 8.2 8.4
+1 bis | Chute libre, autre repère | 8.1 8.2
+2 | Chute libre avec un angle | 8.1 8.2 8.3 8.4
+2 bis | Chute libre avec un angle, autre repère | 8.1 8.2 8.3
+3 | Vitesse et accélération sur une trajectoire | 8.4
+4 | Bille lancée horizontalement | 8.4
+5 | Bille lancée à 45° | 8.4
+6 | Une bille et une balle | 8.4
+7 | Balle de tennis | 8.4
+8 | Le trébuchet | 8.2 8.3 8.4
+9 | Placer les vecteurs | 8.5 8.7
+10 | Accélération d'un proton | 8.5 8.7 8.8
+11 | Déflexion électrique | 8.5 8.6 8.7
+12 | Accélérateur de Van de Graaff | 8.5 8.6 8.7 8.8
+13 | Accélération d'ions plomb | 8.7
+14 | Masse de l'électron | 8.7
+15 | Lancer saturnien du javelot | 8.3 8.4
+16 | L'Airbus A300 Zéro-G | 8.2 8.4
+
+@chap 9 | energie-travail | modules/module_4.html
+1 | Particules dans un condensateur | 9.3 9.5
+2 | Énergie mécanique (QCM) | 9.1 9.2
+3 | Différents transferts énergétiques | 9.8
+4 | Balle lancée vers le haut | 9.4 9.6 9.7
+5 | Balle freinée par l'air | 9.1 9.2 9.9
+6 | Effets énergétiques des frottements | 9.9
+7 | Ballon de rugby | 9.9
+8 | Tremplin de saut à ski | 9.8 9.9
+9 | Un accélérateur au service de l'art | 9.5 9.6 9.7
+
+@chap 10 | force-acides-bases | modules/module_5.html
+1 | PH après dilution | 10.9 | E1
+2 | Concentration en ions hydroxyde | 10.4 10.9 | E2
+3 | Solution d'hydroxyde de sodium | 10.1 10.4 10.9 | E3
+4 | Vitamine C | 10.1 10.2 | E4
+5 | Couple de l'ammoniac | 10.6 | E5
+6 | Acide éthanoïque | 10.6 | E6
+7 | Espèce prédominante | 10.6 | E7
+8 | Déterminer une constante d'acidité | 10.3 10.6 10.8 | E8
+9 | Estimer la force d'un acide | 10.1 | E9
+10 | Comparer la force de deux acides | 10.3 10.5 | E10
+11 | Comparer la force de deux bases | 10.5 | E11
+12 | Acide fort ou faible | 10.1 10.2 10.3 10.8 | E12
+13 | Un acide aminé | 10.6 10.12 | E13
+14 | Zone de virage du BBT | 10.7 10.13 | E14
+15 | Acide phosphorique | 10.7 | E15
+16 | Tampon ammoniacal | 10.11 | E16
+17 | Acide faible et équation du second degré | 10.3 10.10 | E17
+18 | Conservateur alimentaire | 10.2 10.3 10.8 10.10 | E18
+
+@chap 11 | ondes-doppler | modules/module_4.html
+1 | Durées de propagation | 11.2
+2 | Exploitation d'un oscillogramme | 11.1 11.3
+3 | Sismogramme | 11.2
+4 | Niveau sonore de deux saxophones | 11.5 11.6
+5 | Niveau sonore en milieu industriel | 11.5 11.6
+6 | Bouchons anti-bruit | 11.7
+7 | Corne de brume | 11.5 11.7
+8 | Résolution de problème (atténuation) | 11.7
+9 | Schématiser l'effet Doppler | 11.8
+10 | Comparer des fréquences | 11.8 11.10
+11 | Décalage Doppler en fréquence | 11.10
+12 | Expérience historique | 11.8 11.10
+13 | Établir l'expression du décalage Doppler | 11.9
+14 | L'effet Doppler-Fizeau | 11.8
+15 | Spectre d'une étoile lointaine | 11.10
+
+@chap 12 | diffraction-interferences | modules/module_4.html
+1 | Objet diffractant | 12.1
+2 | Conditions de diffraction | 12.1
+3 | Calculer un demi-angle de diffraction | 12.2 12.3
+4 | Largeur d'une tache centrale | 12.2 12.3
+5 | Caractère ondulatoire de la lumière | 12.1 12.2 12.3 12.4
+6 | Détermination expérimentale d'une longueur d'onde | 12.1 12.2 12.3 12.4
+7 | Connaître le phénomène d'interférence | 12.5
+8 | Conditions d'interférences | 12.5 12.6
+9 | Connaître les conditions d'interférences | 12.6 12.7
+10 | Interfrange | 12.8
+11 | Figure d'interférence | 12.3 12.8
+12 | Expression de l'interfrange | 12.6 12.8 12.9
+13 | Largeur de la fente source | 12.6 12.7 12.8
+14 | Interférences lumineuses | 12.6 12.7 12.9
+15 | Couche antireflet | 12.6 12.7
+16 | Bulle de savon | 12.6 12.7
+
+@chap 13 | satellites-planetes | modules/module_3.html
+1 | Indiquer la réponse exacte | 13.2 13.3 13.5 13.6 13.9
+2 | Mouvement de la Terre autour du Soleil | 13.1 13.2 13.3 13.4
+3 | Période de révolution de la Lune | 13.4
+4 | Trajectoires de satellites | 13.9
+5 | Satellites de Mars | 13.8
+6 | Satellite en orbite rasante | 13.6 13.8
+7 | Train de satellites Starlink | 13.1 13.3
+8 | Orbite de la Terre et solstices | 13.6
+9 | Transfert vers l'orbite géostationnaire | 13.8 13.9
+10 | Modèle de Bohr de l'atome d'hydrogène | 13.2
+A | Satellite géostationnaire (bac 2013) | 13.2 13.3 13.4 13.9 | | bac
+B | Masse de Mars par deux méthodes | 13.1 13.8 | | hors
+C | Transit d'une exoplanète | 13.8 | | hors
+D | Reconstruis la démonstration | 13.7 | | hors
+
+@chap 14 | circuit-rc | modules/module_4.html
+1 | Formation des éclairs | 14.2
+2 | Les charges des armatures | 14.2
+3 | Reconnaître un condensateur | 14.4
+4 | Durée de charge maximale | 14.1 14.2
+5 | Le condensateur d'un flash | 14.2
+6 | Capteur capacitif de pression | 14.4 14.5
+7 | Équation différentielle de la charge | 14.3 14.6 14.7
+8 | Équation différentielle de la décharge | 14.3 14.6 14.7
+9 | Lire l'expression de uC(t) | 14.11
+10 | Charge : constantes A et B | 14.6 14.7 14.8
+11 | Interrupteur trois voies | 14.11
+12 | Constante d'intégration K | 14.8 14.11
+13 | Capacité inconnue | 14.9 14.10
+14 | Décharge : τ et 5τ | 14.3 14.6 14.7 14.8 14.9
+15 | Le flash d'un appareil photo | 14.6 14.7 14.8 14.9 14.11
+16 | Alarme d'appartement | 14.7 14.8 14.9 14.11
+17 | Défibrillateur cardiaque | 14.7 14.9 14.10
+A | L'airbag (bac 2022, Amérique du Sud) | 14.3 14.5 14.7 14.8 14.9 14.10 | | bac
+
+@chap 15 | cinetique-chimique | modules/module_5.html
+1 | Temps de demi-réaction (eau de Javel) | 15.1 15.5
+2 | Temps de demi-réaction (ions argent) | 15.5
+3 | Temps de demi-réaction (chloroéthane) | 15.5
+4 | Catalyse | 15.3
+5 | Catalyse et sélectivité | 15.3
+6 | Facteurs cinétiques (eau de Javel) | 15.2
+7 | Absorbance, facteurs cinétiques | 15.2 15.5
+8 | Lien avancement - absorbance | 15.1 15.5
+9 | Lien avancement - conductivité | 15.1 15.5
+10 | Calcul d'une vitesse volumique (diiode) | 15.6 15.7
+11 | Calcul d'une vitesse volumique (fer III) | 15.6 15.7
+12 | Calcul d'une vitesse volumique (N2O5) | 15.6 15.7
+13 | Vitesses volumiques (acide nitreux) | 15.6 15.7
+14 | Ordre de réaction (arsenic) | 15.5 15.8
+15 | Ordre de réaction (N2O5) | 15.8
+16 | Vitesse volumique (diiode) | 15.5 15.6 15.7
+17 | Vitesse volumique, ordre (RBr) | 15.1 15.5 15.6 15.7 15.8 15.9
+18 | Équation différentielle (N2O5) | 15.5 15.8 15.9
+19 | Décomposition de l'eau oxygénée | |
+20 | Mécanisme : butanoate d'éthyle | 15.10
+21 | Mécanisme : monoxyde d'azote et dihydrogène | 15.10
+22 | Mécanisme : ouverture d'un époxyde | 15.10 15.11
+23 | Mécanisme : eau oxygénée et ions fer | 15.10
+24 | Mécanisme : hémiacétal | 15.10 15.11
+25 | Mécanisme : ion phosphonium | 15.10 15.11
+26 | Mécanisme : diméthyléther | 15.2 15.10 15.11
+27 | Mécanisme : arôme de banane | 15.11
+28 | Mécanisme SN1 | 15.10 15.11
+P | Vitesse et concentration avec Python | 15.8 15.12 | | hors
+
+@chap 16 | transformations-nucleaires | modules/module_5.html
+1 | Lire le diagramme (N, Z) | 16.1 16.2
+2 | Transitions dans le diagramme (N, Z) | 16.2 16.3
+3 | Lois de conservation | 16.3 16.4
+4 | Le phosphore 32 | 16.3 16.4
+5 | Étiquettes de désintégrations | 16.3
+6 | Champignons de Fukushima | 16.7 16.8
+7 | Le radium 226 | 16.7 16.8
+8 | Le plutonium 241 | 16.7 16.8
+9 | Le bois de la tombe égyptienne | 16.9
+10 | Le polonium 210 | 16.7 16.8
+11 | Le cobalt 60 | 16.5 16.6 16.8
+12 | Le radon 222 | 16.3 16.4 16.8
+
+@chap 17 | thermodynamique | modules/module_6.html
+1 | Le ballon de volley | 17.1
+2 | Le ballon de baudruche | 17.1
+3 | Propane et butane | 17.1 17.2
+4 | Masse volumique d'un gaz | 17.1 17.2
+5 | La montgolfière | 17.1 17.2
+6 | Le thé au micro-ondes | 17.4 17.6
+7 | Pompe à chaleur | 17.3
+8 | Pompe à chaleur de piscine | 17.3 17.4
+9 | Résistance thermique d'un mur | 17.5 17.7
+10 | Une paroi en trois couches | 17.5 17.7
+11 | Le laiton des instruments | 17.3 17.4 17.5
+12 | Isoler le sol d'un grenier | 17.5 17.7
+13 | Chauffer une pièce | 17.5 17.6 17.7 17.9 17.10 17.11
+14 | Le bac à glaçons (bac 2021, Liban) | 17.3 17.4 17.5 17.6 17.9 17.11 | | bac
+
+@chap 18 | equilibre-piles | modules/module_4.html
+1 | Déterminer un taux d'avancement final | 18.1
+2 | Exprimer un quotient de réaction | 18.2
+3 | Calculer une constante d'équilibre | 18.3
+4 | Avancement final à partir de K | 18.3 18.5
+5 | Prévoir le sens d'évolution (1) | 18.2 18.4
+6 | Prévoir le sens d'évolution (2) | 18.2 18.4
+7 | Exprimer une constante d'équilibre | 18.3
+8 | Prévoir le sens d'évolution (3) | 18.1 18.2 18.4
+9 | Durée de fonctionnement d'une pile | 18.8 18.9
+10 | Étude d'une pile cuivre-aluminium | 18.2 18.4 18.7 18.8 18.9 18.10
+
+@chap 19 | lunette-astronomique | modules/module_4.html
+1 | Faisceau issu d'un point à l'infini | 19.2 19.4
+2 | Point objet dans le plan focal objet | 19.4
+3 | Schématisation d'une lunette afocale | 19.5
+4 | Faisceau émergent d'une lunette afocale | 19.4 19.6
+5 | Le montage 4f | 19.2 19.3
+6 | Grossissement d'une lunette afocale | 19.7 19.8
+7 | Schéma d'une lunette à l'échelle | 19.5 19.6
+8 | L'étoile double Albireo | 19.7 19.9
+9 | Maquette de lunette pour observer la Lune | 19.6 19.7 19.9
+10 | Luminosité et grossissement | 19.9
+11 | Le cercle oculaire | 19.3 19.6 19.10
+
+@chap 20 | mecanique-fluides | modules/module_4.html
+1 | La couronne du roi Hiéron | 20.3
+2 | La montgolfière | 20.3
+3 | Le jet d'eau du roi Fahd | 20.6
+4 | La conduite forcée | 20.5 20.6
+5 | Le vent entre les immeubles | 20.1 20.4 20.5 20.7
+6 | Le tube de Pitot | 20.6 20.8
+
+@chap 21 | synthese-organique | modules/module_4.html
+1 | Conditions expérimentales pour la synthèse d'un arôme de banane | 21.1 21.3
+2 | Protocoles | 21.1 21.2 21.4
+3 | L'acide méthanoïque (Métropole, septembre 2022) | 21.2 21.3 21.4 21.5 | | bac
+4 | Catégories de réaction | 21.6
+5 | Catégories de réactions | 21.6
+6 | Identifier une étape de protection / déprotection | 21.7
+7 | Synthèse d'un alcène | 21.1 21.6
+8 | Élaborer une séquence réactionnelle | 21.7 21.8
+9 | Élaborer une séquence réactionnelle | 21.8
+10 | Séquence réactionnelle | 21.7
+11 | Élaborer une séquence réactionnelle | 21.6 21.8
+12 | Compléter une séquence réactionnelle | 21.6 21.8
+
+@chap 22 | photons | modules/module_3.html
+1 | La bassine en cuivre | 22.3 22.4 22.5
+2 | Lampe UV-C et plaque de zinc | 22.1 22.3 22.4 22.5
+3 | Une plaque de césium | 22.1 22.3 22.4 22.5
+4 | Un projet photovoltaïque | 22.8
+5 | L'expérience de Lenard | 22.1 22.3 22.4 22.5
+A | Panneaux photovoltaïques (bac 2025) | 22.1 22.4 22.8 | | bac
+B | Chargeur solaire | 22.4 22.6 22.8 | | bac
+
+@chap 23 | electrolyse | modules/module_5.html
+1 | Transformation spontanée et forcée | 23.1
+2 | Électrolyse d'une solution d'acide sulfurique | 23.2 23.3
+3 | Argenture : masse et volume | 23.4 23.5
+4 | Rhodiage d'une bague | 23.4 23.5
+5 | Stocker l'électricité | 23.1 23.6
+6 | Étamage des circuits imprimés | 23.2 23.3 23.4 23.5
+7 | Le dioxygène de la station spatiale | 23.2 23.4 23.5
+8 | Traitement d'un effluent cuivré | 23.3 23.4 23.5
+9 | Recharger une batterie au plomb | 23.1 23.3 23.4 23.5
+10 | Une bague en vermeil | 23.4 23.5
+11 | Le sel pour traiter l'eau d'une piscine | 23.4 23.5

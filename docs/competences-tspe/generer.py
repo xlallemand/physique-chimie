@@ -1,39 +1,51 @@
 #!/usr/bin/env python3
-# Contrôle competences.txt et bac.txt, relie chaque compétence aux exercices papier (Exercices-TSpe4),
+# Contrôle competences.txt, feuilles.txt et bac.txt, relie chaque compétence aux exercices des feuilles suivies par les applications,
 # compte sa fréquence dans les sujets de bac et lui donne un niveau de priorité.
-# Usage : python3 generer.py CHEMIN/Cours-TSpe
-import re, sys, json, pathlib
+# Usage : python3 generer.py
+import re, json, pathlib
 # Seuils de priorité, en part des sujets où la compétence était évaluable (à modifier ici)
 SEUIL_1A = 0.15   # définition ou formule : 1a si elle atteint ce seuil, sinon 1b
 SEUIL_2 = 0.20    # autre compétence : niveau 2 à partir de ce seuil
 SEUIL_3 = 0.08    # niveau 3 à partir de ce seuil, sinon niveau 4
 ici = pathlib.Path(__file__).parent
-src = pathlib.Path(sys.argv[1]) / 'Exercices-TSpe4/_sources/chapitres'
+depot = ici.parents[1]
+# --- feuilles d'exercices : { chapitre : { app, page, feuille : [{ n, titre, ids, hors }], bac } } et { compétence : [numéros] } ---
+feuilles, liens = {}, {}
+for l in (ici / 'feuilles.txt').read_text(encoding='utf-8').splitlines():
+    if not l.strip() or l.startswith('#'): continue
+    p = [x.strip() for x in l.split('|')]
+    if l.startswith('@chap'):
+        f = feuilles[int(p[0].split()[1])] = {'app': p[1], 'page': p[2], 'feuille': [], 'bac': []}
+        # exercices de l'application, pour contrôler les id
+        app = set(re.findall(r"\bid: '([^']+)'", (depot / p[1] / 'modules/exercices.js').read_text(encoding='utf-8')))
+        continue
+    n, titre, comp, ids, marques = (p + ['', ''])[:5]
+    e = {'n': n, 'titre': titre}
+    assert n not in [x['n'] for x in f['feuille']], ('numéro en double', l)
+    if ids: e['ids'] = [] if ids == '-' else ids.split()
+    for i in e.get('ids', [n]):
+        if i not in app: print('exercice absent de l\'application', p, i)
+    if 'hors' in marques.split(): e['hors'] = True
+    if 'bac' in marques.split(): f['bac'].append({'n': n, 'titre': titre})
+    f['feuille'].append(e)
+    if not comp: print('exercice sans compétence', f['app'], n, titre)
+    for i in comp.split():
+        assert feuilles.get(int(i.split('.')[0])) is f, ('compétence d\'un autre chapitre', l)
+        liens.setdefault(i, []).append(n)
+# --- compétences ---
 chaps, c = [], None
 for l in (ici / 'competences.txt').read_text(encoding='utf-8').splitlines():
     if not l.strip() or l.startswith('#'): continue
     if l.startswith('@chap'):
         n, t = re.match(r'@chap (\d+) (.+)', l).groups()
-        # exercices : numéro = rang du bloc @ex / @bac dans le fichier du chapitre
-        ex, bac = {}, []
-        k = 0
         # le chapitre 0 (compétences transversales) n'a pas de feuille d'exercices
-        texte = (src / f'chap{int(n):02d}.txt').read_text(encoding='utf-8') if int(n) else ''
-        for m in re.finditer(r'^@(ex|bac) ([^|]+)\|', texte, re.M):
-            k += 1
-            if m[1] == 'bac': bac.append({'n': k, 'titre': m[2].strip()})
-            else: ex.setdefault(m[2].split(' – ')[0].strip(), []).append(k)
-        c = {'n': int(n), 'titre': t, 'competences': [], 'bac': bac}; c['_ex'] = ex; c['_vus'] = set()
+        c = {'n': int(n), 'titre': t} | feuilles.get(int(n), {'feuille': [], 'bac': []}) | {'competences': []}
         chaps.append(c); continue
-    i, nat, txt, notions, formule = ([x.strip() for x in l.split('|')] + [''])[:5]
+    i, nat, txt, formule = ([x.strip() for x in l.split('|')] + [''])[:4]
     assert nat in 'DFMXEN' and i.startswith(f"{c['n']}."), l
-    nums = []
-    for no in filter(None, (x.strip() for x in notions.split(' ; '))):
-        if no not in c['_ex']: print('notion inconnue', i, repr(no)); continue
-        c['_vus'].add(no); nums += c['_ex'][no]
-    c['competences'].append({'id': i, 'nature': nat, 'texte': txt, 'exercices': sorted(set(nums))} | ({'formule': formule} if formule else {}))
-for c in chaps:
-    for no in c.pop('_ex').keys() - c.pop('_vus'): print('notion sans compétence', c['n'], no)
+    c['competences'].append({'id': i, 'nature': nat, 'texte': txt, 'exercices': liens.pop(i, [])} | ({'formule': formule} if formule else {}))
+assert not liens, ('compétences inconnues dans feuilles.txt', liens)
+print('compétences sans exercice :', ', '.join(k['id'] for c in chaps if c['n'] for k in c['competences'] if not k['exercices']))
 # --- sujets de bac ---
 toutes = {k['id']: k for c in chaps for k in c['competences']}
 exclu, sujets = {}, []
@@ -67,10 +79,10 @@ for s in sujets:
     for e in s['exercices']: del e['ids']
 def typo(x):
     # espaces insécables : avant : ; ? ! », après «, autour de = et /
-    if isinstance(x, dict): return {k: v if k == 'url' else typo(v) for k, v in x.items()}
+    if isinstance(x, dict): return {k: v if k in ('url', 'page', 'ids', 'n') else typo(v) for k, v in x.items()}
     if isinstance(x, list): return [typo(v) for v in x]
     if not isinstance(x, str): return x
     return re.sub(r'« ', '«\u00a0', re.sub(r' ([=/]) ', '\u00a0\\1\u00a0', re.sub(r' ([:;?!»])', '\u00a0\\1', x)))
 js = lambda x: json.dumps(typo(x), ensure_ascii=False, separators=(',', ':'))
-lignes = ',\n'.join('{"n":%d,"titre":%s,"bac":%s,"competences":[\n %s\n]}' % (c['n'], js(c['titre']), js(c['bac']), ',\n '.join(map(js, c['competences']))) for c in chaps)
+lignes = ',\n'.join('{"n":%d,%s,"competences":[\n %s\n]}' % (c['n'], js({k: v for k, v in c.items() if k not in ('n', 'competences')})[1:-1], ',\n '.join(map(js, c['competences']))) for c in chaps)
 (ici / 'competences.js').write_text('// Généré par generer.py : ne pas modifier à la main\nwindow.COMPETENCES = [\n' + lignes + '\n];\nwindow.SEUILS_NIVEAUX = ' + js({'s1a': SEUIL_1A, 's2': SEUIL_2, 's3': SEUIL_3}) + ';\nwindow.SUJETS_BAC = [\n' + ',\n'.join(map(js, sujets)) + '\n];\n', encoding='utf-8')
