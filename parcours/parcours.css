@@ -169,3 +169,8 @@ details.c>summary:hover{background:var(--paper)}
 /* Feuille d'exercices et correction à télécharger */
 .feuille-pdf{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .feuille-pdf a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1.5px solid var(--accent);border-radius:999px;color:var(--accent-ink);font-weight:700;text-decoration:none}
+
+/* Nom de vecteur surmonté d'une flèche (repris de cinematique/modules/cin.css) */
+.vec-nom{position:relative;display:inline-block;min-width:.62em;padding-top:.32em;line-height:1;text-align:center}
+.vec-nom::before{content:'';position:absolute;left:0;right:.02em;top:.1em;border-top:.09em solid currentColor}
+.vec-nom::after{content:'';position:absolute;right:.01em;top:-.005em;width:.23em;height:.23em;box-sizing:border-box;border-top:.09em solid currentColor;border-right:.09em solid currentColor;transform:rotate(45deg)}

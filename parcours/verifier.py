@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Compare les exercices des parcours avec la feuille suivie : celle de l'application du chapitre (modules/exercices.js),
+# Compare les exercices des parcours avec la feuille suivie : celle de l'application du chapitre (docs/competences-tspe/feuilles.txt),
 # ou la feuille papier du dépôt Cours-TSpe si les données ont un champ feuille (ex. 'Exercices-TSpe4').
 # STI2D (sti-NN) : les feuilles progressives, listées dans docs/competences-sti2d/feuilles.txt.
 # Usage : python3 parcours/verifier.py [CHEMIN/Cours-TSpe]   (par défaut : dossier Cours-TSpe à côté de celui-ci)
@@ -8,7 +8,7 @@ ici = pathlib.Path(__file__).resolve().parent
 cours = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ici.parent.parent / 'Cours-TSpe'
 niveaux = {'spe': 'tspe', 'sti': 'sti2d'}          # début du nom du fichier → dossier des compétences
 # lit un fichier de données avec Node : PARCOURS.lancer est remplacé par une fonction qui affiche les données
-LIRE = "globalThis.window=globalThis;globalThis.PARCOURS={n:x=>x,nuc:(a,z,x)=>x,l:(...x)=>x.join(' '),fr:(a,b)=>a+'/'+b,lancer:d=>console.log(JSON.stringify(d))};require(process.argv[1])"
+LIRE = "globalThis.window=globalThis;globalThis.PARCOURS={n:x=>x,nuc:(a,z,x)=>x,l:(...x)=>x.join(' '),fr:(a,b)=>a+'/'+b,vec:x=>x,lancer:d=>console.log(JSON.stringify(d))};require(process.argv[1])"
 # titre comparable : sans « Exercice 5 p. 12 : », sans majuscules
 def titre(t): return re.sub(r'^exercice \w+( p\. \d+)? ?: ?', '', simple(t).casefold())
 def simple(t): return re.sub(r'\s+', ' ', t.replace('\u00a0', ' ').replace('’', "'")).strip()
@@ -38,23 +38,23 @@ for f in sorted((ici / 'donnees').glob('*.js')):
                 if a != b: signaler(f'exercice {i + 1} : feuille « {a} », parcours « {b} »')
         else: signaler(f"feuille {d['feuille']} non contrôlée, dépôt du cours introuvable : donner son chemin (python3 parcours/verifier.py CHEMIN/Cours-TSpe)")
     else:
-        appli = d['cle'].removesuffix('-parcours')
-        texte = (ici.parent / appli / 'modules/exercices.js').read_text(encoding='utf-8')
-        # { id: '5' ou 'E5' ou 'A', groupe: …, titre: '…' } : titre de chaque exercice de l'application, par numéro (l'ordre du fichier ne compte pas)
-        appli_ = {}
-        for i, a, b in re.findall(r"""id: ['"]([A-Z]?\d+\w*|[A-Z])['"], (?:num: [^,]+, )?groupe: [^,]+, titre: (?:'((?:[^'\\]|\\.)*)'|"([^"]*)")""", texte):
-            appli_[re.sub(r'^[A-Z](?=\d)', '', i)] = titre((a or b).replace("\\'", "'"))
+        # feuille suivie par l'application du chapitre, listée dans docs/competences-tspe/feuilles.txt (« hors » : exercice de l'application absent du papier)
+        texte = (ici.parent / 'docs/competences-tspe/feuilles.txt').read_text(encoding='utf-8')
+        bloc = re.search(rf"^@chap {d['numero']} \|.*\n((?:(?!@).*\n?)*)", texte, re.M)[1]
+        lignes = [[simple(c) for c in x.split('|')] for x in bloc.splitlines() if '|' in x]
+        papier = {x[0]: titre(x[1]) for x in lignes if not x[0].startswith('Bac')}
+        hors = {x[0] for x in lignes if 'hors' in x[-1].split()}
         vus = set()
         for i, x in enumerate(d['exercices']):
             if len(x) > 4 and x[4]: continue          # sujet ajouté avec ses propres PDF : pas dans la feuille
-            # numéro écrit dans le repère (« Exercice 10 p. 145 ») s'il y en a un, sinon place dans la liste ; un sujet sans numéro est cherché par son titre
+            # numéro : celui du repère (« Exercice 1 bis ») s'il y en a un, sinon la place dans la liste ; repère sans numéro : cherché par le titre
             repere = x[3] if len(x) > 3 and x[3] else f'Exercice {i + 1}'
-            m = re.search(r'\d+', repere); t = titre(x[1])
-            num = m[0] if m else next((k for k, v in appli_.items() if v == t), None)
+            m = re.fullmatch(r'Exercice (\d+.*)', simple(repere)); t = titre(x[1])
+            num = m[1] if m else next((k for k, v in papier.items() if v == t), None)
             vus.add(num)
-            if num not in appli_: signaler(f'{repere} « {x[1]} » : absent de l\'application')
-            elif appli_[num] != t: signaler(f'{repere} : application « {appli_[num]} », parcours « {t} »')
-        for k in appli_.keys() - vus: signaler(f'exercice {k} de l\'application absent du parcours : « {appli_[k]} »')
+            if num not in papier: signaler(f'{repere} « {x[1]} » : absent de la feuille')
+            elif papier[num] != t: signaler(f'{repere} : feuille « {papier[num]} », parcours « {t} »')
+        for k in papier.keys() - vus - hors: signaler(f'exercice {k} de la feuille absent du parcours : « {papier[k]} »')
     # PDF joints à un exercice : les fichiers doivent exister
     for x in d['exercices']:
         for p in (x[4] if len(x) > 4 and x[4] else {}).values():
