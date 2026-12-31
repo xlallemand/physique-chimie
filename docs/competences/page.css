@@ -1,0 +1,52 @@
+/* Page commune de relecture et de modification des compétences (TSpé et STI2D) */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.45}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:0 0 6px} h2{font-size:19px;margin:28px 0 6px} h3{font-size:16px;margin:20px 0 4px;display:flex;gap:8px;align-items:center}
+.aide{color:var(--ink-2);margin:0 0 14px;max-width:75ch}
+.barre{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line-strong);padding:10px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,input,textarea,button{font:inherit;color:inherit;border:1px solid var(--line-strong);border-radius:8px;background:var(--sheet);padding:7px 9px}
+button{cursor:pointer;min-height:42px;touch-action:manipulation}
+#enregistrer{background:var(--accent);color:var(--sheet);border-color:var(--accent);font-weight:600}
+#enregistrer:disabled{background:var(--paper-3);border-color:var(--paper-3);color:var(--ink-2);cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#etat{color:var(--ink-2);flex:1 1 200px}
+.carte{background:var(--sheet);border:1px solid var(--line-strong);border-radius:12px;padding:14px;margin:14px 0}
+.seuils{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:10px} .seuils input{width:76px}
+.ligne{display:grid;grid-template-columns:52px minmax(0,1fr) 170px 170px 150px;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line-strong)}
+.ligne:first-of-type{border-top:0}
+.id{font-weight:600;padding-top:8px}
+.ligne label{display:block;font-size:13px;color:var(--ink-2)} .ligne label>*{display:block;width:100%;margin-top:3px;font-size:16px;color:var(--ink)}
+textarea{resize:vertical;min-height:42px;field-sizing:content}
+.champs{display:grid;gap:8px}
+.info{font-size:13px;color:var(--ink-2)}
+.actions{display:grid;gap:6px} .actions button{font-size:14px;min-height:38px;padding:5px 8px}
+.ligne:not(.modifiee) .annuler{display:none}
+.modifiee{box-shadow:inset 4px 0 0 var(--accent);padding-left:12px}
+.masquee .champs,.masquee .niv,.masquee .exo{opacity:.45}
+.erreur{border-color:var(--danger)}
+@media(max-width:860px){.ligne{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.id,.champs,.actions{grid-column:1/-1}.actions{grid-template-columns:1fr 1fr}}
+
+/* relecture */
+.niveaux{display:flex;gap:6px;margin-bottom:14px}
+.niveaux a{padding:9px 16px;border:1px solid var(--line-strong);border-radius:999px;background:var(--sheet);color:var(--ink);text-decoration:none}
+.niveaux a[aria-current]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.intro{margin-bottom:10px} .intro p{margin:0 0 6px;max-width:80ch;color:var(--ink-2)}
+body:not(.edition) .ed{display:none}
+details{background:var(--sheet);border:1px solid var(--line-strong);border-radius:12px;margin:8px 0;scroll-margin-top:80px}
+summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:12px 14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+.nom{font-weight:600} .nom::before{content:'▸';display:inline-block;width:18px;color:var(--ink-2)} details[open]>summary .nom::before{content:'▾'}
+.comptes{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--ink-2)}
+.contenu{padding:0 14px 14px;margin:0} ul.contenu{padding-left:34px} li{margin:4px 0}
+.pastille{display:inline-block;min-width:28px;text-align:center;border-radius:6px;padding:1px 6px;font-size:14px;font-weight:700;border:1px solid transparent}
+.n1a{background:var(--accent);color:var(--sheet)} .n1b{background:var(--sheet);color:var(--accent);border-color:var(--accent)}
+.n2{background:var(--success-text);color:var(--sheet)} .n3{background:var(--success-bg);color:var(--success-text)} .n4{background:var(--paper-2);color:var(--ink)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-top:1px solid var(--line-strong);overflow-wrap:break-word}
+th{font-weight:500;font-size:14px;color:var(--ink-2);border-top:0}
+th:nth-child(2){width:125px} th:nth-child(3){width:150px} th:nth-child(4){width:170px}
+.formule{display:block;color:var(--ink-2);font-size:15px} a{color:var(--accent)}
+@media(max-width:700px){thead{display:none} tr{display:block;border-top:1px solid var(--line-strong);padding:8px 0} td{display:inline-block;border:0;padding:0 14px 0 0;font-size:14px;color:var(--ink-2)} td:first-child{display:block;font-size:16px;color:var(--ink)} td:nth-child(n+3)::before{content:attr(data-nom) '\00a0: '}}
+/* feuille d'exercices et correction à télécharger */
+.pdf{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding-top:4px} .pdf a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--accent);border-radius:8px;font-weight:600;text-decoration:none}

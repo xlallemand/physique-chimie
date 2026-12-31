@@ -1,0 +1,223 @@
+# Feuilles d'exercices de Terminale STI2D : dossier TSTI2D/Exercices-progressifs du dépôt Cours-TSTI2D
+# (énoncés et corrections en PDF dans exercices-sti2d/, fabriqués par feuilles-pdf.py)
+# @chap numéro | dossier de l'application du chapitre | page des exercices (vide : l'application ne reprend pas cette feuille)
+# numéro sur la feuille | titre | bac (si l'exercice est de type bac)
+# Les exercices sont dans l'ordre de la feuille. Feuille changée : corrige ici ses lignes, puis relance feuilles-pdf.py et generer.py.
+@chap 1 | energie-puissance |
+1 | Calculer un rendement
+2 | Rendement : attention aux unités
+3 | Moteur de perceuse
+4 | Énergie, puissance et durée
+5 | Lire une puissance sur un graphique
+6 | Puissance instantanée et dérivée
+7 | Énergie et aire sous la courbe
+8 | Station de pompage (STEP)
+9 | Recharge d'une voiture électrique | bac
+10 | Éolienne et stockage | bac
+11 | Ascenseur d'un immeuble | bac
+@chap 2 | piles-accumulateurs |
+1 | Vocabulaire
+2 | Capacité : calculs directs
+3 | Capacité : conversions
+4 | Durée de fonctionnement et intensité
+5 | Énergie disponible
+6 | Énergie massique et énergie volumique
+7 | Associer des cellules
+8 | Batterie d'un camping-car
+9 | Vélo à assistance électrique | bac
+10 | Quel accumulateur pour un bateau électrique ? | bac
+11 | Lampadaire solaire autonome | bac
+@chap 3 | puissance-active |
+1 | Période, fréquence, pulsation
+2 | Valeur maximale et valeur efficace
+3 | Lire un oscillogramme
+4 | Déphasage
+5 | Puissance apparente et puissance active
+6 | Exprimer une grandeur
+7 | Bilan de puissance d'un moteur
+8 | Treuil de chantier
+9 | Compresseur d'une chambre froide | bac
+10 | Contrôle d'un moteur de pompe | bac
+11 | Pompage solaire | bac
+@chap 4 | transport-electricite |
+1 | Pertes par effet Joule
+2 | Pertes dans une ligne
+3 | Rapport de transformation
+4 | Spires, tension d'entrée, intensités
+5 | Pourquoi la haute tension ?
+6 | Facteur de puissance et pertes
+7 | Protéger les personnes et les biens
+8 | De la centrale à l'usine | bac
+9 | Améliorer l'installation d'une usine | bac
+10 | Une microcentrale hydroélectrique | bac
+@chap 5 | transferts-thermiques |
+1 | Températures et modes de transfert
+2 | Flux thermique
+3 | Flux à travers une paroi
+4 | Résistance thermique
+5 | Trouver une épaisseur ou un matériau
+6 | Mur à deux couches
+7 | Simple ou double vitrage ?
+8 | Isoler des combles | bac
+9 | Camion frigorifique | bac
+10 | Chauffer un atelier | bac
+@chap 6 | principe-dynamique |
+1 | Poids et masse
+2 | Faire un bilan des forces
+3 | Calculer une accélération
+4 | Accélération et dérivée
+5 | Appliquer le principe fondamental
+6 | Somme des forces et mouvement
+7 | Force motrice d'une voiture
+8 | Trottinette électrique | bac
+9 | Descente en parachute | bac
+10 | Métro automatique | bac
+@chap 7 | energie-cinetique |
+1 | Travail d'une force
+2 | Travail : conversions, force et distance
+3 | Travail du poids
+4 | Énergie cinétique
+5 | Force de traînée
+6 | Bilan des travaux
+7 | Chute et lancer vertical
+8 | Freinage d'un camion
+9 | Tyrolienne | bac
+10 | Sécurité routière | bac
+11 | Autonomie d'une voiture électrique | bac
+@chap 8 | mouvements-rotation |
+1 | Vitesse angulaire
+2 | Période de rotation
+3 | Convertir tr/min et rad/s
+4 | Vitesse d'un point
+5 | Moment d'une force
+6 | Bras de levier
+7 | Couple de forces
+8 | Point de fonctionnement
+9 | Changer une roue
+10 | Lave-linge | bac
+11 | Moteur d'un tapis roulant | bac
+12 | Éolienne terrestre | bac
+@chap 9 | statique-fluides |
+1 | Unités de pression et de surface
+2 | Pression et force pressante
+3 | Pression absolue et pression relative
+4 | Pression dans un liquide
+5 | Trouver une profondeur ou une masse volumique
+6 | Château d'eau
+7 | Cric hydraulique
+8 | Sous-marin d'exploration | bac
+9 | Alimenter un immeuble en eau | bac
+10 | Barrage hydroélectrique | bac
+@chap 10 | energie-lumiere |
+1 | Fréquence et longueur d'onde
+2 | Énergie d'un photon
+3 | Absorption et émission
+4 | Puissance et énergie reçues
+5 | Rendement d'un capteur
+6 | Chauffer de l'eau
+7 | Caractéristique d'un panneau
+8 | Chauffer une piscine
+9 | Toiture photovoltaïque | bac
+10 | Chauffe-eau solaire | bac
+11 | Refuge de montagne autonome | bac
+@chap 11 | changements-etat |
+1 | États et changements d'état
+2 | Diagramme d'état de l'eau
+3 | Changer la température
+4 | Changer d'état
+5 | Schéma des étapes
+6 | Casserole oubliée
+7 | Dégivrage d'un pare-brise | bac
+8 | Pompe à chaleur | bac
+9 | Stérilisateur d'hôpital | bac
+@chap 12 | radioactivite |
+1 | Composition d'un noyau
+2 | Reconnaître le type de radioactivité
+3 | Compléter une équation
+4 | Activité
+5 | Demi-vie
+6 | Loi de décroissance
+7 | Calculer une durée
+8 | Iridium pour la radiographie industrielle
+9 | Dater une pirogue | bac
+10 | Fluor 18 et imagerie médicale | bac
+11 | Générateur d'une sonde spatiale | bac
+@chap 13 | energie-nucleaire |
+1 | Fission, fusion ou radioactivité ?
+2 | Compléter une équation
+3 | Relation d'Einstein
+4 | Défaut de masse d'une fusion
+5 | Nombre de noyaux et énergie d'un échantillon
+6 | Fission : calcul en unité de masse atomique
+7 | Un jour dans une centrale nucléaire | bac
+8 | Le Soleil, réacteur à fusion | bac
+9 | Brise-glace à propulsion nucléaire | bac
+@chap 14 | combustions |
+1 | Masse molaire
+2 | Quantité de matière et masse
+3 | Masse volumique
+4 | Équation d'une combustion
+5 | Relations entre quantités de matière
+6 | Masse de dioxyde de carbone formé
+7 | Pouvoir calorifique
+8 | Chaudière à condensation
+9 | Essence ou bioéthanol ? | bac
+10 | Méthanisation à la ferme | bac
+11 | Chauffer une maison au bois | bac
+@chap 15 | oxydoreduction-STI2D |
+1 | Demi-équations
+2 | Équation d'une réaction
+3 | Demi-équations avec H⁺ et H₂O
+4 | Quantités de matière et concentration
+5 | Capacité et électrons échangés
+6 | La pile cuivre-argent
+7 | Un vélo à hydrogène | bac
+8 | La pile d'une prothèse auditive | bac
+9 | Un col à vélo électrique | bac
+@chap 16 | acides-bases |
+1 | Couples acide/base
+2 | Réactions acide-base
+3 | Calculer un pH
+4 | Évolution du pH
+5 | Quantité de matière d'ions
+6 | Pluies acides et survie
+7 | Détartrer une bouilloire
+8 | L'océan s'acidifie | bac
+9 | Régler le pH d'une piscine | bac
+10 | Entretenir un chauffe-eau | bac
+@chap 17 | spectre-signal |
+1 | Période et fréquence
+2 | Mesurer une période
+3 | Fréquences des harmoniques
+4 | Lire un spectre
+5 | Associer signaux et spectres
+6 | Construire un spectre
+7 | Une enceinte de mauvaise qualité
+8 | Reconnaître un moteur au bruit
+9 | Le courant d'une lampe à LED | bac
+10 | Surveiller une pompe | bac
+11 | Les vibrations d'une éolienne | bac
+@chap 18 | ondes-sonores |
+1 | Longueur d'onde d'un son
+2 | Distances et échos
+3 | Hauteur et timbre
+4 | Calculer un niveau sonore
+5 | Retrouver une intensité sonore
+6 | Additionner des sons
+7 | S'éloigner d'une source
+8 | Choisir ses bouchons d'oreille
+9 | Concert en plein air | bac
+10 | Accorder une guitare | bac
+11 | La pompe à chaleur du voisin | bac
+@chap 19 | ondes-electromagnetiques |
+1 | Longueur d'onde et fréquence
+2 | Les bandes de fréquences
+3 | Durée de propagation
+4 | Modulation d'amplitude ou de fréquence
+5 | Bande occupée par un signal
+6 | Longueur d'une antenne
+7 | Intensité d'une onde
+8 | Trois fréquences pour la 5G
+9 | Piloter un drone | bac
+10 | L'émetteur grandes ondes | bac
+11 | Voyager 1, la sonde la plus lointaine | bac

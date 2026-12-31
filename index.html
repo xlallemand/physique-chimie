@@ -274,6 +274,11 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   .prg-tit a { display: block; color: var(--ink); text-decoration: none; font-size: 1rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
   .prg-tit a:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; border-radius: 4px; }
   .prg-tit small { display: block; margin-top: 2px; font-size: .84rem; color: var(--ink-2); line-height: 1.4; }
+  /* parcours de travail du chapitre : l'emporte sur le style du titre */
+  a.prg-parcours, .prg-tit a.prg-parcours { display: inline-block; margin-top: 8px; padding: 7px 14px; border-radius: 999px; background: var(--c); color: #fff; font-size: .84rem; font-weight: 700; letter-spacing: 0; line-height: 1.3; text-decoration: none; }
+  a.prg-parcours:hover, .prg-tit a.prg-parcours:hover { background: var(--ink); }
+  a.prg-parcours:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .prg-carte > a.prg-parcours { margin: 0 0 8px; padding: 12px 18px; }
   .prg-dom { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 700; background: var(--c-bg); color: var(--c-ink); white-space: nowrap; }
   /* avancement : gris (pas commencé), orange (commencé), vert (terminé) */
   .prg-av { display: inline-flex; flex-direction: column; gap: 5px; min-width: 76px; }
@@ -790,13 +795,16 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
        les outils mathématiques du niveau (APPS de domaine maths qui portent ce niveau) sont
        ajoutés tout seuls à la fin, sous l'intertitre « Outils mathématiques » (outil: true) ;
        leurs liens annexes s'écrivent dans APPS (sims : ids de SIMULATEURS)
-       chapitre = { titre, app, dom, sims, hors }
+       chapitre = { titre, app, dom, sims, hors, parcours }
          titre : titre du chapitre (affiché dans le tableau)
          app   : dossier de l'application du chapitre (son avancement, sa description, le lien de la ligne) ;
                  absent : chapitre « à venir » (ligne grisée, sans lien)
          dom   : 'physique' ou 'chimie', seulement pour un chapitre à venir (sinon celui de l'application)
          sims  : ids de SIMULATEURS (liens ouverts dans une nouvelle fenêtre)
-         hors  : true = hors numérotation (ligne « Rappels »)
+         hors  : true = hors numérotation (ligne « Rappels », ou le mot donné par repere)
+         repere, desc : pour une ligne sans application (compétences transversales) : mot affiché à la place du numéro, description
+         parcours : page du parcours de travail du chapitre (parcours/<parcours>.html), lien sous le titre ;
+                    sans app, la ligne entière ouvre le parcours
      Nouvelle application de chapitre : renseigner app dans son chapitre (charte §2). */
   const SIMULATEURS = {
     'lewis': { nom: 'Schémas de Lewis', lien: 'lewis/modules/module_1_manip.html' },
@@ -825,51 +833,53 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   };
   const PROGRESSIONS = [
     { id: 'sti', nom: 'Terminale STI2D', court: 'Tle STI2D', chapitres: [
-      { titre: 'Énergie et puissance', app: 'energie-puissance', sims: ['oscilloscope'] },
-      { titre: 'Piles et accumulateurs', app: 'piles-accumulateurs' },
-      { titre: 'Puissances active et apparente', app: 'puissance-active', sims: ['oscilloscope'] },
-      { titre: "Transport et distribution de l'électricité", app: 'transport-electricite' },
-      { titre: 'Flux et transferts thermiques', app: 'transferts-thermiques' },
-      { titre: 'Principe fondamental de la dynamique', app: 'principe-dynamique', sims: ['bilan-forces'] },
-      { titre: "Théorème de l'énergie cinétique", app: 'energie-cinetique', sims: ['travail-force'] },
-      { titre: 'Mouvements de rotation', app: 'mouvements-rotation' },
-      { titre: 'Statique des fluides', app: 'statique-fluides' },
-      { titre: 'Énergie transportée par la lumière', app: 'energie-lumiere' },
-      { titre: "Changements d'état et transferts thermiques", app: 'changements-etat' },
-      { titre: 'Radioactivité', app: 'radioactivite', sims: ['decroissance-radioactive', 'diagramme-segre'], notes: { 'diagramme-segre': 'hors programme' } },
-      { titre: 'Énergie nucléaire', app: 'energie-nucleaire' },
+      { titre: 'Énergie et puissance', app: 'energie-puissance', parcours: 'sti-01', sims: ['oscilloscope'] },
+      { titre: 'Piles et accumulateurs', app: 'piles-accumulateurs', parcours: 'sti-02' },
+      { titre: 'Puissances active et apparente', app: 'puissance-active', parcours: 'sti-03', sims: ['oscilloscope'] },
+      { titre: "Transport et distribution de l'électricité", app: 'transport-electricite', parcours: 'sti-04' },
+      { titre: 'Flux et transferts thermiques', app: 'transferts-thermiques', parcours: 'sti-05' },
+      { titre: 'Principe fondamental de la dynamique', app: 'principe-dynamique', parcours: 'sti-06', sims: ['bilan-forces'] },
+      { titre: "Théorème de l'énergie cinétique", app: 'energie-cinetique', parcours: 'sti-07', sims: ['travail-force'] },
+      { titre: 'Mouvements de rotation', app: 'mouvements-rotation', parcours: 'sti-08' },
+      { titre: 'Statique des fluides', app: 'statique-fluides', parcours: 'sti-09' },
+      { titre: 'Énergie transportée par la lumière', app: 'energie-lumiere', parcours: 'sti-10' },
+      { titre: "Changements d'état et transferts thermiques", app: 'changements-etat', parcours: 'sti-11' },
+      { titre: 'Radioactivité', app: 'radioactivite', parcours: 'sti-12', sims: ['decroissance-radioactive', 'diagramme-segre'], notes: { 'diagramme-segre': 'hors programme' } },
+      { titre: 'Énergie nucléaire', app: 'energie-nucleaire', parcours: 'sti-13' },
       { titre: 'Rappels de 1ère STI2D', app: 'rappels-1ere-sti2d', hors: true },
-      { titre: 'Combustions', app: 'combustions', sims: ['equilibrer-reactions'] },
-      { titre: 'Oxydoréduction (piles et accumulateurs)', app: 'oxydoreduction-STI2D', sims: ['pile'] },
-      { titre: 'Acides et bases', app: 'acides-bases' },
-      { titre: "Spectre d'un signal périodique", app: 'spectre-signal', sims: ['oscilloscope'] },
-      { titre: 'Ondes sonores', app: 'ondes-sonores', sims: ['audiogramme', 'double-periodicite'] },
-      { titre: 'Ondes électromagnétiques', app: 'ondes-electromagnetiques' }
+      { titre: 'Combustions', app: 'combustions', parcours: 'sti-14', sims: ['equilibrer-reactions'] },
+      { titre: 'Oxydoréduction (piles et accumulateurs)', app: 'oxydoreduction-STI2D', parcours: 'sti-15', sims: ['pile'] },
+      { titre: 'Acides et bases', app: 'acides-bases', parcours: 'sti-16' },
+      { titre: "Spectre d'un signal périodique", app: 'spectre-signal', parcours: 'sti-17', sims: ['oscilloscope'] },
+      { titre: 'Ondes sonores', app: 'ondes-sonores', parcours: 'sti-18', sims: ['audiogramme', 'double-periodicite'] },
+      { titre: 'Ondes électromagnétiques', app: 'ondes-electromagnetiques', parcours: 'sti-19' },
+      // compétences demandées au bac sans chapitre à elles : une page de parcours, pas d'application
+      { titre: 'Compétences transversales du bac', desc: 'Incertitudes, appareils de mesure, équations différentielles, limites, ln, sécurité, dilution, protocole…', dom: 'maths', parcours: 'sti-00', hors: true, repere: 'Bac' }
     ] },
     { id: 'spe', nom: 'Terminale spécialité', court: 'Tle spé', chapitres: [
-      { titre: 'Rappels de chimie', app: 'rappels-chimie', sims: ['lewis', 'equilibrer-reactions', 'dissolution'] },
-      { titre: 'Nomenclature', app: 'nomenclature' },
-      { titre: "Méthodes physiques d'analyse d'un système chimique", app: 'analyse-physique' },
-      { titre: 'Transformations acide-base', app: 'transformations-acide-base' },
-      { titre: 'Cinématique', app: 'cinematique' },
-      { titre: 'Dosage par titrage', app: 'titrages', sims: ['titrage-ph', 'titrage-conductimetrique'] },
-      { titre: 'Forces et mouvement (lois de Newton)', app: 'lois-newton', sims: ['bilan-forces'] },
-      { titre: 'Mouvement dans un champ uniforme', app: 'champ-uniforme' },
-      { titre: 'Énergie, travail', app: 'energie-travail', sims: ['travail-force'] },
-      { titre: 'Force des acides et des bases', app: 'force-acides-bases' },
-      { titre: 'Ondes sonores', app: 'ondes-doppler', sims: ['double-periodicite', 'audiogramme', 'oscilloscope'] },
-      { titre: 'Diffraction, interférences', app: 'diffraction-interferences' },
-      { titre: 'Mouvements des satellites et des planètes', app: 'satellites-planetes' },
-      { titre: 'Circuit RC', app: 'circuit-rc', sims: ['oscilloscope', 'montage-electrique'] },
-      { titre: 'Cinétique chimique', app: 'cinetique-chimique' },
-      { titre: 'Transformations nucléaires', app: 'transformations-nucleaires', sims: ['diagramme-segre', 'decroissance-radioactive'] },
-      { titre: 'Thermodynamique', app: 'thermodynamique', sims: ['gaz-parfait'] },
-      { titre: 'Équilibre chimique et piles', app: 'equilibre-piles', sims: ['oxydoreduction-spe', 'pile'] },
-      { titre: 'Lunette astronomique', app: 'lunette-astronomique', sims: ['banc-optique', 'modele-oeil'] },
-      { titre: "Mouvements d'un fluide (mécanique des fluides)", app: 'mecanique-fluides' },
-      { titre: 'Synthèse organique', app: 'synthese-organique', sims: ['chromatographie'] },
-      { titre: 'Photons', app: 'photons' },
-      { titre: "Électrolyse (forcer le sens d'évolution d'un système)", app: 'electrolyse', sims: ['oxydoreduction-spe'] }
+      { titre: 'Rappels de chimie', app: 'rappels-chimie', parcours: 'spe-01', sims: ['lewis', 'equilibrer-reactions', 'dissolution'] },
+      { titre: 'Nomenclature', app: 'nomenclature', parcours: 'spe-02' },
+      { titre: "Méthodes physiques d'analyse d'un système chimique", app: 'analyse-physique', parcours: 'spe-03' },
+      { titre: 'Transformations acide-base', app: 'transformations-acide-base', parcours: 'spe-04' },
+      { titre: 'Cinématique', app: 'cinematique', parcours: 'spe-05' },
+      { titre: 'Dosage par titrage', app: 'titrages', parcours: 'spe-06', sims: ['titrage-ph', 'titrage-conductimetrique'] },
+      { titre: 'Forces et mouvement (lois de Newton)', app: 'lois-newton', parcours: 'spe-07', sims: ['bilan-forces'] },
+      { titre: 'Mouvement dans un champ uniforme', app: 'champ-uniforme', parcours: 'spe-08' },
+      { titre: 'Énergie, travail', app: 'energie-travail', parcours: 'spe-09', sims: ['travail-force'] },
+      { titre: 'Force des acides et des bases', app: 'force-acides-bases', parcours: 'spe-10' },
+      { titre: 'Ondes sonores', app: 'ondes-doppler', parcours: 'spe-11', sims: ['double-periodicite', 'audiogramme', 'oscilloscope'] },
+      { titre: 'Diffraction, interférences', app: 'diffraction-interferences', parcours: 'spe-12' },
+      { titre: 'Mouvements des satellites et des planètes', app: 'satellites-planetes', parcours: 'spe-13' },
+      { titre: 'Circuit RC', app: 'circuit-rc', parcours: 'spe-14', sims: ['oscilloscope', 'montage-electrique'] },
+      { titre: 'Cinétique chimique', app: 'cinetique-chimique', parcours: 'spe-15' },
+      { titre: 'Transformations nucléaires', app: 'transformations-nucleaires', parcours: 'spe-16', sims: ['diagramme-segre', 'decroissance-radioactive'] },
+      { titre: 'Thermodynamique', app: 'thermodynamique', parcours: 'spe-17', sims: ['gaz-parfait'] },
+      { titre: 'Équilibre chimique et piles', app: 'equilibre-piles', parcours: 'spe-18', sims: ['oxydoreduction-spe', 'pile'] },
+      { titre: 'Lunette astronomique', app: 'lunette-astronomique', parcours: 'spe-19', sims: ['banc-optique', 'modele-oeil'] },
+      { titre: "Mouvements d'un fluide (mécanique des fluides)", app: 'mecanique-fluides', parcours: 'spe-20' },
+      { titre: 'Synthèse organique', app: 'synthese-organique', parcours: 'spe-21', sims: ['chromatographie'] },
+      { titre: 'Photons', app: 'photons', parcours: 'spe-22' },
+      { titre: "Électrolyse (forcer le sens d'évolution d'un système)", app: 'electrolyse', parcours: 'spe-23', sims: ['oxydoreduction-spe'] }
     ] },
     // Première spécialité : chapitres du programme où une application ou un simulateur existe déjà
     { id: '1re', nom: 'Première spécialité', court: '1re spé', chapitres: [
@@ -1094,7 +1104,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       if (!ms.length) return true;
       if (!c.rTexte) {
         const a = c.a;
-        c.rTexte = norm([c.titre, ...c.sims.map(s => s.nom),
+        c.rTexte = norm([c.titre, c.desc || '', ...c.sims.map(s => s.nom),
           ...(a ? [a.titre, a.desc, (a.mots || []).join(' '), ...a.mods.map(m => m.t + ' ' + m.d), ...a.pages.map(p => p.l)] : [])].join(' '));
       }
       return ms.every(w => trouve(c.rTexte, w));
@@ -1397,6 +1407,11 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       `<span class="barre" aria-hidden="true"><i style="width:${Math.round(100 * av.fait / av.total)}%"></i></span></span>`;
   }
   const liensSims = c => c.sims.map(s => `<a class="prg-sim" href="./${s.lien}" target="_blank" rel="noopener" title="${esc(s.nom)} (nouvelle fenêtre)"><span aria-hidden="true">▸</span>${surligner(s.nom)}${s.note ? `<small class="prg-sim-note">(${esc(s.note)})</small>` : ''}</a>`).join('');
+  // Parcours de travail du chapitre (parcours/LISEZMOI.md) : lien sous le titre
+  const lienParcours = c => c.parcours ? `<a class="prg-parcours" href="./parcours/${c.parcours}.html">Parcours de travail<span aria-hidden="true"> →</span></a>` : '';
+  // Lien et description d'une ligne : l'application du chapitre, sinon son parcours (compétences transversales)
+  const lienChapitre = c => c.a ? lienApp(c.a) : `./parcours/${c.parcours}.html`;
+  const descChapitre = c => c.a ? c.a.desc : c.desc || '';
   function tableauProgression(P) {
     const cs = ACC.chapitres();
     const dispo = P.chapitres.filter(c => c.a && !c.hors && !c.outil).length, total = P.chapitres.filter(c => !c.hors && !c.outil).length;
@@ -1404,22 +1419,22 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     const premierOutil = cs.find(c => c.outil);
     const dom = c => ACC.domaine(c.dom).court;
     const lignes = cs.map(c => {
-      const num = c.outil ? '<td class="prg-num hors"></td>' : c.n === null ? '<td class="prg-num hors">Rappels</td>' : `<td class="prg-num">${c.n}</td>`;
+      const num = c.outil ? '<td class="prg-num hors"></td>' : c.n === null ? `<td class="prg-num hors">${c.repere || 'Rappels'}</td>` : `<td class="prg-num">${c.n}</td>`;
       const sec = c === premierOutil ? '<tr class="prg-sec"><td colspan="6">Outils mathématiques</td></tr>' : '';
-      if (!c.a) return `<tr class="venir d-${c.dom}">${num}<td class="prg-tit"><b>${surligner(c.titre)}</b></td><td><span class="prg-dom">${dom(c)}</span></td>` +
+      if (!c.a && !c.parcours) return `<tr class="venir d-${c.dom}">${num}<td class="prg-tit"><b>${surligner(c.titre)}</b></td><td><span class="prg-dom">${dom(c)}</span></td>` +
         `<td><span class="prg-venir">à venir</span></td><td><div class="prg-sims">${liensSims(c)}</div></td><td class="prg-fl"></td></tr>`;
-      return sec + `<tr class="ch d-${c.dom}" data-href="${lienApp(c.a)}">${num}<td class="prg-tit"><a href="${lienApp(c.a)}">${surligner(c.titre)}</a><small>${surligner(c.a.desc)}</small></td>` +
+      return sec + `<tr class="ch d-${c.dom}" data-href="${lienChapitre(c)}">${num}<td class="prg-tit"><a href="${lienChapitre(c)}">${surligner(c.titre)}</a><small>${surligner(descChapitre(c))}</small>${lienParcours(c)}</td>` +
         `<td><span class="prg-dom">${dom(c)}</span></td><td>${etatAvancement(c)}</td>` +
         `<td><div class="prg-sims">${liensSims(c) || '<span class="prg-aucun" aria-label="aucun">—</span>'}</div></td><td class="prg-fl"><span class="app-f">${ACC.fleche}</span></td></tr>`;
     }).join('');
     const cartes = cs.map(c => {
-      const n = c.n === null ? 'R' : c.n;
+      const n = c.n === null ? (c.repere || 'R')[0] : c.n;
       const sec = c === premierOutil ? '<p class="prg-sec">Outils mathématiques</p>' : '';
       const sims = c.sims.length ? `<div class="prg-sims">${liensSims(c)}</div>` : '';
-      if (!c.a) return `<div class="prg-carte venir d-${c.dom}"><div class="prg-carte-h"><span class="prg-carte-n">${n}</span>` +
+      if (!c.a && !c.parcours) return `<div class="prg-carte venir d-${c.dom}"><div class="prg-carte-h"><span class="prg-carte-n">${n}</span>` +
         `<div class="prg-tit"><b>${surligner(c.titre)}</b></div><span class="prg-venir">à venir</span></div>${sims}</div>`;
-      return sec + `<div class="prg-carte ch d-${c.dom}" data-href="${lienApp(c.a)}"><div class="prg-carte-h">${c.outil ? '' : `<span class="prg-carte-n">${n}</span>`}` +
-        `<div class="prg-tit"><a href="${lienApp(c.a)}">${surligner(c.titre)}</a><small>${surligner(c.a.desc)}</small></div>${etatAvancement(c)}</div>${sims}</div>`;
+      return sec + `<div class="prg-carte ch d-${c.dom}" data-href="${lienChapitre(c)}"><div class="prg-carte-h">${c.outil ? '' : `<span class="prg-carte-n">${n}</span>`}` +
+        `<div class="prg-tit"><a href="${lienChapitre(c)}">${surligner(c.titre)}</a><small>${surligner(descChapitre(c))}</small></div>${etatAvancement(c)}</div>${lienParcours(c)}${sims}</div>`;
     }).join('');
     document.getElementById('liste').innerHTML = `
       <div class="prg-t"><h2>${P.nom}</h2><span>${dispo} chapitres disponibles sur ${total}</span>

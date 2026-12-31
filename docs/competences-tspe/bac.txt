@@ -1,0 +1,443 @@
+# Exercices de bac reliés aux compétences de competences.txt (source à modifier ; competences.js est généré par generer.py)
+# @exclu année : compétences qui n'étaient pas évaluables à l'écrit cette année-là (un numéro de chapitre seul = tout le chapitre)
+# 2021 : BO spécial n° 2 du 13/02/2020 (MENE2001798N) ; 2022 : BO n° 30 du 29/07/2021 (MENE2121275N) ; 2023 : BO n° 36 du 30/09/2022 (MENE2227884N)
+# depuis 2024 : tout le programme de Terminale
+# @sujet année | nom | adresse, puis une ligne par exercice : numéro | titre | adresse de l'exercice | compétences
+@exclu 2021 : 15.4 15.10 15.11 16 20.2 20.3 20.4 20.5 20.6 20.7 22.2 22.3 22.4 22.5 22.6 22.7 22.8 23
+@exclu 2022 : 11.8 11.9 11.10 15.4 15.10 15.11 16 17.8 20.2 20.3 20.4 20.5 20.6 20.7 21.6 21.7 21.8 21.9 21.10 22.2 22.3 22.4 22.5 22.6 22.7 22.8 23
+@exclu 2023 : 11.8 11.9 11.10 15.4 15.10 15.11 16 17.8 17.9 17.10 18.7 18.8 18.9 18.10 20.2 20.3 20.4 20.5 20.6 20.7 21.6 21.7 21.8 21.9 21.10 22 23
+@sujet 2021 | Centres étrangers (Afrique), sujet 1 | https://www.labolycee.org/sujets/2021-afrique-2021-centres-etrangers-sujet-1
+1 | Préparation d’une bière brune aromatisée | https://www.labolycee.org/exercices/preparation-d-une-biere-brune-aromatisee | 2.5 2.1 21.1 21.4 15.3 1.12 21.2 21.3 15.2 18.5 6.8 6.7 6.4 1.3 3.2 6.2 0.6
+2 | Les supercondensateurs | https://www.labolycee.org/exercices/les-supercondensateurs | 14.4 14.1 14.2 14.3 14.6 14.7 14.8 14.10 14.9 0.1 0.2
+3 | Détermination de la masse de la Lune | https://www.labolycee.org/exercices/determination-de-la-masse-de-la-lune | 13.1 7.6 7.1 8.2 5.2 0.6
+4 | La congélation de l'eau | https://www.labolycee.org/exercices/la-congelation-de-l-eau | 17.5 17.3 17.4 17.6 17.11
+@sujet 2021 | Centres étrangers (Afrique), sujet 2 | https://www.labolycee.org/sujets/2021-afrique-2021-centres-etrangers-sujet-2
+1 | Apprentissage du saut en parachute | https://www.labolycee.org/exercices/apprentissage-du-saut-en-parachute | 11.5 12.5 12.6 17.1 20.8 7.2 7.6 8.2 8.4 7.8 7.7 7.9 0.4 5.4
+2 | Évolution du sucre dans une boisson gazeuse | https://www.labolycee.org/exercices/evolution-du-sucre-dans-une-boisson-gazeuse | 10.11 15.6 15.7 15.8 15.5 15.9 15.1
+3 | Synthèse d’un arôme alimentaire | https://www.labolycee.org/exercices/synthese-d-un-arome-alimentaire | 2.1 2.5 15.2 21.1 21.4 18.1 21.2 21.3 1.2 3.2
+4 | « L’ammoniaque » un produit ménager courant | https://www.labolycee.org/exercices/l-ammoniaque-un-produit-menager-courant | 10.1 4.4 10.3 10.6 10.7 6.1 6.4 6.6 1.8 0.1 6.3
+@sujet 2021 | Amérique du Nord, sujet 1 | https://www.labolycee.org/sujets/2021-amerique-du-nord-bac-2021-amerique-du-nord-sujet-1
+1 | Un sport traditionnel : le lancer de gerbe de paille | https://www.labolycee.org/exercices/un-sport-traditionnel-le-lancer-de-gerbe-de-paille | 7.6 8.2 8.3 8.4 9.1 9.2 9.8 14.6 14.7 14.8 14.4 14.5 11.5 11.4 11.7
+2 | L’acide lactique et le lactate d’éthyle | https://www.labolycee.org/exercices/l-acide-lactique-et-le-lactate-d-ethyle | 2.2 2.1 2.7 4.1 10.3 4.7 10.1 10.8 0.1 10.7 0.2 15.6 15.3 15.2
+3 | Un apport de magnésium | https://www.labolycee.org/exercices/un-apport-de-magnesium | 1.8 6.3 6.1 6.10 6.4 1.1 6.6 0.6
+4 | Décapage d'une pièce en aluminium | https://www.labolycee.org/exercices/decapage-d-une-piece-en-aluminium | 1.9 1.5 1.4 6.8 0.5 6.4 6.7 1.8 1.7
+@sujet 2021 | Amérique du Nord, sujet 2 | https://www.labolycee.org/sujets/2021-amerique-du-nord-bac-2021-amerique-du-nord-sujet-2
+1 | La mission GRACE-FO | https://www.labolycee.org/exercices/la-mission-grace-fo | 13.1 13.2 13.3 13.4 12.5 12.6 12.7 14.4 8.5 8.6
+2 | Protection des fondations en acier des éoliennes de mer | https://www.labolycee.org/exercices/protection-des-fondations-en-acier-des-eoliennes-de-mer | 18.2 1.9 18.4 18.8 18.7 0.5
+3 | Additif alimentaire pour les agneaux | https://www.labolycee.org/exercices/additif-alimentaire-pour-les-agneaux | 0.5 4.4 6.2 6.7 6.4 1.6 0.3 1.8
+4 | Analyse d'un pigment à base d'oxyde de fer | https://www.labolycee.org/exercices/analyse-d-un-pigment-a-base-d-oxyde-de-fer | 1.9 1.1 1.8 3.3 3.4 3.6 1.6
+@sujet 2021 | Asie, sujet 1 | https://www.labolycee.org/sujets/2021-asie-sujets-1-bac-asie-2021
+1 | Parker Solar Probe | https://www.labolycee.org/exercices/parker-solar-probe | 13.1 13.3 13.4 17.6 17.4 17.5 17.7 0.3 13.8 0.6
+2 | Traitement anti-acarien | https://www.labolycee.org/exercices/traitement-anti-acarien | 4.1 10.1 4.2 10.6 6.6 6.3 6.4 1.8 0.1 0.2 1.7 3.2 6.2
+3 | Synthèse d'un biocarburant | https://www.labolycee.org/exercices/synthese-d-un-biocarburant | 1.2 1.1 15.2 21.1 21.4 0.1 0.2 1.11 21.2 2.2
+4 | L'eau oxygénée d'une solution hydroalcoolique | https://www.labolycee.org/exercices/l-eau-oxygenee-d-une-solution-hydroalcoolique | 15.2 1.7 6.4 6.9 15.7 0.6 1.6
+@sujet 2021 | Asie, sujet 2 | https://www.labolycee.org/sujets/2021-asie-sujets-2-bac-asie-2021
+1 | L'urée et la synthèse de l'acide barbiturique | https://www.labolycee.org/exercices/l-uree-et-la-synthese-de-l-acide-barbiturique | 2.1 21.1 21.4 1.11 21.2 21.3 6.2 6.1 6.4 6.6 15.1 15.5 15.6 15.8 15.9 15.3
+2 | Cave à vin | https://www.labolycee.org/exercices/cave-a-vin | 17.3 17.4 17.6 17.9 17.11 11.6 11.5 11.7
+3 | Water bottle flip | https://www.labolycee.org/exercices/water-bottle-flip | 8.2 5.3 5.7 0.3 8.4 5.4
+4 | Une lunette d'amateur pour voir des étoiles doubles | https://www.labolycee.org/exercices/une-lunette-d-amateur-pour-voir-des-etoiles-doubles | 19.5 19.7 19.8 19.9 0.6
+@sujet 2021 | Métropole mars, sujet 1 | https://www.labolycee.org/sujets/2021-metropole-metropole-mars-2021-sujet-1
+1 | Le jeu du cornhole | https://www.labolycee.org/exercices/le-jeu-du-cornhole | 0.3 9.1 9.2 9.9 7.6 8.2 8.3 8.4 9.8 0.6
+2 | Un indicateur coloré naturel issu du chou rouge | https://www.labolycee.org/exercices/un-indicateur-colore-naturel-issu-du-chou-rouge | 4.3 10.6 4.5 4.4 18.4 6.10 10.13 0.6
+3 | Une boisson de réhydratation | https://www.labolycee.org/exercices/une-boisson-de-rehydratation | 2.1 2.2 10.6 4.4 3.3 0.5 1.11 3.4 3.6
+4 | Four à micro-ondes pour synthèse organique | https://www.labolycee.org/exercices/four-a-micro-ondes-pour-synthese-organique | 2.1 2.2 1.5 21.5 21.4 0.5 21.2
+@sujet 2021 | Métropole mars, sujet 2 | https://www.labolycee.org/sujets/2021-metropole-metropole-mars-2021-sujet-2
+1 | L'aquarium récifal | https://www.labolycee.org/exercices/l-aquarium-recifal | 10.11 4.2 4.3 18.4 6.8 6.7 6.4 2.4 2.1 21.2 21.4 21.5 3.6 3.4 0.6
+2 | Un saut stratosphérique | https://www.labolycee.org/exercices/un-saut-stratospherique | 13.1 7.6 8.2 8.4 7.9 7.8
+3 | Un système de détection de passager | https://www.labolycee.org/exercices/un-systeme-de-detection-de-passager | 14.5 14.2 14.4 14.7 14.6 14.9 14.8 14.11
+4 | Quelle taille pour les mailles d'un tamis ? | https://www.labolycee.org/exercices/quelle-taille-pour-les-mailles-d-un-tamis | 12.1 12.2 12.3 12.4 12.5 12.8 0.1
+@sujet 2021 | Métropole juin, sujet 1 | https://www.labolycee.org/sujets/2021-metropole-sujets-1-bac-metropole-juin-2021
+1 | Missions sur la Lune | https://www.labolycee.org/exercices/missions-sur-la-lune | 9.1 9.2 13.2 13.3 13.4 5.1 5.3 5.2 8.4 13.1 7.6 0.6
+2 | Synthèse de Cannizaro | https://www.labolycee.org/exercices/synthese-de-cannizaro | 2.1 2.2 0.5 21.1 21.4
+3 | Degré d'hydratation du chlorure de magnésium | https://www.labolycee.org/exercices/degre-d-hydratation-du-chlorure-de-magnesium | 1.9 1.8 1.7 6.8 6.7 6.4 6.3
+4 | Le pomelo | https://www.labolycee.org/exercices/le-pomelo | 6.6 6.2 6.10 6.4 1.11 0.5
+@sujet 2021 | Métropole septembre, sujet 1 | https://www.labolycee.org/sujets/2021-metropole-sujets-1-bac-metropole-septembre-2021
+1 | Synthèse d’un arôme | https://www.labolycee.org/exercices/synthese-d-un-arome | 2.4 2.1 2.2 3.2 2.5 1.10 21.1 1.12 1.2 21.2 6.3 6.6 6.4 21.3 21.4 15.2
+2 | Puissance rayonnée par la Lune | https://www.labolycee.org/exercices/puissance-rayonnee-par-la-lune | 19.5 19.6 17.3 17.4 17.9 17.6 17.10 0.6
+3 | Cesta punta | https://www.labolycee.org/exercices/cesta-punta | 8.2 8.4 9.1 9.2 9.8 8.3 0.4
+4 | Au plus près du Soleil et de sa couronne | https://www.labolycee.org/exercices/au-plus-pres-du-soleil-et-de-sa-couronne | 22.1 13.7 13.8 13.5
+@sujet 2021 | Métropole juin, sujet 2 | https://www.labolycee.org/sujets/2021-metropole-sujets-2-bac-metropole-juin-2021
+1 | Vers la synthèse du plexiglas | https://www.labolycee.org/exercices/vers-la-synthese-du-plexiglas | 2.1 2.2 4.1 4.4 10.3 10.10 21.4 1.10 1.2 1.1 21.1 21.3 2.8 3.2 15.5 15.7 15.6
+2 | Saut à l'élastique | https://www.labolycee.org/exercices/saut-a-l-elastique | 7.6 8.2 8.4 9.8 9.2 9.9
+3 | Mesures d'épaisseur | https://www.labolycee.org/exercices/mesures-d-epaisseur | 19.2 19.4 14.7 14.8 14.10 14.9 14.4
+4 | Étude d'un film de savon | https://www.labolycee.org/exercices/etude-d-un-film-de-savon | 12.5 12.6 12.7
+@sujet 2021 | Métropole septembre, sujet 2 | https://www.labolycee.org/sujets/2021-metropole-sujets-2-bac-metropole-septembre-2021
+1 | Vol d'une montgolfière | https://www.labolycee.org/exercices/vol-d-une-montgolfiere | 17.1 7.2 7.8 20.3 17.5 17.3 17.6 17.8 0.6
+2 | L'encre et son effaceur | https://www.labolycee.org/exercices/l-encre-et-son-effaceur | 3.3 1.8 3.4 3.6 4.4 1.11 15.5 0.5 0.6
+3 | Etude d'une pile au laboratoire | https://www.labolycee.org/exercices/etude-d-une-pile-au-laboratoire | 1.8 1.9 18.8 18.7 18.2 18.4 1.11 18.10 18.9 0.5
+4 | Synthèse de l'acide caprylique par sonochimie | https://www.labolycee.org/exercices/synthese-de-l-acide-caprylique-par-sonochimie | 2.1 2.2 4.4 10.2 10.1 10.6 11.3 21.4 3.2 21.2
+@sujet 2021 | Polynésie | https://www.labolycee.org/sujets/2021-polynesie-bac-2021-polynesie
+1 | L’acide lactique à la base de composés « verts » | https://www.labolycee.org/exercices/l-acide-lactique-a-la-base-de-composes-verts | 2.5 4.5 4.1 4.4 10.3 10.6 3.2 1.10 2.1 1.11 21.2 18.2 0.6
+2 | Nuisances sonores d’un aéroport | https://www.labolycee.org/exercices/nuisances-sonores-d-un-aeroport | 11.5 11.7 11.6
+3 | L’installation de l’Homme sur la Lune | https://www.labolycee.org/exercices/l-installation-de-l-homme-sur-la-lune | 13.9 13.1 7.6 5.5 13.2 13.3 13.4 8.2 8.4
+4 | La « Grande Lunette » de Meudon | https://www.labolycee.org/exercices/la-grande-lunette-de-meudon | 19.5 19.4 19.6 19.7 19.8 19.9
+@sujet 2022 | Centres étrangers (Afrique), jour 1 | https://www.labolycee.org/sujets/2022-afrique-centres-etrangers-1-2022-jour-1
+1 | Lunette astronomique et observations de Mars | https://www.labolycee.org/exercices/lunette-astronomique-et-observations-de-mars | 19.5 19.7 19.8 19.9 17.5 17.3 17.4 17.6 17.9 17.10 17.11
+2 | La spiruline | https://www.labolycee.org/exercices/la-spiruline | 3.6 1.8 3.3 3.4 0.1 0.2 1.3
+3 | Synthèse d'un arôme d'orange | https://www.labolycee.org/exercices/synthese-d-un-arome-d-orange | 21.4 2.2 3.2 1.1 1.2 21.2 18.5 21.3
+4 | Dégradation d'un produit de contraste | https://www.labolycee.org/exercices/degradation-d-un-produit-de-contraste | 4.4 10.3 10.6 15.5 15.6 15.8 15.9 0.3 4.5
+@sujet 2022 | Centres étrangers (Afrique), jour 2 | https://www.labolycee.org/sujets/2022-afrique-centres-etrangers-1-2022-jour-2
+1 | L'acide formique | https://www.labolycee.org/exercices/l-acide-formique | 2.1 2.2 2.5 1.9 4.4 4.3 1.7 6.3 6.1 6.4 1.8 6.6 15.3 15.2 21.1 1.2 1.1 21.3 1.11 21.2 1.5 3.2 6.2
+2 | Détermination du diamètre de Jupiter | https://www.labolycee.org/exercices/determination-du-diametre-de-jupiter | 19.7 19.5 19.2 19.4 19.6 19.9
+3 | Mesure de la masse de Jupiter et du Soleil | https://www.labolycee.org/exercices/mesure-de-la-masse-de-jupiter-et-du-soleil | 13.5 13.1 7.6 13.3 13.7 13.8 0.2
+4 | Capacité thermique massique du cuivre | https://www.labolycee.org/exercices/capacite-thermique-massique-du-cuivre | 17.5 17.3 17.4 17.6 17.9 17.10 17.11
+@sujet 2022 | Amérique du Nord, jour 1 | https://www.labolycee.org/sujets/2022-amerique-du-nord-amerique-du-nord-2022-jour-1
+1 | Indigo et carmin d'indigo | https://www.labolycee.org/exercices/indigo-et-carmin-d-indigo | 1.1 1.2 21.2 0.5 4.4 10.2 10.1 10.3 10.8 10.6 10.13 6.10 3.3 1.8 3.4 3.6 2.2 0.6
+2 | L'épaisseur du matelas du saut à la perche | https://www.labolycee.org/exercices/l-epaisseur-du-matelas-du-saut-a-la-perche | 9.9 9.1 9.2 0.3 7.6 9.8 5.7 8.4
+3 | Des supercondensateurs pour recharger un bus électrique | https://www.labolycee.org/exercices/des-supercondensateurs-pour-recharger-un-bus-electrique | 14.3 14.6 14.7 14.10 14.9 14.4 0.1 0.2 14.11
+4 | Une exoplanète : 51PEG_b | https://www.labolycee.org/exercices/une-exoplanete-51peg-b | 13.8 13.5 19.9 19.6 19.8 19.7 0.4
+@sujet 2022 | Amérique du Nord, jour 2 | https://www.labolycee.org/sujets/2022-amerique-du-nord-amerique-du-nord-2022-jour-2
+1 | La vitamine C sans sucre | https://www.labolycee.org/exercices/la-vitamine-c-sans-sucre | 2.2 2.1 3.2 1.1 1.2 21.2 21.3 15.3 1.6 4.4 10.3 10.8 10.6 6.3 6.2 6.8 6.7 6.4 0.1 0.2
+2 | La pente d'eau de Montech | https://www.labolycee.org/exercices/la-pente-d-eau-de-montech | 5.2 5.3 8.1 7.2 7.6 7.8 5.6 19.5 19.7
+3 | Un radar de contrôle de vitesses | https://www.labolycee.org/exercices/un-radar-de-controle-de-vitesses | 14.7 14.8 14.10 14.9 14.11 14.6 0.6
+4 | Capteurs solaires passifs, le mur Trombe-Michel | https://www.labolycee.org/exercices/capteurs-solaires-passifs-le-mur-trombe-michel | 17.7 17.6 17.4 17.5
+@sujet 2022 | Amérique du Sud, jour 1 | https://www.labolycee.org/sujets/2022-amerique-du-sud-amerique-du-sud-2022-jour-1
+1 | Solution désinfectante | https://www.labolycee.org/exercices/solution-desinfectante | 4.5 2.2 3.2 1.7 4.1 10.1 4.4 1.11 10.3 10.8 10.7 1.8 6.2 6.3 6.8 6.7 6.4 0.1
+2 | Observation de la Lune depuis la Terre | https://www.labolycee.org/exercices/observation-de-la-lune-depuis-la-terre | 13.4 13.2 13.3 19.9 19.5 19.7
+3 | Défibrillateur cardiaque implantable | https://www.labolycee.org/exercices/defibrillateur-cardiaque-implantable-2 | 14.7 14.8 14.11 14.6 14.10 14.9
+4 | Atterrissage du premier étage d'une fusée | https://www.labolycee.org/exercices/atterrissage-du-premier-etage-d-une-fusee | 5.4 5.7 5.6 7.2 7.6 8.1 8.4 5.3
+@sujet 2022 | Amérique du Sud, jour 2 | https://www.labolycee.org/sujets/2022-amerique-du-sud-amerique-du-sud-2022-jour-2
+1 | L'airbag | https://www.labolycee.org/exercices/l-airbag | 14.3 14.7 14.8 14.6 14.10 14.9 14.4 5.6 5.4 5.7 17.1 1.11 1.1
+2 | Le PLA ou acide polylactique | https://www.labolycee.org/exercices/le-pla-ou-acide-polylactique | 2.4 4.5 4.1 10.1 4.4 2.2 15.2 15.6 15.7 15.8
+3 | Besoin en magnésium | https://www.labolycee.org/exercices/besoin-en-magnesium | 6.2 6.4 6.7
+4 | La batterie au lithium-fer-phosphate d'une automobile | https://www.labolycee.org/exercices/la-batterie-au-lithium-fer-phosphate-d-une-automobile | 18.7 18.8 1.11 18.9 18.10 0.5
+@sujet 2022 | Asie, jour 1 | https://www.labolycee.org/sujets/2022-asie-asie-2022-jour-1
+1 | Le vin et ses composants | https://www.labolycee.org/exercices/le-vin-et-ses-composants | 3.3 1.8 3.4 3.6 15.2 1.12 6.10 6.1 6.4 1.11 15.7 15.6 15.5 1.1 1.2
+2 | Formule 1 : Freinage en ligne droite | https://www.labolycee.org/exercices/formule-1-freinage-en-ligne-droite | 7.6 5.3 8.1 5.7 7.2
+3 | Observations de la division de Cassini | https://www.labolycee.org/exercices/observations-de-la-division-de-cassini | 19.9 19.7 19.4 19.5 19.8
+4 | L'expérience des trous de Young | https://www.labolycee.org/exercices/l-experience-des-trous-de-young | 12.7 12.6 12.9 12.8 0.6
+@sujet 2022 | Asie, jour 2 | https://www.labolycee.org/sujets/2022-asie-asie-2022-jour-2
+1 | Télémètre à ultrasons | https://www.labolycee.org/exercices/telemetre-a-ultrasons | 11.2 0.3 0.1 5.4 7.1 7.6 8.1 5.3 9.6 9.3 9.7 7.7
+2 | L'acide formique pour stocker le dihydrogène ? | https://www.labolycee.org/exercices/l-acide-formique-pour-stocker-le-dihydrogene | 2.5 17.1 1.1 3.5 1.11 1.2 1.8
+3 | Savon de Marseille | https://www.labolycee.org/exercices/savon-de-marseille | 21.4 10.6 21.1 1.11 1.1 21.2 21.3
+4 | Dissolution d'une coquille d'oeuf | https://www.labolycee.org/exercices/dissolution-d-une-coquille-d-oeuf | 10.6 6.3 6.4 4.5 3.2 4.4 4.3 6.6 1.7 6.2 0.6
+@sujet 2022 | Liban, jour 1 | https://www.labolycee.org/sujets/2022-liban-centres-etrangers-2-2022-jour-1
+1 | Fermentation de la pâte à pizza napolitaine | https://www.labolycee.org/exercices/fermentation-de-la-pate-a-pizza-napolitaine | 15.6 15.8 4.6 18.3 18.5 2.1 2.5 3.2 10.6 1.5 1.1 4.7 4.3
+2 | Observation d'un satellite | https://www.labolycee.org/exercices/observation-d-un-satellite | 13.2 13.4 13.3 7.6 19.5 19.9 19.7
+3 | Une table de tennis de table connectée | https://www.labolycee.org/exercices/une-table-de-tennis-de-table-connectee | 0.3 7.3 7.6 5.3 8.2 8.4 13.1
+4 | Rafraîchir une boisson | https://www.labolycee.org/exercices/rafraichir-une-boisson | 17.4 17.2 17.6 17.11 17.9 17.3 0.6
+@sujet 2022 | Liban, jour 2 | https://www.labolycee.org/sujets/2022-liban-centres-etrangers-2-2022-jour-2
+1 | Quelques utilisations du condensateur | https://www.labolycee.org/exercices/quelques-utilisations-du-condensateur | 14.4 14.7 14.8 14.9 14.11 8.5 8.6 9.7 9.5 8.8 9.6 0.6
+2 | Arôme de vanille | https://www.labolycee.org/exercices/arome-de-vanille | 2.1 4.1 4.4 6.3 6.7 6.8 6.4 3.3 3.4 0.6
+3 | Synthèse du 2-méthylpropan-2-ol | https://www.labolycee.org/exercices/synthese-du-2-methylpropan-2-ol | 15.1 3.5 15.7 15.5 15.6 15.9 15.2
+4 | Défibrillateur cardiaque implantable | https://www.labolycee.org/exercices/defibrillateur-cardiaque-implantable | 0.5 1.1 1.11 18.9 18.10 18.6
+@sujet 2022 | Métropole, jour 1 | https://www.labolycee.org/sujets/2022-metropole-metropole-2022-jour-1
+1 | Le colorant E 127 | https://www.labolycee.org/exercices/le-colorant-e-127 | 2.2 10.6 3.3 21.4 15.2 21.1 1.11 21.2 15.6 15.5 1.1 0.6
+2 | La physique du jonglage | https://www.labolycee.org/exercices/la-physique-du-jonglage | 5.7 5.6 7.6 9.8 9.1 9.2 8.2 8.4 5.2
+3 | Refroidissement d'un fer à cheval | https://www.labolycee.org/exercices/refroidissement-d-un-fer-a-cheval | 1.2 17.4 17.2 17.3 17.6 17.9 17.10 17.11 0.6
+4 | Défibrillateur cardiaque | https://www.labolycee.org/exercices/defibrillateur-cardiaque-2 | 14.6 14.7 14.8 14.11 14.9
+@sujet 2022 | Métropole, jour 2 | https://www.labolycee.org/sujets/2022-metropole-metropole-2022-jour-2
+1 | Observation de la planète Mars | https://www.labolycee.org/exercices/observation-de-la-planete-mars | 19.5 19.4 19.6 19.7 19.9 7.6 13.1 13.3 13.8 0.6
+2 | L'arôme de vanille | https://www.labolycee.org/exercices/l-arome-de-vanille-2 | 2.7 2.1 21.4 21.5 10.6 4.4 6.3 6.4 6.6 2.2 0.6
+3 | Encre et effaceur | https://www.labolycee.org/exercices/encre-et-effaceur | 3.3 1.8 3.4 1.1 1.7 10.6 0.5 6.4
+4 | Des piles historiques | https://www.labolycee.org/exercices/des-piles-historiques | 18.8 18.7 1.11 0.5 0.6
+@sujet 2022 | Métropole septembre, jour 1 | https://www.labolycee.org/sujets/2022-metropole-metropole-2022-septembre-jour-1
+1 | L'acide méthanoïque | https://www.labolycee.org/exercices/l-acide-methanoique | 6.3 6.4 1.7 10.3 10.8 0.2 18.2 0.3 10.10 10.1 2.1 2.2 3.2 21.4 21.2 21.1
+2 | Observer les anneaux de Saturne | https://www.labolycee.org/exercices/observer-les-anneaux-de-saturne | 19.5 19.2 19.4 19.7 19.8 19.9 0.6
+3 | Vitesse de la station spatiale internationale | https://www.labolycee.org/exercices/vitesse-de-la-station-spatiale-internationale | 13.1 13.2 13.3 7.6 0.6
+4 | Contrôle de la largeur d'un fil de suture | https://www.labolycee.org/exercices/controle-de-la-largeur-d-un-fil-de-suture | 12.2 12.3 12.4 12.1 0.2
+@sujet 2022 | Métropole septembre, jour 2 | https://www.labolycee.org/sujets/2022-metropole-metropole-2022-septembre-jour-2
+1 | La physique de la plongée | https://www.labolycee.org/exercices/la-physique-de-la-plongee | 7.2 7.8 20.3 17.1 20.8 17.5 17.4 17.3 17.9 17.11 17.6
+2 | Synthèse d'un conservateur | https://www.labolycee.org/exercices/synthese-d-un-conservateur-2 | 2.1 2.2 10.6 0.5 15.2 21.1 21.4 21.5 1.11 21.2
+3 | Nettoyage des plaques de cuisson | https://www.labolycee.org/exercices/nettoyage-des-plaques-de-cuisson | 4.5 10.6 4.4 10.2 10.1 6.3 6.6 6.4 6.10 15.5 1.4 17.1 1.7 0.6
+4 | Etude de colorants dans une boisson | https://www.labolycee.org/exercices/etude-de-colorants-dans-une-boisson | 1.3 3.3 1.8 3.4 3.6 0.6
+@sujet 2022 | Nouvelle-Calédonie, jour 1 | https://www.labolycee.org/sujets/2022-nouvelle-caledonie-nouvelle-caledonie-2022-jour-1
+1 | Ingenuity, le premier hélicoptère à voler sur Mars | https://www.labolycee.org/exercices/ingenuity-le-premier-helicoptere-a-voler-sur-mars | 17.1 7.6 8.2 8.1 8.4 14.7 14.8 14.10 14.9 14.5 14.4 0.6
+2 | Étude de l’acide benzoïque et du benzoate de sodium | https://www.labolycee.org/exercices/etude-de-l-acide-benzoique-et-du-benzoate-de-sodium | 1.5 1.1 4.4 10.6 1.11 10.2 15.2 21.1 21.4 21.2
+3 | Qualité des eaux souterraines sur le littoral | https://www.labolycee.org/exercices/qualite-des-eaux-souterraines-sur-le-littoral | 1.6 1.9 6.8 6.7 6.4 0.3 0.6
+4 | La pile au méthanol | https://www.labolycee.org/exercices/la-pile-au-methanol | 18.7 18.8 1.11 1.4 18.10 18.9 0.5 0.6
+@sujet 2022 | Nouvelle-Calédonie, jour 2 | https://www.labolycee.org/sujets/2022-nouvelle-caledonie-nouvelle-caledonie-2022-jour-2
+1 | Synthèse du polycarbonate de bisphénol A | https://www.labolycee.org/exercices/synthese-du-polycarbonate-de-bisphenol-a | 2.2 1.11 15.5 15.2 15.6 15.7 2.4 3.2 2.8 1.1
+2 | Solarisation d’une piscine hors sol | https://www.labolycee.org/exercices/solarisation-d-une-piscine-hors-sol | 17.4 17.3 17.5 17.6 0.6
+3 | Modélisation d’un service au tennis | https://www.labolycee.org/exercices/modelisation-d-un-service-au-tennis | 5.3 8.1 8.2 8.3 8.4 7.6 0.6
+4 | Anatomie d’un condensateur | https://www.labolycee.org/exercices/anatomie-d-un-condensateur | 14.6 14.2 14.7 14.9 0.4 14.10 14.4
+@sujet 2022 | Polynésie, jour 1 | https://www.labolycee.org/sujets/2022-polynesie-polynesie-2022-jour-1
+1 | Synthèse d'un ester à odeur florale | https://www.labolycee.org/exercices/synthese-d-un-ester-a-odeur-florale | 2.2 15.3 21.4 4.4 3.2 1.2 1.1 1.12 1.11 21.2 21.3 3.3 3.4 0.6
+2 | Acoustique d'une salle | https://www.labolycee.org/exercices/acoustique-d-une-salle | 12.3 12.2 12.4 12.1 11.3
+3 | Un tracteur gravitationnel pour dévier un astéroïde | https://www.labolycee.org/exercices/un-tracteur-gravitationnel-pour-devier-un-asteroide | 13.1 7.6 13.7 13.8 5.2
+4 | Éclipse solaire du 10 juin 2021 | https://www.labolycee.org/exercices/eclipse-solaire-du-10-juin-2021 | 19.5 19.4 19.2 19.8 19.7 19.9 0.6
+@sujet 2022 | Polynésie, jour 2 | https://www.labolycee.org/sujets/2022-polynesie-polynesie-2022-jour-2
+1 | Le sel d'oseille | https://www.labolycee.org/exercices/le-sel-d-oseille | 4.1 4.5 4.3 4.4 4.6 10.7 10.3 10.10 0.3 6.4 10.1 6.6 4.2 6.1 6.10 0.6
+2 | Un capteur capacitif | https://www.labolycee.org/exercices/un-capteur-capacitif | 14.6 14.3 14.7 14.8 14.10 14.9 0.4 14.4 14.5
+3 | La planète Mercure | https://www.labolycee.org/exercices/la-planete-mercure | 13.5 13.6 13.8 13.1 7.1 7.6 13.2
+4 | Nos oreilles on y tient ! | https://www.labolycee.org/exercices/nos-oreilles-on-y-tient | 11.4 11.5 11.7 0.1 0.2
+@sujet 2023 | Centres étrangers (Afrique), jour 1 | https://www.labolycee.org/sujets/2023-afrique-bac-2023-centres-etrangers-1-jour-1
+1 | À la recherche d'une autre Terre | https://www.labolycee.org/exercices/a-la-recherche-d-une-autre-terre | 13.1 13.5 13.6 7.6 13.3 13.4 13.7 13.8
+2 | Contrôle de la qualité d'un biberon | https://www.labolycee.org/exercices/controle-de-la-qualite-d-un-biberon | 3.3 3.6 0.1 6.2 6.4 2.1 2.2 4.5 10.3 10.6 6.3 6.7 0.2 1.6 6.5 15.2 0.6
+3 | Four à céramique | https://www.labolycee.org/exercices/four-a-ceramique | 17.4 17.3 17.5 17.6 17.7
+@sujet 2023 | Centres étrangers (Afrique), jour 2 | https://www.labolycee.org/sujets/2023-afrique-bac-2023-centres-etrangers-1-jour-2
+1 | Plongeon de haut vol | https://www.labolycee.org/exercices/plongeon-de-haut-vol | 0.3 9.1 9.2 9.9 7.6 8.2 8.3 8.4 5.4
+2 | L'érythrosine, colorant alimentaire | https://www.labolycee.org/exercices/l-erythrosine-colorant-alimentaire | 3.3 3.4 3.6 15.6 15.8 15.9 15.5 1.8
+3 | L'acétanilide, médicament antipyrétique | https://www.labolycee.org/exercices/l-acetanilide-medicament-antipyretique | 2.1 2.2 3.2 1.12 1.1 1.2 18.2 18.4 1.11 21.2 18.3 21.3
+@sujet 2023 | Amérique du Nord, jour 1 | https://www.labolycee.org/sujets/2023-amerique-du-nord-bac-2023-amerique-du-nord-jour-1
+1 | Le street - une pratique olympique | https://www.labolycee.org/exercices/le-street-une-pratique-olympique | 9.1 9.2 9.9 9.8 9.7 9.3 9.6 7.6 8.2 8.3 8.4 14.7 14.8 14.9 0.4 14.10 0.3 0.6
+2 | Technique de dosage de l'urée | https://www.labolycee.org/exercices/technique-de-dosage-de-l-uree | 2.7 2.1 3.2 1.5 1.1 0.1 0.2 3.3 3.4 1.6
+3 | Nettoyage d'une paroi de douche | https://www.labolycee.org/exercices/nettoyage-d-une-paroi-de-douche | 1.7 1.2 1.1 4.4 1.11 0.6
+@sujet 2023 | Amérique du Nord, jour 2 | https://www.labolycee.org/sujets/2023-amerique-du-nord-bac-2023-amerique-du-nord-jour-2
+1 | Bicycle Moto cross | https://www.labolycee.org/exercices/bicycle-moto-cross | 11.5 11.7 11.6 9.6 9.7 7.6 8.2 8.4 17.5 17.3 17.6 17.4 17.11
+2 | Optimisation de la synthèse de l'éthanoate de benzyle | https://www.labolycee.org/exercices/optimisation-de-la-synthese-de-l-ethanoate-de-benzyle | 2.1 2.2 2.7 1.2 1.1 1.11 21.2 21.3 6.4 0.6
+3 | Fabrication de la bière | https://www.labolycee.org/exercices/fabrication-de-la-biere | 2.8 1.4 1.1 3.2
+@sujet 2023 | Asie, jour 1 | https://www.labolycee.org/sujets/2023-asie-bac-2023-asie-jour-1
+1 | Autour de Saturne | https://www.labolycee.org/exercices/autour-de-saturne | 19.9 19.7 19.5 19.6 19.8 19.4 13.1 7.6 13.3 13.7 13.4 12.2
+2 | Contrôle de l'ordre d'une réaction | https://www.labolycee.org/exercices/controle-de-l-ordre-d-une-reaction | 15.2 6.9 6.4 15.8 15.5 6.1 15.3
+3 | Teneur en ions salicylate dans une crème | https://www.labolycee.org/exercices/teneur-en-ions-salicylate-dans-une-creme | 1.5 1.1 1.8 1.11 18.3 18.5 3.3 3.6 3.4 0.2
+@sujet 2023 | Asie, jour 2 | https://www.labolycee.org/sujets/2023-asie-bac-2023-asie-jour-2
+1 | L'importance de la vitamine C | https://www.labolycee.org/exercices/l-importance-de-la-vitamine-c | 1.8 6.3 6.8 6.7 6.4 1.1 0.5 15.6 15.7 15.5 15.2 10.6 10.3 4.3
+2 | Un saut parfait | https://www.labolycee.org/exercices/un-saut-parfait | 7.6 8.2 8.4 9.8 9.9 9.1 9.2 0.6
+3 | Étude des agrégats d'eau | https://www.labolycee.org/exercices/etude-des-agregats-d-eau | 1.1 8.5 8.6 9.5 9.7 9.6 8.8
+@sujet 2023 | La Réunion, jour 1 | https://www.labolycee.org/sujets/2023-la-reunion-bac-2023-reunion-jour-1
+1 | L'eau de boisson des poules | https://www.labolycee.org/exercices/l-eau-de-boisson-des-poules | 0.1 0.2 15.2 2.1 2.2 2.5 10.6 10.3 10.10 0.6 18.4 6.1
+2 | Le "tweener-lob" ou le coup entre les jambes | https://www.labolycee.org/exercices/le-tweener-lob-ou-le-coup-entre-les-jambes | 7.6 8.2 8.3 8.4 9.2 9.1 9.8 0.6
+3 | Extraction du gaz de schiste par électro-fracturation | https://www.labolycee.org/exercices/extraction-du-gaz-de-schiste-par-electro-fracturation | 14.6 14.7 14.8 14.9 14.12 14.11
+@sujet 2023 | La Réunion, jour 2 | https://www.labolycee.org/sujets/2023-la-reunion-bac-2023-reunion-jour-2
+1 | Mouvement d'une goutte d'encre dans une imprimante à jet d'encre | https://www.labolycee.org/exercices/mouvement-d-une-goutte-d-encre-dans-une-imprimante-a-jet-d-encre | 14.2 8.5 8.6 7.8 0.4
+2 | L'acide butyrique | https://www.labolycee.org/exercices/l-acide-butyrique | 10.2 10.1 10.3 10.8 2.1 21.4 3.2
+3 | Analyse d'un sol | https://www.labolycee.org/exercices/analyse-d-un-sol | 3.3 18.2 18.4 3.4 3.6 0.6
+@sujet 2023 | Liban, jour 1 | https://www.labolycee.org/sujets/2023-liban-bac-2023-centres-etrangers-2-jour-1
+1 | Un "jet de 7 mètres" au hand-ball | https://www.labolycee.org/exercices/un-jet-de-7-metres-au-hand-ball | 5.1 7.6 8.2 8.1 8.3 8.4 11.7 11.5 11.4 11.6 5.7 0.4 0.6
+2 | Un assouplissant "fait maison" | https://www.labolycee.org/exercices/un-assouplissant-fait-maison | 1.8 6.3 6.6 6.4 1.7 10.3 10.10 4.4 10.6
+3 | Stockage dangereux du peroxyde d'hydrogène | https://www.labolycee.org/exercices/stockage-dangereux-du-peroxyde-d-hydrogene | 15.2 4.6 10.6 6.2 6.4 15.3 17.1 1.11 0.6
+@sujet 2023 | Liban, jour 2 | https://www.labolycee.org/sujets/2023-liban-bac-2023-centres-etrangers-2-jour-2
+1 | Comprendre les nuages | https://www.labolycee.org/exercices/comprendre-les-nuages | 7.2 7.8 7.9 13.1 13.2 13.3 13.4 11.5 11.7 11.3 11.2 7.6
+2 | Synthèse et recyclage du PET en vanilline | https://www.labolycee.org/exercices/synthese-et-recyclage-du-pet-en-vanilline | 2.2 21.3 21.4 2.8 4.1 0.6
+3 | Préparation du chlorure de tertiobutyle | https://www.labolycee.org/exercices/preparation-du-chlorure-de-tertiobutyle | 2.1 2.2 21.4 4.4 3.2 1.2 1.1 1.11 21.2
+@sujet 2023 | Métropole, jour 2 | https://www.labolycee.org/sujets/2023-metropole-bac-2023-metropole-jour-2
+1 | Étude de la vitamine C contenue dans les kiwis | https://www.labolycee.org/exercices/etude-de-la-vitamine-c-contenue-dans-les-kiwis | 2.1 2.2 3.2 1.5 1.1 10.1 10.3 10.6 6.4 0.5 15.6 15.7 15.2 0.6
+2 | Protection des crapauds | https://www.labolycee.org/exercices/protection-des-crapauds | 7.6 8.2 8.4
+3 | Modélisation d'un détecteur capacitif d'humidité | https://www.labolycee.org/exercices/modelisation-d-un-detecteur-capacitif-d-humidite | 14.4 14.5 14.7 14.8 14.9 14.10 14.11 0.3 14.6 0.6
+@sujet 2023 | Métropole, jour 1 | https://www.labolycee.org/sujets/2023-metropole-metropole-2023-jour-1
+1 | A la découverte de Saturne | https://www.labolycee.org/exercices/a-la-decouverte-de-saturne | 19.5 19.6 19.4 19.7 19.8 19.9 12.1 13.1 7.6 13.2 13.3 13.4 0.6
+2 | Synthèse de l'arome de banane | https://www.labolycee.org/exercices/synthese-de-l-arome-de-banane | 2.1 2.2 3.2 21.4 15.3 21.1 1.11 1.2 1.1 21.2 17.4 21.9
+3 | Une formulation de l'aspirine | https://www.labolycee.org/exercices/une-formulation-de-l-aspirine | 3.3 3.4 3.6 0.1 0.2 0.6 2.2 10.6
+@sujet 2023 | Métropole septembre, jour 1 | https://www.labolycee.org/sujets/2023-metropole-metropole-2023-septembre-jour-1
+1 | Observation ornithologique d'une oie cendrée | https://www.labolycee.org/exercices/observation-ornithologique-d-une-oie-cendree | 19.3 19.9 19.2 19.4 19.7 12.6 12.7 12.9 12.8
+2 | Étude d'une chaufferette | https://www.labolycee.org/exercices/etude-d-une-chaufferette | 1.8 6.8 6.7 6.4 1.5 1.6 0.6
+3 | Un savon fait maison | https://www.labolycee.org/exercices/un-savon-fait-maison | 2.2 2.1 1.5 1.1 1.11 21.4 21.1 4.6 0.6
+@sujet 2023 | Métropole septembre, jour 2 | https://www.labolycee.org/sujets/2023-metropole-metropole-2023-septembre-jour-2
+1 | Juste une impression gustative ? | https://www.labolycee.org/exercices/juste-une-impression-gustative | 2.1 2.2 6.2 10.6 6.6 6.3 6.4 1.6 1.11 3.3 3.4 3.6 1.7 0.6
+2 | Mars vue sous l'œil de Kepler | https://www.labolycee.org/exercices/mars-vue-sous-l-il-de-kepler | 13.5 13.6 0.3 13.8 19.5 19.6 19.7 19.8 19.9
+3 | Imprimante à jet d'encre continu | https://www.labolycee.org/exercices/imprimante-a-jet-d-encre-continu | 8.5 8.7 7.6 8.6
+@sujet 2023 | Nouvelle-Calédonie, jour 1 | https://www.labolycee.org/sujets/2023-nouvelle-caledonie-bac-2023-nouvelle-caledonie-jour-1
+1 | Un polymère biodégradable, le PLA | https://www.labolycee.org/exercices/un-polymere-biodegradable-le-pla | 2.1 2.2 6.2 6.3 6.6 6.4 0.1 0.2 6.10 3.2 15.2 15.3 15.5
+2 | L'observation de Saturne | https://www.labolycee.org/exercices/l-observation-de-saturne | 19.9 12.1 12.2 19.5 19.6 19.7 19.8 19.4 0.6
+3 | Capteur d'arrosage capacitif | https://www.labolycee.org/exercices/capteur-d-arrosage-capacitif | 14.4 14.2 14.6 14.1 14.7 14.8 14.9 14.5 0.3
+@sujet 2023 | Nouvelle-Calédonie, jour 2 | https://www.labolycee.org/sujets/2023-nouvelle-caledonie-bac-2023-nouvelle-caledonie-jour-2
+1 | Le miel et les abeilles | https://www.labolycee.org/exercices/le-miel-et-les-abeilles | 15.5 15.6 15.8 4.1 6.1 6.6 6.4 21.1 21.4 1.2 1.1 21.2 21.3 0.6
+2 | Fête de la musique | https://www.labolycee.org/exercices/fete-de-la-musique | 11.5 11.6 11.7 11.1
+3 | Tir à l'arc à la perche verticale | https://www.labolycee.org/exercices/tir-a-l-arc-a-la-perche-verticale | 9.1 9.2 9.8 0.1 7.2 7.6 8.2 8.3 8.4 0.6
+@sujet 2023 | Polynésie, jour 1 | https://www.labolycee.org/sujets/2023-polynesie-bac-2023-polynesie-jour-1
+1 | Un chimiste qui mérite d'être connu : Karl Friedrich Mohr | https://www.labolycee.org/exercices/un-chimiste-qui-merite-d-etre-connu-karl-friedrich-mohr | 0.5 1.1 1.5 21.4 2.2 2.1 21.1 15.3 1.2 1.11 21.2 21.3 6.1 6.4 6.7 6.8
+2 | Dorothy Crowfoot, femme de sciences | https://www.labolycee.org/exercices/dorothy-crowfoot-femme-de-sciences | 8.5 7.6 8.7 9.1 8.8 12.6 12.7
+3 | Pompe à chaleur et habitation | https://www.labolycee.org/exercices/pompe-a-chaleur-et-habitation | 17.5 17.7 17.3 17.6 11.5 11.7
+@sujet 2023 | Polynésie, jour 2 | https://www.labolycee.org/sujets/2023-polynesie-bac-2023-polynesie-jour-2
+1 | Autour de la biosynthèse de la mélanine | https://www.labolycee.org/exercices/autour-de-la-biosynthese-de-la-melanine | 2.1 2.2 10.6 15.3 21.4 3.3 3.4 1.1 1.11 15.5 15.6 15.2 0.6
+2 | Microphone électrostatique | https://www.labolycee.org/exercices/microphone-electrostatique | 14.6 14.7 14.8 14.10 14.9 14.4 14.5 11.1 11.5
+3 | Principe de l'accélérateur de Van de Graaff | https://www.labolycee.org/exercices/principe-de-l-accelerateur-de-van-de-graaff | 8.5 8.6 7.6 8.7 9.5 9.6 9.7 8.8 0.6
+@sujet 2023 | Polynésie septembre | https://www.labolycee.org/sujets/2023-polynesie-polynesie-2023-septembre
+1 | L’expérience de Millikan revisitée par des chercheurs suédois | https://www.labolycee.org/exercices/l-experience-de-millikan-revisitee-par-des-chercheurs-suedois | 14.6 14.8 14.10 14.9 14.4 7.2 7.6 7.8 8.5 8.6
+2 | L'acide butanoïque | https://www.labolycee.org/exercices/l-acide-butanoique | 4.1 1.11 3.5 18.2 18.3 10.2 10.3
+3 | Etude d'un traitement contre les verrues | https://www.labolycee.org/exercices/etude-d-un-traitement-contre-les-verrues | 1.5 1.1 6.6 6.3 6.4 0.2 1.8 1.7 6.10
+@sujet 2024 | Centres étrangers (Afrique), bis | https://www.labolycee.org/sujets/2024-afrique-bac-2024-centres-etrangers-1-bis
+1 | L'arôme d'ananas | https://www.labolycee.org/exercices/l-arome-d-ananas | 2.4 2.2 4.5 3.2 21.1 1.2 1.1 1.12 21.2 21.3 6.1 6.4 15.6 15.3
+2 | Sécurité acoustique | https://www.labolycee.org/exercices/securite-acoustique | 11.4 11.5 11.7
+3 | Détermination de la valeur du champ de pesanteur à la surface de la Lune | https://www.labolycee.org/exercices/determination-de-la-valeur-du-champ-de-pesanteur-a-la-surface-de-la-lune | 7.6 8.2 8.4 13.1 0.2
+@sujet 2024 | Centres étrangers (Afrique), jour 1 | https://www.labolycee.org/sujets/2024-afrique-bac-2024-centres-etrangers-1-jour-1
+1 | Certification d'un vin | https://www.labolycee.org/exercices/certification-d-un-vin | 2.1 2.2 2.4 4.4 10.3 4.3 10.6 1.8 3.3 3.4 3.6 6.2 6.3 6.4 0.6
+2 | Utilisation d'un laser comme instrument de mesure | https://www.labolycee.org/exercices/utilisation-d-un-laser-comme-instrument-de-mesure | 12.3 12.2 12.4 12.8 0.1 0.2 0.6
+3 | L'homme canon | https://www.labolycee.org/exercices/l-homme-canon | 9.1 9.2 9.8 7.6 8.2 8.4
+@sujet 2024 | Centres étrangers (Afrique), jour 2 | https://www.labolycee.org/sujets/2024-afrique-bac-2024-centres-etrangers-1-jour-2
+1 | L'ammoniac : un futur carburant pour les transports | https://www.labolycee.org/exercices/l-ammoniac-un-futur-carburant-pour-les-transports | 4.5 4.1 4.4 10.6 10.13 6.3 6.10 6.4 1.10 1.11 23.2 23.3 23.4 23.5 1.4 10.2 6.6 0.6
+2 | À la découverte des lunes glacées de Jupiter | https://www.labolycee.org/exercices/a-la-decouverte-des-lunes-glacees-de-jupiter | 13.1 13.2 13.3 13.4 7.6 11.2 13.8 0.6
+3 | Couverture de survie ou couverture en laine ? | https://www.labolycee.org/exercices/couverture-de-survie-ou-couverture-en-laine | 17.5 17.7 0.4 17.4 17.6 17.3
+@sujet 2024 | Amérique du Nord, jour 1 | https://www.labolycee.org/sujets/2024-amerique-du-nord-bac-amerique-du-nord-2024-jour-1
+1 | Observation d'un volcan par interférométrie satellitaire radar | https://www.labolycee.org/exercices/observation-d-un-volcan-par-interferometrie-satellitaire-radar | 5.4 13.1 7.6 13.2 13.3 13.4 11.3 12.6 12.7 0.3
+2 | Le gallate de propyle | https://www.labolycee.org/exercices/le-gallate-de-propyle | 2.2 15.11 4.5 15.10 15.3 21.3 1.1 1.7 21.2 0.6
+3 | Des batteries à flux redox organiques | https://www.labolycee.org/exercices/des-batteries-a-flux-redox-organiques | 18.8 0.5 18.7 18.9 18.10
+@sujet 2024 | Amérique du Nord, jour 2 | https://www.labolycee.org/sujets/2024-amerique-du-nord-bac-amerique-du-nord-2024-jour-2
+1 | Points de règlement au tennis de table | https://www.labolycee.org/exercices/points-de-reglement-au-tennis-de-table | 7.6 8.2 8.4 0.3 9.1 9.2 9.9 9.8 11.8 11.10 5.2 0.6
+2 | Une batterie comestible | https://www.labolycee.org/exercices/une-batterie-comestible | 0.5 18.8 18.7 18.9 18.10
+3 | Acidité totale d'un vin | https://www.labolycee.org/exercices/acidite-totale-d-un-vin | 2.1 2.2 10.6 6.10 6.4 0.1 0.2 6.3 4.3
+@sujet 2024 | Asie, jour 1 | https://www.labolycee.org/sujets/2024-asie-bac-2024-asie-jour-1
+1 | Ne jamais mélanger eau de Javel et acide | https://www.labolycee.org/exercices/ne-jamais-melanger-eau-de-javel-et-acide | 4.4 6.3 6.6 6.4 15.5 15.2 0.6 10.6
+2 | Observation distante | https://www.labolycee.org/exercices/observation-distante | 19.5 19.6 19.4 19.7 19.8 19.9 0.6
+3 | Au bonheur des hippocampes | https://www.labolycee.org/exercices/au-bonheur-des-hippocampes | 17.4 17.6 17.7 17.3 0.6
+@sujet 2024 | Asie, jour 2 | https://www.labolycee.org/sujets/2024-asie-bac-2024-asie-jour-2
+1 | Tissage d'une voile de bateau | https://www.labolycee.org/exercices/tissage-d-une-voile-de-bateau | 12.5 12.7 12.8 0.1 12.6 0.6
+2 | Contrôle d'un médicament | https://www.labolycee.org/exercices/controle-d-un-medicament | 2.2 3.2 6.2 6.3 6.10 6.4 1.1
+3 | Santé alimentaire - ne pas abuser des nitrites | https://www.labolycee.org/exercices/sante-alimentaire-ne-pas-abuser-des-nitrites | 1.8 3.3 3.4 3.6 1.6 0.6
+@sujet 2024 | Métropole, jour 1 | https://www.labolycee.org/sujets/2024-metropole-bac-2024-metropole-jour-1
+1 | Vers le bleu de thymol | https://www.labolycee.org/exercices/vers-le-bleu-de-thymol | 2.1 2.2 4.5 21.5 4.4 21.4 1.7 2.7 15.3 21.3 10.3 10.7 10.8 6.10 0.2 4.3 0.6
+2 | Observation d'un avion en vol | https://www.labolycee.org/exercices/observation-d-un-avion-en-vol | 19.5 19.6 19.9 19.7 11.8 11.10 0.6
+3 | Accéléromètre d'un mobile multifonction | https://www.labolycee.org/exercices/accelerometre-d-un-mobile-multifonction | 7.6 8.2 8.4 9.8 9.9 9.1 9.2 7.7
+@sujet 2024 | Métropole, jour 2 | https://www.labolycee.org/sujets/2024-metropole-bac-2024-metropole-jour-2
+1 | Autour du basket-ball | https://www.labolycee.org/exercices/autour-du-basket-ball | 7.6 8.2 8.3 8.4 0.3 9.1 9.2 9.9 9.8 11.5 11.7 0.6
+2 | Un champignon parfumé | https://www.labolycee.org/exercices/un-champignon-parfume | 2.2 2.1 21.4 4.4 1.11 1.5 21.2 1.1 0.6
+3 | Batterie Lithium - Soufre | https://www.labolycee.org/exercices/batterie-lithium-soufre | 0.5 1.4 1.1 1.11 18.8 18.9 18.10 0.6
+@sujet 2024 | Métropole septembre, jour 1 | https://www.labolycee.org/sujets/2024-metropole-metropole-2024-septembre-jour-1
+1 | L’acide citrique comme produit ménager | https://www.labolycee.org/exercices/l-acide-citrique-comme-produit-menager | 2.2 3.2 10.7 10.3 1.8 6.2 6.10 6.4 1.1 0.6
+2 | La découverte de Neptune | https://www.labolycee.org/exercices/la-decouverte-de-neptune | 13.5 13.6 13.8 0.2 19.9 19.5 19.7 0.6
+3 | Étude d’une bouteille isotherme | https://www.labolycee.org/exercices/etude-d-une-bouteille-isotherme | 17.5 17.3 17.4
+@sujet 2024 | Métropole septembre, jour 2 | https://www.labolycee.org/sujets/2024-metropole-metropole-2024-septembre-jour-2
+1 | Vol en montgolfière | https://www.labolycee.org/exercices/vol-en-montgolfiere | 17.1 20.3 7.2 7.6 5.3 17.5 17.6 17.7 17.10 17.11
+2 | Traitement contre le varroa | https://www.labolycee.org/exercices/traitement-contre-le-varroa | 2.1 1.8 6.2 10.6 10.7 6.6 6.4 1.6 0.6
+3 | Suivi cinétique d’une décoloration | https://www.labolycee.org/exercices/suivi-cinetique-d-une-decoloration | 15.1 10.4 10.9 15.8 15.7 15.6 15.5 15.9
+@sujet 2024 | Polynésie, jour 1 | https://www.labolycee.org/sujets/2024-polynesie-bac-2024-polynesie-jour-1
+1 | Coloration capillaire | https://www.labolycee.org/exercices/coloration-capillaire | 1.8 6.4 1.7 4.4 10.1 10.6 2.2 2.7 0.3 3.4 3.3 15.6 15.7 0.6
+2 | La protonthérapie sauve la vue | https://www.labolycee.org/exercices/la-protontherapie-sauve-la-vue | 8.5 8.7 7.6 5.6 8.8 9.6 9.7 9.5 13.2 5.5
+3 | Une jeune astronome | https://www.labolycee.org/exercices/une-jeune-astronome | 19.5 19.6 19.4 19.7 19.8 19.9 12.1
+@sujet 2024 | Polynésie, jour 2 | https://www.labolycee.org/sujets/2024-polynesie-bac-2024-polynesie-jour-2
+1 | Suivi cinétique par conductimétrie de l'hydrolyse du chlorure de tertiobutyle | https://www.labolycee.org/exercices/suivi-cinetique-par-conductimetrie-de-l-hydrolyse-du-chlorure-de-tertiobutyle | 2.1 2.2 3.5 15.1 1.1 1.2 1.11 15.5 15.6 15.8 15.9
+2 | La masse de la Terre | https://www.labolycee.org/exercices/la-masse-de-la-terre | 13.1 7.6 13.3 13.4 13.8
+3 | Étude de la caléfaction | https://www.labolycee.org/exercices/etude-de-la-calefaction | 12.1 12.3 12.2 12.4
+@sujet 2024 | Polynésie septembre | https://www.labolycee.org/sujets/2024-polynesie-polynesie-2024-septembre
+1 | Une série d’expériences historiques : la réaction d’estérification étudiée par marcellin berthelot | https://www.labolycee.org/exercices/une-serie-d-experiences-historiques-la-reaction-d-esterification-etudiee-par-marcellin-berthelot | 2.1 2.2 6.3 6.4 6.10 15.2 15.5 15.6 18.1 18.2 18.3 6.2
+2 | Une brosse à dents | https://www.labolycee.org/exercices/une-brosse-a-dents | 12.3 12.2 12.4 0.1 0.2 11.5 11.4 11.7 0.6
+3 | Émilie du châtelet, madame pompon Newton | https://www.labolycee.org/exercices/emilie-du-chatelet-madame-pompon-newton | 7.1 7.3 5.4 7.7 7.6 8.2 8.4
+@sujet 2025 | Centres étrangers (Afrique) | https://www.labolycee.org/sujets/2025-afrique-bac-2025-centres-etrangers-1
+1 | Autour du géranium Rosat | https://www.labolycee.org/exercices/autour-du-geranium-rosat | 2.1 2.2 3.2 1.8 6.2 6.3 6.1 6.6 6.4 1.6 15.11 15.10 15.3 0.2 0.6
+2 | Radar pédagogique équipé d'un panneau solaire | https://www.labolycee.org/exercices/radar-pedagogique-equipe-d-un-panneau-solaire | 22.8 11.8 5.4 11.1 11.10
+3 | La face cachée de la Lune | https://www.labolycee.org/exercices/la-face-cachee-de-la-lune | 13.1 13.2 13.4 7.6 11.3 11.2 16.4 16.3 16.8
+@sujet 2025 | Centres étrangers (Afrique), jour 2 | https://www.labolycee.org/sujets/2025-afrique-bac-2025-centres-etrangers-1-jour-2
+1 | Fabrication et aromatisation d'un yaourt maison | https://www.labolycee.org/exercices/fabrication-et-aromatisation-d-un-yaourt-maison | 15.2 15.6 2.1 3.2 21.1 21.4 1.11 21.2 15.10 15.11 2.2 0.6
+2 | Le trombone de Koenig | https://www.labolycee.org/exercices/le-trombone-de-koenig | 12.5 12.6 12.7 11.3 0.3
+3 | La viscosité du glycérol | https://www.labolycee.org/exercices/la-viscosite-du-glycerol | 7.6 7.9 7.2 0.4 0.1 20.3 0.2
+@sujet 2025 | Amérique du Nord, jour 1 | https://www.labolycee.org/sujets/2025-amerique-du-nord-bac-2025-amerique-du-nord-jour-1
+1 | Etude d'un vernis à ongles | https://www.labolycee.org/exercices/etude-d-un-vernis-a-ongles | 2.1 2.2 15.11 15.3 21.4 4.4 21.2 21.3 1.8 3.3 3.4 3.6 0.6
+2 | Physique et raccordement routier | https://www.labolycee.org/exercices/physique-et-raccordement-routier | 5.7 5.6 5.5 7.2 7.6 0.3 0.6
+3 | Traitement des eaux d'un bassin d'orage | https://www.labolycee.org/exercices/traitement-des-eaux-d-un-bassin-d-orage | 7.2 7.8 20.3 20.4 0.4 20.5 20.7 20.6 1.3
+@sujet 2025 | Amérique du Nord, jour 2 | https://www.labolycee.org/sujets/2025-amerique-du-nord-bac-2025-amerique-du-nord-jour-2
+1 | Le schweppes ® : un bon antipaludique sans risque pour la santé ? | https://www.labolycee.org/exercices/le-schweppes-un-bon-antipaludique-sans-risque-pour-la-sante | 2.4 10.6 1.8 3.6 6.4 6.6 6.10 0.6
+2 | Combustible MOX pour limiter les déchets radioactifs | https://www.labolycee.org/exercices/combustible-mox-pour-limiter-les-dechets-radioactifs | 16.1 16.2 16.4 16.3 16.8 0.6
+3 | Mostiglass®, le vitrage moustiquaire rafraichissant | https://www.labolycee.org/exercices/mostiglass-le-vitrage-moustiquaire-rafraichissant | 12.1 12.2 12.3 12.4 0.1 0.2 20.5 20.6 20.7 0.6
+@sujet 2025 | Amérique du Nord, jour 2 bis | https://www.labolycee.org/sujets/2025-amerique-du-nord-bac-2025-amerique-du-nord-jour-2-bis
+1 | L'atropine | https://www.labolycee.org/exercices/l-atropine | 10.6 4.7 10.3 1.1 3.2 21.5 0.5 21.4 15.3 18.3 18.2 21.3 2.2
+2 | Écoulement du sang dans une artère | https://www.labolycee.org/exercices/ecoulement-du-sang-dans-une-artere | 11.8 11.10 20.6 20.5
+3 | Raven Saunders, la lanceuse de poids américaine | https://www.labolycee.org/exercices/raven-saunders-la-lanceuse-de-poids-americaine | 7.2 7.6 8.2 8.3 8.4 9.8
+@sujet 2025 | Amérique du Sud, jour 1 | https://www.labolycee.org/sujets/2025-amerique-du-sud-amerique-du-sud-2025-jour-1
+1 | Tour Montparnasse | https://www.labolycee.org/exercices/tour-montparnasse | 17.1 20.8 5.4 0.3 5.7 5.6 7.2 7.6 7.7 22.8 17.5 17.7 17.6
+2 | Recharge des voitures électriques | https://www.labolycee.org/exercices/recharge-des-voitures-electriques | 15.3 1.2 1.1 0.5 18.8 18.7 18.10 18.9 0.6
+3 | Étude d’un herbicide | https://www.labolycee.org/exercices/etude-d-un-herbicide | 2.5 1.8 6.1 6.6 6.4 0.2 6.10
+@sujet 2025 | Amérique du Sud, jour 2 | https://www.labolycee.org/sujets/2025-amerique-du-sud-amerique-du-sud-2025-jour-2
+1 | Infusion à la framboise | https://www.labolycee.org/exercices/infusion-a-la-framboise | 2.2 2.1 21.4 21.6 21.2 4.1 4.5 4.4 10.3 10.6 6.11 1.8 6.2 6.6 6.4 0.2 6.10
+2 | Chauffe-eau thermodynamique d’un chalet | https://www.labolycee.org/exercices/chauffe-eau-thermodynamique-d-un-chalet | 17.4 17.5 17.6 17.7 17.3 11.7 0.6
+3 | Cargo dirigeable | https://www.labolycee.org/exercices/cargo-dirigeable | 20.3 7.2 7.8 1.2 20.6 20.5 20.4 0.6
+@sujet 2025 | Asie, jour 1 | https://www.labolycee.org/sujets/2025-asie-bac-2025-asie-jour-1
+1 | Installation sanitaire | https://www.labolycee.org/exercices/installation-sanitaire | 17.5 17.7 17.6 17.4 17.3 20.5 20.4 20.6 0.6
+2 | Pollution ammoniacale | https://www.labolycee.org/exercices/pollution-ammoniacale | 4.1 4.5 10.6 1.8 6.8 6.7 6.4 0.6
+3 | Arôme de poire | https://www.labolycee.org/exercices/arome-de-poire | 2.7 2.1 2.2 3.2 21.4 18.2 18.4 1.11 21.2 21.3
+@sujet 2025 | Asie, jour 2 | https://www.labolycee.org/sujets/2025-asie-bac-2025-asie-jour-2
+1 | Batteries au lithium | https://www.labolycee.org/exercices/batteries-au-lithium | 1.8 10.6 4.3 6.1 6.4 0.6 18.7 18.8 18.9 1.1
+2 | Slam dunk au golf | https://www.labolycee.org/exercices/slam-dunk-au-golf | 11.8 11.10 7.6 8.2 8.3 8.4 0.6
+3 | Paiement sans contact | https://www.labolycee.org/exercices/paiement-sans-contact | 14.3 14.7 14.8 14.9 14.10
+@sujet 2025 | Métropole, jour 1 | https://www.labolycee.org/sujets/2025-metropole-bac-2025-metropole-jour-1
+1 | Un emballage intelligent au rayon poissonnerie | https://www.labolycee.org/exercices/un-emballage-intelligent-au-rayon-poissonnerie | 21.4 21.5 10.3 6.1 6.6 10.8 0.2 10.13 1.8 2.6 4.4 4.3 15.5 0.6
+2 | Datation d'une roche | https://www.labolycee.org/exercices/datation-d-une-roche | 16.1 16.2 16.4 16.3 16.8 16.6 16.7 16.9
+3 | Viscosimètre à chute de bille | https://www.labolycee.org/exercices/viscosimetre-a-chute-de-bille | 0.4 7.2 7.8 7.9 20.3 0.2 7.6
+@sujet 2025 | Métropole, jour 2 | https://www.labolycee.org/sujets/2025-metropole-bac-2025-metropole-jour-2
+1 | Mesure de l'épaisseur d'un film alimentaire | https://www.labolycee.org/exercices/mesure-de-l-epaisseur-d-un-film-alimentaire | 14.7 14.8 14.11 14.10 0.2 12.6 12.5 12.7 14.9
+2 | Eau de Quinton | https://www.labolycee.org/exercices/eau-de-quinton | 1.8 6.3 6.8 0.3 6.7 6.4 0.2
+3 | Un parfum de rose | https://www.labolycee.org/exercices/un-parfum-de-rose | 2.2 3.2 15.3 15.11 2.1 1.10 15.2 21.4 1.12 6.3 6.6 6.4 21.2 0.6
+@sujet 2025 | Métropole septembre, jour 1 | https://www.labolycee.org/sujets/2025-metropole-metropole-2025-septembre-jour-1
+1 | La physique au service du vigneron | https://www.labolycee.org/exercices/la-physique-au-service-du-vigneron | 14.4 14.5 14.7 14.8 14.11 17.5 17.7 17.6 17.3 7.2 7.8 20.3 0.6
+2 | Étude d’une lessive « multi-usages » | https://www.labolycee.org/exercices/etude-d-une-lessive-multi-usages | 10.6 10.7 10.8 4.4 4.5 6.2 1.8 6.3 6.4 6.6 1.7 0.6
+3 | Traitement de surface d’une pièce de jeu d’échecs | https://www.labolycee.org/exercices/traitement-de-surface-d-une-piece-de-jeu-d-echecs | 6.11 23.1 23.3 23.2 23.5 23.4 21.2 0.6
+@sujet 2025 | Métropole septembre, jour 2 | https://www.labolycee.org/sujets/2025-metropole-metropole-2025-septembre-jour-2
+1 | Les pluies acides | https://www.labolycee.org/exercices/les-pluies-acides-2 | 4.4 10.8 10.3 4.6 1.8 10.1 10.9 1.11 17.1 15.5 15.2 0.6
+2 | La couleur des scarabées | https://www.labolycee.org/exercices/la-couleur-des-scarabees | 12.6 12.7 0.1 0.3 0.2 0.6
+3 | Le réfrigérateur | https://www.labolycee.org/exercices/le-refrigerateur | 17.5 17.10 17.11 17.3 17.9 17.1 20.1
+@sujet 2025 | Métropole septembre secours | https://www.labolycee.org/sujets/2025-metropole-metropole-2025-septembre-secours
+1 | Savon : parfum, synthèse et utilisation | https://www.labolycee.org/exercices/savon-parfum-synthese-et-utilisation | 2.1 2.2 6.3 10.4 15.6 15.7 15.2 21.3 21.4 15.3 15.11 21.6 6.4 0.1 0.6
+2 | Jeu de billes et gravité | https://www.labolycee.org/exercices/jeu-de-billes-et-gravite | 1.2 9.1 9.2 9.9 0.3 8.2 0.2
+3 | Utilisation médicale du technétium | https://www.labolycee.org/exercices/utilisation-medicale-du-technetium | 16.1 16.2 16.4 16.3 22.1 16.11 16.6 16.7 16.5 16.8 16.10
+@sujet 2025 | Nouvelle-Calédonie, jour 1 | https://www.labolycee.org/sujets/2025-nouvelle-caledonie-bac-2025-nouvelle-caledonie-jour-1
+1 | De l'aspirine pour faciliter l'écoulement sanguin | https://www.labolycee.org/exercices/de-l-aspirine-pour-faciliter-l-ecoulement-sanguin | 2.2 4.4 10.6 6.6 6.4 15.6 15.7 0.3 15.8 15.11 21.6 15.2 0.6
+2 | Des écoulements sanguins | https://www.labolycee.org/exercices/des-ecoulements-sanguins | 20.6 20.4 20.5 0.6
+3 | Métis, un satellite en sursis ? | https://www.labolycee.org/exercices/metis-un-satellite-en-sursis | 7.2 13.1 13.2 13.3 13.4 13.7 1.2
+@sujet 2025 | Nouvelle-Calédonie, jour 2 | https://www.labolycee.org/sujets/2025-nouvelle-caledonie-bac-2025-nouvelle-caledonie-jour-2
+1 | Synthèse d'un édulcorant : l'aspartame | https://www.labolycee.org/exercices/synthese-d-un-edulcorant-l-aspartame | 10.6 10.8 4.3 6.2 6.1 6.6 6.4 2.2 4.5 4.4 10.2 10.1 21.6 15.11 15.10 21.7 0.6
+2 | La physique s'invite sur un terrain de rugby | https://www.labolycee.org/exercices/la-physique-s-invite-sur-un-terrain-de-rugby | 7.6 8.2 8.4 0.3 9.9 9.1 9.2 0.6
+3 | Installation d'un panneau routier | https://www.labolycee.org/exercices/installation-d-un-panneau-routier | 22.3 22.7 22.1 22.8 11.8 11.10
+@sujet 2025 | Polynésie, jour 1 | https://www.labolycee.org/sujets/2025-polynesie-bac-2025-polynesie-jour-1
+1 | Autour de la glace | https://www.labolycee.org/exercices/autour-de-la-glace | 16.2 16.4 16.3 16.5 16.6 16.8 16.7 16.9 2.1 2.2 18.3 1.5 1.6 3.4 0.6
+2 | Le mölkky | https://www.labolycee.org/exercices/le-molkky | 7.1 7.6 8.2 8.3 8.4 0.3 9.1 9.2 9.8 0.6
+3 | Performances des bolomètres de Planck | https://www.labolycee.org/exercices/performances-des-bolometres-de-planck | 11.3 17.6 17.3 17.4 17.7 0.4
+@sujet 2025 | Polynésie, jour 2 | https://www.labolycee.org/sujets/2025-polynesie-bac-2025-polynesie-jour-2
+1 | Exploration du ciel profond par le télescope James WEBB | https://www.labolycee.org/exercices/exploration-du-ciel-profond-par-le-telescope-james-webb | 13.1 7.2 13.2 13.3 13.4 11.8 11.10
+2 | Étude d'un produit ménager "fait maison" | https://www.labolycee.org/exercices/etude-d-un-produit-menager-fait-maison | 1.7 1.5 4.4 10.3 10.8 10.7 1.4 0.6
+3 | Étude d'un soin capillaire | https://www.labolycee.org/exercices/etude-d-un-soin-capillaire | 2.4 2.1 2.2 3.2 1.8 6.10 6.3 6.1 6.4 1.7 0.2
+@sujet 2026 | Centres étrangers (Afrique), jour 1 | https://www.labolycee.org/sujets/2026-afrique-bac-2026-centres-etrangers-1-jour-1
+1 | Etude d’une harpe électrique au service des abeilles domestiques | https://www.labolycee.org/exercices/etude-d-une-harpe-electrique-au-service-des-abeilles-domestiques | 12.1 12.3 12.2 12.4 0.1 0.2 22.3 22.8 14.7 14.8 14.10 14.9 14.12 0.6
+3 | Analyse d'un comprimé | https://www.labolycee.org/exercices/analyse-d-un-comprime | 2.1 2.2 3.2 1.8 6.3 6.1 6.6 6.4 0.6
+3 | La dépollution par les plantes pour extraire du nickel | https://www.labolycee.org/exercices/la-depollution-par-les-plantes-pour-extraire-du-nickel | 0.5 23.3 23.2 23.5 23.4 0.6
+@sujet 2026 | Centres étrangers (Afrique), jour 2 | https://www.labolycee.org/sujets/2026-afrique-bac-2026-centres-etrangers-1-jour-2
+1 | Le cyclotron Arronax | https://www.labolycee.org/exercices/le-cyclotron-arronax | 8.5 7.2 7.6 8.7 8.8 9.1 16.4 16.3 22.1 16.6 16.8 16.7 0.6
+2 | L'acide azélaïque dans les cosmétiques | https://www.labolycee.org/exercices/l-acide-azelaique-dans-les-cosmetiques | 2.1 2.2 2.5 10.6 6.2 6.6 6.4 1.7 0.2 0.6
+3 | Une synthèse non totale, l'estérification | https://www.labolycee.org/exercices/une-synthese-non-totale-l-esterification | 21.4 15.3 1.11 10.2 18.3 21.3 1.1
+@sujet 2026 | Amérique du Nord, jour 1 | https://www.labolycee.org/sujets/2026-amerique-du-nord-bac-2026-amerique-du-nord-j1
+1 | Valorisation du dioxyde de carbone dans les cimenteries | https://www.labolycee.org/exercices/valorisation-du-dioxyde-de-carbone-dans-les-cimenteries | 2.1 2.2 6.11 10.6 10.2 10.1 15.10 15.11 1.8 6.1 6.6 6.4 1.10 23.5 0.6
+2 | L'effet photoélectrique et ses applications | https://www.labolycee.org/exercices/l-effet-photoelectrique-et-ses-applications | 22.3 22.4 22.1 22.5 22.8 0.6
+3 | La wemba-mania | https://www.labolycee.org/exercices/la-wemba-mania | 5.6 5.7 7.6 8.2 8.3 8.4 0.6
+@sujet 2026 | Amérique du Nord, jour 2 | https://www.labolycee.org/sujets/2026-amerique-du-nord-bac-2026-amerique-du-nord-jour-2
+1 | « J'ai froid aux pieds sur le carrelage, je préfère le parquet ! » | https://www.labolycee.org/exercices/j-ai-froid-aux-pieds-sur-le-carrelage-je-prefere-le-parquet | 0.4 17.5 17.3 17.4 17.6 17.9 17.11
+2 | HOPE, l’espoir du dihydrogène vert | https://www.labolycee.org/exercices/hope-l-espoir-du-dihydrogene-vert | 23.2 23.3 23.4 23.5 0.6
+3 | La lessive de cendre | https://www.labolycee.org/exercices/la-lessive-de-cendre | 4.1 1.5 4.4 10.4 10.1 6.4 6.6 0.6
+@sujet 2026 | Amérique du Sud, jour 1 | https://www.labolycee.org/sujets/2026-amerique-du-sud-bac-2026-amerique-du-sud-jour-1
+1 | La vitamine C | | 2.2 21.6 2.1 15.11 21.2 1.1 1.8 6.9 6.10 6.3 6.4 10.11 23.4 23.5 0.5 0.2
+2 | Curiethérapie | | 16.1 16.4 16.3 16.7 16.8 16.5 1.1
+3 | Vélocimétrie laser à franges | | 12.6 12.5 12.9 12.8 22.3 22.4 22.1 8.5 0.6
+@sujet 2026 | Amérique du Sud, jour 2 | https://www.labolycee.org/sujets/2026-amerique-du-sud-bac-2026-amerique-du-sud-jour-2
+1 | Lancer d'un javelot vortex | | 20.3 7.2 7.6 8.2 8.3 8.4 0.3 11.5 0.1 0.2 11.8 11.10 11.1 0.6
+2 | Un répulsif anti-moustique | | 2.2 2.1 4.4 1.5 1.1 10.6 1.11 1.2 21.4 21.2 15.11 21.6 3.2
+3 | Poignées de porte antibactériennes | | 23.3 23.2 0.5 1.1 23.4 23.5 1.8 3.4 3.6 1.6 0.6
+@sujet 2026 | Antilles-Guyane, jour 1 | https://www.labolycee.org/sujets/2026-antilles-guyane-bac-2026-antilles-jour-1
+1 | Les 200 ans de la pastille de Vichy | https://www.labolycee.org/exercices/les-200-ans-de-la-pastille-de-vichy | 2.1 4.3 10.6 6.3 6.6 6.4 0.2 6.10 21.4 21.5 2.2 1.1 0.6
+2 | Le césium 137 et l’essai Trinity | https://www.labolycee.org/exercices/le-cesium-137-et-l-essai-trinity | 16.1 16.4 16.6 16.8 0.3 16.5 16.7 0.6
+3 | L’astéroïde 2024 PT5 | https://www.labolycee.org/exercices/l-asteroide-2024-pt5 | 13.1 13.2 13.3 13.4 13.8 19.9 19.7 19.8
+@sujet 2026 | Antilles-Guyane, jour 2 | https://www.labolycee.org/sujets/2026-antilles-guyane-bac-2026-antilles-jour-2
+1 | Sécurité incendie | https://www.labolycee.org/exercices/securite-incendie | 11.1 11.7 11.5 17.5 17.9 17.10 17.11 20.4 20.5 7.6 8.2 8.4 17.3 20.6 0.6
+2 | Le paracétamol | https://www.labolycee.org/exercices/2026-antilles-guyane-bac-2026-antilles-jour-2-ex2 | 2.1 2.2 6.8 6.7 6.4 0.1 0.2 15.6 15.7 15.9 0.6
+3 | Traitement de l’eau d’une piscine | https://www.labolycee.org/exercices/traitement-de-l-eau-d-une-piscine-2 | 21.6 15.10 4.1 10.3 23.4 23.5 0.6
+@sujet 2026 | Asie, jour 1 | https://www.labolycee.org/sujets/2026-asie-bac-2026-asie-pacifique-jour-1
+1 | Acidité des sols | https://www.labolycee.org/exercices/acidite-des-sols | 2.2 10.7 4.3 10.3 10.8 10.6 1.9 4.6 10.4 10.9 0.6
+2 | Satellites de communication | https://www.labolycee.org/exercices/satellites-de-communication | 5.1 13.1 13.2 13.4 13.8 13.9 11.2
+3 | Sécurité acoustique | https://www.labolycee.org/exercices/securite-acoustique-2 | 11.5 11.6 11.7 0.6
+@sujet 2026 | Asie, jour 2 | https://www.labolycee.org/sujets/2026-asie-bac-2026-asie-pacifique-jour-2
+1 | Jeu d'évasion | https://www.labolycee.org/exercices/jeu-d-evasion | 7.6 8.2 8.3 8.4 0.6 14.7 14.8 14.10 14.9 12.5 12.8
+2 | Datation | https://www.labolycee.org/exercices/datation | 16.1 16.4 16.3 16.8 16.9 0.6
+3 | Phytoremédiation | https://www.labolycee.org/exercices/phytoremediation | 6.1 0.5 6.4 1.11 1.1 0.6
+@sujet 2026 | Métropole secours, jour 2 | https://www.labolycee.org/sujets/2026-metropole-bac-2026-metropole-j2-secours
+1 | La tomate, un fruit plein de ressources | https://www.labolycee.org/exercices/la-tomate-un-fruit-plein-de-ressources | 21.4 3.3 3.4 1.6 2.2 21.6 3.2 0.5 15.5 15.6 15.8 1.11 0.6
+2 | L'astroscope | https://www.labolycee.org/exercices/l-astroscope | 19.5 19.6 19.8 19.9 19.7 0.2
+3 | Surveillance de la fonte des glaces | https://www.labolycee.org/exercices/surveillance-de-la-fonte-des-glaces | 7.2 13.1 13.2 13.3 13.4 9.3 9.7 11.3
+@sujet 2026 | Métropole, jour 1 | https://www.labolycee.org/sujets/2026-metropole-bac-2026-metropole-jour-1
+1 | Etude d'un lave-linge | https://www.labolycee.org/exercices/etude-d-un-lave-linge | 20.4 17.1 20.8 14.7 14.8 14.11 14.10 17.5 17.4 17.6 14.9
+2 | L'odeur de Jasmin | https://www.labolycee.org/exercices/l-odeur-de-jasmin | 2.1 2.2 21.4 6.4 1.2 0.3 15.5 15.6 15.7 15.2 21.3
+3 | Coloration de la laine | https://www.labolycee.org/exercices/coloration-de-la-laine | 15.10 15.11 1.11 21.2 3.3 6.4 0.1 0.2
+@sujet 2026 | Métropole, jour 2 | https://www.labolycee.org/sujets/2026-metropole-bac-2026-metropole-jour-2
+1 | Le kéfir de fruit | https://www.labolycee.org/exercices/le-kefir-de-fruit | 6.2 0.3 6.8 6.4 15.1 15.9 15.8 15.5 3.2 21.4 1.1 0.6
+2 | La yaourtière | https://www.labolycee.org/exercices/la-yaourtiere | 17.4 17.6 17.5 17.7 17.11
+3 | Le satellite TESS | https://www.labolycee.org/exercices/le-satellite-tess | 13.1 13.2 13.3 13.7 13.8 0.6
+@sujet 2026 | Métropole septembre, jour 1 | https://www.labolycee.org/sujets/2026-metropole-bac-metropole-septembre-2026-jour-1
+1 | Étude d’une éruption volcanique | https://www.labolycee.org/exercices/etude-d-une-eruption-volcanique | 9.8 9.9 9.1 5.7 5.3 7.6 8.1 17.1 20.3 17.3 17.9 17.10 17.11 0.4
+2 | Loi de dilution d'Ostwald | https://www.labolycee.org/exercices/loi-de-dilution-d-ostwald | 2.2 1.8 10.1 10.3 10.10 0.3 4.6 0.2 10.2 10.6
+3 | Synthèse de l’alcool de champignon | https://www.labolycee.org/exercices/synthese-de-l-alcool-de-champignon | 18.2 18.4 6.9 6.4 0.1 0.2 21.4 21.5 21.2 3.2
+@sujet 2026 | Métropole septembre, jour 2 | https://www.labolycee.org/sujets/2026-metropole-bac-metropole-septembre-2026-jour-2
+1 | De l’acide salicylique à l’aspirine | https://www.labolycee.org/exercices/de-l-acide-salicylique-a-l-aspirine | 4.5 2.2 1.1 1.5 4.4 10.1 10.3 10.8 10.6 3.3 1.8 21.4 21.5 1.11 21.2 0.2 4.3 0.6
+2 | Observer l’ISS | https://www.labolycee.org/exercices/observer-l-iss | 7.2 13.1 13.2 13.3 13.4 13.7 19.6 19.7 19.9 0.6
+3 | Un champion du monde inattendu | https://www.labolycee.org/exercices/un-champion-du-monde-inattendu | 20.3 7.2 7.6 8.2 8.3 8.4 0.3 0.2 0.1 0.6
+@sujet 2026 | Nouvelle-Calédonie, jour 1 | https://www.labolycee.org/sujets/2026-nouvelle-caledonie-bac-2026-nouvelle-caledonie-jour-1
+1 | Paris 2024 | | 20.3 7.2 7.6 8.2 8.4 7.8 17.5 17.7 17.6 14.4 14.7 14.8 14.9 14.10 14.11 0.3
+2 | La médaille d'or | | 10.1 0.5 1.1 1.11 23.2 23.3 23.4 23.5
+3 | La boisson du sportif | | 1.1 1.6 18.2 18.4 6.8 6.7 6.4 0.1 0.2
+@sujet 2026 | Nouvelle-Calédonie, jour 2 | https://www.labolycee.org/sujets/2026-nouvelle-caledonie-bac-2026-nouvelle-caledonie-jour-2
+1 | Étude de l'estérification-hydrolyse | | 2.1 4.5 4.4 15.3 1.2 1.1 21.4 1.12 1.11 21.2 15.10 15.11 21.6 15.5 15.6
+2 | Supercondensateur dans les voitures de sport | | 14.4 14.7 14.8 14.9 14.10 14.12 0.3 5.6 9.1
+3 | Quelques éléments d'étude de l'avion de chasse Rafale | | 11.5 11.4 11.7 20.6
+@sujet 2026 | Polynésie, jour 1 | https://www.labolycee.org/sujets/2026-polynesie-bac-2026-polynesie-jour-1
+1 | Synthèse d’une Coumarine | https://www.labolycee.org/exercices/synthese-d-une-coumarine | 4.6 10.9 1.8 4.4 10.1 3.2 21.2 2.2 2.1 15.11 21.6 15.3 21.4 1.12
+2 | La scintigraphie cardiaque | https://www.labolycee.org/exercices/la-scintigraphie-cardiaque | 16.3 22.1 16.11 16.5 16.6 16.8 16.7
+3 | La saga de la découverte des trous noirs | https://www.labolycee.org/exercices/2026-polynesie-bac-2026-polynesie-jour-1-ex3 | 13.6 13.2 13.3 13.7 13.8
+@sujet 2026 | Polynésie, jour 2 | https://www.labolycee.org/sujets/2026-polynesie-bac-2026-polynesie-jour-2
+1 | Les algues vertes | https://www.labolycee.org/exercices/2026-polynesie-bac-2026-polynesie-jour-2-ex1 | 21.4 1.8 3.3 3.4 3.6 1.11 1.6 4.4 10.6 0.5 10.3 2.2 2.8 1.2 1.1 1.4 0.6
+2 | Mesure du niveau d’un liquide | https://www.labolycee.org/exercices/2026-polynesie-bac-2026-polynesie-jour-2-ex2 | 14.3 14.7 14.11 14.9 14.10 14.5 0.6
+3 | Le javelot tir sur cible | https://www.labolycee.org/exercices/2026-polynesie-bac-2026-polynesie-jour-2-ex3 | 7.1 7.2 7.6 8.2 8.3 8.4
