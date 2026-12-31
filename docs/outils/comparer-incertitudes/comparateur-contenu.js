@@ -106,8 +106,8 @@ const THEMES = [
 
   { t: 'Incertitude-type et écriture d\'un résultat', l: [
     { t: 'Vocabulaire', p: 'm1c#0 m1c#0 - -', v: 'AA--', i: [
-      ['def', `<b>Valeur expérimentale</b> ${XE} : celle que tu mesures.`],
-      ['def', { spe: `<b>Valeur de référence</b> ${XR} : attendue (étiquette, table de données).`, sti: `<b>Valeur de référence</b> ${XR} : attendue (constructeur, notice, table de données).` }],
+      ['def', `<b>Valeur mesurée</b> ${XE} pendant l'expérience.`],
+      ['def', { spe: `<b>Valeur de référence</b> ${XR} (étiquette, table de données).`, sti: `<b>Valeur de référence</b> ${XR} (constructeur, notice, table de données).` }],
       ['def', '<b>Incertitude-type</b> u(x) : elle estime la variabilité de la mesure. Même unité que x.'],
       ['def', '<b>Incertitude relative</b> u(x) / x : sans unité, souvent en %. Plus elle est faible, moins la mesure est dispersée.'],
       ['ex', { spe: 'Intensité de pesanteur. À toi : un sérum physiologique.', sti: 'Intensité de pesanteur. À toi : une batterie.' }]] },
@@ -148,14 +148,15 @@ const THEMES = [
     { t: 'Obtenir u(x) avec une série', p: 'm2c#1 m2c#1 m2c#1 m3c#1', v: 'AAAA', i: [
       ['def', '<b>Évaluation de type A</b> (approche statistique) : une série de mesures de la même grandeur, dans les mêmes conditions.', 'xxx-'],
       ['for', { tle: `Une mesure : u(x) = ${SIG}`, pre: `Une mesure : u(x) = ${SIG}`, sec: 'Une mesure : u(x) = écart-type' }],
-      ['for', { tle: `La moyenne de n mesures : u(x̄) = ${SIG} / ${RAC}n`, pre: `La moyenne de n mesures : u(x̄) = ${SIG} / ${RAC}n`, sec: `La moyenne de n mesures : u(x̄) = écart-type / ${RAC}n (formule toujours donnée)` }],
+      ['for', { tle: `La moyenne de n mesures : u(x̄) = ${SIG} / ${RAC}n`, pre: `La moyenne de n mesures : u(x̄) = ${SIG} / ${RAC}n`, sec: `La moyenne de n mesures : u(x̄) = écart-type / ${RAC}n (formule toujours fournie)` }],
       ['not', 'Le résultat d\'une série est sa moyenne. Plus il y a de mesures, plus elle est précise.'],
       ['ex', { spe: 'Cinq pesées. À toi : un titrage.', sti: 'Cinq pesées. À toi : tension d\'une batterie.', pre: 'Célérité du son (n = 9). À toi : volume à l\'équivalence.', sec: 'Une masse (n = 16). À toi : un volume (n = 25).' }]] },
-    { t: 'Simulateur : répéter une mesure', type: 'activite', p: 'm2sim#0 m2sim#0 m2sim#0 m4sim#0', v: 'AAAA', i: [
+    { t: 'Simulateur : répéter une mesure', type: 'activite', p: 'rep#0 rep#0 rep#0 rep#0', v: 'AAAA', i: [
       ['not', 'L\'histogramme se construit mesure après mesure : à 1 000 mesures, la courbe en cloche apparaît.'],
-      ['not', 'Changer de protocole réduit l\'écart-type. Faire plus de mesures réduit seulement l\'incertitude-type de la moyenne.'],
+      ['not', 'Faire plus de mesures : l\'incertitude-type d\'une mesure reste constante, celle de la moyenne diminue.'],
+      ['not', 'Changer de protocole ou d\'instrument réduit les deux.'],
       ['not', 'Un appareil mal réglé décale toutes les mesures.'],
-      ['ex', { tle: 'Six défis. Période d\'un pendule, volume prélevé, célérité du son.', base: 'Six défis. Période d\'un pendule, volume prélevé, célérité du son.' }]] },
+      ['ex', 'Sept défis, dont : combien de mesures au bécher pour égaler une seule mesure à la pipette jaugée ? Période d\'un pendule, volume prélevé, célérité (vitesse) du son.']] },
     { t: 'Questions', type: 'questions', p: 'm2q m2q m2q m3q', v: 'AABB', i: [
       { q: [7, 7, 6, 4], h: 'Calculer l\'incertitude-type de la moyenne, écart-type et n donnés.' },
       { q: [8, 8, 5, 3], h: { tle: 'On fait 4, 9 ou 100 fois plus de mesures : que devient u ?', base: 'Plus ou moins de mesures, autre instrument : que deviennent l\'écart-type et u ?' } },
@@ -165,25 +166,25 @@ const THEMES = [
     { t: 'Fiche', type: 'fiche', p: 'f2#0,2 f2#0,2 f2#1 f3#1', v: 'AABB', i: [
       ['def', 'Évaluation de type A.', 'xxx-'],
       ['for', 'Une mesure, ou la moyenne de n mesures : les deux formules, l\'une sous l\'autre.'],
-      ['reg', 'La formule est donnée dans l\'énoncé.', '---x'],
+      ['reg', 'La formule est fournie par l\'énoncé.', '---x'],
       ['ex', 'Un exemple complet, de la série au résultat.', 'xx--']] }] },
 
   { t: 'Une seule mesure : type B', l: [
     { t: 'Type A ou type B ?', p: '- - m3c#0 -', v: '--A-', i: [
-      ['def', '<b>Type A</b> : plusieurs mesures, tu utilises l\'écart-type.'],
+      ['def', '<b>Type A</b> : une série de mesures, tu utilises l\'écart-type.'],
       ['def', '<b>Type B</b> : une seule mesure, tu utilises les caractéristiques de l\'instrument (graduation, notice).'],
       ['ex', 'À toi : classer des situations.']] },
     { t: 'Instrument gradué', p: 'm3ac#1 m3ac#1 m3c#1 -', v: 'AAB-', i: [
       ['def', '<b>Graduation</b> : la valeur d\'une division de l\'appareil.'],
-      ['for', { tle: `u(x) = graduation / ${RAC}3 : la seule formule à connaître.`, pre: `u(x) = graduation / ${RAC}3 : donnée dans l'énoncé.` }],
+      ['for', { tle: `u(x) = graduation / ${RAC}3 : la seule formule à connaître.`, pre: `u(x) = graduation / ${RAC}3 : fournie par l'énoncé.` }],
       ['met', 'Compter les intervalles entre deux nombres pour trouver la graduation.', '--x-'],
       ['ex', { spe: 'Thermomètre. À toi : éprouvette, burette.', sti: 'Thermomètre. À toi : éprouvette, manomètre.', pre: 'Éprouvette. À toi : thermomètre.' }]] },
     { t: 'Formule fournie : tolérance, notice', p: 'm3ac#0 m3ac#0 m3c#2 -', v: 'AAB-', i: [
       ['def', { tle: '<b>Tolérance</b> Δ, aussi appelée <b>précision</b> : annoncée par le signe ±, sur l\'appareil ou dans sa notice.', pre: '<b>Tolérance</b> t (verrerie jaugée) et <b>précision</b> Δ (affichage numérique) : annoncées par le signe ±.' }],
       ['for', { tle: `Verrerie jaugée, notice : u(x) = Δ / ${RAC}3`, pre: `Verrerie jaugée : u(x) = t / ${RAC}3 ; affichage numérique : u(x) = Δ / ${RAC}3` }],
       ['for', `Règle, deux lectures : u(L) = graduation / ${RAC}6`, 'xx--'],
-      ['for', `Balance : u(m) = d / (2 × ${RAC}3)`, 'xx--'],
-      ['reg', 'Ces formules sont données par l\'énoncé : remplace, puis calcule.'],
+      ['for', `Balance, plus petite valeur affichée d : u(m) = d / (2 × ${RAC}3)`, 'xx--'],
+      ['reg', 'Ces formules sont fournies par l\'énoncé : remplace, puis calcule.'],
       ['ex', { spe: 'Règle, pipette jaugée. À toi : fiole jaugée, balance.', sti: 'Règle, thermomètre. À toi : sonomètre, balance.', pre: 'Pipette jaugée. À toi : balance.' }]] },
     { t: 'Le digit', p: 'm3bc#0 m3bc#0 - -', v: 'AA--', i: [
       ['def', '<b>Digit</b> : une unité du dernier chiffre affiché.'],
@@ -191,7 +192,7 @@ const THEMES = [
       ['ex', 'Écrans de 12,47 V, 245,3 mA, 4,68 kΩ… À toi : thermomètre, wattmètre, ampèremètre.']] },
     { t: 'De la notice à l\'incertitude-type', p: 'm3bc#1 m3bc#1 - -', v: 'AA--', i: [
       ['for', 'Δ = ± (0,5 % + 3 digits) : pourcentage de la valeur lue + digits convertis dans l\'unité.'],
-      ['for', `u(x) = Δ / ${RAC}3, formule fournie.`],
+      ['for', `u(x) = Δ / ${RAC}3, formule fournie par l'énoncé.`],
       ['not', 'Autres écritures : ± 0,5 °C ; ± 2 % ; ± (0,8 % + 2 dgt).'],
       ['ex', 'Voltmètre, ampèremètre. À toi : thermomètre numérique, ohmmètre, wattmètre.']] },
     { t: 'Choisir la bonne ligne de la notice', p: 'm3b2c#0 m3b2c#0 - -', v: 'AA--', i: [
@@ -221,7 +222,7 @@ const THEMES = [
 
   { t: 'Grandeur calculée et sources d\'erreur', l: [
     { t: 'Formule d\'incertitude composée', p: 'm3cc#0 - - -', v: 'A---', i: [
-      ['for', `u(G) / G = ${RAC}((u(L) / L)<sup>2</sup> + (u(V) / V)<sup>2</sup> + …), formule fournie.`],
+      ['for', `u(G) / G = ${RAC}((u(L) / L)<sup>2</sup> + (u(V) / V)<sup>2</sup> + …), formule fournie par l'énoncé.`],
       ['met', 'Calcule l\'incertitude relative, puis multiplie par G.'],
       ['ex', 'Concentration en masse d\'une solution. À toi : un titrage.']] },
     { t: 'Simulation de Monte-Carlo', p: 'm3cc#1 m4ac#0 - -', v: 'AB--', i: [
@@ -273,8 +274,8 @@ const THEMES = [
       ['for', { spe: `z = |${XE} − ${XR}| / u(x), à connaître.`, sti: 'z = |valeur mesurée − valeur de référence| / incertitude-type, souvent donnée.' }],
       ['ex', { spe: 'Intensité de pesanteur. À toi : célérité du son.', sti: 'Panneau photovoltaïque. À toi : célérité (vitesse) du son.' }]] },
     { t: 'Conclure : compatible ou non', p: 'm4ac#1 m5ac#1 m4c#0 m4c#0', v: 'AABB', i: [
-      ['reg', { tle: 'z ≤ 2 : valeurs compatibles. z > 2 : valeurs non compatibles.', base: `${XR} dans la barre de 2 u(x) : mesure compatible. En dehors : mesure non compatible.` }],
-      ['def', `<b>Valeur de référence</b> ${XR} : la valeur attendue (table de données, étiquette, constructeur).`, '--xx'],
+      ['reg', { tle: 'z ≤ 2 : mesure compatible avec la valeur de référence. z > 2 : mesure non compatible.', base: `${XR} dans la barre de 2 u(x) : mesure compatible. En dehors : mesure non compatible.` }],
+      ['def', `<b>Valeur de référence</b> ${XR} : elle vient d'une table de données, d'une étiquette ou d'un constructeur.`, '--xx'],
       ['not', 'Un seuil plus faible que 2 est plus exigeant.', 'x---'],
       ['not', 'Deux façons de faire baisser z : se rapprocher de la référence, ou une u(x) plus grande, qui ne rend pas la mesure meilleure.', 'xx--'],
       ['ex', { spe: 'Un sérum. À toi : vitamine C, deux groupes.', sti: 'Batterie d\'un robot. À toi : électrolyseur, deux groupes.', pre: 'Sérum glucosé, température de fusion. À toi : laser, solution ancienne.', sec: 'Pendule, cube d\'aluminium. À toi : un liquide inconnu, un solide qui fond.' }]] },

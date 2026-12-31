@@ -184,12 +184,12 @@
   const STYLE = `#app-nav, .inc-volet-b, .crs-tout, .som-fiche .er-actions { display: none !important; } [id="etapes"] > *, #fiche section { scroll-margin-top: 10px; }`;
   const sur = js => js.replace(/<\/(script)/gi, '<\\/$1');
   function composer(p, type, etape) {
-    const F = D.fichiers, js = p.js.map(n => `<script>${sur(F[n])}<\/script>`);
+    const F = D.fichiers, script = n => `<script>${sur(typeof n === 'number' ? F[n] : n)}<\/script>`, js = p.js.map(script);
     // la navigation de l'application (bandeau, sommaire) est remplacée par le menu du comparateur
     js.splice(1, 0, '<script>window.SOM.menu = function () {};<\/script>');
-    return `<!DOCTYPE html><html lang="fr" data-matiere="maths"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    return `<!DOCTYPE html><html${p.html}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
       ${p.css.map(n => `<style>${F[n]}</style>`).join('')}<style>${p.style}\n${STYLE}${type === 'questions' ? ' [data-a="go"] { display: none !important; }' : ''}</style>
-      <script>${AVANT}<\/script>${js.join('')}</head><body>${p.corps}<script>${sur(APRES(etape))}<\/script></body></html>`;
+      <script>${AVANT}<\/script>${js.join('')}</head><body>${p.corps}${p.fin.map(script).join('')}<script>${sur(APRES(etape))}<\/script></body></html>`;
   }
   let affichee = '';
   function afficherPage() {
@@ -202,8 +202,9 @@
   // lien d'une page vers une autre page de la même application (« Module 2 : type A → »)
   addEventListener('message', e => {
     if (e.source !== cadre.contentWindow || !e.data || !e.data.lien) return;
-    const m = /^([\w-]+)\.html/.exec(e.data.lien.split('/').pop());
-    if (!m || /\.\./.test(e.data.lien)) return;
+    // « ../../repeter-mesure/index.html » : page ↗ d'une autre application, rangée sous le nom de cette application
+    const m = /^\.\.\/\.\.\/([\w-]+)\/index\.html/.exec(e.data.lien) || /^([\w-]+)\.html/.exec(e.data.lien);
+    if (!m) return;
     let trouve = null;
     D.themes.forEach((t, i) => t.l.forEach((l, j) => { const c = l.p[etat.k]; if (c && c.page === m[1] && (!trouve || (c.e ? c.e[0] : 0) < trouve.e)) trouve = { i, j, e: c.e ? c.e[0] : 0 }; }));
     if (trouve) choisir(trouve.i, trouve.j, etat.k);

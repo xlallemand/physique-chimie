@@ -37,9 +37,9 @@ const { o, fq, fr, rac, demo, fmt, cs, hasard, melanger, proche, TYPE_B, ecrireU
 const { typeAB, quelle, fournie, graduation2 } = INC.QT;
 // situations à classer : type A ou type B
 const AB = [
-    { id: 1, label: 'On mesure 10 fois la tension d\'une batterie.', bonne: 'a', indice: 'Plusieurs mesures de la même grandeur : fais des statistiques.' },
+    { id: 1, label: 'On mesure 10 fois la tension d\'une batterie.', bonne: 'a', indice: 'Une série de mesures de la même grandeur : fais des statistiques.' },
     { id: 2, label: 'On relève une fois la puissance sur un wattmètre.', bonne: 'b', indice: 'Avec une seule mesure, pas de statistiques possibles.' },
-    { id: 3, label: 'On mesure le niveau sonore au passage de 8 trains identiques.', bonne: 'a', indice: 'Plusieurs mesures de la même grandeur : fais des statistiques.' },
+    { id: 3, label: 'On mesure le niveau sonore au passage de 8 trains identiques.', bonne: 'a', indice: 'Une série de mesures de la même grandeur : fais des statistiques.' },
     { id: 4, label: 'On lit la température d\'une boisson sur un thermomètre.', bonne: 'b', indice: 'Une seule mesure : utilise la notice du thermomètre.' }];
 // même mesure avec deux appareils : la précision la plus petite, une fois les digits convertis
 function plusPrecis() {

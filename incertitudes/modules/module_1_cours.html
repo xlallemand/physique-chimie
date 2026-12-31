@@ -41,7 +41,7 @@
 const E = INC.ETAPES;
 new COURS.Cours(document.getElementById('etapes'), [
   E.vocabulaire('1. Le vocabulaire', { ref: 'étiquette, table de données', at: { titre: 'Un sérum physiologique', enonce: `L'étiquette d'un sérum annonce 9,0 ${INC.GL} de chlorure de sodium. Par dosage, un groupe trouve 8,7 ${INC.GL}, avec une incertitude-type de 0,2 ${INC.GL}.`,
-    r: 9, x: 8.7, u: .2, U: INC.GL, d: 1, srcR: 'écrite sur l\'étiquette', srcX: 'le résultat du dosage', sol: '<p>Étiquette : valeur de référence. Dosage : valeur expérimentale.</p>' } }),
+    r: 9, x: 8.7, u: .2, U: INC.GL, d: 1, srcR: 'écrite sur l\'étiquette', srcX: 'le résultat du dosage', sol: '<p>Étiquette : valeur de référence. Dosage : valeur mesurée.</p>' } }),
   E.loiNormale('2. Ce que veut dire l\'incertitude-type'),
   E.ecrire('3. Écrire un résultat', { pm: true,
     ex: [['m', .54, .002813657, 'g'], ['V', 24.6371, .1836, 'mL']],

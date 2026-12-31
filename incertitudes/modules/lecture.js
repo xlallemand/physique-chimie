@@ -15,12 +15,12 @@
      lireCalculatrice(t)          exemple annoté, puis deux écrans à lire
      lireTableur(t)               feuille remplie : lire, choisir les cellules, glisser les formules
      evaluer(t, o)                incertitude-type d'UNE mesure = écart-type ; de la MOYENNE de n mesures = écart-type / √n
-                                  o = { typeA, exo (« formule donnée dans l'énoncé »), quart (4 fois plus de mesures),
+                                  o = { typeA, exo (« formule fournie par l'énoncé »), quart (4 fois plus de mesures),
                                         ex: { txt, n, s, gr, moy, unite }, at: { txt, n, s, gr, moy, unite, x (moyenne : résultat à écrire, facultatif) } }
      ecrire(t, o)                 écrire un résultat ; o = { ex: [[nom, x, u, unite], …], at: [[titre, nom, x, u, unite], …],
                                   pm (encadré « le signe ± » : 1re et Terminales) } ; les zéros à ajouter sont signalés tout seuls
      decalage(t)                  mesures resserrées, mais décalées : appareil mal réglé
-     retenir(cles, liens, suite)  « À retenir » ; suite : HTML placé après les encadrés (INC.infographie)
+     retenir(cles, liens, suite)  « À retenir » (lien vers une autre application, ../../… : nouvelle fenêtre) ; suite : HTML placé après les encadrés (INC.infographie)
    ============================================================ */
 (function () {
   'use strict';
@@ -74,7 +74,7 @@
   }
   const lireCalculatrice = t => c => {
     const k = c.carte(t), E = stats(INC.SERIE_EX);
-    c.ajouter(k, `<div class="cours-bloc"><p>La moyenne et l'écart-type ne se calculent pas à la main : une calculatrice les donne, avec d'autres nombres. Apprends à <b>lire l'écran</b>. Sur beaucoup de modèles, la virgule s'écrit avec un point.</p>
+    c.ajouter(k, `<div class="cours-bloc"><p>La moyenne et l'écart-type peuvent se calculer à la main mais il est beaucoup plus pratique d'utiliser une calculatrice (qui donne également d'autres nombres). Apprends à <b>lire l'écran</b>. Sur beaucoup de modèles, la virgule s'écrit avec un point.</p>
         <div class="cle"><p><b class="cle-titre">Moyenne</b> : la ligne <b>x̄</b>.</p>
           <p><b class="cle-titre">Écart-type</b> : la ligne <b>s</b>, <b>sx</b> ou <b>Sx</b>. Deux écarts-types s'affichent : prends toujours <b>le plus grand</b>. Il se note aussi ${SIG}.</p>
           <p><b class="cle-titre">Nombre de mesures</b> : la ligne <b>n</b>.</p></div></div>
@@ -129,7 +129,7 @@
     c.ajouter(k, `<div class="cours-bloc"><p>${P.typeA ? '<b>Évaluation de type A</b> (approche statistique) : réalise' : 'Réalise'} une <b>série de mesures</b> de la même grandeur, dans les mêmes conditions. L'écart-type vu précédemment est l'écart typique d'une mesure à la moyenne.</p>
         <div class="cle"><p><b class="cle-titre">Une mesure</b></p><p>L'incertitude-type d'<b>une</b> mesure est l'écart-type de la série.</p><p class="ph-formule">u(x) = ${et}</p></div>
         <p>La moyenne x̄ varie moins qu'une mesure seule : les valeurs trop grandes et les valeurs trop petites se compensent. <b>Plus il y a de mesures, plus la moyenne est précise.</b></p>
-        <div class="cle"><p><b class="cle-titre">La moyenne de n mesures</b></p><p>L'incertitude-type de la <b>moyenne</b> est l'écart-type divisé par ${rac('n')}.</p><p class="ph-formule">u(x̄) = ${fr(et, rac('n'))}</p>${P.exo ? '<p>Cette formule est toujours donnée dans l\'énoncé.</p>' : ''}</div>
+        <div class="cle"><p><b class="cle-titre">La moyenne de n mesures</b></p><p>L'incertitude-type de la <b>moyenne</b> est l'écart-type divisé par ${rac('n')}.</p><p class="ph-formule">u(x̄) = ${fr(et, rac('n'))}</p>${P.exo ? '<p>Cette formule est toujours fournie par l\'énoncé.</p>' : ''}</div>
         <p>Le résultat d'une série de mesures est sa moyenne. Dans le résultat final, x est donc la moyenne et u(x) est l'incertitude-type de la moyenne.</p></div>
       ${exemple(`<p>${E.txt}</p>${demo(['> Une mesure :', `u(${E.gr}) = ${fmt(E.s)} ${E.unite}`, `> La moyenne des ${E.n} mesures :`, `u(${E.moy}) = ${fr(et, rac('n'))}`, `= ${fr(fmt(E.s), rac(E.n))}`, Number.isInteger(r) ? `= ${fr(fmt(E.s), r)}` : '', `= ${ecrireU(u)} ${E.unite}`])}${Number.isInteger(r) ? `<p>La moyenne de ${E.n} mesures est ${r} fois plus précise qu'une seule mesure.</p>` : `<p>La moyenne des ${E.n} mesures est plus précise qu'une seule mesure.</p>`}`)}`);
     const fin = P.quart
@@ -179,9 +179,11 @@
       versCours(fq.choix('Que dire de ses mesures ?', [o('e', 'Étalées autour de la masse exacte.'), o('d', 'Resserrées, mais décalées.'), o('j', 'Resserrées et proches de la masse exacte.')], 'e', { colonne: true, indice: 'Regarde la largeur du groupe de points, puis sa position par rapport au trait pointillé.', solution: '<p>Elles sont dispersées, mais pas décalées.</p>' })) ] }]);
     return k;
   };
+  // une autre application (../../…) s'ouvre dans une nouvelle fenêtre
+  const fenetre = h => (/^\.\.\/\.\.\//.test(h) ? ' target="_blank" rel="noopener"' : '');
   const retenir = (cles, liens, suite) => c => {
     const k = c.carte('À retenir');
-    c.ajouter(k, cles.map(x => `<div class="cle">${x}</div>`).join('') + (suite || '') + `<div class="er-actions">${liens.map((l, i) => `<a class="${i || suite ? 'btn-secondary' : 'btn-primary'}" style="text-decoration:none" href="${l[0]}">${l[1]}</a>`).join('')}</div>`);
+    c.ajouter(k, cles.map(x => `<div class="cle">${x}</div>`).join('') + (suite || '') + `<div class="er-actions">${liens.map((l, i) => `<a class="${i || suite ? 'btn-secondary' : 'btn-primary'}" style="text-decoration:none" href="${l[0]}"${fenetre(l[0])}>${l[1]}</a>`).join('')}</div>`);
     return k;
   };
 
@@ -203,7 +205,7 @@
     const n = P.cartes.length;
     return `<div class="inc-info"><p class="inc-info-t">${n > 1 ? `Les ${n} sous-modules suivants sont des entraînements` : 'Le sous-module suivant est un entraînement'}</p>
       <div class="inc-info-l"><div class="inc-info-c fait">${IMAGES.lire}<span class="inc-info-e">Ce cours</span><b>${P.fait}</b></div>
-      ${P.cartes.map((c, i) => `${FLECHE}<a class="inc-info-c" href="${c.href}">${IMAGES[c.image]}<span class="inc-info-e">Entraînement${n > 1 ? ' ' + (i + 1) : ''}</span><b>${c.titre}</b><ul>${c.liste.map(x => `<li>${x}</li>`).join('')}</ul><span class="inc-info-b">M'entraîner →</span></a>`).join('')}</div></div>`;
+      ${P.cartes.map((c, i) => `${FLECHE}<a class="inc-info-c" href="${c.href}"${fenetre(c.href)}>${IMAGES[c.image]}<span class="inc-info-e">Entraînement${n > 1 ? ' ' + (i + 1) : ''}</span><b>${c.titre}</b><ul>${c.liste.map(x => `<li>${x}</li>`).join('')}</ul><span class="inc-info-b">${fenetre(c.href) ? 'Ouvrir le simulateur ↗' : 'M\'entraîner →'}</span></a>`).join('')}</div></div>`;
   }
 
   INC.ETAPES = Object.assign(INC.ETAPES || {}, { lireCalculatrice, lireTableur, evaluer, ecrire, decalage, retenir });

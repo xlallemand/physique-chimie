@@ -26,7 +26,7 @@ const NIV = ORDRE;                                // sec, pre, spe, sti
       t: m.querySelector('.som-st').textContent,
       p: [...m.querySelectorAll('.som-page')].map(l => {
         const ic = l.querySelector('.ic').textContent;
-        return { cle: l.getAttribute('href').replace(/\.html.*$/, ''), ic, t: l.textContent.slice(ic.length) };
+        return { cle: l.dataset.externe ? l.dataset.externe.split('/')[0] : l.getAttribute('href').replace(/\.html.*$/, ''), ic, t: (l.dataset.externe ? l.querySelector('.som-ext-t').firstChild : l).textContent.slice(l.dataset.externe ? 0 : ic.length) };
       }),
     }))));
     await p.close();

@@ -812,17 +812,17 @@
   const PLAN = [
     { n: 1, titre: 'Vocabulaire et écriture d\'un résultat', desc: 'Valeur de référence, valeur mesurée, incertitude-type, incertitude relative, loi normale ; écrire x = … avec u(x) = …', fiche: 'fiche_1',
       parties: [{ nom: 'Vocabulaire et écriture d\'un résultat', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Incertitude de type A', desc: 'Beaucoup de mesures : moyenne, écart-type et incertitude-type à la calculatrice, mode d\'emploi illustré de ta calculatrice', fiche: 'fiche_2',
+    { n: 2, titre: 'Évaluation de type A', desc: 'À savoir faire : lire la moyenne et l\'écart-type sur ta calculatrice, en déduire l\'incertitude-type d\'une mesure et celle, plus petite, de la moyenne', fiche: 'fiche_2',
       sousModules: true,
       parties: [
-        { nom: 'Incertitude de type A', slug: 'type-a', cours: 'module_2_cours', noms: { cours: 'Cours : incertitude de type A' } },
+        { nom: 'Évaluation de type A', slug: 'type-a', cours: 'module_2_cours', noms: { cours: 'Cours : évaluation de type A' } },
         { nom: 'Ma calculatrice', simulation: 'module_2_calculatrice', noms: { simulation: 'Ma calculatrice : mode d\'emploi et vérification' } },
-        { nom: 'Répéter une mesure', simulation: 'module_2_simulation', noms: { simulation: 'Simulateur : répéter une mesure' } },
-        { nom: 'Incertitude de type A', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Incertitude de type B et grandeur calculée', desc: 'Une seule mesure : graduation, tolérance, notice d\'un appareil (digits et pourcentage) ; grandeur calculée : formule composée ou simulation de Monte-Carlo', fiche: 'fiche_3',
+        { nom: 'Répéter une mesure', externe: { app: 'repeter-mesure', page: 'index', nom: 'Simulateur : répéter une mesure', appNom: 'Répéter une mesure' } },
+        { nom: 'Évaluation de type A', questions: 'module_2_questions' }] },
+    { n: 3, titre: 'Évaluation de type B et grandeur calculée', desc: 'Une seule mesure : graduation, tolérance, notice d\'un appareil (digits et pourcentage) ; grandeur calculée : formule composée ou simulation de Monte-Carlo', fiche: 'fiche_3',
       sousModules: true,
       parties: [
-        { nom: 'Incertitude de type B', slug: 'type-b', cours: 'module_3a_cours', noms: { cours: 'Cours a : incertitude de type B' } },
+        { nom: 'Évaluation de type B', slug: 'type-b', cours: 'module_3a_cours', noms: { cours: 'Cours a : évaluation de type B' } },
         { nom: 'Notice d\'un appareil', slug: 'notice', cours: 'module_3b_cours', noms: { cours: 'Cours b : le digit et la précision Δ' } },
         { nom: 'Notice : la bonne ligne', slug: 'ligne', cours: 'module_3b2_cours', noms: { cours: 'Cours c : choisir la bonne ligne de la notice' } },
         { nom: 'Grandeur calculée', slug: 'composee', cours: 'module_3c_cours', noms: { cours: 'Cours d : incertitude d\'une grandeur calculée' } },

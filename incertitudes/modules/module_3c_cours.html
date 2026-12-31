@@ -39,11 +39,11 @@ const CM = COMPOSEES[0], TI = COMPOSEES[2];
 const donnees = S => ({ v: valeurs(S), u: incert(S) });
 
 function etape1(c_) {
-  const carte = c_.carte('1. Avec la formule fournie');
+  const carte = c_.carte('1. Avec la formule fournie par l\'énoncé');
   const D = donnees(TI), rel = Math.sqrt(TI.gr.reduce((a, g) => a + Math.pow(D.u[g.id] / D.v[g.id], 2), 0)), uc = uComposee(TI, D.v, D.u);
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Une grandeur G se calcule avec des multiplications et des divisions de grandeurs mesurées L, V…</p>
-      <div class="cle"><p>L'incertitude relative de G se calcule avec les incertitudes relatives de chaque mesure. La formule est fournie :</p>
+      <div class="cle"><p>L'incertitude relative de G se calcule avec les incertitudes relatives de chaque mesure. La formule est fournie par l'énoncé :</p>
         <p class="ph-formule">${fr('u(G)', 'G')} = ${rac(`${carre('u(L)', 'L')} + ${carre('u(V)', 'V')} + …`)}</p>
         <p>Multiplie ensuite par G pour obtenir u(G).</p></div>
     </div>
@@ -86,7 +86,7 @@ function etape2(c_) {
 }
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Formule fournie : calcule l'incertitude relative, puis multiplie par G.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Formule fournie par l'énoncé : calcule l'incertitude relative, puis multiplie par G.</p></div>
     <div class="cle"><p>Monte-Carlo : complète les valeurs et les incertitudes-types (ou les tolérances). Moyenne → G. Écart-type → u(G).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_simulation.html">Simulateur : Monte-Carlo →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3</a>

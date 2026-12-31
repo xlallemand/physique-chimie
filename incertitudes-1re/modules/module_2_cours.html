@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 : incertitude-type de type A — Incertitudes de mesure (1re spé)</title>
+<title>Module 2 : évaluation de type A — Incertitudes de mesure (1re spé)</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="../../incertitudes/modules/inc.css">
@@ -28,8 +28,8 @@
 <div class="er-page">
   <div class="er-card">
     <span class="er-badge">MODULE 2 · COURS</span>
-    <h2 class="er-titre">Incertitude-type de type A</h2>
-    <p class="er-contexte">Tu as fait <b>plusieurs mesures</b> de la même grandeur : leur dispersion donne l'incertitude-type.</p>
+    <h2 class="er-titre">Évaluation de type A</h2>
+    <p class="er-contexte">Tu as fait une <b>série de mesures</b> de la même grandeur : leur dispersion donne l'incertitude-type.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -48,7 +48,7 @@ new COURS.Cours(document.getElementById('etapes'), [
     `<p>Barre : 2 u(x) de chaque côté. Elle a environ ${INC.P95} de chances de contenir la vraie valeur.</p>`,
     `<p>Type A : une série de mesures.</p><p>Incertitude-type d'<b>une mesure</b> :</p><p class="ph-formule">u(x) = ${INC.SIG}</p><p>Incertitude-type de la <b>moyenne</b> de n mesures :</p><p class="ph-formule">u(x̄) = ${INC.fr(INC.SIG, INC.rac('n'))}</p>`,
     '<p>u(x) avec 2 chiffres significatifs, x avec la même dernière décimale :</p><p class="inc-res">m = 5,183 g avec l\'incertitude-type u(m) = 0,015 g</p><p>Le signe ± annonce une tolérance (ou précision), jamais u(x).</p>',
-  ], [['module_2_simulation.html', 'Simulateur : répéter une mesure →'], ['module_2_questions.html', 'Questions du module 2'], ['module_3_cours.html', 'Module 3 : type B'], ['fiche_2.html', 'Fiche récapitulative']]),
+  ], [['../../repeter-mesure/index.html', 'Simulateur : répéter une mesure ↗'], ['module_2_questions.html', 'Questions du module 2'], ['module_3_cours.html', 'Module 3 : type B'], ['fiche_2.html', 'Fiche récapitulative']]),
 ]);
 INC.menu('module_2_cours');
 </script>

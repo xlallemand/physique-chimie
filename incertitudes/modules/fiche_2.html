@@ -22,7 +22,7 @@
 /* Fiche récapitulative du module 2 */
 const { fr, rac, demo, SIG } = INC;
 document.getElementById('fiche').innerHTML = `
-  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Incertitude de type A</h2></div>
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Évaluation de type A</h2></div>
   <section class="er-card" id="type-a"><h3 class="cours-titre">Comment obtenir l'incertitude-type ? Évaluation de type A</h3><p>Réalise une série de n mesures. La calculatrice donne la <b>moyenne</b> x̄ et l'<b>écart-type</b> ${SIG}.</p><p>L'écart-type est l'<b>écart typique d'une mesure à la moyenne</b>.</p>
     <div class="inc-figs2 inc-deux-u"><div class="cle"><p><b class="cle-titre">Une mesure</b></p><p class="ph-formule">u(x) = ${SIG}</p><p>Elle ne dépend pas du nombre de mesures.</p></div><div class="cle"><p><b class="cle-titre">La moyenne des n mesures</b></p><p class="ph-formule">u(x̄) = ${fr(SIG, rac('n'))}</p><p>Plus de mesures : moyenne plus précise.</p></div></div></section>
   <section class="er-card" id="calculatrice"><h3 class="cours-titre">Sur la calculatrice</h3>

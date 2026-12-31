@@ -145,12 +145,13 @@ const nu = s => s.replace(/<[^>]+>/g, '');
 /* ---------- Pages et passages ---------- */
 // module_3b2_cours -> « M3 · cours 3b2 »
 function nomPage(p) {
+  if (p === 'repeter-mesure') return 'Répéter une mesure ↗';
   let m = /^fiche_(\d)/.exec(p); if (m) return `Fiche ${m[1]}`;
   m = /^module_(\d)(\w*?)(?:_(cours|questions|calculatrice|tableur|simulation|outil))?$/.exec(p);
   const quoi = { cours: 'cours', questions: 'questions', calculatrice: 'ma calculatrice', tableur: 'tableur', simulation: 'simulateur', outil: 'outil' }[m[3]] || 'exercices';
   return `M${m[1]} · ${quoi}${m[2] ? ` ${m[1]}${m[2]}` : ''}`;
 }
-const lienPage = (a, p) => `<a href="../${DOSSIER[a]}/modules/${p}.html" target="_blank">${nomPage(p)}</a>`;
+const lienPage = (a, p) => `<a href="../${p === 'repeter-mesure' ? `${p}/index` : `${DOSSIER[a]}/modules/${p}`}.html" target="_blank">${nomPage(p)}</a>`;
 // lignes de texte d'un passage : cours, puis « À toi »
 function texte(e, a) {
   const r = e[a]; if (!r) return null;
@@ -260,6 +261,7 @@ function place(r, a) {
   const l = r.etapes.filter(e => Array.isArray(e[a])).map(e => e[a]);
   if (r.lien && r.lien[a]) l.unshift([r.lien[a], 0]);
   if (!l.length) return null;
+  if (l[0][0] === 'repeter-mesure') return { m: a === 'sec' ? 4 : 2, k: 80 };      // simulateur : module 4 en 2de, module 2 ailleurs
   const [p, i] = l[0], f = /^fiche_(\d)/.exec(p); if (f) return { m: 9, k: +f[1] + i / 100 };
   const m = /^module_(\d)(\w*)/.exec(p), page = Object.keys(D.textes[a]).filter(x => /^module/.test(x)).sort((x, y) => (x.split('_')[1] < y.split('_')[1] ? -1 : 1)), rang = /_questions/.test(p) ? 90 : /_(simulation|outil|tableur|calculatrice)/.test(p) ? 80 : page.indexOf(p);
   return { m: +m[1], k: rang + i / 100 };

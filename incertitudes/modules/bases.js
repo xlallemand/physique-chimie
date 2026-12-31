@@ -1,7 +1,7 @@
 /* ============================================================
    Figures et questions communes aux applications « Incertitudes de mesure ».
    En 2de et en 1re spécialité, pas de z-score : la comparaison à une valeur de référence se fait sur un graphique
-   (figBarre, partieBarre, partieConclure). Les Terminales utilisent figPoints (mesures décalées) et le simulateur « Répéter ».
+   (figBarre, partieBarre, partieConclure). Les Terminales utilisent figPoints (mesures décalées).
    Se charge après inc.js, figures.js, situations.js et calculatrices.js.
 
    INC.P95, INC.CHANCES     « 95 % » et « environ 95 % de chances » : la barre de 2 u(x) de chaque côté d'une mesure a environ
@@ -196,12 +196,14 @@
   /* ---------- Conclure sur le graphique ---------- */
   const compatible = C => Math.abs(C.x - C.r) <= 2 * C.u;
   const figC = C => figBarre({ x: C.x, u: C.u, ref: C.r, nom: C.n, unite: C.U });
+  // information propre à la situation, après la conclusion (facultative)
+  const suiteConclusion = C => { const s = compatible(C) ? C.oui : C.non; return s ? `<p>${s}</p>` : ''; };
   function partieConclure(C, q) {
     const ok = compatible(C), R = `${C.n}<sub>ref</sub>`;
     return fq.choix(q || 'La mesure est-elle compatible avec la valeur de référence ?', [opt('oui', `Oui : ${R} est dans la barre.`), opt('non', `Non : ${R} est en dehors de la barre.`), opt('dif', 'Non : les deux valeurs sont différentes.')], ok ? 'oui' : 'non', { colonne: true, melanger: false,
       indices: { dif: 'Une mesure n\'est presque jamais égale à la valeur de référence. Regarde si la valeur de référence est dans la barre.', oui: 'Regarde le trait pointillé : il est en dehors de la barre.', non: 'Regarde le trait pointillé : il est dans la barre.' },
-      solution: `<p>${ok ? 'La valeur de référence est dans la barre : elle est compatible avec la mesure.' : 'La valeur de référence est en dehors de la barre : elle n\'est pas compatible avec la mesure.'}</p><p>${ok ? C.oui : C.non}</p>` });
+      solution: `<p>${ok ? `${R} est dans la barre : la mesure est compatible avec la valeur de référence.` : `${R} est en dehors de la barre : la mesure n'est pas compatible avec la valeur de référence.`}</p>${suiteConclusion(C)}` });
   }
 
-  Object.assign(INC, { P95, CHANCES, figBarre, dessinerBarre, figHisto, figPoints, compter, etaler, partieHisto, partieBarre, compatible, figC, partieConclure, halo, sansBalises: sans });
+  Object.assign(INC, { P95, CHANCES, figBarre, dessinerBarre, figHisto, figPoints, compter, etaler, partieHisto, partieBarre, compatible, suiteConclusion, figC, partieConclure, halo, sansBalises: sans });
 })();

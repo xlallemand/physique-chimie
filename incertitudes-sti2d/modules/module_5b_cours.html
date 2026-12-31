@@ -47,7 +47,7 @@ function etape1(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Toutes ces questions demandent la même chose :</p>
       <ul class="inc-liste"><li>« Estimer l'écart <b>en nombre d'incertitudes-types</b>. »</li><li>« Ces deux valeurs sont-elles <b>compatibles</b> ? »</li><li>« Conclure sur la <b>conformité</b> de la batterie. »</li><li>« Discuter l'<b>accord</b> entre le modèle et la mesure. »</li><li>« La mesure est-elle <b>validée</b> ? »</li></ul>
-      <div class="cle"><p>Une mesure, une valeur attendue, une incertitude-type : calcule <b>z</b>, puis compare-le à <b>2</b>.</p></div>
+      <div class="cle"><p>Une mesure, une valeur de référence, une incertitude-type : calcule <b>z</b>, puis compare-le à <b>2</b>.</p></div>
       <p>Attention à ne pas confondre avec les questions qui demandent seulement de calculer u, ou d'écrire le résultat.</p>
     </div>`);
   const T = q => PHRASES.filter(p => q.includes(PHRASES.indexOf(p)));
@@ -57,7 +57,7 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Trouver les trois valeurs'), M = C('modele'), P = C('poele');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>La <b>valeur de référence</b> n'est pas toujours appelée comme ça. C'est la valeur <b>attendue</b>, celle qui n'a pas été mesurée :</p></div>
+      <div class="cle"><p>La <b>valeur de référence</b> n'est pas toujours appelée comme ça. C'est la valeur <b>à laquelle on compare</b> la mesure :</p></div>
       <div class="ph-defile"><table class="inc-tab"><thead><tr><th>Dans l'énoncé</th><th>Rôle</th></tr></thead><tbody>
         <tr><td>valeur du constructeur, du fabricant</td><td rowspan="4">valeur de référence</td></tr><tr><td>valeur de la notice, marquée sur l'appareil</td></tr><tr><td>valeur prévue par le modèle, la théorie</td></tr><tr><td>valeur du cahier des charges, de la norme</td></tr>
         <tr><td>valeur relevée, moyenne des mesures</td><td>valeur mesurée</td></tr></tbody></table></div>

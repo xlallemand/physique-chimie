@@ -72,7 +72,7 @@
     c.ajouter(k, `<div class="cours-bloc"><p>Une mesure varie : une seule valeur ne suffit pas. Accompagne-la de son <b>incertitude-type</b>, notée <b>u(x)</b>.</p>
         <div class="cle"><p>${INC.DEF_U}</p><p>Elle a la même unité que x.</p>
           <p>Petite u(x) : mesure précise. Grande u(x) : mesure peu précise.</p></div>
-        <p>Représente-la par une <b>barre</b> qui va de x − 2 u(x) à x + 2 u(x).</p>
+        <p>Représente-la par une <b>barre</b> de 2 u(x) de chaque côté de la mesure : elle va de x − 2 u(x) à x + 2 u(x).</p>
         <div class="cle"><p>La barre a environ <b>${P95} de chances</b> de contenir la vraie valeur.</p></div></div>
       ${exemple(`<p>${C1.t}</p>${demo([`2 u(${C1.n}) = 2 × ${fmt(C1.u)}`, `= ${fmt(+(2 * C1.u).toFixed(6))} ${C1.U}`, `${fmt(C1.x, C1.d)} − ${fmt(+(2 * C1.u).toFixed(6))} = ${fmt(a, C1.d)} ${C1.U}`, `${fmt(C1.x, C1.d)} + ${fmt(+(2 * C1.u).toFixed(6))} = ${fmt(b, C1.d)} ${C1.U}`])}${figBarre({ x: C1.x, u: C1.u, nom: C1.n, unite: C1.U })}`)}`);
     c.aToi(k, [
@@ -84,12 +84,12 @@
 
   /* ---------- Comparer à une valeur de référence ---------- */
   const comparer = (t, C1, C2, L) => c => {
-    const k = c.carte(t), ex = (C, ti) => exemple(`<p>${C.t}</p>${figC(C)}<p>${INC.compatible(C) ? 'La valeur de référence est <b>dans</b> la barre.' : 'La valeur de référence est <b>en dehors</b> de la barre.'}</p><p>${INC.compatible(C) ? C.oui : C.non}</p>`, ti);
-    c.ajouter(k, `<div class="cours-bloc"><p>La <b>valeur de référence</b> x<sub>ref</sub> est la valeur attendue : elle vient d'une table de données, d'une étiquette ou d'un constructeur.</p>
+    const k = c.carte(t), ex = (C, ti) => exemple(`<p>${C.t}</p>${figC(C)}<p>${INC.compatible(C) ? 'La valeur de référence est <b>dans</b> la barre.</p><p>La mesure est compatible avec la valeur de référence.' : 'La valeur de référence est <b>en dehors</b> de la barre.</p><p>La mesure n\'est pas compatible avec la valeur de référence.'}</p>${INC.suiteConclusion(C)}`, ti);
+    c.ajouter(k, `<div class="cours-bloc"><p>La <b>valeur de référence</b> x<sub>ref</sub> vient d'une table de données, d'une étiquette ou d'un constructeur.</p>
         <div class="cle"><p><b class="cle-titre">1.</b> Place la mesure, puis la barre : <b>2 u(x) de chaque côté</b>.</p><p><b class="cle-titre">2.</b> Place la valeur de référence.</p>
-          <p><b class="cle-titre">3.</b> Dans la barre : mesure <b>compatible</b> avec la référence.</p><p>En dehors de la barre : mesure <b>non compatible</b>.</p></div>
+          <p><b class="cle-titre">3.</b> Dans la barre : mesure <b>compatible</b> avec la valeur de référence.</p><p>En dehors de la barre : mesure <b>non compatible</b>.</p></div>
         <p>La barre a environ ${P95} de chances de contenir la vraie valeur : une valeur de référence en dehors est très peu probable si tout s'est bien passé.</p></div>
-      ${ex(C1, 'Exemple : valeurs compatibles')}${ex(C2, 'Exemple : valeurs non compatibles')}`);
+      ${ex(C1, 'Exemple : mesure compatible')}${ex(C2, 'Exemple : mesure non compatible')}`);
     c.aToi(k, L.map(C => ({ titre: C.titre, enonce: `<p>${C.t}</p>`, parties: [versCours(partieBarre(C)), versCours(partieConclure(C))] })));
     return k;
   };

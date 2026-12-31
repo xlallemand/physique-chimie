@@ -1,6 +1,6 @@
 /* ============================================================
    Calculatrices de l'application « Incertitudes de mesure » : modes d'emploi illustrés
-   (moyenne, écart-type σ(n−1), incertitude-type de type A), aide au dépannage, vérification.
+   (moyenne, écart-type σ(n−1), évaluation de type A), aide au dépannage, vérification.
 
    INC.CALCULATRICES            liste des modèles : { id, nom, detail, marque, dessin, sep, nomS, nomSig,
                                 etapes: [{ t, h, e (écran), bug: [[symptôme, solution]] }], messages, reglages }

@@ -40,6 +40,8 @@ async function lirePlans(nav) {
         (m.parties || []).forEach(x => Object.keys(G).forEach(g => {
           if (x[g]) { const nom = (x.noms && x.noms[g]) || `${G[g]} : ${x.nom.charAt(0).toLowerCase()}${x.nom.slice(1)}`; o[x[g]] = { m: m.n, titre: m.titre, nom, l: (/^Cours ([a-z])\s:/.exec(nom) || [])[1] || '' }; }
         }));
+        // page ↗ d'une autre application (simulateur « Répéter une mesure ») : rangée sous le nom de cette application
+        (m.parties || []).forEach(x => { if (x.externe) o[x.externe.app] = { m: m.n, titre: m.titre, nom: x.externe.nom, l: '', externe: `${x.externe.app}/${x.externe.page}.html` }; });
         if (m.fiche) o[m.fiche] = { m: m.n, titre: m.titre, nom: 'Fiche récapitulative', l: '' };
         if (m.exercices) o[m.exercices] = { m: m.n, titre: m.titre, nom: m.exNom, l: '' };
       });
@@ -56,17 +58,20 @@ function fichier(rel) {
   if (!(rel in numeros)) { numeros[rel] = Object.keys(numeros).length; fichiers[numeros[rel]] = lire(rel); }
   return numeros[rel];
 }
-function paquet(dossier, page) {
-  const d = `${dossier}/modules`, s = lire(`${d}/${page}.html`), res = m => path.posix.normalize(`${d}/${m}`);
-  const tete = s.slice(0, s.indexOf('</head>'));
+// adresse : page HTML, depuis la racine du dépôt. Scripts de l'en-tête, puis de la fin de page (corps) : numéro d'un fichier, ou code écrit dans la page
+function paquet(adresse) {
+  const s = lire(adresse), res = m => fichier(path.posix.normalize(`${path.posix.dirname(adresse)}/${m}`));
+  const tete = s.slice(0, s.indexOf('</head>')), fin = [];
   const o = {
-    css: [...tete.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m => fichier(res(m[1]))),
-    js: [...tete.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => fichier(res(m[1]))),
+    html: /<html([^>]*)>/.exec(s)[1],
+    css: [...tete.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m => res(m[1])),
+    js: [...tete.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)].map(m => (m[1] ? res(m[1]) : m[2])),
     style: [...tete.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n'),
-    corps: s.slice(s.indexOf('<body>') + 6, s.lastIndexOf('</body>')),
+    corps: s.slice(s.indexOf('<body>') + 6, s.lastIndexOf('</body>')).replace(/<script src="([^"]+)"><\/script>\s*/g, (t, m) => { fin.push(res(m)); return ''; }),
+    fin,
   };
   const reste = o.corps.match(/<script src=|<img |url\((?!["']?data:)/);
-  if (reste) throw new Error(`${d}/${page}.html : ressource non copiée (${reste[0]})`);
+  if (reste) throw new Error(`${adresse} : ressource non copiée (${reste[0]})`);
   return o;
 }
 
@@ -86,7 +91,7 @@ function paquet(dossier, page) {
   })));
   NIV.forEach(a => Object.keys(plans[a]).forEach(p => { if (!(`${a}/${p}` in pages)) erreurs.push(`Page absente du menu : ${a} ${p}`); }));
 
-  Object.keys(pages).forEach(c => { const [a, p] = c.split('/'); pages[c] = { ...plans[a][p], ...paquet(APPS[a], p) }; pages[c].nom = typo(pages[c].nom); pages[c].titre = typo(pages[c].titre); textes[a] = textes[a] || {}; file.push([a, p]); });
+  Object.keys(pages).forEach(c => { const [a, p] = c.split('/'); const ext = plans[a][p].externe; pages[c] = { ...plans[a][p], ...paquet(ext || `${APPS[a]}/modules/${p}.html`) }; pages[c].nom = typo(pages[c].nom); pages[c].titre = typo(pages[c].titre); textes[a] = textes[a] || {}; if (ext) textes[a][p] = { titre: pages[c].titre, blocs: [{ t: pages[c].nom, l: [] }] }; else file.push([a, p]); });
   await Promise.all(Array.from({ length: 6 }, async () => { let x; while ((x = file.shift())) textes[x[0]][x[1]] = await relever(nav, APPS[x[0]], x[1] + '.html', erreurs); }));
   await nav.close();
 

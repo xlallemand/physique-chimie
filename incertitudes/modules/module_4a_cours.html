@@ -26,7 +26,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 4 · COURS</span>
     <h2 class="er-titre">Comparer à une valeur de référence : le z-score</h2>
-    <p class="er-contexte">Ton résultat est-il compatible avec la valeur attendue ? Compare l'<b>écart</b> entre les deux à l'<b>incertitude-type</b>.</p>
+    <p class="er-contexte">Ta mesure est-elle compatible avec la valeur de référence ? Compare l'<b>écart</b> entre les deux à l'<b>incertitude-type</b>.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -50,7 +50,7 @@ function etape1(c_) {
     </div>
     ${exemple(`<p>g<sub>exp</sub> = 9,6 ${NKG} avec u(g) = 0,2 ${NKG} ; g<sub>ref</sub> = 9,81 ${NKG}.</p>
       ${demo([`z = ${fr('|g<sub>exp</sub> − g<sub>ref</sub>|', 'u(g)')}`, `= ${fr('|9,6 − 9,81|', '0,2')}`, `= ${fr('0,21', '0,2')}`, '= 1,1'])}
-      ${figIntervalle({ x: 9.6, u: .2, ref: 9.81, nom: 'g', unite: NKG, min: 9.2, max: 10.2, pas: .1, dec: 1 })}`)}`);
+      ${figIntervalle({ k: 2, x: 9.6, u: .2, ref: 9.81, nom: 'g', unite: NKG, min: 9, max: 10.2, pas: .1, dec: 1 })}`)}`);
   c_.aToi(carte, [{ titre: 'Célérité du son', enonce: `<p>Un groupe mesure la célérité du son dans l'air à 20 °C : v = 336 ${MS}, avec u(v) = 5 ${MS}. Valeur de référence : 343 ${MS}.</p>`, parties: [
     versCours({ type: 'nombre', q: 'Calcule le z-score.', label: 'z =', signe: false, valeur: 1.4, unite: '', calc: true, rel: .02, affiche: '1,4', diag: diagZ(336, 343, 5), solution: demoZ('v', 336, 343, 5, 0, 0) }) ] }]);
   return carte;
@@ -58,26 +58,26 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Conclure');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>Si <b>z ≤ 2</b> : la valeur mesurée est <b>compatible</b> avec la valeur de référence.</p><p>Si <b>z > 2</b> : elle n'est <b>pas compatible</b>.</p></div>
+      <div class="cle"><p>Si <b>z ≤ 2</b> : la mesure est <b>compatible</b> avec la valeur de référence.</p><p>Si <b>z > 2</b> : elle n'est <b>pas compatible</b>.</p></div>
       <p>Le seuil 2 est le plus courant. Un seuil plus faible est plus exigeant.</p>
       <p>Pars d'une mesure à la limite, z ≈ 2. Deux façons de faire baisser z :</p>${figZ()}
       <ul class="inc-liste"><li>${XEXP} plus proche de ${XREF} : l'écart diminue. La mesure est meilleure.</li><li>u(x) plus grande : l'écart est le même, mais il est divisé par un plus grand nombre. La mesure n'est pas meilleure, elle est <b>moins précise</b>.</li></ul>
-      ${INC.causes('Les valeurs ne sont pas compatibles ?')}
+      ${INC.causes('La mesure n\'est pas compatible avec la valeur de référence ?')}
     </div>
     ${exemple(`<p>Un sérum est étiqueté 9,0 g·L<sup>−1</sup>. Un dosage donne 8,5 g·L<sup>−1</sup> avec u = 0,2 g·L<sup>−1</sup>.</p>
-      ${demoZ('x', 8.5, 9, .2, 1, 1)}<p>z > 2 : le résultat n'est pas compatible avec l'étiquette.</p>
-      ${figIntervalle({ k: 2, lignes: [{ x: 8.5, u: .2, nom: 'mesure, à 2 u(x) près' }], ref: 9, nom: 'x', unite: GL, min: 7.8, max: 9.4, pas: .2, dec: 1 })}<p>La valeur de référence est en dehors de l'intervalle à 2 u(x).</p>`)}`);
+      ${demoZ('x', 8.5, 9, .2, 1, 1)}<p>z > 2 : la mesure n'est pas compatible avec la valeur de l'étiquette.</p>
+      ${figIntervalle({ k: 2, lignes: [{ x: 8.5, u: .2, nom: 'mesure' }], ref: 9, nom: 'x', unite: GL, min: 7.8, max: 9.4, pas: .2, dec: 1 })}<p>Barre de 2 u(x) de chaque côté de la mesure : la valeur de référence est en dehors.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Une vitamine C', enonce: '<p>Étiquette d\'un comprimé : 500 mg. Un titrage donne m = 486 mg avec u(m) = 9 mg.</p>', parties: [
       versCours({ type: 'nombre', q: 'Calcule le z-score.', label: 'z =', signe: false, valeur: 14 / 9, unite: '', calc: true, rel: .04, affiche: '1,6', diag: diagZ(486, 500, 9), solution: demoZ('m', 486, 500, 9, 0, 0) }),
-      versCours({ type: 'choix', q: 'Que conclure ?', colonne: true, options: [o('c', 'z ≤ 2 : le résultat est compatible avec l\'étiquette.'), o('n', 'z > 1 : le résultat n\'est pas compatible.'), o('f', '486 ≠ 500 : l\'étiquette est fausse.')], bonne: 'c', indices: { n: 'Le seuil est 2.', f: 'Toute mesure a une incertitude : ne compare pas deux valeurs sans en tenir compte.' }, solution: '<p>z = 1,6 ≤ 2 : compatible.</p>' }) ] },
+      versCours({ type: 'choix', q: 'Que conclure ?', colonne: true, options: [o('c', 'z ≤ 2 : la mesure est compatible avec la valeur de l\'étiquette.'), o('n', 'z > 1 : la mesure n\'est pas compatible.'), o('f', '486 ≠ 500 : l\'étiquette est fausse.')], bonne: 'c', indices: { n: 'Le seuil est 2.', f: 'Toute mesure a une incertitude : ne compare pas deux valeurs sans en tenir compte.' }, solution: '<p>z = 1,6 ≤ 2 : mesure compatible.</p>' }) ] },
     { titre: 'Deux groupes', enonce: '<p>Même écart à la référence. Groupe A : u petite, z = 2,5. Groupe B : u grande, z = 0,8.</p>', parties: [
       versCours({ type: 'choix', q: 'Le groupe B a-t-il fait une mesure plus précise ?', options: [o('n', 'Non'), o('o', 'Oui')], bonne: 'n', indices: { o: 'Son z est petit parce que son incertitude-type est <b>grande</b> : sa mesure est plus dispersée.' }, solution: '<p>Non : z est plus petit uniquement parce que u(x) est plus grande.</p>' }) ] }]);
   return carte;
 }
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p class="ph-formule">${FZ}</p></div><div class="cle"><p>z ≤ 2 : valeurs compatibles. z > 2 : valeurs non compatibles.</p><p>Valeurs non compatibles : cherche pourquoi (appareil mal réglé, erreur de manipulation, u trop petite, référence mal choisie).</p></div><div class="cle"><p>Un appareil mal réglé décale toutes les mesures : elles peuvent être resserrées sans être justes.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p class="ph-formule">${FZ}</p></div><div class="cle"><p>z ≤ 2 : mesure compatible avec la valeur de référence.</p><p>z > 2 : mesure non compatible.</p><p>Dans ce cas, cherche pourquoi (appareil mal réglé, erreur de manipulation, u trop petite, référence mal choisie).</p></div><div class="cle"><p>Un appareil mal réglé décale toutes les mesures : elles peuvent être resserrées sans être justes.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4b_cours.html">Suite du cours : sources d'erreur →</a><a class="btn-secondary" style="text-decoration:none" href="fiche_4.html">Fiche récapitulative</a></div>`);
   return carte;
 }

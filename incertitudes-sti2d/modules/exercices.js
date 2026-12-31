@@ -26,7 +26,7 @@
 
   /* ---------- 1. Batterie d'un robot ---------- */
   const E1 = stats([12.58, 12.61, 12.55, 12.63, 12.57, 12.60, 12.54, 12.59, 12.62, 12.56]);
-  const C1 = { n: 'U', x: 12.585, r: 12.6, u: .0096, U: 'V', d: 3, nr: 'la valeur attendue', nx: 'la moyenne des mesures', oui: 'La batterie est conforme.', non: 'La batterie n\'est pas conforme.' };
+  const C1 = { n: 'U', x: 12.585, r: 12.6, u: .0096, U: 'V', d: 3, nr: 'la valeur de référence', nx: 'la moyenne des mesures', oui: 'La batterie est conforme.', non: 'La batterie n\'est pas conforme.' };
   const ex1 = { id: '1', groupe: 'a', titre: 'La batterie d\'un robot', desc: 'Dix tensions à traiter à la calculatrice, puis conclure sur la conformité',
     contexte: `<p>On mesure dix fois la tension à vide U de la batterie d'un robot.</p>${ecrireSerie(E1.L, 2)}<p class="er-petit">Valeurs en V, n = 10.</p><p>Pour une batterie conforme, la valeur de référence est 12,600 V.</p>`,
     parties: () => partiesSerie(E1, { unite: 'V', nom: 'U', moy: 'Ū', dec: 2, correction: true }).concat([

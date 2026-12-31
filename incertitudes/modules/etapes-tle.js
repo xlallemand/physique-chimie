@@ -30,8 +30,8 @@
     const k = c.carte(t), A = P.at, n = v => `${fmt(v, A.d)} ${A.U}`, e = Math.abs(A.x - A.r), rel = A.u / A.x * 100;
     c.ajouter(k, `<div class="cours-bloc">
         <div class="cle"><p><b class="cle-titre">x</b> : la grandeur physique mesurée (une masse m, un volume V…).</p>
-          <p><b class="cle-titre">${XEXP}</b> : la valeur <b>expérimentale</b>, celle que tu mesures.</p>
-          <p><b class="cle-titre">${XREF}</b> : la valeur <b>de référence</b>, attendue (${P.ref}).</p>
+          <p><b class="cle-titre">${XEXP}</b> : la <b>valeur mesurée</b> pendant l'expérience.</p>
+          <p><b class="cle-titre">${XREF}</b> : la <b>valeur de référence</b> (${P.ref}).</p>
           <p><b class="cle-titre">u(x)</b> : l'<b>incertitude-type</b>, avec la même unité que x. ${INC.DEF_U}</p>
           <p><b class="cle-titre">${fr('u(x)', 'x')}</b> : l'<b>incertitude relative</b>, sans unité, souvent en %. Plus elle est faible, moins la mesure est dispersée.</p></div>
         ${figDispersion()}
@@ -79,7 +79,7 @@
     '<p>Environ 68 % des mesures sont à moins d\'une incertitude-type du centre.</p>',
     '<p>u(x) avec 2 chiffres significatifs, x avec la même dernière décimale :</p><p class="inc-res">m = 0,5400 g avec l\'incertitude-type u(m) = 0,0028 g</p>',
     '<p>Le signe ± annonce une tolérance (ou précision), jamais u(x).</p>',
-  ], [['module_1_questions.html', 'Questions du module 1 →'], ['module_2_cours.html', 'Incertitude de type A'], ['fiche_1.html', 'Fiche récapitulative']]);
+  ], [['module_1_questions.html', 'Questions du module 1 →'], ['module_2_cours.html', 'Évaluation de type A'], ['fiche_1.html', 'Fiche récapitulative']]);
 
   /* ============================================================
      MODULE 2
@@ -92,7 +92,7 @@
           <p class="ph-formule">x̄ = ${fr('1', 'n')} Σ x<sub>i</sub></p>
           <p><b class="cle-titre">Écart-type</b> ${SIG} : l'écart typique d'une mesure à la moyenne. Il chiffre la dispersion des mesures.</p>
           <p class="ph-formule">${SIG} = ${rac(`${fr('1', 'n − 1')} Σ (x<sub>i</sub> − x̄)<sup>2</sup>`)}</p></div>
-        <p>Ne fais pas ces calculs à la main : la calculatrice donne les deux, en mode statistiques.</p>
+        <p>La moyenne et l'écart-type peuvent se calculer à la main mais il est beaucoup plus pratique d'utiliser une calculatrice (qui donne également d'autres nombres).</p>
         <div class="cle"><p><b class="cle-titre">Attention : deux écarts-types s'affichent.</b> Pour des mesures, prends celui qui divise par n − 1. Selon la calculatrice il s'appelle <b>s</b>, <b>sx</b> ou <b>Sx</b>. C'est toujours <b>le plus grand des deux</b> ; l'autre se note σ ou σx.</p></div>
       </div>
       ${exemple(`<p>On pèse cinq fois le même objet :</p>${ecrireSerie(ST.L, 2).replace('</p>', ' (en g)</p>')}
@@ -105,12 +105,12 @@
   };
 
   const retenirTypeA = () => E.retenir([
-    `<p>Type A : beaucoup de mesures. La calculatrice donne la moyenne x̄ et l'écart-type ${SIG} (noté s, sx ou Sx : le plus grand des deux).</p><p>L'écart-type est l'écart typique d'une mesure à la moyenne.</p>`,
+    `<p>Type A : une série de mesures. La calculatrice donne la moyenne x̄ et l'écart-type ${SIG} (noté s, sx ou Sx : le plus grand des deux).</p><p>L'écart-type est l'écart typique d'une mesure à la moyenne.</p>`,
     `<p>Incertitude-type d'<b>une mesure</b> :</p><p class="ph-formule">u(x) = ${SIG}</p><p>Incertitude-type de la <b>moyenne</b> de n mesures :</p><p class="ph-formule">u(x̄) = ${fr(SIG, rac('n'))}</p>`,
     '<p>Vérifie toujours <b>n</b> sur la calculatrice : c\'est le nombre de mesures.</p>',
   ], [['module_2_questions.html', 'Questions du module 2'], ['fiche_2.html', 'Fiche récapitulative']], INC.infographie({ fait: 'Tu sais reconnaître la moyenne et le bon écart-type sur un écran.', cartes: [
     { href: 'module_2_calculatrice.html', image: 'calculatrice', titre: 'Ma calculatrice', liste: ['taper une série de mesures', 'lire la moyenne et l\'écart-type', 'calculer l\'incertitude-type'] },
-    { href: 'module_2_simulation.html', image: 'histogramme', titre: 'Répéter une mesure', liste: ['voir la courbe en cloche apparaître', 'réduire l\'incertitude-type'] }] }));
+    { href: '../../repeter-mesure/index.html', image: 'histogramme', titre: 'Répéter une mesure', liste: ['voir la courbe en cloche apparaître', 'réduire l\'incertitude-type de la moyenne'] }] }));
 
   /* ============================================================
      MODULE 3, COURS A : TYPE B
@@ -121,12 +121,12 @@
   const formuleFournie = (t, P) => c => {
     const k = c.carte(t), A = P.at, u = A.a / R3;
     c.ajouter(k, `<div class="cours-bloc">
-        <div class="cle"><p><b class="cle-titre">Type B.</b> L'énoncé donne la formule de u(x) et les caractéristiques de l'appareil : remplace, puis calcule.</p></div>
+        <div class="cle"><p><b class="cle-titre">Type B.</b> L'énoncé fournit la formule de u(x) et les caractéristiques de l'appareil : remplace, puis calcule.</p></div>
         <div class="ph-defile"><table class="inc-tab"><thead><tr><th>Appareil</th><th>Formule fournie</th></tr></thead><tbody>
           <tr><td>Verrerie jaugée, ou appareil avec une notice : <b>tolérance</b> Δ, aussi appelée <b>précision</b></td><td>u(x) = ${fr('Δ', rac('3'))}</td></tr>
           <tr><td>Règle (deux lectures)</td><td>u(L) = ${fr('graduation', rac('6'))}</td></tr>
-          <tr><td>Balance : d est le plus petit écart affiché</td><td>u(m) = ${fr('d', `2 × ${rac('3')}`)}</td></tr></tbody></table></div>
-        <p>N'apprends pas ces formules : l'énoncé les donne.</p>
+          <tr><td>Balance, plus petite valeur affichée d</td><td>u(m) = ${fr('d', `2 × ${rac('3')}`)}</td></tr></tbody></table></div>
+        <p>N'apprends pas ces formules : l'énoncé les fournit.</p>
         <div class="cle"><p><b class="cle-titre">Le signe ±</b> annonce la tolérance (ou précision) Δ, marquée sur l'appareil ou dans sa notice.</p><p>« 10 mL ± 0,04 mL » : Δ = 0,04 mL. Ce n'est pas encore u(V).</p></div>
       </div>
       ${exemple(`<p>Longueur mesurée avec une règle graduée au millimètre :</p>${figRegle({ L: 6.4 })}
@@ -136,7 +136,7 @@
       { titre: A.titre, enonce: `<p>${A.enonce} Formule fournie : u(${A.gr}) = ${fr('Δ', rac('3'))}.</p>`, parties: [
         versCours({ type: 'nombre', q: `Calcule u(${A.gr}).`, label: `u(${A.gr}) =`, valeur: u, unite: A.unite, signe: false, calc: true, rel: .02, affiche: ecrireU(u), diag: diagU(A.a, 3), solution: demo([`u(${A.gr}) = ${fr(fmt(A.a), rac('3'))}`, `= ${ecrireU(u)} ${A.unite}`]) }),
         versCours({ type: 'resultat', q: 'Écris le résultat.', nom: A.gr, x: A.x, u, unite: A.unite, solution: res(A.gr, A.x, u, A.unite) }) ] },
-      { titre: 'Une balance', enonce: `<p>Une balance au centième de gramme affiche m = 2,25 g : d = 0,01 g. Formule fournie : u(m) = ${fr('d', `2 × ${rac('3')}`)}.</p>`, parties: [
+      { titre: 'Une balance', enonce: `<p>Une balance affiche m = 2,25 g. Sa plus petite valeur affichée est d = 0,01 g. Formule fournie : u(m) = ${fr('d', `2 × ${rac('3')}`)}.</p>`, parties: [
         versCours({ type: 'nombre', q: 'Calcule u(m).', label: 'u(m) =', valeur: .01 / 2 / R3, unite: 'g', signe: false, calc: true, rel: .03, affiche: '0,0029',
           diag: v => (proche(v, .01 / R3, .02) ? 'Tu as oublié le 2 du dénominateur.' : proche(v, .01 / 2 * R3, .02) ? 'Mets le dénominateur entre parenthèses : 0,01 ÷ (2 × √3).' : ''), solution: demo([`u(m) = ${fr('0,01', `2 × ${rac('3')}`)}`, '= 0,0029 g']) }) ] }]);
     return k;
@@ -159,8 +159,8 @@
   };
 
   const retenirTypeB = () => E.retenir([
-    '<p>Type B : une seule mesure. Formule fournie : remplace, puis calcule.</p>',
-    `<p>Aucune formule fournie :</p><p class="ph-formule">u(x) = ${fr('graduation', rac('3'))}</p>`,
+    '<p>Type B : une seule mesure.</p><p>Formule fournie par l\'énoncé : remplace, puis calcule.</p>',
+    `<p>Aucune formule fournie par l'énoncé :</p><p class="ph-formule">u(x) = ${fr('graduation', rac('3'))}</p>`,
     '<p>± annonce la tolérance, ou précision, Δ. Ce n\'est pas u(x).</p>',
   ], [['module_3b_cours.html', 'Suite du cours : notice d\'un appareil →'], ['fiche_3.html', 'Fiche récapitulative']]);
 

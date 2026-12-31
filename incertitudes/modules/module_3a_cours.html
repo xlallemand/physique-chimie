@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3 : incertitude de type B — Incertitudes de mesure</title>
+<title>Module 3 : évaluation de type B — Incertitudes de mesure</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="inc.css">
@@ -24,7 +24,7 @@
 <div class="er-page">
   <div class="er-card">
     <span class="er-badge">MODULE 3 · COURS</span>
-    <h2 class="er-titre">Incertitude de type B</h2>
+    <h2 class="er-titre">Évaluation de type B</h2>
     <p class="er-contexte">Tu n'as fait <b>qu'une seule mesure</b> : pas de statistiques possibles. L'incertitude-type se calcule à partir de l'appareil.</p>
   </div>
   <div id="etapes"></div>
@@ -32,17 +32,17 @@
 
 <script>
 /* ============================================================
-   Cours du module 3, première partie : incertitude de type B.
-   1. La formule est fournie : remplacer, calculer ; le signe ± annonce la tolérance (ou précision) Δ
-   2. Elle ne l'est pas : graduation / √3
+   Cours du module 3, première partie : évaluation de type B.
+   1. Si la formule est fournie par l'énoncé : remplacer, calculer ; le signe ± annonce la tolérance (ou précision) Δ
+   2. Si elle ne l'est pas : graduation / √3
    Étapes communes aux deux Terminales : etapes-tle.js ; communes aux quatre applications : lecture.js.
    ============================================================ */
 const E = INC.ETAPES, { fr, rac, demo } = INC;
 new COURS.Cours(document.getElementById('etapes'), [
-  E.formuleFournie('1. La formule est fournie', {
+  E.formuleFournie('1. Si la formule est fournie par l\'énoncé', {
     ex: ['Exemple : une pipette jaugée', `<p>Pipette jaugée marquée « 10 mL ± 0,04 mL » : Δ = 0,04 mL.</p>${demo([`u(V) = ${fr('0,04', rac('3'))}`, '= 0,023 mL', '> Même dernière décimale (3 décimales) :'])}<p class="inc-res">${INC.resultat('V', 10, .04 / Math.sqrt(3), 'mL')}</p>`],
     at: { titre: 'Une fiole jaugée', enonce: 'Une fiole jaugée est marquée « 250 mL ± 0,15 mL ».', gr: 'V', x: 250, a: .15, unite: 'mL' } }),
-  E.graduation('2. La formule n\'est pas fournie', { titre: 'Une burette', enonce: 'On lit V = 14,2 mL sur une burette graduée tous les 0,1 mL.', gr: 'V', x: 14.2, g: .1, unite: 'mL' }),
+  E.graduation('2. Si la formule n\'est pas fournie par l\'énoncé', { titre: 'Une burette', enonce: 'On lit V = 14,2 mL sur une burette graduée tous les 0,1 mL.', gr: 'V', x: 14.2, g: .1, unite: 'mL' }),
   E.retenirTypeB() ]);
 INC.menu('module_3a_cours');
 </script>

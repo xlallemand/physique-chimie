@@ -24,7 +24,7 @@ const { fr, XREF, XEXP, figGauss } = INC;
 document.getElementById('fiche').innerHTML = `
   <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Vocabulaire et écriture d'un résultat</h2></div>
   <section class="er-card" id="vocabulaire"><h3 class="cours-titre">Vocabulaire</h3>
-    <div class="cle"><p>x : grandeur physique</p><p>${XREF} : valeur de référence</p><p>${XEXP} : valeur expérimentale (mesurée)</p><p>u(x) : incertitude-type, même unité que x. ${INC.DEF_U}</p>
+    <div class="cle"><p>x : grandeur physique</p><p>${XREF} : valeur de référence</p><p>${XEXP} : valeur mesurée</p><p>u(x) : incertitude-type, même unité que x. ${INC.DEF_U}</p>
       <p>${fr('u(x)', 'x')} : incertitude relative, souvent en %. Plus elle est faible, moins la mesure est dispersée.</p></div></section>
   <section class="er-card" id="loi-normale"><h3 class="cours-titre">Loi normale</h3>${figGauss({ nb: 2 })}
     <div class="cle"><p>68 % des mesures à moins de u(x) du centre, 95 % à moins de 2 u(x), 99,7 % à moins de 3 u(x).</p></div></section>

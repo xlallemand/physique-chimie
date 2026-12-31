@@ -16,15 +16,16 @@
 'use strict';
 
 const SUF = { c: 'cours', q: 'questions', cal: 'calculatrice', tab: 'tableur', sim: 'simulation', out: 'outil' };
-// 'm3bc#1' -> ['module_3b_cours', 1] ; 'f2#0' -> ['fiche_2', 0] ; 'm5#3' -> ['module_5', 3]
+// 'm3bc#1' -> ['module_3b_cours', 1] ; 'f2#0' -> ['fiche_2', 0] ; 'm5#3' -> ['module_5', 3] ; 'rep#0' -> ['repeter-mesure', 0]
 function ref(r) {
   const [p, i] = r.split('#'), f = /^f(\d)$/.exec(p);
+  if (p === 'rep') return ['repeter-mesure', +i];          // simulateur : application à part, commune aux 4
   if (f) return ['fiche_' + f[1], +i];
   const m = /^m(\d(?:b2|a|b|c(?=c))?)(cal|tab|sim|out|c|q)?$/.exec(p);
   return ['module_' + m[1] + (m[2] ? '_' + SUF[m[2]] : ''), +i];
 }
 
-const REPETER = { l: ['Situations : période d\'un pendule, volume prélevé, célérité du son (trois protocoles chacune)', 'Défi 1 : mesurer 5 fois la même période', 'Défi 2 : 1 000 mesures, forme de l\'histogramme', 'Défi 3 : changer de protocole pour réduire l\'écart-type', 'Défi 4 : plus de mesures pour réduire u(T̄)', 'Défi 5 : chronomètre mal réglé, mesures décalées', 'Défi 6 : obtenir un résultat compatible et précis'] };
+const REPETER = { l: ['Situations : période d\'un pendule, volume prélevé, célérité (vitesse) du son (trois protocoles chacune)', 'Défi 1 : mesurer 5 fois la même période', 'Défi 2 : 1 000 mesures, forme de l\'histogramme', 'Défi 3 : changer de protocole pour réduire u(T), l\'incertitude-type d\'une mesure', 'Défi 4 : plus de mesures pour réduire u(T̄), l\'incertitude-type de la moyenne', 'Défi 5 : combien de mesures au bécher pour égaler une seule mesure à la pipette jaugée ?', 'Défi 6 : chronomètre mal réglé, mesures décalées', 'Défi 7 : obtenir un résultat compatible et précis'] };
 
 const LIGNES = [
   /* ============ Variabilité ============ */
@@ -137,19 +138,19 @@ const LIGNES = [
       { t: 'Tracer la barre', pre: 'm2q#1', sec: 'm3q#1', e: '≈' }, { t: 'Tracer la barre, autre tirage', pre: 'm3q#9', sec: 'm3q#5', e: '≈' }] },
 
   /* ============ Type A ============ */
-  { th: 'Plusieurs mesures : type A', t: 'Obtenir u(x) : une mesure ou la moyenne', v: 'AAAA',
-    c: { spe: 'u(x) = σ<sub>n−1</sub> ou σ<sub>n−1</sub> / √n, à connaître. Exemple : 5 pesées.', sti: 'La même étape. À toi : tension d\'une batterie.', pre: 'Même étape. Exemple : célérité du son.', sec: 'Même étape sans les mots « type A » ; formule toujours donnée.' },
+  { th: 'Plusieurs mesures : type A', t: 'Obtenir u(x) : une mesure ou la moyenne', v: 'AAAA',
+    c: { spe: 'u(x) = σ<sub>n−1</sub> ou σ<sub>n−1</sub> / √n, à connaître. Exemple : 5 pesées.', sti: 'La même étape. À toi : tension d\'une batterie.', pre: 'Même étape. Exemple : célérité du son.', sec: 'Même étape sans les mots « type A » ; formule toujours fournie.' },
     commun: ['Une seule étape pour les 4 applications : même tableau « Une mesure / La moyenne des n mesures ».', 'Même titre, même explication « plus de mesures : moyenne plus précise ».'],
-    diff: ['« Évaluation de type A » n\'est pas écrit en 2de.', '2de : « écart-type » en toutes lettres, « cette formule est toujours donnée dans l\'énoncé ».', 'Terminale : dernière question « quadrupler n divise u par 2 ». 1re et 2de : « que deviennent ces deux incertitudes-types ? ».'],
+    diff: ['« Évaluation de type A » n\'est pas écrit en 2de.', '2de : « écart-type » en toutes lettres, « cette formule est toujours fournie par l\'énoncé ».', 'Terminale : dernière question « quadrupler n divise u par 2 ». 1re et 2de : « que deviennent ces deux incertitudes-types ? ».'],
     ou: '<code>lecture.js</code> → <code>evaluer</code>, options <code>typeA</code>, <code>exo</code>, <code>quart</code> : une seule modification pour les 4.',
     conseil: 'C\'est le modèle à suivre pour les autres étapes communes.',
     etapes: [{ t: 'Cours', spe: 'm2c#1', sti: 'm2c#1', pre: 'm2c#1', sec: 'm3c#1' }] },
-  { th: 'Plusieurs mesures : type A', t: 'Simulateur « Répéter une mesure »', v: 'AAAA', lien: { spe: 'm2sim', sti: 'm2sim', pre: 'm2sim', sec: 'm4sim' },
-    c: { spe: '6 défis, après « Ma calculatrice » : la courbe en cloche apparaît.', sti: 'Le même simulateur, au même endroit.', pre: '6 défis : protocole, nombre de mesures, appareil mal réglé.', sec: 'Le même simulateur, au module 4.' },
-    commun: ['Même fichier pour les 4 : mêmes situations, mêmes défis.'], diff: ['Place dans le parcours : module 2 (type A) en Terminale et en 1re, module 4 (comparer) en 2de.', '« Célérité (vitesse) du son » en 2de et en STI2D.'],
-    ou: '<code>repeter.js</code> : une seule modification pour les 4.',
+  { th: 'Plusieurs mesures : type A', t: 'Simulateur « Répéter une mesure »', v: 'AAAA', lien: { spe: 'rep', sti: 'rep', pre: 'rep', sec: 'rep' },
+    c: { spe: '7 défis, après « Ma calculatrice » : u(x) reste constante, u(x̄) diminue.', sti: 'Le même simulateur, au même endroit.', pre: 'Le même simulateur, après le cours du module 2.', sec: 'Le même simulateur, au module 4.' },
+    commun: ['Une seule application, ouverte dans une nouvelle fenêtre depuis les 4 : mêmes situations, mêmes défis.'], diff: ['Place dans le parcours : module 2 (type A) en Terminale et en 1re, module 4 (comparer) en 2de.'],
+    ou: '<code>repeter-mesure/modules/rm.js</code> : une seule modification pour les 4.',
     etapes: [{ t: 'Situations et défis', spe: REPETER, sti: REPETER, pre: REPETER, sec: REPETER }] },
-  { th: 'Plusieurs mesures : type A', t: 'Questions sur le type A', v: 'AABB', alea: true,
+  { th: 'Plusieurs mesures : type A', t: 'Questions sur le type A', v: 'AABB', alea: true,
     c: { spe: 'u de la moyenne, écriture, nombre de mesures.', sti: 'Les mêmes, contextes électriques.', pre: 'Série complète jusqu\'à u, calcul de u, nombre de mesures.', sec: 'Calcul de u avec n = 4, 9, 16 ou 25.' },
     commun: ['Dans les 4 : calculer u avec un écart-type donné, dire ce que change le nombre de mesures.'],
     diff: ['Terminale : la question enchaîne u puis l\'écriture du résultat.', '2de : valeurs de n choisies pour que √n soit entier.'],
@@ -170,8 +171,8 @@ const LIGNES = [
     ou: 'Spé et STI2D : <code>etapes-tle.js</code> → <code>formuleFournie</code>, exemples dans chaque page. 1re : <code>module_3_cours.html</code> et <code>donnees.js</code>. Échelle dessinée : <code>figures.js</code> → <code>figEchelle</code> (les 3).',
     etapes: [{ t: 'La formule est fournie', spe: 'm3ac#0', sti: 'm3ac#0', pre: 'm3c#2' }, { t: 'Lire un instrument gradué', pre: 'm3c#1', v: '--B-' }] },
   { th: 'Une seule mesure : type B', t: 'La formule n\'est pas fournie : graduation / √3', v: 'AA--',
-    c: { spe: 'La seule formule à connaître. À toi : éprouvette, burette.', sti: 'Même étape. À toi : éprouvette, manomètre.', pre: 'Formule toujours donnée dans l\'énoncé.', sec: 'Hors programme.' },
-    commun: ['Même règle, même exemple du thermomètre, lu sur une échelle dessinée.'], diff: ['Dernier « À toi » : burette (spé), manomètre (STI2D).', 'En 1re, la même formule est écrite comme « donnée dans l\'énoncé » : c\'est voulu, le programme change.'],
+    c: { spe: 'La seule formule à connaître. À toi : éprouvette, burette.', sti: 'Même étape. À toi : éprouvette, manomètre.', pre: 'Formule toujours fournie par l\'énoncé.', sec: 'Hors programme.' },
+    commun: ['Même règle, même exemple du thermomètre, lu sur une échelle dessinée.'], diff: ['Dernier « À toi » : burette (spé), manomètre (STI2D).', 'En 1re, la même formule est écrite comme « fournie par l\'énoncé » : c\'est voulu, le programme change.'],
     ou: '<code>etapes-tle.js</code> → <code>graduation</code>. Le dernier « À toi » reste dans chaque page.',
     etapes: [{ t: 'Cours', spe: 'm3ac#1', sti: 'm3ac#1' }] },
   { th: 'Une seule mesure : type B', t: 'Notice : digit et précision Δ', v: 'AA--',
@@ -346,7 +347,7 @@ const ECARTS = [
   { t: 'Pourquoi arrondir', spe: '« Le nombre de chiffres qu\'on écrit doit être en accord avec la précision de la mesure (le u). »', sti: 'Comme la spé', pre: 'Comme la spé', sec: 'Comme la spé', p: '<code>inc.js</code> → <code>INC.ARRONDI</code> : cours et fiches.', n: 'fait' },
   { t: 'Phrases du cours', spe: 'Impératif', sti: 'Impératif', pre: 'Impératif', sec: 'Impératif', p: '« On » reste seulement pour raconter une expérience (« On mesure V = 24,6 mL »).', n: 'fait' },
   { t: 'Notation de l\'écart-type', spe: 'σ<sub>n−1</sub>', sti: 'σ<sub>n−1</sub>', pre: 'σ<sub>n−1</sub>', sec: '« écart-type »', p: 'Adapté au niveau.', n: 'garder' },
-  { t: 'Formule graduation / √3', spe: 'À connaître', sti: 'À connaître', pre: 'Donnée dans l\'énoncé', sec: 'Absente', p: 'Le programme change.', n: 'garder' },
+  { t: 'Formule graduation / √3', spe: 'À connaître', sti: 'À connaître', pre: 'Fournie par l\'énoncé', sec: 'Absente', p: 'Le programme change.', n: 'garder' },
   { t: 'Comparer', spe: 'z-score', sti: 'Écart en nombre d\'incertitudes-types', pre: 'Barre sur un graphique', sec: 'Barre sur un graphique', p: 'Même critère (2 u), mots du programme.', n: 'garder' },
 ];
 
@@ -365,7 +366,6 @@ const ROLES = {
   'incertitudes/modules/etapes.js': 'Étapes de cours de la 1re et de la 2de',
   'incertitudes/modules/banque.js': 'Questions de la 1re et de la 2de',
   'incertitudes/modules/tableur.js': 'Atelier au tableur',
-  'incertitudes/modules/repeter.js': 'Simulateur « Répéter une mesure »',
   'incertitudes/modules/notice.js': 'Digit, précision Δ, bonne ligne : cours et questions',
   'incertitudes/modules/variantes.js': 'Questions : rôle de l\'écart-type, graphique, ce qui change z, trier',
   'incertitudes/modules/montages.js': 'Montages à modifier : son, pendule, laser, titrage',
@@ -383,7 +383,7 @@ const MUTUALISER = [
   { t: 'Étape « Écrire un résultat »', av: 'fait', q: 'Les 4', f: '<code>lecture.js</code> → <code>ecrire</code>', d: 'Options : exemples, encadré « Le signe ± ».' },
   { t: 'Étape « Mesures décalées », causes d\'un désaccord', av: 'fait', q: 'Les 4', f: '<code>lecture.js</code> → <code>decalage</code>, <code>causes</code>', d: '' },
   { t: 'Questions « Arrondir », « Écrire », « Trouver l\'erreur », « Lire l\'écran »', av: 'fait', q: 'Les 4', f: '<code>questions.js</code>', d: 'Les résultats à écrire restent propres à chaque application.' },
-  { t: 'Simulateur « Répéter une mesure »', av: 'fait', q: 'Les 4', f: '<code>repeter.js</code>', d: 'Ajouté au module 2 des deux Terminales.' },
+  { t: 'Simulateur « Répéter une mesure »', av: 'fait', q: 'Les 4', f: '<code>repeter-mesure/</code>', d: 'Application à part, aussi dans le portail.' },
   { t: 'Unités, tolérances de calcul, phrases accordées', av: 'fait', q: 'Les 4', f: '<code>inc.js</code>', d: 'Une seule définition.' },
   { t: 'Échelle graduée dessinée', av: 'fait', q: 'Spé, STI2D, 1re', f: '<code>figures.js</code> → <code>figEchelle</code>', d: 'Utilisée en Terminale pour la formule graduation / √3.' },
   { t: 'Cours des modules 1, 2 et 3a', av: 'fait', q: 'Spé, STI2D', f: '<code>etapes-tle.js</code>', d: 'Les valeurs des « À toi » restent dans chaque page.' },
@@ -415,9 +415,9 @@ const PROPAGER = [
 
 /* ---------- Titres des modules (ordre des lignes « comme dans l'application ») ---------- */
 const MODULES = {
-  spe: ['Vocabulaire et écriture d\'un résultat', 'Incertitude de type A', 'Type B et grandeur calculée', 'Exploiter un résultat', 'Exercices'],
-  sti: ['Vocabulaire et écriture d\'un résultat', 'Incertitude de type A', 'Type B : la notice d\'un appareil', 'Incertitude d\'une grandeur calculée', 'Comparer à une valeur de référence', 'Exercices'],
-  pre: ['Exploiter une série de mesures', 'Incertitude-type de type A', 'Incertitude-type de type B', 'Comparer à une valeur de référence', 'Exercices'],
+  spe: ['Vocabulaire et écriture d\'un résultat', 'Évaluation de type A', 'Évaluation de type B et grandeur calculée', 'Exploiter un résultat', 'Exercices'],
+  sti: ['Vocabulaire et écriture d\'un résultat', 'Évaluation de type A', 'Évaluation de type B : la notice d\'un appareil', 'Incertitude d\'une grandeur calculée', 'Comparer à une valeur de référence', 'Exercices'],
+  pre: ['Exploiter une série de mesures', 'Évaluation de type A', 'Évaluation de type B', 'Comparer à une valeur de référence', 'Exercices'],
   sec: ['La mesure varie', 'Exploiter une série de mesures', 'Incertitude-type et écriture d\'un résultat', 'Comparer à une valeur de référence', 'Exercices'],
 };
 

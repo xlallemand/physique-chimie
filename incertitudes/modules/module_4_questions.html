@@ -44,7 +44,7 @@ function zscore(k) {
   const S = L[k], z = Z(S.x, S.r, S.u), e = Math.abs(S.x - S.r);
   return { theme: 'z-score', enonce: `<p>${S.t}</p><p>Mesure : ${S.n} = ${fmt(S.x, S.d)} ${S.U} avec u(${S.n}) = ${fmt(S.u)} ${S.U}.</p>`, parties: [
     fq.nombre('Calcule le z-score.', 'z =', z, '', { signe: false, calc: true, rel: .035, affiche: cs(z, 2), diag: v => (proche(v, e, .02) ? 'C\'est l\'écart : divise-le par u.' : proche(v, 1 / z, .03) ? 'Tu as inversé la fraction.' : proche(v, e / S.r, .03) || proche(v, e / S.r * 100, .03) ? 'Divise par l\'incertitude-type, pas par la valeur de référence.' : v < 0 && proche(-v, z, .04) ? 'La valeur absolue donne un résultat positif.' : ''), solution: demoZ(S.n, S.x, S.r, S.u, S.d) }),
-    fq.choix('Que conclure ?', [o('c', 'valeurs compatibles'), o('n', 'valeurs non compatibles')], z <= 2 ? 'c' : 'n', { melanger: false, indice: 'Compare z à 2.', solution: `<p>z ${z <= 2 ? '≤' : '>'} 2 : valeurs ${z <= 2 ? '' : 'non '}compatibles.</p>` })] };
+    fq.choix('Que conclure ?', [o('c', 'mesure compatible avec la valeur de référence'), o('n', 'mesure non compatible')], z <= 2 ? 'c' : 'n', { melanger: false, indice: 'Compare z à 2.', solution: `<p>z ${z <= 2 ? '≤' : '>'} 2 : mesure ${z <= 2 ? '' : 'non '}compatible avec la valeur de référence.</p>` })] };
 }
 let S6;
 function source() {

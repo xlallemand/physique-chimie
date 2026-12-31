@@ -199,7 +199,7 @@
       c_.ajouter(carte, `<div class="cours-bloc">
           <p>La notice donne la <b>précision</b> Δ de l'appareil, aussi appelée <b>tolérance</b>. Elle est annoncée par le signe ± :</p><p class="ph-formule grand">Δ = ± (0,5 % + 3 digits)</p>
           <div class="cle"><p>Δ est la somme de deux termes :</p><ul class="inc-liste"><li><b>le pourcentage</b>, appliqué à la <b>valeur lue</b> ;</li><li><b>les digits</b>, convertis dans l'unité de la mesure.</li></ul>
-            <p>Calcule ensuite l'incertitude-type avec la formule fournie :</p><p class="ph-formule">u(x) = ${fr('Δ', rac('3'))}</p></div>
+            <p>Calcule ensuite l'incertitude-type avec la formule fournie par l'énoncé :</p><p class="ph-formule">u(x) = ${fr('Δ', rac('3'))}</p></div>
           <p>Autres écritures possibles :</p>
           <div class="ph-defile"><table class="inc-tab"><thead><tr><th>Notice</th><th>Précision Δ</th></tr></thead><tbody><tr><td class="inc-nobr">± 0,5 °C</td><td>directement 0,5 °C</td></tr><tr><td class="inc-nobr">± 2 %</td><td>2 % de la valeur lue</td></tr><tr><td class="inc-nobr">± (0,8 % + 2 dgt)</td><td>0,8 % de la valeur lue + 2 digits</td></tr></tbody></table></div>
         </div>
@@ -228,7 +228,7 @@
       const carte = c_.carte('À retenir');
       c_.ajouter(carte, (opts.partie === 'ligne'
         ? `<div class="cle"><p>La précision dépend de la fonction et du calibre du multimètre.</p><p>Lis Δ sur la ligne de la fonction et du calibre utilisés.</p></div><div class="cle"><p>1 digit = une unité du dernier chiffre affiché : sa valeur change avec le calibre.</p></div>`
-        : `<div class="cle"><p>1 digit = une unité du dernier chiffre affiché.</p></div><div class="cle"><p>Δ : <b>précision</b>, ou <b>tolérance</b>. C'est elle qu'annonce le signe ± de la notice.</p><p>Δ = pourcentage de la valeur lue + nombre de digits × valeur d'un digit.</p></div><div class="cle"><p class="ph-formule">u(x) = ${fr('Δ', rac('3'))}</p><p>Cette formule est fournie.</p></div>`) + `
+        : `<div class="cle"><p>1 digit = une unité du dernier chiffre affiché.</p></div><div class="cle"><p>Δ : <b>précision</b>, ou <b>tolérance</b>. C'est elle qu'annonce le signe ± de la notice.</p><p>Δ = pourcentage de la valeur lue + nombre de digits × valeur d'un digit.</p></div><div class="cle"><p class="ph-formule">u(x) = ${fr('Δ', rac('3'))}</p><p>Cette formule est fournie par l'énoncé.</p></div>`) + `
         <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="${opts.suite[0]}">${opts.suite[1]}</a><a class="btn-secondary" style="text-decoration:none" href="${opts.fiche}">Fiche récapitulative</a></div>`);
       return carte;
     }

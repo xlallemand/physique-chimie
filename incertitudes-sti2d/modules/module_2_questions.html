@@ -35,7 +35,7 @@
    8. u à partir de σ et n       9. effet du nombre de mesures   10. un résultat bizarre : trouver la cause
    ============================================================ */
 const D = { sigma: { q: 'd\'une tension', g: 'Ū', U: 'V' }, des: 'tensions', uDes: 'V', six: 'de température' };
-INC.serie({ app: document.getElementById('app'), badge: 'MODULE 2 · QUESTIONS', titre: 'Incertitude de type A', intro: '<p class="er-contexte">Prends ta calculatrice : il y a une série de mesures à traiter. Le mode d\'emploi reste disponible avec le bouton « Ma calculatrice ».</p>',
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 2 · QUESTIONS', titre: 'Évaluation de type A', intro: '<p class="er-contexte">Prends ta calculatrice : il y a une série de mesures à traiter. Le mode d\'emploi reste disponible avec le bouton « Ma calculatrice ».</p>',
   questions: () => INC.QT.module2(D),
   revoir: { href: 'module_2_calculatrice.html', label: 'Revoir ma calculatrice' }, suite: { href: 'module_3a_cours.html', label: 'Module 3 : notice d\'un appareil →' } });
 INC.menu('module_2_questions');

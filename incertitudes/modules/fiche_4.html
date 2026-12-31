@@ -24,9 +24,9 @@ const { fr, FZ, figIntervalle } = INC;
 document.getElementById('fiche').innerHTML = `
   <div class="er-card"><span class="er-badge">MODULE 4 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Exploiter un résultat</h2></div>
   <section class="er-card" id="z-score"><h3 class="cours-titre">z-score</h3>
-    <div class="cle"><p class="ph-formule grand">${FZ}</p><p>z ≤ 2 : valeurs compatibles.</p><p>z > 2 : valeurs non compatibles.</p></div>
-    ${figIntervalle({ x: 9.6, u: .2, ref: 9.81, nom: 'g', unite: 'N·kg<sup>−1</sup>', min: 9.2, max: 10.2, pas: .1, dec: 1 })}
-    <p>Ici z = 1,1 : compatible.</p><p>z diminue si la mesure se rapproche de la référence, ou si u(x) est plus grande.</p><div class="cle"><p>Valeurs non compatibles, cherche pourquoi : appareil mal réglé, erreur de manipulation, incertitude-type trop petite, conditions différentes.</p><p>Un appareil mal réglé décale toutes les mesures : elles peuvent être resserrées sans être justes.</p></div></section>
+    <div class="cle"><p class="ph-formule grand">${FZ}</p><p>z ≤ 2 : mesure compatible avec la valeur de référence.</p><p>z > 2 : mesure non compatible.</p></div>
+    ${figIntervalle({ k: 2, x: 9.6, u: .2, ref: 9.81, nom: 'g', unite: 'N·kg<sup>−1</sup>', min: 9, max: 10.2, pas: .1, dec: 1 })}
+    <p>Ici z = 1,1 : mesure compatible.</p><p>z diminue si la mesure se rapproche de la référence, ou si u(x) est plus grande.</p><div class="cle"><p>Mesure non compatible, cherche pourquoi : appareil mal réglé, erreur de manipulation, incertitude-type trop petite, conditions différentes.</p><p>Un appareil mal réglé décale toutes les mesures : elles peuvent être resserrées sans être justes.</p></div></section>
   <section class="er-card" id="sources"><h3 class="cours-titre">Sources d'erreur</h3>
     <div class="cle"><p>Calcule ${fr('u(x)', 'x')} pour chaque grandeur mesurée. La plus grande désigne la source qui pèse le plus.</p></div></section>
   <section class="er-card" id="protocole"><h3 class="cours-titre">Améliorer un protocole</h3>

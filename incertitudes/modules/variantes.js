@@ -43,10 +43,10 @@
   function graphique(niveau) {
     const G = hasard(GRANDEURS[niveau]), F = hasard(FORMES), s = hasard([1, -1]), v = k => +(G.ref + k * G.p).toFixed(6);
     const Q = melanger(F.L.map(([e, u], i) => ({ x: v(s * e), u: u * G.p, bon: !i }))).map((l, i) => Object.assign(l, { nom: 'ABC'[i] })), bon = Q.find(l => l.bon).nom;
-    return { theme: 'Lire un graphique', enonce: `<p>Trois groupes mesurent ${G.q} ${G.g}. Chaque barre va de ${G.g} − 2 u(${G.g}) à ${G.g} + 2 u(${G.g}).</p>`,
+    return { theme: 'Lire un graphique', enonce: `<p>Trois groupes mesurent ${G.q} ${G.g}. Chaque barre s'étend sur 2 u(${G.g}) de chaque côté de la mesure.</p>`,
       figure: z => { z.innerHTML = figIntervalle({ k: 2, ref: G.ref, nom: G.g, unite: G.U, min: v(-25), max: v(25), pas: +(5 * G.p).toFixed(6), dec: G.d, lignes: Q.map(l => ({ x: l.x, u: l.u, nom: 'groupe ' + l.nom })) }); },
-      parties: [fq.choix(F.oui ? 'Quel groupe a un résultat compatible avec la valeur de référence (z ≤ 2) ?' : 'Quel groupe a un résultat non compatible avec la valeur de référence (z > 2) ?', [o('A', 'A'), o('B', 'B'), o('C', 'C')], bon, { melanger: false,
-        indice: `z ${F.oui ? '≤ 2 veut dire que la valeur de référence est à l\'intérieur' : '> 2 veut dire que la valeur de référence est à l\'extérieur'} de la barre, à moins de 2 u.`,
+      parties: [fq.choix(F.oui ? 'Quel groupe a une mesure compatible avec la valeur de référence (z ≤ 2) ?' : 'Quel groupe a une mesure non compatible avec la valeur de référence (z > 2) ?', [o('A', 'A'), o('B', 'B'), o('C', 'C')], bon, { melanger: false,
+        indice: `z ${F.oui ? '≤ 2 veut dire que la valeur de référence est à l\'intérieur' : '> 2 veut dire que la valeur de référence est à l\'extérieur'} de la barre.`,
         solution: F.oui ? `<p>La valeur de référence n'est à l'intérieur que de la barre du groupe ${bon}.</p>` : `<p>La valeur de référence n'est à l'extérieur que de la barre du groupe ${bon}.</p>` })] };
   }
 

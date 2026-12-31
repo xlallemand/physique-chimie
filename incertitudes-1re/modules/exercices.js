@@ -21,13 +21,13 @@
       fq.choix('Pourquoi les groupes ne trouvent-ils pas tous la même valeur ?', [o('n', 'La position de l\'image nette et la lecture sur le banc varient d\'un groupe à l\'autre.'), o('l', 'La distance focale de la lentille change à chaque mesure.'), o('f', 'Un seul groupe a bien travaillé.')], 'n', { colonne: true, indices: { l: 'C\'est la même lentille : sa distance focale ne change pas.', f: 'Même une mesure bien faite varie.' }, solution: '<p>C\'est la variabilité de la mesure.</p>' })]) };
 
   /* ---------- 2. Sérum glucosé ---------- */
-  const L2 = [48.9, 50.6, 48.4, 49.7, 51.0, 48.6, 49.4, 50.4, 48.8], S2 = stats(L2), C2 = { n: 'c<sub>m</sub>', x: 49.5, u: .3, r: 50, U: GL, d: 1, oui: 'Le sérum est en accord avec son étiquette.', non: '' };
+  const L2 = [48.9, 50.6, 48.4, 49.7, 51.0, 48.6, 49.4, 50.4, 48.8], S2 = stats(L2), C2 = { n: 'c<sub>m</sub>', x: 49.5, u: .3, r: 50, U: GL, d: 1, oui: '', non: '' };
   const ex2 = { id: '2', groupe: 'a', titre: 'Un sérum glucosé', desc: 'Évaluation de type A complète, puis comparaison à l\'étiquette',
     contexte: `<p>Neuf groupes déterminent la concentration en masse c<sub>m</sub> en glucose d'un sérum.</p>${ecrireSerie(L2, 1)}<p class="er-petit">Valeurs en ${GL}, n = 9.</p><p>Étiquette : 50,0 ${GL}.</p>`,
     parties: () => partiesSerie(S2, { unite: GL, nom: 'c<sub>m</sub>', moy: 'c̄<sub>m</sub>', dec: 1 }).concat([
       { type: 'resultat', q: 'Écris le résultat.', nom: 'c<sub>m</sub>', x: S2.moy, u: S2.u, unite: GL, solution: `<p class="inc-res">${INC.resultat('c<sub>m</sub>', S2.moy, S2.u, GL)}</p>` },
       partieBarre(C2, { q: `Pour le graphique, on arrondit : c<sub>m</sub> = 49,5 ${GL} et u(c<sub>m</sub>) = 0,3 ${GL}. Place les deux bouts de la barre : <b>2 u(c<sub>m</sub>)</b> de chaque côté.` }),
-      partieConclure(C2, 'La mesure est-elle compatible avec l\'étiquette ?')]) };
+      partieConclure(C2, 'La mesure est-elle compatible avec la valeur de l\'étiquette ?')]) };
 
   /* ---------- 3. Célérité du son ---------- */
   const V3 = vals(328, 4, 7), A3 = [1, 2, 3, 4, 3, 2, 1], B3 = [0, 0, 4, 9, 3, 0, 0];
@@ -44,7 +44,7 @@
   const ex4 = { id: '4', groupe: 'b', titre: 'Préparer une solution', desc: 'Évaluation de type B : quelle verrerie choisir ?',
     contexte: `<p>On veut préparer 50 mL de solution. On hésite entre une éprouvette graduée et une fiole jaugée.</p>${figEchelle({ min: 45, max: 55, grad: 1, num: 5, x: 50, unite: 'mL' })}<p class="inc-legende">Graduations de l'éprouvette</p><p>Fiole jaugée : tolérance t = 0,06 mL.</p><p>Formules fournies : u(V) = ${fr('graduation', rac('3'))} et u(V) = ${fr('t', rac('3'))}</p>`,
     parties: () => [
-      fq.choix('On ne mesure le volume qu\'une fois. Quelle évaluation faire ?', [o('a', 'type A'), o('b', 'type B')], 'b', { melanger: false, indices: { a: 'Le type A demande plusieurs mesures.' }, solution: '<p>Une seule mesure : type B.</p>' }),
+      fq.choix('On ne mesure le volume qu\'une fois. Quelle évaluation faire ?', [o('a', 'type A'), o('b', 'type B')], 'b', { melanger: false, indices: { a: 'Le type A demande une série de mesures.' }, solution: '<p>Une seule mesure : type B.</p>' }),
       typeB('Calcule u(V) pour l\'éprouvette.', 'V', 1, 'mL'), typeB('Calcule u(V) pour la fiole jaugée.', 'V', .06, 'mL'),
       { type: 'resultat', q: 'Écris le volume mesuré avec la fiole jaugée.', nom: 'V', x: 50, u: .06 / Math.sqrt(3), unite: 'mL', solution: '<p class="inc-res">V = 50,000 mL avec l\'incertitude-type u(V) = 0,035 mL</p>' },
       Object.assign(fq.choix('Quelle verrerie choisir ?', [o('e', 'l\'éprouvette'), o('f', 'la fiole jaugée')], 'f', { melanger: false, indice: 'Compare la longueur des deux barres.', solution: '<p>Sa barre est presque réduite à un point : elle est bien plus précise.</p>' }), { figure: z => { z.innerHTML = figBarre({ lignes: L4, nom: 'V', unite: 'mL', pct: false }) + `<p class="inc-legende">Chaque barre a environ ${P95} de chances de contenir la vraie valeur.</p>`; } })] };
@@ -67,8 +67,8 @@
       { type: 'grille', q: 'La mesure est-elle compatible avec la valeur de référence ?', options: [o('o', 'compatible'), o('n', 'non compatible')], lignes: L6.map((l, i) => ({ id: i, label: INC.cap(l.nom), bonne: Math.abs(l.x - .1) <= 2 * l.u ? 'o' : 'n', indice: `${INC.cap(l.nom)} : le trait pointillé traverse-t-il la barre ?` })), solution: '<p>Seule la barre du groupe B ne contient pas la valeur de référence.</p>' },
       fq.choix('Quel groupe a la mesure la plus précise ?', L6.map((l, i) => o('g' + i, l.nom)), 'g0', { melanger: false, indice: 'Cherche la barre la plus courte.', solution: '<p>Le groupe A a la plus petite incertitude-type.</p>' }),
       fq.choix('Le groupe B trouve une concentration trop grande. Quelle erreur l\'explique ?', [o('d', 'Il a dépassé l\'équivalence : le volume versé est trop grand.'), o('p', 'Il a prélevé trop peu de solution à titrer.'), o('v', 'Il a arrêté la burette avant l\'équivalence.')], 'd', { colonne: true, indices: { p: 'Moins de solution à titrer : le volume équivalent serait plus petit, donc la concentration aussi.', v: 'Un volume versé trop petit donnerait une concentration trop petite.' }, solution: '<p>Un volume équivalent trop grand donne une concentration trop grande.</p>' }),
-      fq.choix('Le groupe C est compatible. Que dire de sa mesure ?', [o('m', 'Elle est compatible, mais moins précise que celle du groupe A.'), o('e', 'Elle est aussi bonne que celle du groupe A.'), o('f', 'Elle est fausse.')], 'm', { colonne: true, indices: { e: 'Compare la longueur des barres.', f: 'La valeur de référence est dans sa barre.' }, solution: '<p>Une barre longue contient plus facilement la valeur de référence.</p>' })] };
+      fq.choix('La mesure du groupe C est compatible avec la valeur de référence. Que peut-on en dire ?', [o('m', 'Elle est compatible, mais moins précise que celle du groupe A.'), o('e', 'Elle est aussi bonne que celle du groupe A.'), o('f', 'Elle est fausse.')], 'm', { colonne: true, indices: { e: 'Compare la longueur des barres.', f: 'La valeur de référence est dans sa barre.' }, solution: '<p>Une barre longue contient plus facilement la valeur de référence.</p>' })] };
 
-  INC.GROUPES_EX = [{ id: 'a', titre: 'Plusieurs mesures : type A' }, { id: 'b', titre: 'Une seule mesure, comparaison' }];
+  INC.GROUPES_EX = [{ id: 'a', titre: 'Une série de mesures : type A' }, { id: 'b', titre: 'Une seule mesure, comparaison' }];
   INC.EXERCICES = [ex1, ex2, ex3, ex4, ex5, ex6];
 })();

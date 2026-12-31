@@ -51,7 +51,7 @@
   function figZC(C) {
     const e = Math.max(Math.abs(C.x - C.r), 2 * C.u) + 1.2 * C.u, m = (Math.min(C.x, C.r) + Math.max(C.x, C.r)) / 2, pas = [1, 2, 5, 10].map(k => k * Math.pow(10, Math.floor(Math.log10(e / 4)))).find(p => 2 * e / p <= 8), dec = Math.max(0, -Math.floor(Math.log10(pas) + 1e-9));
     const a = Math.floor((m - e) / pas) * pas, b = Math.ceil((m + e) / pas) * pas;
-    return figIntervalle({ k: 2, lignes: [{ x: C.x, u: C.u, nom: 'mesure, à 2 u près' }], ref: C.r, nom: C.n.replace(/<sub>.*<\/sub>/, ''), unite: C.U, min: +a.toFixed(6), max: +b.toFixed(6), pas, dec });
+    return figIntervalle({ k: 2, lignes: [{ x: C.x, u: C.u, nom: 'mesure' }], ref: C.r, nom: C.n.replace(/<sub>.*<\/sub>/, ''), unite: C.U, min: +a.toFixed(6), max: +b.toFixed(6), pas, dec });
   }
   Object.assign(INC, { zDe, FZE, demoZC, partieTrouver, partieZ, partieConclureZ, partieTrier, figZC });
 })();
