@@ -25,7 +25,8 @@
      calcul-numerique-progression  (SOM) { derniere, pages: { <page>: { fait, note } } }
      calcul-numerique-reglages     { auto, comps: { <id>: true }, theme: 'T' | 'P' | 'R' | 'C', pave: 'oui' | 'non' }
      calcul-numerique-suivi        { v: 1, r: { <id>: [[t, ok], …] }, notes: [[t, 's', note], …] }
-                                   t : date en ms (unique), ok : 1 juste du premier coup, 0,5 juste après erreur, 0 solution affichée
+                                   t : date en ms (unique), ok : 1 juste du premier coup, 0,5 juste après erreur, 0 solution affichée ;
+                                   notes : 's' séance, 'e' entraînement sans note (Éléa seulement)
      calcul-numerique-decouverte   { faits: [<numéro de l'étape>, …] }
      calcul-numerique-test         { themes: { <thème>: date }, acquis: { <id>: date } }
      calcul-numerique-encours      séance ou test interrompu, à reprendre (modules/seance.js) ; propre à l'appareil
@@ -34,19 +35,45 @@
    API :
      CN.menu(cle)                  sommaire (SOM.menu) + pastilles Réglages et Sauvegarde
      CN.reglages() ; CN.regler(cle, val) ; CN.ouvrirReglages() ; CN.surReglages(fn) ; CN.resumeReglages()
-     CN.enregistrer(occ, note)     occasions [{ r, ok, diff, aide }] et note sur 20 (ou null) ; renvoie les nouveaux succès
+     CN.enregistrer(occ, note, sorte)   occasions [{ r, ok, diff, aide }] et note sur 20 (ou null) ; renvoie les nouveaux succès
      CN.statut(id) 'm' maîtrisée | 'e' en bonne voie | 'f' fragile | 't' à travailler | 'n' pas encore vue | 'v' prérequis à acquérir
      CN.taux(id) ; CN.stats(id) ; CN.priorites() ; CN.planSeance(ids, theme) ; CN.niveauDe(id) ; CN.notes()
      CN.testFait(theme) ; CN.marquerTest(theme, resultats) ; CN.acquis(id) ; CN.themeTravaille(theme)
      CN.blocRappel(id) ; CN.ETAPES (compétences de la Découverte, dans l'ordre) ; CN.etapeDe(id) ; CN.decouverteFaits() ; CN.marquerDecouverte(k)
      CN.accueil(zone) ; CN.pageSuivi(zone) ; CN.pageFiches(zone)
      CN.el, CN.bouton, CN.esc, CN.virg, CN.pluriel, CN.versVue, CN.confettis, CN.pave()
+     CN.voit(m)                    module ou bloc visible (toujours, sauf réglage du professeur dans Éléa)
+     CN.permise(id) ; CN.duLot(id, sorte) ; CN.demandable(id) ; CN.nbQuestions(sorte) ; CN.choixAuto(sorte) ; CN.themesDe(sorte) ; CN.lienSeance(theme) ; CN.questionsTest(theme) ; CN.testPossible(theme)
+
+   Réglages du professeur (dans Éléa seulement : Elea27/commun/elea-page.js les donne avant ce script ;
+   absents partout ailleurs, l'application est alors complète) :
+     CN.prof = {
+       comps: { <id>: true }     compétences proposées ; notees : celles qui sont notées
+       note                      'comp' (réussite sur les compétences notées) ou 'seances' (meilleures séances notées)
+       entrainement              des séances d'entraînement, sans note, sont possibles
+       choix                     'eleve' (automatique ou « Je choisis »), 'auto' (toujours automatique), 'impose' (toutes, à tour de rôle)
+       nb, diff                  questions par séance ; difficulté 'p' (progressive), 1, 2 ou 3 (fixe)
+       aides: { rappel, indice, exemple, solution }
+       modules: { decouverte, suivi, fiches, succes, visite, defi, test }   ce qui est visible
+       travail()                 texte (HTML) : séances demandées et règle de la note
+     }
+   Deux sortes de séances avec ces réglages :
+     'note'    séance notée : compétences notées seulement ; choix, nb, diff et aides du professeur ;
+     'libre'   entraînement : 5 questions, difficulté progressive, toutes les aides, thème au choix de l'élève,
+               sur les compétences proposées mais pas notées (toutes les proposées avec la note des séances).
+   Un prérequis qui n'est pas dans le même lot de compétences ne bloque pas.
    ============================================================ */
 (function () {
   'use strict';
   const CN = window.CN = window.CN || {};
   const C = CN.C, R = C.R;
   const APP = 'calcul-numerique';
+  const P = CN.prof || null;                      // réglages du professeur (Éléa)
+  const permise = id => !P || !!P.comps[id];      // compétence proposée
+  const notee = id => !!P && !!P.notees[id];
+  // ce qui est visible (défi chrono : seulement si sa compétence, CV1, est proposée)
+  const voit = m => !P || (!!P.modules[m] && (m !== 'defi' || permise('CV1')));
+  const nbQuestions = sorte => (P && sorte !== 'libre' ? P.nb : 5);
 
   /* ---------- Plan de l'application (sommaire, accueil, index de recherche du portail) ---------- */
   const PLAN = [
@@ -61,6 +88,21 @@
     { n: 5, titre: 'Fiches des compétences', desc: 'Chaque compétence expliquée : règle, méthode, exemple, piège.',
       parties: [{ nom: 'Fiches des compétences', cours: 'fiches', noms: { cours: 'Fiches des compétences' } }] }
   ];
+  const cleDe = m => { const pt = m.parties[0]; return pt.questions || pt.entrainement || pt.cours; };
+  // réglages du professeur : modules masqués retirés (les autres renumérotés), séances
+  if (P) {
+    for (let i = PLAN.length - 1; i >= 0; i--) if (cleDe(PLAN[i]) !== 'seance' && !voit(cleDe(PLAN[i]))) PLAN.splice(i, 1);
+    PLAN.forEach((m, i) => {
+      m.n = i + 1;
+      if (cleDe(m) === 'suivi' && !voit('succes')) m.desc = 'Les compétences que tu maîtrises et celles à travailler en priorité.';
+      if (cleDe(m) !== 'seance') return;
+      const n = nbQuestions('note');
+      m.titre = P.entrainement ? 'Séances' : 'Séance de ' + n + ' questions';
+      m.desc = P.entrainement ? 'La séance notée (' + n + ' questions), ou l’entraînement sans note, dans le thème de ton choix.'
+        : 'Les compétences choisies ' + (P.choix === 'impose' ? 'par ton professeur.' : 'd’après ton suivi.');
+      m.parties[0].nom = m.parties[0].noms.questions = m.titre;
+    });
+  }
   // sommaire sans coches (le suivi des compétences suffit), modules d'une seule page en liens directs
   SOM.init({ nom: 'Calcul numérique', id: APP, coches: false, liensDirects: true, mobile: true, plan: PLAN });
 
@@ -121,12 +163,37 @@
   const NOM_THEME = Object.fromEntries(THEMES);
   const famDe = id => C.familles.find(f => f.id === R[id].famille);
   const dansTheme = (id, th) => !th || th === 'T' || C.themeDe(id) === th;
-  const compsChoisies = () => C.liste.filter(c => S.comps[c.id]).map(c => c.id);
+  // compétences d'une sorte de séance (toutes, sans réglages du professeur)
+  const duLot = (id, sorte) => !P || (sorte === 'libre' ? permise(id) && (P.note === 'seances' || !notee(id)) : notee(id));
+  const lotDe = id => (notee(id) ? 'note' : 'libre');
+  // qui choisit les compétences des séances notées (réglage du professeur, sinon l'élève) ; l'entraînement est toujours au choix de l'élève
+  const choixEleve = sorte => !P || sorte === 'libre' || P.choix === 'eleve';
+  // compétence que l'élève peut travailler à sa demande
+  const demandable = id => !P || (P.entrainement && duLot(id, 'libre')) || (choixEleve('note') && notee(id));
+  // compétences travaillées à tour de rôle : cochées par l'élève, ou toutes celles du professeur
+  const compsChoisies = sorte => C.liste.filter(c => (S.comps[c.id] || !choixEleve(sorte)) && duLot(c.id, sorte)).map(c => c.id);
+  const choixAuto = sorte => (!choixEleve(sorte) ? P.choix === 'auto' : S.auto || (!!P && !compsChoisies(sorte).length));
+  // thèmes qui ont des compétences dans une sorte de séance : [[id, nom], …], « Tout » en premier s'il y en a plusieurs
+  function themesDe(sorte) {
+    const l = C.THEMES.filter(t => C.liste.some(c => C.themeDe(c.id) === t.id && duLot(c.id, sorte))).map(t => [t.id, t.nom]);
+    return l.length > 1 ? [['T', 'Tout']].concat(l) : l;
+  }
+  // page de la séance sur un thème (l'entraînement si le professeur n'y note rien)
+  const lienSeance = th => 'seance.html' + (P && P.entrainement && !themesDe('note').some(t => t[0] === th) ? '#entrainement' : '');
+  // test de positionnement : compétences testées par thème (celles que le professeur propose)
+  const TESTS = { P: ['PU1', 'PU2', 'PU2', 'PU3', 'PU3', 'PU4'], R: ['ES2', 'ES3', 'ES4', 'CS1', 'CS2', 'CS3'], C: ['PR2', 'CV2', 'CV3', 'CV5', 'CV8', 'CV10'] };
+  const questionsTest = th => TESTS[th].filter(permise);
+  const testPossible = th => voit('test') && questionsTest(th).length > 0;
   // pavé à l'écran : toujours sur un écran tactile ; sur ordinateur, selon le réglage
   const pave = () => !(S.pave === 'non' && matchMedia('(hover: hover) and (pointer: fine)').matches);
   function resumeReglages() {
+    if (P) return ['Pavé sur ordinateur : ' + S.pave];
     return [S.auto ? 'Compétences : automatique' : 'Compétences : ' + pluriel(compsChoisies().length, 'choisie'), 'Thème : ' + NOM_THEME[S.theme], 'Pavé sur ordinateur : ' + S.pave];
   }
+
+  // le professeur ne note pas toutes les compétences proposées (Éléa) : celles qu'il note sont signalées
+  const signale = !!P && C.liste.some(c => permise(c.id) && !notee(c.id));
+  const tagNotee = id => (signale && notee(id) ? ' <span class="cn-niv cn-notee">notée</span>' : '');
 
   /* ---------- Panneau des réglages ---------- */
   let panneau = null, voile = null, retourFocus = null;
@@ -148,14 +215,22 @@
     // ce que l'élève travaille
     const s1 = el('div', 'cn-sect');
     s1.appendChild(el('h4', '', 'Ce que tu travailles'));
-    s1.appendChild(segment([[1, 'Automatique (conseillé)'], [0, 'Je choisis']], S.auto ? 1 : 0, v => { changer('auto', !!+v); contenuReglages(z); }, 'Choix des compétences'));
-    if (S.auto) s1.appendChild(el('p', 'cn-petit', 'L’application choisit d’après ton suivi, dans le thème choisi au début de la séance : d’abord les compétences de base, puis les suivantes quand leurs prérequis sont maîtrisés. Elle revient sur ce qui te pose problème, fait réviser ce que tu sais, et propose toujours au moins une conversion vers ou depuis l’unité sans préfixe (thèmes « Tout » et « Conversions »).'));
+    // séances notées choisies par le professeur (Éléa) : l'élève ne règle que l'entraînement
+    const libre = choixEleve('note') || P.entrainement;
+    if (!choixEleve('note')) {
+      s1.appendChild(el('p', 'cn-petit', (P.entrainement ? 'Séances notées' : 'Séances') + ' : ' + (P.choix === 'auto' ? 'l’application choisit d’après ton suivi, parmi les compétences de ton professeur.' : 'toutes les compétences choisies par ton professeur, à tour de rôle.')));
+      if (libre) s1.appendChild(el('p', 'cn-petit', 'Entraînement :'));
+    }
+    if (libre) s1.appendChild(segment([[1, 'Automatique (conseillé)'], [0, 'Je choisis']], S.auto ? 1 : 0, v => { changer('auto', !!+v); contenuReglages(z); }, 'Choix des compétences'));
+    if (!libre) { /* rien à choisir */ }
+    else if (S.auto) s1.appendChild(el('p', 'cn-petit', 'L’application choisit d’après ton suivi, dans le thème choisi au début de la séance : d’abord les compétences de base, puis les suivantes quand leurs prérequis sont maîtrisés. Elle revient sur ce qui te pose problème, fait réviser ce que tu sais' + (permise('CV1') ? ', et propose toujours au moins une conversion vers ou depuis l’unité sans préfixe (thèmes « Tout » et « Conversions »).' : '.')));
     else {
       const cpt = el('p', 'cn-petit');
-      const majC = () => { const n = compsChoisies().length; cpt.textContent = n ? n + (n > 1 ? ' compétences cochées' : ' compétence cochée') : 'Aucune compétence cochée : la séance sera choisie automatiquement.'; };
+      const majC = () => { const n = C.liste.filter(c => S.comps[c.id] && demandable(c.id)).length; cpt.textContent = n ? n + (n > 1 ? ' compétences cochées' : ' compétence cochée') : 'Aucune compétence cochée : la séance sera choisie automatiquement.'; };
       const majG = [];
       C.familles.forEach(f => {
-        const Lc = C.liste.filter(c => c.famille === f.id);
+        const Lc = C.liste.filter(c => c.famille === f.id && demandable(c.id));
+        if (!Lc.length) return;
         const d = el('div', 'cn-fam');
         const t = el('div', 'cn-fam-t');
         const cb = el('input');
@@ -177,7 +252,7 @@
           changer('comps', S.comps); majC(); majG.forEach(g => g());
         });
         Lc.forEach(c => {
-          const l = el('label', 'cn-cb', '<input type="checkbox"' + (S.comps[c.id] ? ' checked' : '') + '><span>' + c.titre + (c.cle ? ' <span class="cn-cle">clé</span>' : '') + ' <span class="cn-niv">niv. ' + c.niveau + '</span></span>');
+          const l = el('label', 'cn-cb', '<input type="checkbox"' + (S.comps[c.id] ? ' checked' : '') + '><span>' + c.titre + (c.cle ? ' <span class="cn-cle">clé</span>' : '') + ' <span class="cn-niv">niv. ' + c.niveau + '</span>' + tagNotee(c.id) + '</span>');
           l.querySelector('input').addEventListener('change', ev => {
             if (ev.target.checked) S.comps[c.id] = true; else delete S.comps[c.id];
             changer('comps', S.comps); majC(); majG.forEach(g => g());
@@ -204,17 +279,18 @@
     // tests de positionnement
     const s3 = el('div', 'cn-sect');
     s3.appendChild(el('h4', '', 'Test de positionnement'));
-    s3.appendChild(el('p', 'cn-petit', 'Six questions difficiles, sans aide, sur un thème : ce que tu réussis est compté comme acquis, et les séances passent à la suite. La conversion vers ou depuis l’unité sans préfixe se gagne seulement en séance.'));
+    s3.appendChild(el('p', 'cn-petit', (P ? 'Des' : 'Six') + ' questions difficiles, sans aide, sur un thème : ce que tu réussis est compté comme acquis, et les séances passent à la suite.' + (P ? ' Le test ne compte pas dans ta note.' : '') + ' La conversion vers ou depuis l’unité sans préfixe se gagne seulement en séance.'));
     const r = el('div', 'cn-rangee');
-    C.THEMES.forEach(t => {
+    C.THEMES.filter(t => testPossible(t.id)).forEach(t => {
       const a = el('a', 'btn-small', (testFait(t.id) ? '↻ ' : '') + esc(t.nom));
       a.href = (/\/modules\//.test(location.pathname) ? '' : 'modules/') + 'seance.html#test=' + t.id;
       r.appendChild(a);
     });
     s3.appendChild(r);
-    z.appendChild(s3);
+    if (r.firstChild) z.appendChild(s3);
     z.appendChild(el('p', 'cn-petit', CN.noteReglages || 'Un changement de compétences s’applique à la prochaine séance.'));
     // visite guidée (modules/tutoriel.js, chargé sur l'accueil) : ouverte sur place, ou depuis l'accueil (index.html#visite)
+    if (!voit('visite')) return;
     const sv = el('div', 'cn-sect');
     sv.appendChild(el('h4', '', 'Visite guidée'));
     const rv = el('a', 'btn-small', 'Revoir la visite guidée');
@@ -264,8 +340,21 @@
     const b = document.querySelector('.som-ou');
     if (b) { b.setAttribute('aria-expanded', 'false'); const c = b.querySelector('.som-ou-chev'); if (c) c.textContent = '▾'; }
   }
+  // en-tête de la page selon les réglages du professeur : numéro du module, séances
+  function entetePage(cle) {
+    const m = PLAN.find(x => cleDe(x) === cle), h = document.getElementById('entete');
+    const lead = document.querySelector('.app-hero-lead');
+    if (lead) lead.textContent = 'Puissances de 10, écriture scientifique, chiffres significatifs et conversions d’unités. ' + (voit('decouverte') ? 'Découvre chaque notion pas à pas, puis entraîne-toi' : 'Entraîne-toi') + ' en séances : l’application suit tes compétences.';
+    if (!m || !h) return;
+    const b = h.querySelector('.er-badge');
+    if (b) b.textContent = b.textContent.replace(/MODULE \d+/, 'MODULE ' + m.n);
+    if (cle !== 'seance') return;
+    h.querySelector('.er-titre').textContent = m.titre;
+    h.querySelector('.er-contexte').innerHTML = P.entrainement ? 'La <b>séance notée</b> porte sur les compétences choisies par ton professeur. L’<b>entraînement</b> ne compte pas dans ta note : toutes les aides sont là.' : esc(m.desc);
+  }
   function menu(cle) {
     SOM.menu(cle);
+    if (P) entetePage(cle);
     const nav = document.getElementById('app-nav');
     if (!nav) return;
     // ordinateur : dans le sommaire, sous le nom de l'application
@@ -332,7 +421,7 @@
      ===================================================================== */
   const CLE_SUIVI = APP + '-suivi';
   const NB_OCC = 10, MIN_OCC = 4;                 // statut calculé sur les 10 dernières questions (4 au moins pour « maîtrisée »)
-  const MIN_CLE = 8, SEUIL_CLE = 0.9;             // compétence clé : 90 % sur 8 questions au moins, sans erreur dans les 3 dernières
+  const MIN_CLE = 8, SEUIL_CLE = 0.9;             // compétence clé : 90 % sur 8 questions au moins, sans erreur dans les 3 dernières
   function lireSuivi() {
     const v = lire(CLE_SUIVI);
     const s = { v: 1, r: {}, notes: [] };
@@ -344,7 +433,8 @@
   }
   let suivi = lireSuivi();
   // occasions : [{ r, ok }] ; note sur 20 (ou null)
-  function enregistrer(occasions, note) {
+  // sorte 'libre' : entraînement sans note (Éléa), rangé à part dans les notes
+  function enregistrer(occasions, note, sorte) {
     suivi = lireSuivi();
     // dates toujours croissantes et uniques (la fusion des copies retire les doublons de même date)
     let tmax = 0;
@@ -357,7 +447,7 @@
       l.push([t0 + i, Math.round(o.ok * 2) / 2]);
       if (l.length > 30) l.splice(0, l.length - 30);
     });
-    if (note != null) { suivi.notes.push([t0 + occasions.length, 's', note]); if (suivi.notes.length > 100) suivi.notes.splice(0, suivi.notes.length - 100); }
+    if (note != null) { suivi.notes.push([t0 + occasions.length, sorte === 'libre' ? 'e' : 's', note]); if (suivi.notes.length > 100) suivi.notes.splice(0, suivi.notes.length - 100); }
     ecrire(CLE_SUIVI, suivi);
     // séance notée : compteur du rappel de sauvegarde (modules/sauvegarde.js)
     if (note != null && typeof CN.apresSeance === 'function') CN.apresSeance();
@@ -371,7 +461,7 @@
     return { n: l.length, taux: l.length ? ok / l.length : null, der: l.length ? l[l.length - 1][0] : 0, recente: l.slice(-3).some(x => x[1] < 1) };
   }
   /* maîtrisée : 80 % de réussite sur les 10 dernières questions (4 questions au moins) ;
-     compétence clé (CV1) : 90 % sur 8 questions au moins, et aucune erreur dans les 3 dernières ;
+     compétence clé (CV1) : 90 % sur 8 questions au moins, et aucune erreur dans les 3 dernières ;
      acquise au test de positionnement : maîtrisée tant que les questions suivantes réussissent */
   function statut(id, memo) {
     memo = memo || {};
@@ -382,18 +472,26 @@
       if (cle) st = s.taux >= SEUIL_CLE && !s.recente ? (s.n >= MIN_CLE ? 'm' : 'e') : s.taux >= 0.5 ? 'f' : 't';
       else st = s.taux >= 0.8 ? (s.n >= MIN_OCC || acquis(id) ? 'm' : 'e') : s.taux >= 0.5 ? 'f' : 't';
     } else if (acquis(id)) st = 'm';
-    else st = prerequisOk(id, memo) ? 'n' : 'v';
+    else st = (P && P.choix === 'impose' && notee(id)) || prerequisOk(id, memo) ? 'n' : 'v';   // compétences imposées : pas de prérequis à attendre
     memo[id] = st;
     return st;
   }
-  function prerequisOk(id, memo) { return R[id].prerequis.every(p => statut(p, memo) === 'm'); }
+  // prérequis d'une compétence ; avec les réglages du professeur, ceux du même lot (noté ou entraînement) : les autres sont remplacés par leurs propres prérequis
+  function prerequisDe(id, lot) {
+    if (!P) return R[id].prerequis;
+    lot = lot || lotDe(id);
+    const l = [];
+    R[id].prerequis.forEach(p => (duLot(p, lot) ? [p] : prerequisDe(p, lot)).forEach(x => { if (l.indexOf(x) < 0) l.push(x); }));
+    return l;
+  }
+  function prerequisOk(id, memo) { return prerequisDe(id).every(p => statut(p, memo) === 'm'); }
   const taux = id => stats(id).taux;
   // un thème a-t-il déjà été travaillé (questions en séance ou test fait) ?
   const themeTravaille = th => testFait(th) || C.liste.some(c => C.themeDe(c.id) === th && (suivi.r[c.id] || []).length);
   // 3 compétences prioritaires : à travailler ou fragiles, prérequis maîtrisés (la compétence clé d'abord)
   function priorites() {
     const memo = {}, st = id => statut(id, memo);
-    return C.liste.filter(c => (st(c.id) === 't' || st(c.id) === 'f') && prerequisOk(c.id, memo))
+    return C.liste.filter(c => permise(c.id) && (st(c.id) === 't' || st(c.id) === 'f') && prerequisOk(c.id, memo))
       .sort((a, b) => ((b.cle ? 1 : 0) - (a.cle ? 1 : 0)) || (a.niveau - b.niveau) || ((st(a.id) === 't' ? 0 : 1) - (st(b.id) === 't' ? 0 : 1)))
       .slice(0, 3).map(c => c.id);
   }
@@ -404,57 +502,65 @@
     if (s.n < 2 || s.taux < 0.6) return 1;
     return s.taux < 0.8 || s.n < MIN_OCC ? 2 : 3;
   }
-  /* Plan d'une séance de 5 questions : [{ comp, raison }]
+  /* Plan d'une séance de 5 questions (ou le choix du professeur) : [{ comp, raison }]
      - ids donnés (adresse #comp=…) ou réglage « Je choisis » : ces compétences, à tour de rôle
-       (plus de 5 : les 5 vues le moins récemment, les autres viennent aux séances suivantes) ;
+       (plus que de questions : celles vues le moins récemment, les autres viennent aux séances suivantes) ;
      - automatique, dans le thème choisi : compétences du thème dont les prérequis sont maîtrisés,
        et les prérequis d'un autre thème qui bloquent le thème. D'abord celles à retravailler, sinon
        une nouvelle compétence (la plus basse dans la progression) ; 3 ou 4 questions dessus, une autre
        compétence à travailler ou nouvelle, et une compétence maîtrisée à réviser ;
      - thèmes « Tout » et « Conversions » : au moins une question de la compétence clé CV1 dès que ses
-       prérequis sont maîtrisés (même maîtrisée : révision permanente). */
-  function planSeance(ids, theme) {
-    const memo = {}, st = id => statut(id, memo);
-    const choisis = ids && ids.length ? ids.filter(id => R[id]) : (!S.auto ? compsChoisies() : []);
+       prérequis sont maîtrisés (même maîtrisée : révision permanente) ;
+     - sorte (réglages du professeur) : 'note' ou 'libre', seulement les compétences de ce lot, et le nombre
+       de questions choisi (mêmes proportions). Une compétence notée acquise au test, ou réussie sur moins
+       de 4 questions, est encore à confirmer : ces questions comptent dans la note. */
+  function planSeance(ids, theme, sorte) {
+    const memo = {}, NB = nbQuestions(sorte);
+    const aConfirmer = !!P && P.note === 'comp' && sorte !== 'libre';
+    const st = id => { const s = statut(id, memo); return aConfirmer && s === 'm' && stats(id).n < MIN_OCC ? 'c' : s; };
+    const choisis = ids && ids.length ? ids.filter(id => R[id]) : (!choixAuto(sorte) ? compsChoisies(sorte) : []);
     const plan = [];
     const parNiveau = l => l.sort((a, b) => R[a.comp].niveau - R[b.comp].niveau);
     if (choisis.length) {
-      const l = choisis.slice().sort((a, b) => (choisis.length > 5 ? stats(a).der - stats(b).der : 0) || R[a].niveau - R[b].niveau);
-      for (let i = 0; plan.length < 5; i++) plan.push({ comp: l[i % l.length], raison: 'choisie' });
+      const l = choisis.slice().sort((a, b) => (choisis.length > NB ? stats(a).der - stats(b).der : 0) || R[a].niveau - R[b].niveau);
+      for (let i = 0; plan.length < NB; i++) plan.push({ comp: l[i % l.length], raison: 'choisie' });
       return parNiveau(plan);
     }
     theme = theme || 'T';
-    const dans = C.liste.filter(c => dansTheme(c.id, theme));
+    const dans = C.liste.filter(c => dansTheme(c.id, theme) && duLot(c.id, sorte));
     const cand = dans.filter(c => prerequisOk(c.id, memo));
     // prérequis d'un autre thème qui bloquent une compétence du thème
     const bloque = [];
-    const chercher = id => R[id].prerequis.forEach(p => {
+    const chercher = id => prerequisDe(id).forEach(p => {
+      if (!duLot(p, sorte)) return;
       if (st(p) === 'm' || bloque.indexOf(p) >= 0) return;
       if (prerequisOk(p, memo)) { if (!dansTheme(p, theme)) bloque.push(p); } else chercher(p);
     });
     if (theme !== 'T') dans.filter(c => !prerequisOk(c.id, memo)).forEach(c => chercher(c.id));
     const tous = cand.concat(bloque.map(id => R[id]));
-    const rang = id => 'tfe'.indexOf(st(id));
+    const rang = id => 'tfec'.indexOf(st(id));
     const A = tous.filter(c => rang(c.id) >= 0).sort((a, b) => (a.niveau - b.niveau) || (rang(a.id) - rang(b.id)));
     const B = tous.filter(c => st(c.id) === 'n').sort((a, b) => a.niveau - b.niveau);
     const M = cand.filter(c => st(c.id) === 'm').sort((a, b) => stats(a.id).der - stats(b.id).der);
     const F = [];
-    const raisonDe = c => bloque.indexOf(c.id) >= 0 ? 'prérequis' : st(c.id) === 't' ? 'à travailler' : st(c.id) === 'f' ? 'fragile' : st(c.id) === 'e' ? 'en cours' : 'nouvelle';
+    const raisonDe = c => bloque.indexOf(c.id) >= 0 ? 'prérequis' : st(c.id) === 't' ? 'à travailler' : st(c.id) === 'f' ? 'fragile' : st(c.id) === 'e' ? 'en cours' : st(c.id) === 'c' ? 'à confirmer' : 'nouvelle';
     A.slice(0, 2).forEach(c => F.push({ comp: c.id, raison: raisonDe(c) }));
     while (F.length < 2 && B.length) { const c = B.shift(); F.push({ comp: c.id, raison: raisonDe(c) }); }
     if (!F.length && M.length) F.push({ comp: M.shift().id, raison: 'révision' });
     if (!F.length) F.push({ comp: dans[0].id, raison: 'nouvelle' });
     const rev = M.length ? { comp: M[0].id, raison: 'révision' } : null;
-    const n1 = F.length > 1 ? 3 : (rev ? 4 : 5);
-    for (let i = 0; i < n1; i++) plan.push(F[0]);
-    if (F.length > 1) for (let i = 0; i < (rev ? 1 : 2); i++) plan.push(F[1]);
-    if (rev) plan.push(rev);
+    // pour 5 questions : révision 1, deuxième compétence 1 (2 sans révision), le reste sur la première
+    const un = Math.max(1, Math.round(NB / 5));
+    const n3 = rev ? un : 0, n2 = F.length > 1 ? (rev ? un : Math.max(1, Math.round(2 * NB / 5))) : 0;
+    for (let i = 0; i < NB - n2 - n3; i++) plan.push(F[0]);
+    for (let i = 0; i < n2; i++) plan.push(F[1]);
+    for (let i = 0; i < n3; i++) plan.push(M[i] ? { comp: M[i].id, raison: 'révision' } : rev);
     // la compétence clé dans chaque séance « Tout » ou « Conversions »
-    if ((theme === 'T' || theme === 'C') && prerequisOk('CV1', memo) && !plan.some(p => p.comp === 'CV1')) {
-      const i = rev ? plan.length - 1 : plan.length - 1;
+    if ((theme === 'T' || theme === 'C') && duLot('CV1', sorte) && prerequisOk('CV1', memo) && !plan.some(p => p.comp === 'CV1')) {
+      const i = plan.length - 1;
       plan[i] = { comp: 'CV1', raison: st('CV1') === 'm' ? 'compétence clé' : 'compétence clé, ' + (st('CV1') === 'n' ? 'nouvelle' : 'à consolider') };
     }
-    return parNiveau(plan.slice(0, 5).map(p => Object.assign({}, p)));
+    return parNiveau(plan.slice(0, NB).map(p => Object.assign({}, p)));
   }
   const notes = () => suivi.notes.slice();
 
@@ -482,29 +588,35 @@
   function blocRappel(id) {
     const c = R[id], b = el('div', 'cn-rappel');
     b.innerHTML = '<p class="cn-rappel-t">' + c.titre + '</p>' + contenuHTML(c) +
-      '<a class="cn-lien-fiche" href="fiches.html#' + id + '" target="_blank" rel="noopener">Voir la fiche ↗</a>';
+      (voit('fiches') ? '<a class="cn-lien-fiche" href="fiches.html#' + id + '" target="_blank" rel="noopener">Voir la fiche ↗</a>' : '');
     return b;
   }
 
   /* =====================================================================
      Accueil de l'application
      ===================================================================== */
-  const cleDe = m => { const pt = m.parties[0]; return pt.questions || pt.entrainement || pt.cours; };
+  // ce que le professeur demande (Éléa) : séances et règle de la note
+  function blocTravail() {
+    const t = P && P.travail ? P.travail() : '';
+    return t ? el('div', 'callout callout-accent cn-conseil cn-travail', t) : null;
+  }
   function accueil(zone) {
     zone.innerHTML = '';
+    const tr = blocTravail();
+    if (tr) zone.appendChild(tr);
     const nf = decouverteFaits().length, nd = ETAPES.length;
     const conseil = el('div', 'callout callout-accent cn-conseil');
     conseil.innerHTML = suivi.notes.length || nf >= nd
-      ? '<b>Continue avec les séances.</b> L’application choisit les compétences à travailler dans le thème de ton choix. Pour t’entraîner aux conversions les plus utiles, lance un <b>défi chrono</b>.'
-      : '<b>Tu ne sais pas par où commencer ?</b> Suis la <b>Découverte</b> : une notion à la fois, avec un exemple et des questions guidées. <b>Tu as déjà de bonnes bases ?</b> Va directement à la <b>séance</b> : un test de positionnement te fait passer ce que tu sais.';
-    zone.appendChild(conseil);
+      ? '<b>Continue avec les séances.</b> L’application choisit les compétences à travailler dans le thème de ton choix. ' + (voit('defi') ? 'Pour t’entraîner aux conversions les plus utiles, lance un <b>défi chrono</b>.' : '')
+      : '<b>Tu ne sais pas par où commencer ?</b> Suis la <b>Découverte</b> : une notion à la fois, avec un exemple et des questions guidées. <b>Tu as déjà de bonnes bases ?</b> Va directement à la <b>séance</b>' + (voit('test') ? ' : un test de positionnement te fait passer ce que tu sais.' : '.');
+    if (voit('decouverte')) zone.appendChild(conseil);
     // les modules : chaque ligne ouvre directement la page du module
     const liste = el('div', 'som-modules');
     PLAN.forEach(m => {
       const d = el('div', 'som-module');
       let cpt = '';
-      if (m.n === 1) cpt = '<span class="som-compte">' + nf + '/' + nd + '</span>';
-      if (m.n === 3 && CN.recordDefi) { const r = CN.recordDefi(); if (r) cpt = '<span class="som-compte">record ' + r + '</span>'; }
+      if (cleDe(m) === 'decouverte') cpt = '<span class="som-compte">' + nf + '/' + nd + '</span>';
+      if (cleDe(m) === 'defi' && CN.recordDefi) { const r = CN.recordDefi(); if (r) cpt = '<span class="som-compte">record ' + r + '</span>'; }
       const a = el('a', 'som-ligne', '<span class="som-badge">' + m.n + '</span><span class="som-ligne-t">' + esc(m.titre) + '<small>' + esc(m.desc) + '</small></span>' + cpt +
         '<span class="som-chev" aria-hidden="true">›</span>');
       a.href = 'modules/' + cleDe(m) + '.html';
@@ -552,33 +664,36 @@
     const memo = {}, st = id => statut(id, memo);
     const nb = suivi.notes.length;
     const ctx = document.querySelector('#entete .er-contexte');
-    if (ctx) ctx.innerHTML = nb ? 'Calculé sur tes <b>' + pluriel(nb, 'séance') + '</b> (les 10 dernières questions de chaque compétence), tes défis et tes tests de positionnement. Une compétence se débloque quand ses prérequis sont maîtrisés.'
-      : 'Fais tes premières séances : chaque question est rangée avec sa compétence. Une compétence se débloque quand ses prérequis sont maîtrisés.';
+    const debloque = P && P.choix === 'impose' ? '' : ' Une compétence se débloque quand ses prérequis sont maîtrisés.';
+    if (ctx) ctx.innerHTML = nb ? 'Calculé sur tes <b>' + pluriel(nb, 'séance') + '</b> (les 10 dernières questions de chaque compétence), tes défis et tes tests de positionnement.' + debloque
+      : 'Fais tes premières séances : chaque question est rangée avec sa compétence.' + debloque;
     zone.innerHTML = '';
     // la compétence clé, mise en avant
     const k = R.CV1, sk = st('CV1'), sx = stats('CV1');
     const ck = el('div', 'er-card cn-carte-cle');
     ck.innerHTML = '<div class="cn-rangee cn-entre"><h3 class="cn-h3">Compétence clé : ' + k.titre + '</h3><span class="cn-puce cn-s-' + sk + '" aria-hidden="true"></span></div>' +
-      '<p class="cn-petit">C’est la conversion la plus utile en physique : elle est travaillée dans chaque séance et dans le défi chrono. ' +
+      '<p class="cn-petit">C’est la conversion la plus utile en physique' + (P ? '. ' : ' : elle est travaillée dans chaque séance et dans le défi chrono. ') +
       (sx.n ? '<b>' + LIBS[sk] + '</b> · ' + Math.round(sx.taux * 100) + ' % sur ' + pluriel(sx.n, 'question') + '.' : '<b>' + LIBS[sk] + '.</b>') +
-      ' Maîtrisée : au moins 90 % sur 8 questions, sans erreur dans les 3 dernières.</p>';
+      ' Maîtrisée : au moins 90 % sur 8 questions, sans erreur dans les 3 dernières.</p>';
     const rk = el('div', 'cn-rangee');
-    const a1 = el('a', 'btn-secondary cn-pt', 'Défi chrono →'); a1.href = 'defi.html'; rk.appendChild(a1);
-    const a2 = el('a', 'btn-small', 'Séance sur cette compétence'); a2.href = 'seance.html#comp=CV1'; rk.appendChild(a2);
-    ck.appendChild(rk);
-    zone.appendChild(ck);
+    const a1 = el('a', 'btn-secondary cn-pt', 'Défi chrono →'); a1.href = 'defi.html'; if (voit('defi')) rk.appendChild(a1);
+    const a2 = el('a', 'btn-small', 'Séance sur cette compétence'); a2.href = 'seance.html#comp=CV1'; if (demandable('CV1')) rk.appendChild(a2);
+    if (rk.firstChild) ck.appendChild(rk);
+    if (permise('CV1')) zone.appendChild(ck);
     // priorités
     const pr = el('div', 'er-card cn-prio');
     pr.appendChild(el('h3', 'cn-h3', 'À travailler en priorité'));
-    const P = priorites();
-    if (P.length) {
+    const L3 = priorites();
+    if (L3.length) {
       const ol = el('ol', 'cn-prio-l');
-      P.forEach(id => ol.appendChild(el('li', '', '<b>' + R[id].titre + '</b> <span class="cn-petit">· ' + LIBS[st(id)].toLowerCase() + ' · ' + Math.round(taux(id) * 100) + ' %</span> <a class="cn-lien-fiche" href="fiches.html#' + id + '">fiche</a>')));
+      L3.forEach(id => ol.appendChild(el('li', '', '<b>' + R[id].titre + '</b> <span class="cn-petit">· ' + LIBS[st(id)].toLowerCase() + ' · ' + Math.round(taux(id) * 100) + ' %</span>' + (voit('fiches') ? ' <a class="cn-lien-fiche" href="fiches.html#' + id + '">fiche</a>' : ''))));
       pr.appendChild(ol);
-    } else pr.appendChild(el('p', 'cn-petit', nb ? 'Aucune compétence fragile pour l’instant : continue avec le mode automatique.' : 'Tes priorités apparaîtront ici après quelques séances.'));
+    } else pr.appendChild(el('p', 'cn-petit', nb ? 'Aucune compétence fragile pour l’instant : continue ' + (choixEleve('note') ? 'avec le mode automatique.' : 'les séances.') : 'Tes priorités apparaîtront ici après quelques séances.'));
     const r = el('div', 'cn-rangee cn-prio-b');
-    const a = el('a', 'btn-primary', P.length ? 'Séance sur ces compétences →' : 'Commencer une séance →');
-    a.href = 'seance.html' + (P.length ? '#comp=' + P.join(',') : '');
+    // compétences choisies par le professeur, ou une partie seulement notée : séance ordinaire
+    const cible = L3.length && L3.every(demandable) && (!P || P.note === 'seances' || L3.every(id => notee(id) === notee(L3[0])));
+    const a = el('a', 'btn-primary', cible ? 'Séance sur ces compétences →' : 'Commencer une séance →');
+    a.href = 'seance.html' + (cible ? '#comp=' + L3.join(',') : '');
     r.appendChild(a);
     const der = suivi.notes.slice(-7).map(x => x[2]);
     if (der.length) r.appendChild(el('span', 'cn-petit cn-notes', 'Dernières notes : ' + der.slice(-3).map(virg).join(' · ') + ' /20 ' + courbe(der)));
@@ -589,9 +704,11 @@
     c.appendChild(el('h3', 'cn-h3', 'Mes compétences'));
     const ordre = ['m', 'e', 'f', 't', 'n', 'v'];
     C.THEMES.forEach(th => {
+      if (!C.liste.some(x => C.themeDe(x.id) === th.id && permise(x.id))) return;
       c.appendChild(el('p', 'cn-lab', esc(th.nom) + (testFait(th.id) ? ' <span class="cn-niv">test fait</span>' : '')));
       C.familles.filter(f => f.theme === th.id).forEach(f => {
-        const Lc = C.liste.filter(x => x.famille === f.id);
+        const Lc = C.liste.filter(x => x.famille === f.id && permise(x.id));
+        if (!Lc.length) return;
         const cpt = { m: 0, e: 0, f: 0, t: 0, n: 0, v: 0 };
         Lc.forEach(x => { cpt[st(x.id)]++; });
         const g = el('div', 'cn-grp' + (ouvertsS[f.id] ? ' ouvert' : ''));
@@ -609,9 +726,9 @@
         Lc.forEach(x => {
           const s = st(x.id), n = stats(x.id).n;
           const l = el('div', 'cn-ligne-r' + (s === 'v' ? ' cn-plus-tard' : ''), '<span class="cn-puce cn-s-' + s + '" aria-hidden="true"></span><span>' + x.titre + (x.cle ? ' <span class="cn-cle">clé</span>' : '') +
-            ' <span class="cn-sr">(' + LIBS[s].toLowerCase() + ')</span></span><span class="cn-pct">' + (s === 'v' ? 'plus tard' : !n && acquis(x.id) ? 'acquise au test' : s === 'n' ? 'pas encore vue'
+            tagNotee(x.id) + ' <span class="cn-sr">(' + LIBS[s].toLowerCase() + ')</span></span><span class="cn-pct">' + (s === 'v' ? 'plus tard' : !n && acquis(x.id) ? 'acquise au test' : s === 'n' ? 'pas encore vue'
             : Math.round(taux(x.id) * 100) + ' % <small>(' + pluriel(n, 'question') + ')</small>') + '</span>');
-          if (s === 'v') l.title = 'D’abord : ' + x.prerequis.filter(p => st(p) !== 'm').map(p => sansBalises(R[p].titre)).join(' ; ');
+          if (s === 'v') l.title = 'D’abord : ' + prerequisDe(x.id).filter(p => st(p) !== 'm').map(p => sansBalises(R[p].titre)).join(' ; ');
           cc.appendChild(l);
         });
         g.appendChild(cc);
@@ -619,10 +736,10 @@
       });
     });
     c.appendChild(el('div', 'cn-legende', ordre.map(s => '<span><span class="cn-puce cn-s-' + s + '" aria-hidden="true"></span>' + LIBS[s] + '</span>').join('')));
-    c.appendChild(el('p', 'cn-petit', 'Maîtrisée : au moins 80 % de réussite sur les 10 dernières questions (4 questions au moins ; avant, elle est « en bonne voie ») ; pour la compétence clé, 90 % sur 8 questions, sans erreur dans les 3 dernières. Une question compte 1 si elle est réussie sans erreur, 0,5 après une erreur, 0 si tu as affiché la solution. Une compétence réussie au test de positionnement compte comme maîtrisée tant que tu la réussis. Une compétence n’est proposée en mode automatique que si ses prérequis sont maîtrisés.'));
+    c.appendChild(el('p', 'cn-petit', (signale ? 'Les compétences marquées « notée » comptent dans ta note ; les autres servent à t’entraîner. ' : '') + 'Maîtrisée : au moins 80 % de réussite sur les 10 dernières questions (4 questions au moins ; avant, elle est « en bonne voie »)' + (permise('CV1') ? ' ; pour la compétence clé, 90 % sur 8 questions, sans erreur dans les 3 dernières' : '') + '. Une question compte 1 si elle est réussie sans erreur, 0,5 après une erreur, 0 si tu as ' + (P && !P.aides.solution ? 'passé la question ou ' : '') + 'affiché la solution.' + (voit('test') ? ' Une compétence réussie au test de positionnement compte comme maîtrisée tant que tu la réussis.' : '') + (P && P.choix === 'impose' ? '' : ' Une compétence n’est proposée en mode automatique que si ses prérequis sont maîtrisés.')));
     zone.appendChild(c);
     // succès, après les compétences (modules/mes-succes.js) ; adresse suivi.html#succes : amenés à l'écran
-    if (typeof CN.carteSucces === 'function') {
+    if (typeof CN.carteSucces === 'function' && voit('succes')) {
       zone.appendChild(CN.carteSucces());
       if (location.hash === '#succes' && !pageSuivi.vu) { pageSuivi.vu = true; setTimeout(() => versVue(document.getElementById('succes'), 'start'), 60); }
     }
@@ -644,17 +761,21 @@
      Fiches des compétences (pastilles des familles, compétences en lignes dépliables)
      ===================================================================== */
   function pageFiches(zone) {
-    const FI = { choix: C.familles[0].id, comp: null };
+    // réglages du professeur : seulement les compétences proposées (et celle demandée par l'adresse)
+    const montree = c => permise(c.id) || FI.comp === c.id;
+    const familles = () => C.familles.filter(f => C.liste.some(c => c.famille === f.id && montree(c)));
+    const FI = { choix: null, comp: null };
+    FI.choix = familles()[0].id;
     // adresse fiches.html#CV (famille) ou #CV2 (compétence ouverte)
     function lireAncre() {
       const h = decodeURIComponent(location.hash.slice(1));
       if (R[h]) { FI.choix = R[h].famille; FI.comp = h; }
-      else if (C.familles.some(f => f.id === h)) { FI.choix = h; FI.comp = null; }
+      else if (familles().some(f => f.id === h)) { FI.choix = h; FI.comp = null; }
     }
     function ligneComp(c) {
       const d = el('div', 'cn-fr' + (FI.comp === c.id ? ' ouvert' : ''));
       d.id = c.id;
-      const t = bouton('cn-fr-t', '<span>' + c.titre + (c.cle ? ' <span class="cn-cle">clé</span>' : '') + ' <span class="cn-niv">niv. ' + c.niveau + '</span></span><span class="cn-chev" aria-hidden="true">▾</span>', () => {
+      const t = bouton('cn-fr-t', '<span>' + c.titre + (c.cle ? ' <span class="cn-cle">clé</span>' : '') + ' <span class="cn-niv">niv. ' + c.niveau + '</span>' + tagNotee(c.id) + '</span><span class="cn-chev" aria-hidden="true">▾</span>', () => {
         FI.comp = FI.comp === c.id ? null : c.id;
         // l'adresse suit la fiche ouverte : un lien vers une fiche déjà ouverte puis refermée marche encore
         history.replaceState(null, '', '#' + (FI.comp || FI.choix));
@@ -664,15 +785,16 @@
       t.setAttribute('aria-expanded', FI.comp === c.id);
       d.appendChild(t);
       if (FI.comp === c.id) {
-        const pre = c.prerequis.length ? '<p class="cn-petit">Avant : ' + c.prerequis.map(p => '<a class="cn-lien-fiche" href="#' + p + '">' + R[p].titre + '</a>').join(' · ') + '</p>' : '';
+        const avant = c.prerequis.filter(permise);
+        const pre = avant.length ? '<p class="cn-petit">Avant : ' + avant.map(p => '<a class="cn-lien-fiche" href="#' + p + '">' + R[p].titre + '</a>').join(' · ') + '</p>' : '';
         const x = el('div', 'cn-fr-c', contenuHTML(c) + '<div class="cn-piege"><b class="cle-titre">Attention.</b> ' + c.piege + '</div>' + pre);
         const r = el('div', 'cn-rangee');
         const a = el('a', 'btn-secondary cn-pt', 'M’entraîner sur cette compétence →');
         a.href = 'seance.html#comp=' + c.id;
-        r.appendChild(a);
+        if (demandable(c.id) && permise(c.id)) r.appendChild(a);
         const k = etapeDe(c.id);
-        if (k >= 0) { const b = el('a', 'btn-small', 'Voir dans la Découverte'); b.href = 'decouverte.html#' + (k + 1); r.appendChild(b); }
-        if (c.cle) { const b = el('a', 'btn-small', 'Défi chrono'); b.href = 'defi.html'; r.appendChild(b); }
+        if (k >= 0 && voit('decouverte')) { const b = el('a', 'btn-small', 'Voir dans la Découverte'); b.href = 'decouverte.html#' + (k + 1); r.appendChild(b); }
+        if (c.cle && voit('defi')) { const b = el('a', 'btn-small', 'Défi chrono'); b.href = 'defi.html'; r.appendChild(b); }
         x.appendChild(r);
         d.appendChild(x);
       }
@@ -682,7 +804,7 @@
       zone.innerHTML = '';
       const ch = el('div', 'cn-chips');
       ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', 'Familles de compétences');
-      C.familles.forEach(f => {
+      familles().forEach(f => {
         const b = bouton('', esc(f.nom), () => { FI.choix = f.id; FI.comp = null; history.replaceState(null, '', '#' + f.id); dessiner(); });
         b.setAttribute('aria-pressed', f.id === FI.choix);
         ch.appendChild(b);
@@ -693,7 +815,7 @@
       c.appendChild(el('h3', 'cn-h3', esc(f.nom)));
       c.appendChild(el('p', 'cn-intro', esc(f.desc)));
       const g = el('div', 'cn-liste-r');
-      C.liste.filter(x => x.famille === f.id).forEach(x => g.appendChild(ligneComp(x)));
+      C.liste.filter(x => x.famille === f.id && montree(x)).forEach(x => g.appendChild(ligneComp(x)));
       c.appendChild(g);
       zone.appendChild(c);
     }
@@ -707,6 +829,7 @@
   Object.assign(CN, {
     PLAN, LIBS, THEMES, NOM_THEME, el, bouton, esc, virg, pluriel, versVue, confettis, sansBalises, pave, famDe,
     menu, reglages: () => S, regler: changer, ouvrirReglages, fermerReglages, surReglages: fn => ecoutes.push(fn), resumeReglages, compsChoisies,
+    voit, permise, notee, duLot, demandable, nbQuestions, choixAuto, choixEleve, themesDe, lienSeance, questionsTest, testPossible, blocTravail,
     enregistrer, statut: id => statut(id), taux, stats, priorites, planSeance, niveauDe, notes, blocRappel, contenuHTML,
     testFait, marquerTest, acquis, themeTravaille, ETAPES, etapeDe, decouverteFaits, marquerDecouverte, accueil, pageSuivi, pageFiches
   });

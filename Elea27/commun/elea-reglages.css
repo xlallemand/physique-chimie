@@ -1,0 +1,100 @@
+/* ============================================================
+   Panneau « Réglages du professeur » (elea/elea-reglages.js) et lanceur
+   d'une application mobile dans Éléa. Préfixe epr-.
+   Complète assets/theme.css et equilibrer-reactions/modules/er.css ;
+   couleurs : variables du thème uniquement.
+   ============================================================ */
+
+/* ---------- Lanceur : barre du professeur, puis l'application (cadre) ---------- */
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); }
+#lanceur { display: flex; flex-direction: column; height: 100%; }
+#appli { display: block; flex: 1; min-height: 0; border: 0; width: 100%; }
+.epr-barre { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 12px; background: var(--ink); color: var(--sheet); font: 600 .88rem/1.3 var(--font-sans); }
+.epr-barre button { flex: none; min-height: 40px; }
+#reglages { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; }
+#reglages > .er-page { width: 100%; box-sizing: border-box; padding-bottom: 20px; }
+
+/* ---------- Sections ---------- */
+.epr-h { margin: 0 0 4px; font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; color: var(--accent); }
+.epr-h4 { margin: 18px 0 6px; font-size: .95rem; font-weight: 700; }
+.epr-petit { font-size: .88rem; color: var(--ink-2); line-height: 1.45; }
+.epr p.epr-petit { margin: 0 0 10px; }
+.epr .epr-seg + p.epr-petit { margin: 8px 0 0; }
+.epr button:focus-visible, .epr input:focus-visible, .epr-pied button:focus-visible, .epr-barre button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* aide d'une partie : bouton à droite du titre, texte dépliable */
+.epr-titre { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 6px; }
+.epr-titre .epr-h, .epr-titre .er-titre { margin: 0; min-width: 0; }
+.epr-aide-b { flex: none; min-height: 40px; white-space: nowrap; }
+.epr-aide { margin: 6px 0 14px; }
+.epr-aide[hidden] { display: none; }
+.epr-aide dl { margin: 0; }
+.epr-aide dl > div { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 2px 18px; padding: 8px 0; border-top: 1px solid var(--line); line-height: 1.45; }
+.epr-aide dl > div:first-child { border-top: none; }
+.epr-aide dt { font-weight: 700; }
+.epr-aide dd { margin: 0; }
+.epr-aide .epr-h4:first-child { margin-top: 0; }
+.epr-aide .epr-h4 { color: var(--accent); margin-bottom: 0; }
+.epr-aide .epr-toi { margin-top: 4px; padding: 10px 12px; border-radius: 12px; background: var(--cle-bg); border-top: none; }
+.epr-tout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 12px; }
+.epr-tout p.epr-petit { flex: 1 1 18rem; margin: 0; }
+.epr-tout button { min-height: 40px; }
+@media (max-width: 640px) { .epr-aide { padding: 10px 14px; } .epr-aide dl > div { grid-template-columns: minmax(0, 1fr); } }
+
+/* choix unique */
+.epr-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; max-width: 34rem; padding: 3px; border-radius: 16px; background: var(--cle-bg); }
+.epr-seg button { border: none; border-radius: 13px; background: transparent; min-height: 46px; padding: 6px; font: 600 .92rem/1.2 var(--font-sans); color: var(--accent-ink); cursor: pointer; transition: background .15s; }
+.epr-seg button[aria-pressed="true"] { background: var(--accent); color: var(--sheet); font-weight: 800; }
+@media (hover: hover) { .epr-seg button:hover:not([aria-pressed="true"]) { background: var(--cle-line); } }
+
+/* choix aux noms longs (thèmes) : deux par ligne sur téléphone */
+.epr-seg-long { max-width: none; grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 640px) { .epr-seg-long { grid-template-columns: 1fr 1fr; } }
+
+/* cases à cocher */
+.epr input[type="checkbox"] { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.epr-cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 4px 20px; }
+.epr-case { display: flex; align-items: flex-start; gap: 12px; min-height: 46px; padding: 8px 0; cursor: pointer; line-height: 1.35; }
+.epr-case small { display: block; font-size: .86rem; color: var(--ink-2); }
+.epr-case.off { cursor: default; color: var(--ink-2); }
+.epr-seule { margin-top: 10px; }
+
+/* compétences : une famille par ligne dépliable, deux colonnes de cases */
+.epr-fam { border: 1px solid var(--line); border-radius: 14px; margin-top: 8px; }
+.epr-fam-t { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; width: 100%; min-height: 50px; padding: 8px 40px 8px 14px; border: none; background: none; text-align: left; font: 400 1rem/1.3 var(--font-sans); color: var(--ink); cursor: pointer; position: relative; }
+.epr-fam-t b { flex: 1 1 11rem; font-weight: 700; }
+.epr-chev { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-2); transition: transform .15s; }
+.epr-fam-t[aria-expanded="true"] .epr-chev { transform: translateY(-50%) rotate(180deg); }
+.epr-fam-c { padding: 0 14px 10px; }
+.epr-fam-c[hidden] { display: none; }
+.epr-l { display: grid; grid-template-columns: minmax(0, 1fr) 6.2rem 5rem; align-items: center; gap: 0 6px; min-height: 46px; border-top: 1px dashed var(--paper-3); line-height: 1.35; }
+.epr-une .epr-l { grid-template-columns: minmax(0, 1fr) 6.2rem; }
+.epr-tete { font-weight: 700; border-top: none; }
+.epr-b { display: flex; align-items: center; gap: 6px; min-height: 46px; font-size: .86rem; font-weight: 400; color: var(--ink-2); cursor: pointer; }
+.epr-niv { display: inline-block; font-size: .72rem; font-weight: 700; border-radius: 6px; padding: 1px 6px; background: var(--paper-2); color: var(--ink-2); white-space: nowrap; }
+@media (max-width: 480px) {
+  .epr-l { grid-template-columns: minmax(0, 1fr) 4.2rem 3rem; font-size: .94rem; }
+  .epr-une .epr-l { grid-template-columns: minmax(0, 1fr) 4.2rem; }
+  .epr-seg button { font-size: .84rem; padding: 6px 2px; }
+  .epr-b { flex-direction: column; justify-content: center; gap: 2px; font-size: .74rem; padding: 6px 0; }
+}
+
+/* nombre de séances */
+.epr-pas { display: inline-flex; align-items: center; gap: 6px; }
+.epr-pas b { min-width: 4.6rem; text-align: center; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.epr-pas button { width: 46px; height: 46px; border: none; border-radius: 999px; background: var(--cle-bg); color: var(--accent-ink); font: 700 1.3rem/1 var(--font-sans); cursor: pointer; }
+.epr-pas button:disabled { opacity: .4; cursor: default; }
+.epr-regle { margin-top: 14px; line-height: 1.5; }
+
+/* code à coller à la main */
+.epr-secours ol { margin: 8px 0 12px; padding-left: 1.3rem; line-height: 1.6; list-style: decimal; }
+.epr-code { display: block; width: 100%; margin-bottom: 10px; padding: 10px 12px; border: 1px solid var(--paper-3); border-radius: 12px; background: var(--paper); color: var(--ink); font: 1rem/1.4 ui-monospace, monospace; resize: vertical; }
+
+/* ---------- Pied : toujours visible ---------- */
+.epr-pied { position: sticky; bottom: 0; z-index: 2; margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px max(16px, calc((100% - 60rem) / 2 + 16px)); background: var(--sheet); border-top: 1px solid var(--line); }
+.epr-etat { flex: 1 1 16rem; margin: 0; font-size: .92rem; line-height: 1.4; color: var(--ink-2); }
+.epr-etat.ok { color: var(--success-text); font-weight: 700; }
+.epr-etat.ko { color: var(--danger-text); font-weight: 700; }
+.epr-pied-b { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 480px) { .epr-pied { padding: 8px 10px; } .epr-pied-b { width: 100%; } .epr-pied-b button { flex: 1 1 auto; padding-left: 12px; padding-right: 12px; } .epr-long { display: none; } }
+@media (prefers-reduced-motion: reduce) { .epr-chev, .epr-seg button { transition: none; } }

@@ -13,7 +13,7 @@
    API :
      CN.Q.monter(carte, q, opts) → { terminer(pts) }
         q    : question de CN.C.question(id, niv)
-        opts : { aides: true | false, rappel: true | false, unEssai: false,
+        opts : { aides: true | false | { rappel, indice, exemple, solution } (aides autorisées), rappel: true | false, unEssai: false,
                  sansDefiler: false, surFin(pts, zoneActions, { aide, diff, justes }) }
                  sansDefiler : la première partie n'amène pas la page jusqu'à elle (haut de page gardé)
                  aides : false → ni aides ni solution (test) ; unEssai : une réponse fausse termine (0 point)
@@ -65,6 +65,8 @@
   function monter(carte, q, opts) {
     opts = opts || {};
     const aides = opts.aides !== false;
+    // aides autorisées (séance notée, réglages du professeur dans Éléa) ; sans la solution, la question peut être passée (0 point)
+    const A = opts.aides && opts.aides !== true ? opts.aides : { rappel: opts.rappel !== false, indice: true, exemple: true, solution: true };
     let erreurs = 0, fini = false, nInd = 0, aide = false, k = 0;
     CN.questionEnCours = q;                         // question affichée (tests automatiques)
     carte.appendChild(el('div', 'er-consigne cn-enonce', q.enonce));
@@ -115,13 +117,18 @@
       afficherSolution('<b>Réponse.</b> La correction (0 point pour cette question) :');
       terminer(0);
     });
+    const bPas = bouton('btn-small', '⏭ Passer', () => {
+      if (fini) return;
+      bilan.innerHTML = '<div class="callout cn-msg">Question passée : 0 point.</div>';
+      terminer(0);
+    }, 'Passer la question (0 point)');
     function afficherSolution(titre) {
       zSol.innerHTML = '';
       zSol.appendChild(el('div', 'callout', titre + '<p>' + q.parties.map((p, i) => (q.parties.length > 1 ? '<b>' + LETTRES[i] + '.</b> ' : '') + attendue(p)).join(' ; ') + '</p>' + solutionHTML(q)));
     }
     majInd();
     if (aides) {
-      (opts.rappel === false ? [bInd, bEx, bSol] : [bRap, bInd, bEx, bSol]).forEach(b => barre.appendChild(b));
+      [[A.rappel, bRap], [A.indice, bInd], [A.exemple, bEx], [A.solution, bSol], [!A.solution, bPas]].forEach(x => { if (x[0]) barre.appendChild(x[1]); });
       carte.appendChild(barre);
       [zRap, zInd, zEx].forEach(z => carte.appendChild(z));
     }
@@ -161,7 +168,7 @@
       const faux = (msg, b) => {
         erreurs++; erreursP++;
         if (opts.unEssai) { ret.innerHTML = '<div class="callout-danger cn-msg"><b>Ce n’est pas ça.</b> La réponse : <b>' + attendue(p) + '</b>.</div>'; finir(false); return; }
-        ret.innerHTML = '<div class="callout-danger cn-msg"><b>Ce n’est pas ça.</b> ' + msg + (erreurs >= 2 && aides ? '<br>Corrige ta réponse, ou affiche la solution (0 point pour cette question).' : '') + '</div>';
+        ret.innerHTML = '<div class="callout-danger cn-msg"><b>Ce n’est pas ça.</b> ' + msg + (erreurs >= 2 && aides ? '<br>Corrige ta réponse, ou ' + (A.solution ? 'affiche la solution' : 'passe la question') + ' (0 point pour cette question).' : '') + '</div>';
         if (b) { b.classList.remove('er-secoue'); void b.offsetWidth; b.classList.add('er-secoue'); }
         montrer(ret);
       };
@@ -250,7 +257,7 @@
       zParts.querySelectorAll('button').forEach(b => { b.disabled = true; });
       zPave.hidden = true;
       cible.champ = null;
-      bSol.disabled = true;
+      bSol.disabled = bPas.disabled = true;
       if (pts === 0 && opts.unEssai) afficherSolution('<b>Correction.</b>');
       if (opts.surFin) opts.surFin(pts, act, { aide, diff: q.diff, justes: pts > 0 });
       setTimeout(() => montrer(act.firstChild ? act : bilan), 40);

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths" class="projection" data-sans-calculatrice>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Répéter une mesure</title>
+<meta name="description" content="Simulateur : répéter une mesure, voir l'histogramme se construire et comparer l'incertitude-type d'une mesure à celle de la moyenne.">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="modules/rm.css">
+<link rel="stylesheet" href="../assets/plein-ecran.css">
+<link rel="stylesheet" href="../assets/sommaire.css">
+<link rel="stylesheet" href="../assets/projection.css">
+<script src="../assets/sommaire.js"></script>
+<script src="../assets/plein-ecran.js"></script>
+<script src="../assets/projection.js"></script>
+<script>
+// plan vide : application d'un seul écran ; à déclarer avant le moteur commun des incertitudes (inc.js), qui le lit
+window.INC_APP = { nom: 'Répéter une mesure', id: 'repeter-mesure', plan: [] };
+</script>
+<script src="../incertitudes/modules/inc.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Écran unique : histogramme à gauche, réglages et évolution des incertitudes-types à droite (modules/rm.js) -->
+<div class="er-page rm-page" id="zone"></div>
+<script>
+SOM.menu('accueil');
+PLEIN.bouton();   // bouton plein écran commun (assets/plein-ecran.js), dans le bandeau du haut
+</script>
+<script src="modules/rm.js"></script>
+</body>
+</html>

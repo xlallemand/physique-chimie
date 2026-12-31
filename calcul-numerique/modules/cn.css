@@ -232,6 +232,13 @@ html.cn-tiroir-ouvert { overflow: hidden; }
 
 /* ---------- accueil : conseil (la Découverte d'abord) et compteur ---------- */
 .cn-conseil { margin: 0 0 14px; line-height: 1.5; }
+/* Éléa : travail demandé par le professeur, séance notée ou entraînement, compétence notée */
+.er-card .cn-travail { margin: 14px 0; text-align: left; }
+.cn-sorte { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 14px; background: var(--cle-bg); }
+.cn-sorte button { min-height: 52px; line-height: 1.2; color: var(--accent-ink); }
+.cn-sorte button small { display: block; font-size: .8rem; font-weight: 600; }
+.cn-sorte button[aria-pressed="true"] { background: var(--accent); color: var(--sheet); box-shadow: none; }
+.cn-notee { background: var(--cle-bg); color: var(--accent-ink); }
 .cn-conseil a { color: var(--accent-ink); font-weight: 700; }
 .som-compte { flex: none; font-size: .82rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 

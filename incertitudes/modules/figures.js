@@ -1,7 +1,7 @@
 /* ============================================================
    Figures de l'application « Incertitudes de mesure » (SVG, dessinées à la largeur disponible).
    INC.figGauss(o)        loi normale : o.nb = 1, 2 ou 3 (nombre de bandes de largeur u affichées), o.centre, o.u (HTML), o.muet (pourcentage caché)
-   INC.figIntervalle(o)   axe gradué : valeur mesurée o.x ± o.u (barre) et valeur de référence o.ref ;
+   INC.figIntervalle(o)   axe gradué : valeur mesurée o.x, barre de largeur o.u de part et d'autre, et valeur de référence o.ref ;
                           o.nom, o.unite, o.min, o.max, o.pas, o.dec ; o.k = 1 ou 2 : demi-largeur de la barre, u ou 2 u (écrite sous la barre) ; o.lignes = [{ x, u, nom }] pour plusieurs mesures
    INC.figZ()             trois cas de z-score : départ, mesure plus proche, incertitude-type plus grande
    INC.figDispersion(o)   deux séries de mesures : peu et très dispersées
@@ -36,7 +36,7 @@
         const t = o.muet ? '? %' : `${P[k]} des mesures`, lw = t.length * 6.8 + 6;
         c += `<rect x="${f1(X(0) - lw / 2)}" y="${y + 4}" width="${f1(lw)}" height="16" fill="#ffffff"/>` + txt(X(0), y + 17, t, { t: 13, g: 800, c: COUL.xTexte, a: 'middle' });
       }
-      // bornes à ± u : étiquettes à l'extérieur des traits pointillés
+      // bornes à une incertitude-type du centre : étiquettes à l'extérieur des traits pointillés
       const cc = o.centreCourt || o.centre || 'x<sub>ref</sub>';
       if (nb === 1) c += txt(X(-1) - 6, base + 18, svgTxt(`${cc}\u00a0−\u00a0${u}`, 12), { t: 12, a: 'end' }) + txt(X(1) + 6, base + 18, svgTxt(`${cc}\u00a0+\u00a0${u}`, 12), { t: 12 });
       // largeurs u(x) et 2 u(x), depuis le centre
@@ -62,7 +62,7 @@
         c += trait(xc, y + 5, xc, y + 22) + trait(xb, y + 9, xb, y + 22) + fl(xc, y + 18, xb, y + 18, COUL.xTexte, { double: true, ep: 1.6, lt: 7 }) + txt(xb + (g_ ? -5 : 5), y + 22, svgTxt(`${k > 1 ? k + '\u00a0' : ''}u(${o.nom})`, 13), { t: 13, g: 800, c: COUL.xTexte, a: g_ ? 'end' : 'start' });
         if (l.nom) c += txt(Math.min(Math.max(X(l.x), 60), W - 60), y - 14, svgTxt(l.nom, 13), { t: 13, g: 700, c: COUL.xTexte, a: 'middle' });
       });
-      return svg(W, H, c, `Axe gradué : ${L.map(l => `mesure ${fmt(l.x)} plus ou moins ${fmt(l.u)}`).join(' ; ')}${o.ref != null ? `, valeur de référence ${fmt(o.ref)}` : ''}`);
+      return svg(W, H, c, `Axe gradué : ${L.map(l => `mesure ${fmt(l.x)}, barre de ${fmt(l.x - (o.k || 1) * l.u)} à ${fmt(l.x + (o.k || 1) * l.u)}`).join(' ; ')}${o.ref != null ? `, valeur de référence ${fmt(o.ref)}` : ''}`);
     });
   }
 
@@ -118,5 +118,14 @@
     });
   }
 
-  Object.assign(INC, { figGauss, figIntervalle, figZ, figDispersion, figRegle, figSources });
+  // échelle graduée avec un repère : o.min, o.max, o.grad, o.num (une graduation numérotée toutes les num), o.x, o.unite
+  const figEchelle = o => fig(Wt => {
+    const W = Math.min(Wt, 460), H = 92, m = 24, y = 40, n = Math.round((o.max - o.min) / o.grad), X = v => m + (v - o.min) / (o.max - o.min) * (W - 2 * m), dec = Math.max(0, (String(+(o.grad * o.num).toFixed(6)).split('.')[1] || '').length, (String(o.min).split('.')[1] || '').length);
+    let c = `<rect x="6" y="${y}" width="${W - 12}" height="46" rx="8" fill="#ffffff" stroke="#55585f" stroke-width="1.4"/>`;
+    for (let i = 0; i <= n; i++) { const g = i % o.num === 0, x = X(o.min + i * o.grad); c += `<line x1="${x.toFixed(1)}" y1="${y}" x2="${x.toFixed(1)}" y2="${y + (g ? 18 : 11)}" stroke="#16181d" stroke-width="${g ? 1.8 : 1.2}"/>` + (g ? txt(x, y + 36, fmt(o.min + i * o.grad, dec), { t: 13, g: 700, a: 'middle' }) : ''); }
+    c += fl(X(o.x), 6, X(o.x), y - 2, COUL.x, { ep: 2.6 }) + txt(W - 8, 30, svgTxt(o.unite, 13), { t: 13, g: 700, a: 'end' });
+    return svg(W, H, c, `Échelle graduée de ${fmt(o.min)} à ${fmt(o.max)}, le repère indique ${fmt(o.x)}`);
+  });
+
+  Object.assign(INC, { figGauss, figIntervalle, figZ, figDispersion, figRegle, figEchelle, figSources });
 })();

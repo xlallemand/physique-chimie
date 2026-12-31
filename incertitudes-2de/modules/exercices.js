@@ -2,7 +2,7 @@
    Exercices du module 5 (application « Incertitudes de mesure (2de) »).
    Même format que incertitudes/modules/exercices.js : { id, groupe, titre, desc, contexte (HTML), parties: () => [p] }.
      1. bécher ou éprouvette : lire deux histogrammes          2. période d'un pendule : histogramme, moyenne, écart-type
-     3. vitesse du son : u (formule fournie), écriture, barre  4. métal inconnu : quelle valeur de référence est dans la barre ?
+     3. célérité (vitesse) du son : u (formule fournie), écriture, barre  4. métal inconnu : quelle valeur de référence est dans la barre ?
      5. trois groupes, trois récipients                        6. eau qui bout : mesure non compatible, chercher pourquoi
    ============================================================ */
 (function () {
@@ -28,15 +28,15 @@
     parties: () => [partieHisto({ L: L2, vals: vals(1.56, .02, 5), dec: 2, nom: 'T', unite: 's' })].concat(partiesSerie(S2, { unite: 's', nom: 'T', moy: 'T̄', dec: 2 }).slice(0, 2), [
       fq.choix('Chaque groupe a mesuré 10 oscillations, puis divisé par 10. Pourquoi ?', [o('p', 'L\'erreur due au temps de réaction est partagée entre les 10 oscillations.'), o('l', 'Le pendule ralentit au bout de 10 oscillations.'), o('m', 'Cela fait dix mesures différentes.')], 'p', { colonne: true, indices: { l: 'La période reste la même.', m: 'C\'est une seule mesure, de 10 oscillations.' }, solution: '<p>Avec ce protocole, les mesures sont moins dispersées.</p>' })]) };
 
-  /* ---------- 3. Vitesse du son ---------- */
-  const C3 = { n: 'v', x: 337, u: 2.5, r: 340, U: MS, d: 0, oui: 'La mesure est en accord avec la valeur de référence.', non: '' };
-  const ex3 = { id: '3', groupe: 'b', titre: 'La vitesse du son', desc: 'Calculer une incertitude-type, écrire le résultat, comparer sur un graphique',
-    contexte: `<p>Une classe mesure 16 fois la vitesse v du son dans l'air.</p><p>Moyenne : v̄ = 337,218 ${MS}</p><p>Écart-type : 9,84 ${MS}</p><p>Formule fournie, pour la moyenne de n mesures :</p><p class="ph-formule">u(v̄) = ${fr('écart-type', rac('n'))}</p>`,
+  /* ---------- 3. Célérité (vitesse) du son ---------- */
+  const C3 = { n: 'v', x: 337, u: 2.5, r: 340, U: MS, d: 0, oui: '', non: '' };
+  const ex3 = { id: '3', groupe: 'b', titre: 'La célérité (vitesse) du son', desc: 'Calculer une incertitude-type, écrire le résultat, comparer sur un graphique',
+    contexte: `<p>Une classe mesure 16 fois la célérité (vitesse) v du son dans l'air, à 15 °C.</p><p>Moyenne : v̄ = 337,218 ${MS}</p><p>Écart-type : 9,84 ${MS}</p><p>Formule fournie, pour la moyenne de n mesures :</p><p class="ph-formule">u(v̄) = ${fr('écart-type', rac('n'))}</p>`,
     parties: () => [
       fq.nombre('Calcule l\'incertitude-type de la moyenne.', 'u(v̄) =', 2.46, MS, { signe: false, calc: true, rel: .025, affiche: '2,5', diag: v => (proche(v, .615, .02) ? 'Tu as divisé par 16. Divise par √16, qui vaut 4.' : proche(v, 9.84, .01) ? 'C\'est l\'écart-type, donc l\'incertitude-type d\'une seule mesure : divise-le par √16.' : ''), solution: demo([`u(v̄) = ${fr('9,84', rac('16'))}`, `= ${fr('9,84', '4')}`, `= 2,5 ${MS}`]) }),
       { type: 'resultat', q: 'Écris le résultat.', nom: 'v', x: 337.218, u: 2.46, unite: MS, solution: demo([`u(v) = 2,5 ${MS}`, '> 1 décimale :', `v = 337,2 ${MS}`]) },
-      partieBarre(C3, { q: `Pour le graphique, on arrondit : v = 337 ${MS} et u(v) = 2,5 ${MS}. Place les deux bouts de la barre : <b>2 u(v)</b> de chaque côté.` }),
-      partieConclure(C3, `Valeur de référence : 340 ${MS}. La mesure est-elle compatible ?`)] };
+      partieBarre(C3, { q: `Pour le graphique, prends les valeurs arrondies : v = 337 ${MS} et u(v) = 2,5 ${MS}. Place les deux bouts de la barre : <b>2 u(v)</b> de chaque côté.` }),
+      partieConclure(C3, `La mesure est-elle compatible avec la valeur de référence à 15 °C, 340 ${MS} ?`)] };
 
   /* ---------- 4. Métal inconnu ---------- */
   const C4 = { n: 'ρ', x: 8.42, u: .1, U: GML, d: 2 }, R4 = [{ v: 7.87, nom: 'fer' }, { v: 8.5, nom: 'laiton' }, { v: 8.96, nom: 'cuivre' }];
@@ -55,8 +55,8 @@
     parties: () => [
       { type: 'grille', q: 'La mesure est-elle compatible avec la valeur de référence ?', options: [o('o', 'compatible'), o('n', 'non compatible')], lignes: L5.map((l, i) => ({ id: i, label: INC.cap(l.nom), bonne: Math.abs(l.x - 100) <= 2 * l.u ? 'o' : 'n', indice: `${INC.cap(l.nom)} : le trait pointillé traverse-t-il la barre ?` })), solution: '<p>Seule la barre de la fiole jaugée ne contient pas 100 mL.</p>' },
       fq.choix('Quel récipient a la plus petite incertitude-type ?', L5.map((l, i) => o('r' + i, l.nom)), 'r2', { melanger: false, indice: 'Cherche la barre la plus courte.', solution: '<p>La fiole jaugée est l\'instrument le plus précis des trois.</p>' }),
-      fq.choix('La fiole jaugée est précise, mais son résultat n\'est pas compatible. Quelle explication retenir ?', [o('t', 'Le groupe s\'est arrêté sous le trait de jauge.'), o('p', 'La fiole jaugée est moins précise qu\'un bécher.'), o('v', 'Une mesure n\'est jamais exactement égale à la valeur de référence.')], 't', { colonne: true, indices: { p: 'Sa barre est la plus courte : elle est la plus précise.', v: 'La barre tient déjà compte de cette variation.' }, solution: '<p>Une erreur de manipulation décale la mesure, même avec un instrument précis.</p>' }),
-      fq.choix('Le résultat du bécher est compatible. Est-ce la meilleure mesure ?', [o('n', 'Non : sa barre contient 100 mL surtout parce qu\'elle est longue.'), o('o', 'Oui : c\'est le seul critère.')], 'n', { colonne: true, melanger: false, indices: { o: 'Compare aussi la longueur des barres.' }, solution: '<p>L\'éprouvette donne un résultat compatible et plus précis.</p>' })] };
+      fq.choix('La fiole jaugée est précise, mais sa mesure n\'est pas compatible avec la valeur de référence. Quelle explication retenir ?', [o('t', 'Le groupe s\'est arrêté sous le trait de jauge.'), o('p', 'La fiole jaugée est moins précise qu\'un bécher.'), o('v', 'Une mesure n\'est jamais exactement égale à la valeur de référence.')], 't', { colonne: true, indices: { p: 'Sa barre est la plus courte : elle est la plus précise.', v: 'La barre tient déjà compte de cette variation.' }, solution: '<p>Une erreur de manipulation décale la mesure, même avec un instrument précis.</p>' }),
+      fq.choix('La mesure du bécher est compatible avec la valeur de référence. Est-ce la meilleure mesure ?', [o('n', 'Non : sa barre contient 100 mL surtout parce qu\'elle est longue.'), o('o', 'Oui : c\'est le seul critère.')], 'n', { colonne: true, melanger: false, indices: { o: 'Compare aussi la longueur des barres.' }, solution: '<p>L\'éprouvette donne une mesure compatible et plus précise.</p>' })] };
 
   /* ---------- 6. L'eau bout ---------- */
   const C6 = { n: 'θ', x: 95.8, u: .5, r: 100, U: '°C', d: 1, oui: '', non: 'Il faut chercher une explication.' };

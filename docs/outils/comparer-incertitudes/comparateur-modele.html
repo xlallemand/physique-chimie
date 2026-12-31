@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incertitudes : les 4 applications côte à côte</title>
+<!-- Page produite par docs/outils/comparer-incertitudes/comparateur.js : ne pas la modifier à la main. -->
+<style>
+/*THEME*/
+</style>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font-size: 15px; line-height: 1.4; background: var(--paper); overflow: hidden; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  p, ul, h1, h2, h3 { margin: 0; padding: 0; }
+  sub, sup { line-height: 0; font-size: .75em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* trois colonnes, chacune défile de son côté */
+  .cadre { display: grid; grid-template-columns: 430px minmax(0, 1fr) 330px; height: 100vh; height: 100dvh; }
+  .menu, .resume { position: relative; background: var(--sheet); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+  .menu { border-right: 1px solid var(--line-strong); --col: 47px; }
+  .resume { border-left: 1px solid var(--line-strong); }
+  .page { min-width: 0; }
+  .page iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--paper); }
+
+  /* ---------- menu ---------- */
+  .m-tete { position: sticky; top: 0; z-index: 5; background: var(--sheet); padding: 14px 10px 0 16px; border-bottom: 1px solid var(--line-strong); }
+  .m-tete h1 { font-size: 1.12rem; line-height: 1.2; letter-spacing: -.02em; }
+  .legende { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 5px 8px; align-items: center; margin: 9px 0 10px; font-size: .8rem; color: var(--ink-2); }
+  .legende .mini { display: flex; }
+  .legende .c { width: 22px; height: 16px; }
+  .legende .signe { justify-self: center; position: static; transform: none; }
+  .grille { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, var(--col)); align-items: center; }
+  .niveaux { align-items: end; }
+  .niveaux span { font-size: .8rem; color: var(--ink-2); padding-bottom: 8px; }
+  .niv { min-height: 44px; padding: 5px 2px 7px; text-align: center; font-size: .82rem; font-weight: 700; line-height: 1.12; border-bottom: 3px solid transparent; }
+  .niv:hover { background: var(--paper); }
+  .niv[aria-pressed=true] { color: var(--accent); border-color: var(--accent); }
+  .niv:disabled { color: var(--ink-3); font-weight: 500; cursor: default; background: none; }
+
+  .theme { font-size: .95rem; font-weight: 700; letter-spacing: -.01em; padding: 15px 10px 5px 16px; }
+  .ligne { padding-left: 16px; padding-right: 10px; min-height: 31px; }
+  .ligne.on { background: var(--paper); }
+  .nom { display: flex; gap: 6px; align-items: center; min-height: 31px; padding: 4px 8px 4px 0; line-height: 1.2; font-size: .9rem; }
+  .nom:hover { color: var(--accent); }
+  .nom.sec { color: var(--ink-2); font-size: .85rem; }
+  .nom i { flex: none; width: 15px; text-align: center; font-style: normal; font-weight: 700; color: var(--ink-3); }
+  .ligne.on .nom { font-weight: 700; color: var(--ink); }
+
+  /* une case : le module (et le cours a, b, c…) dans l'application du niveau */
+  .c { position: relative; display: block; width: 100%; height: 25px; text-align: center; font-size: .82rem; font-weight: 700; line-height: 25px; font-variant-numeric: tabular-nums; }
+  .c.g1 { background: var(--cle-bg); color: var(--accent-ink); }                                    /* partagé */
+  .c.g2 { background: var(--paper-3); color: var(--ink); }                                          /* partagé, autre version */
+  .c.seul { box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--ink-2); }                /* un seul niveau */
+  .c.deb { border-radius: 8px 0 0 8px; } .c.fin { border-radius: 0 8px 8px 0; } .c.deb.fin { border-radius: 8px; }
+  .c.fin:not(.der) { width: calc(100% - 3px); }
+  button.c::after { content: ''; position: absolute; inset: -3px 0; }                               /* zone tactile */
+  button.c:hover { filter: brightness(.95); }
+  .c.ici { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }  /* même page que celle affichée */
+  .c.choisi { background: var(--accent); color: #fff; box-shadow: none; text-decoration: none; }
+  .signe { position: absolute; left: 0; top: 50%; transform: translate(-50%, -50%); z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: var(--sheet); color: var(--ink); font-size: 11px; font-weight: 700; line-height: 14px; text-align: center; pointer-events: none; }
+  .legende .signe { background: var(--cle-bg); }
+  .m-fin { height: 40px; }
+
+  /* ---------- résumé ---------- */
+  .resume { padding: 16px 18px 60px; }
+  .r-niv { font-weight: 700; color: var(--accent); }
+  .resume h2 { font-size: 1.12rem; line-height: 1.22; letter-spacing: -.02em; margin-top: 2px; text-wrap: balance; }
+  .bloc { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-strong); }
+  .bloc h3 button { font-size: 1rem; font-weight: 700; line-height: 1.25; }
+  .bloc h3 button:hover { color: var(--accent); }
+  .bloc.un { margin-top: 0; padding-top: 0; border: 0; }
+  .bloc.on h3 button { color: var(--accent); }
+  .rap { margin-top: 5px; font-size: .84rem; color: var(--ink-2); }
+  .rap button { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .pts { list-style: none; margin-top: 9px; display: grid; gap: 9px; }
+  .pts li { font-size: .92rem; overflow-wrap: anywhere; }
+  .g { display: block; font-size: .78rem; font-weight: 600; color: var(--ink-3); }
+  .g { color: var(--ink-2); }
+  .diff { display: inline-block; margin-top: 3px; font-size: .78rem; font-weight: 600; color: var(--accent-ink); background: var(--cle-bg); border-radius: 5px; padding: 1px 7px; }
+  .ailleurs { margin-top: 11px; background: var(--paper); border-radius: 12px; padding: 10px 12px; }
+  .ailleurs > b { font-size: .84rem; }
+  .ailleurs .pts { margin-top: 6px; gap: 7px; }
+  .ailleurs li { font-size: .86rem; color: var(--ink-2); }
+  .ailleurs li b { font-weight: 600; }
+
+  /* ---------- écran étroit : une colonne à la fois ---------- */
+  .onglets { display: none; }
+  @media (max-width: 1360px) { .cadre { grid-template-columns: 372px minmax(0, 1fr) 278px; } .menu { --col: 41px; } .resume { padding-left: 14px; padding-right: 12px; } }
+  @media (max-width: 1080px) {
+    .cadre { display: block; height: calc(100vh - 56px); height: calc(100dvh - 56px); }
+    .cadre > * { height: 100%; } .cadre > :not(.vu) { display: none; }
+    .menu { border: 0; --col: 46px; } .resume { border: 0; }
+    .ligne, .nom { min-height: 40px; } .c { height: 32px; line-height: 32px; } button.c::after { inset: -4px 0; }
+    .legende .c { height: 16px; }
+    .onglets { display: grid; grid-template-columns: repeat(3, 1fr); height: 56px; background: var(--sheet); border-top: 1px solid var(--line-strong); }
+    .onglets button { text-align: center; font-weight: 600; color: var(--ink-2); } .onglets button[aria-pressed=true] { color: var(--accent); box-shadow: inset 0 3px var(--accent); }
+  }
+</style>
+</head>
+<body>
+<div class="cadre">
+  <nav class="menu vu" id="menu" aria-label="Menu des 4 applications"></nav>
+  <main class="page" id="page"><iframe title="Page de l'application" allowfullscreen></iframe></main>
+  <aside class="resume" id="resume" aria-label="Résumé de la page"></aside>
+</div>
+<div class="onglets" id="onglets"><button type="button" data-v="menu">Menu</button><button type="button" data-v="page">Page</button><button type="button" data-v="resume">Résumé</button></div>
+
+<script>
+/* ============================================================
+   Comparateur des 4 applications « Incertitudes ».
+   D : { niv, themes, pages, fichiers } (voir comparateur.js)
+   État : ligne du menu choisie (th, li) et niveau (k : 0 2de, 1 1re spé, 2 Tle spé, 3 Tle STI2D).
+   ============================================================ */
+(function () {
+  'use strict';
+  const D = /*DONNEES*/null;
+  const NOMS = ['2de', '1re\u00a0spé', 'Tle\u00a0spé', 'Tle\u00a0STI2D'], TETES = ['2de', '1re<br>spé', 'Tle<br>spé', 'Tle<br>STI2D'];
+  const GENRE = { def: 'Définition', for: 'Formule', reg: 'Règle', not: 'Notion', met: 'Méthode', ex: 'Exemples' };
+  const ICONE = { cours: '', activite: '▸', questions: '?', fiche: '≡', exercices: '✎' };
+  const $ = s => document.querySelector(s), menu = $('#menu'), resume = $('#resume'), cadre = $('#page iframe');
+  const etat = { th: 0, li: 0, k: 0 };
+  const ligne = () => D.themes[etat.th].l[etat.li];
+  const cle = (c, k) => D.niv[k] + '/' + c.page, page = (c, k) => D.pages[cle(c, k)];
+  const liste = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' et ' + a[a.length - 1]);
+
+  /* ---------- Menu : une ligne par notion, une case par niveau ---------- */
+  // groupes de niveaux qui partagent la même version : 'AABB' -> [[0, 1], [2, 3]]
+  const groupes = v => [...new Set(v.replace(/-/g, ''))].map(x => [...v].reduce((g, y, k) => (y === x ? g.concat(k) : g), []));
+  function cases(r, t, l) {
+    const gs = groupes(r.v), partages = gs.filter(g => g.length > 1);
+    return r.p.map((c, k) => {
+      if (!c) return '<span></span>';
+      const g = gs.find(x => x.includes(k)), n = partages.indexOf(g), i = g.indexOf(k), p = page(c, k);
+      const cl = ['c', n < 0 ? 'seul' : n === 0 ? 'g1' : 'g2', i === 0 ? 'deb' : '', i === g.length - 1 ? 'fin' : '', k === 3 ? 'der' : ''].join(' ');
+      const signe = i > 0 ? `<span class="signe" aria-hidden="true">${r.eg[g[i - 1]][k] ? '=' : '≈'}</span>` : '';
+      return `<button type="button" class="${cl}" data-t="${t}" data-l="${l}" data-k="${k}" title="${NOMS[k]}, module\u00a0${p.m}\u00a0: ${p.nom.replace(/"/g, '&quot;')}">${signe}${p.m}${p.l}</button>`;
+    }).join('');
+  }
+  function dessinerMenu() {
+    const mini = (cl, s) => `<span class="mini"><span class="c ${cl[0]} deb"></span><span class="c ${cl[1]} fin">${s || ''}</span></span>`;
+    menu.innerHTML = `<header class="m-tete"><h1>Incertitudes : les 4 applications</h1>
+      <div class="legende">
+        ${mini(['g1', 'g1'])}<span>même contenu</span><span class="signe">=</span><span>au mot près</span>
+        ${mini(['g2', 'g2'])}<span>traité autrement</span><span class="signe">≈</span><span>détails ou exemples changés</span>
+        <span class="mini"><span class="c seul deb fin" style="width:44px"></span></span><span>propre à un niveau</span><span></span><span>Case vide : absent</span>
+      </div>
+      <div class="grille niveaux"><span>N° du module, lettre du cours</span>${TETES.map((x, k) => `<button type="button" class="niv" data-niv="${k}">${x}</button>`).join('')}</div></header>
+      ${D.themes.map((t, i) => `<section><h2 class="theme">${t.t}</h2>${t.l.map((r, j) => `<div class="grille ligne" data-t="${i}" data-l="${j}">
+        <button type="button" class="nom${r.type === 'cours' ? '' : ' sec'}" data-t="${i}" data-l="${j}">${ICONE[r.type] ? `<i aria-hidden="true">${ICONE[r.type]}</i>` : ''}<span>${r.t}</span></button>${cases(r, i, j)}</div>`).join('')}</section>`).join('')}
+      <div class="m-fin"></div>`;
+  }
+  // met en valeur la ligne et la case choisies, et les autres cases de la même page
+  function marquerMenu() {
+    const r = ligne(), ici = cle(r.p[etat.k], etat.k);
+    menu.querySelectorAll('.ligne').forEach(d => d.classList.toggle('on', +d.dataset.t === etat.th && +d.dataset.l === etat.li));
+    menu.querySelectorAll('button.c').forEach(b => {
+      const t = +b.dataset.t, l = +b.dataset.l, k = +b.dataset.k, choisi = t === etat.th && l === etat.li && k === etat.k;
+      b.classList.toggle('choisi', choisi);
+      b.classList.toggle('ici', !choisi && cle(D.themes[t].l[l].p[k], k) === ici);
+      if (choisi) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    // la ligne choisie reste visible (sous l'en-tête du menu)
+    const on = menu.querySelector('.ligne.on'), y = on.offsetTop - menu.scrollTop, h = menu.querySelector('.m-tete').offsetHeight;
+    if (y < h) menu.scrollTop = on.offsetTop - h - 40; else if (y + on.offsetHeight > menu.clientHeight) menu.scrollTop = on.offsetTop - menu.clientHeight / 2;
+    menu.querySelectorAll('.niv').forEach((b, k) => { b.setAttribute('aria-pressed', k === etat.k); b.disabled = !r.p[k]; b.title = r.p[k] ? '' : 'Absent à ce niveau'; });
+  }
+
+  /* ---------- Colonne centrale : la vraie page de l'application, dépliée ---------- */
+  // Script placé avant ceux de l'application : rien n'est enregistré dans la progression, tirages toujours identiques
+  const AVANT = `(function () { var m = {}, s = { getItem: function (k) { return k in m ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; }, clear: function () { m = {}; }, key: function () { return null; }, length: 0 };
+    try { Object.defineProperty(window, 'localStorage', { value: s, configurable: true }); } catch (e) {}
+    var g = 1; Math.random = function () { return (g = (g * 16807) % 2147483647) / 2147483647; }; })();`;
+  // Script placé après : tout le cours affiché, défilement jusqu'à l'étape demandée, liens entre pages renvoyés au comparateur
+  const APRES = etape => `(function () {
+    var t = document.querySelector('.crs-tout'); if (t) t.click();
+    function aller(n, doux) { var z = document.querySelector('#etapes') || document.querySelector('#fiche'), c = z ? z.id === 'fiche' ? z.querySelectorAll('section') : z.children : []; if (n > 0 && c[n]) c[n].scrollIntoView({ block: 'start', behavior: doux ? 'smooth' : 'auto' }); else window.scrollTo({ top: 0, behavior: doux ? 'smooth' : 'auto' }); }
+    var n = ${etape}; aller(n); addEventListener('load', function () { aller(n); setTimeout(function () { aller(n); }, 120); });
+    addEventListener('message', function (e) { if (e.data && e.data.etape !== undefined) aller(n = e.data.etape, true); });
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a) { e.preventDefault(); parent.postMessage({ lien: a.getAttribute('href') }, '*'); } }, true);
+  })();`;
+  const STYLE = `#app-nav, .inc-volet-b, .crs-tout, .som-fiche .er-actions { display: none !important; } [id="etapes"] > *, #fiche section { scroll-margin-top: 10px; }`;
+  const sur = js => js.replace(/<\/(script)/gi, '<\\/$1');
+  function composer(p, type, etape) {
+    const F = D.fichiers, script = n => `<script>${sur(typeof n === 'number' ? F[n] : n)}<\/script>`, js = p.js.map(script);
+    // la navigation de l'application (bandeau, sommaire) est remplacée par le menu du comparateur
+    js.splice(1, 0, '<script>window.SOM.menu = function () {};<\/script>');
+    return `<!DOCTYPE html><html${p.html}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+      ${p.css.map(n => `<style>${F[n]}</style>`).join('')}<style>${p.style}\n${STYLE}${type === 'questions' ? ' [data-a="go"] { display: none !important; }' : ''}</style>
+      <script>${AVANT}<\/script>${js.join('')}</head><body>${p.corps}${p.fin.map(script).join('')}<script>${sur(APRES(etape))}<\/script></body></html>`;
+  }
+  let affichee = '';
+  function afficherPage() {
+    const r = ligne(), c = r.p[etat.k], x = cle(c, etat.k), e = c.e ? c.e[0] : 0;
+    if (x === affichee) { cadre.contentWindow.postMessage({ etape: e }, '*'); return; }
+    affichee = x;
+    // nouveau cadre à chaque page : l'historique du navigateur n'est pas rempli
+    cadre.srcdoc = composer(page(c, etat.k), r.type, e);
+  }
+  // lien d'une page vers une autre page de la même application (« Module 2 : type A → »)
+  addEventListener('message', e => {
+    if (e.source !== cadre.contentWindow || !e.data || !e.data.lien) return;
+    // « ../../repeter-mesure/index.html » : page ↗ d'une autre application, rangée sous le nom de cette application
+    const m = /^\.\.\/\.\.\/([\w-]+)\/index\.html/.exec(e.data.lien) || /^([\w-]+)\.html/.exec(e.data.lien);
+    if (!m) return;
+    let trouve = null;
+    D.themes.forEach((t, i) => t.l.forEach((l, j) => { const c = l.p[etat.k]; if (c && c.page === m[1] && (!trouve || (c.e ? c.e[0] : 0) < trouve.e)) trouve = { i, j, e: c.e ? c.e[0] : 0 }; }));
+    if (trouve) choisir(trouve.i, trouve.j, etat.k);
+  });
+
+  /* ---------- Colonne de droite : résumé de la page, ligne par ligne ---------- */
+  const texte = (h, k) => (typeof h === 'string' ? h : h[D.niv[k]] || h[/^s[pt]/.test(D.niv[k]) ? 'tle' : 'base'] || '');
+  // niveaux où un élément du résumé est présent
+  function niveauxDe(r, it) {
+    if (it.x) return D.niv.map(a => !!it.x[a]);
+    if (it.q) return it.n ? [...it.n].map(x => x === 'x') : it.q.map(q => q !== '-');
+    return it[2] ? [...it[2]].map(x => x === 'x') : r.p.map(Boolean);
+  }
+  // différence avec les autres niveaux de la ligne : « Seulement en… », « Pas en… »
+  function difference(r, n, k) {
+    const la = [0, 1, 2, 3].filter(x => r.p[x]), oui = la.filter(x => n[x]), non = la.filter(x => !n[x]);
+    if (!non.length || la.length < 2) return '';
+    return oui.length === 1 && oui[0] === k ? 'Seulement ici' : non.length < oui.length ? 'Pas en ' + liste(non.map(x => NOMS[x])) : 'Aussi en ' + liste(oui.filter(x => x !== k).map(x => NOMS[x]));
+  }
+  // place de la ligne dans les autres applications, avec un bouton par niveau
+  function rapport(r, t, l, k) {
+    const g = groupes(r.v).find(x => x.includes(k)), b = x => `<button type="button" data-t="${t}" data-l="${l}" data-k="${x}">${NOMS[x]}</button>`, s = [];
+    const autres = [0, 1, 2, 3].filter(x => x !== k && r.p[x]);
+    const eg = autres.filter(x => r.eg[k][x]), meme = autres.filter(x => g.includes(x) && !r.eg[k][x]), autre = autres.filter(x => !g.includes(x)), abs = [0, 1, 2, 3].filter(x => !r.p[x]);
+    if (eg.length) s.push('Mot pour mot en ' + liste(eg.map(b)) + '.');
+    if (meme.length) s.push('Même trame en ' + liste(meme.map(b)) + '.');
+    if (autre.length) s.push('Autre version en ' + liste(autre.map(b)) + '.');
+    if (abs.length) s.push((abs.length === 3 ? 'Absent partout ailleurs' : 'Absent en ' + liste(abs.map(x => NOMS[x]))) + '.');
+    return s.join(' ');
+  }
+  const numeros = q => { const a = [].concat(q).map(x => x + 1); return (a.length > 1 ? 'Questions ' : 'Question ') + liste(a); };
+  function bloc(r, t, l, k, seul) {
+    const ici = [], ailleurs = [];
+    r.i.forEach(it => { const n = niveauxDe(r, it), present = it.q ? it.q[k] !== '-' : n[k]; (present ? ici : n.some((x, j) => x && r.p[j]) && !n[k] ? ailleurs : []).push([it, n]); });
+    if (r.type === 'questions') ici.sort((a, b) => [].concat(a[0].q[k])[0] - [].concat(b[0].q[k])[0]);
+    const nb = ici.reduce((s, [it]) => s + (it.q ? [].concat(it.q[k]).length : 0), 0);
+    const li = ([it, n]) => {
+      const d = difference(r, n, k), dh = d ? `<br><span class="diff">${d}</span>` : '';
+      if (it.x) return `<li><span class="g">${it.h}</span>${it.x[D.niv[k]].map(x => `<b>Ex. ${x[0]}</b>\u00a0: ${x[1]}`).join('<br>')}${dh}</li>`;
+      return it.q ? `<li><span class="g">${numeros(it.q[k])}</span>${texte(it.h, k)}${dh}</li>` : `<li><span class="g">${GENRE[it[0]]}</span>${texte(it[1], k)}${dh}</li>`;
+    };
+    const la = ([it, n]) => {
+      const ks = [0, 1, 2, 3].filter(x => n[x] && r.p[x]);
+      return `<li><b>${liste(ks.map(x => NOMS[x]))}</b>\u00a0: ${it.x ? it.h : texte(it.q ? it.h : it[1], it.q ? ks.find(x => it.q[x] !== '-') : ks[0])}</li>`;
+    };
+    const titre = r.t === 'Questions' || r.t === 'Fiche' ? D.themes[t].t : r.t;   // plusieurs thèmes sur la même page
+    return `<section class="bloc${t === etat.th && l === etat.li ? ' on' : ''}${seul ? ' un' : ''}">${seul ? '' : `<h3><button type="button" data-t="${t}" data-l="${l}" data-k="${k}">${titre}</button></h3>`}
+      <p class="rap">${r.type === 'questions' && nb < 10 ? `${nb} question${nb > 1 ? 's' : ''} sur 10. ` : ''}${rapport(r, t, l, k)}</p>
+      <ul class="pts">${ici.map(li).join('')}</ul>
+      ${ailleurs.length ? `<div class="ailleurs"><b>Absent ici</b><ul class="pts">${ailleurs.map(la).join('')}</ul></div>` : ''}</section>`;
+  }
+  function afficherResume() {
+    const k = etat.k, c = ligne().p[k], p = page(c, k), L = [];
+    D.themes.forEach((t, i) => t.l.forEach((r, j) => { if (r.p[k] && r.p[k].page === c.page) L.push([r, i, j]); }));
+    L.sort((a, b) => (a[0].p[k].e ? a[0].p[k].e[0] : 0) - (b[0].p[k].e ? b[0].p[k].e[0] : 0));
+    const haut = resume.dataset.page === affichee;
+    resume.dataset.page = affichee;
+    resume.innerHTML = `<p class="r-niv">${NOMS[k]} · module\u00a0${p.m}</p><h2>${p.nom === 'Fiche récapitulative' ? p.nom + '\u00a0: ' + p.titre.charAt(0).toLowerCase() + p.titre.slice(1) : p.nom}</h2>${L.map(x => bloc(...x, k, L.length === 1)).join('')}`;
+    if (!haut) resume.scrollTop = 0;
+    const on = resume.querySelector('.bloc.on');
+    if (on && L.length > 1) resume.scrollTo({ top: on === resume.querySelector('.bloc') ? 0 : on.offsetTop - 8, behavior: haut ? 'smooth' : 'auto' });
+  }
+
+  /* ---------- Choix d'une page ---------- */
+  function choisir(t, l, k, garder) {
+    const p = D.themes[t].l[l].p;
+    if (!p[k]) k = [0, 1, 2, 3].find(x => p[x]);      // absente à ce niveau : premier niveau où elle existe
+    Object.assign(etat, { th: t, li: l, k });
+    marquerMenu(); afficherPage(); afficherResume();
+    if (!garder) vue('page');
+    try { history.replaceState(null, '', `#${t}-${l}-${k}`); } catch (e) { /* adresse non modifiable : sans effet */ }
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.niv !== undefined) choisir(etat.th, etat.li, +b.dataset.niv);
+    else if (b.dataset.t !== undefined) choisir(+b.dataset.t, +b.dataset.l, b.dataset.k === undefined ? etat.k : +b.dataset.k);
+    else if (b.dataset.v) vue(b.dataset.v);
+  });
+  // écran étroit : une colonne à la fois
+  function vue(v) {
+    document.querySelectorAll('.cadre > *').forEach(x => x.classList.toggle('vu', x.id === v));
+    document.querySelectorAll('#onglets button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v));
+  }
+
+  dessinerMenu();
+  const h = /^#(\d+)-(\d+)-([0-3])$/.exec(location.hash), ok = h && D.themes[h[1]] && D.themes[h[1]].l[h[2]];
+  if (ok) choisir(+h[1], +h[2], +h[3], true); else choisir(2, 2, 0, true);      // au départ : « Écrire un résultat », commun aux 4
+  vue('menu');
+})();
+</script>
+</body>
+</html>

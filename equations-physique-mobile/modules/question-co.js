@@ -24,7 +24,7 @@
    API :
      EPM.QC.monter(carte, q, opts) → { terminer(pts) }
         q    : question de EPM.CO.question(id)
-        opts : { rappel: true|false, surFin(pts, zoneActions, { aide, diff }) }
+        opts : { rappel: true|false, aides: { rappel, indice, exemple, solution } (facultatif : aides autorisées), surFin(pts, zoneActions, { aide, diff }) }
      EPM.QC.solutionHTML(q)       résolution détaillée (une étape par ligne)
    ============================================================ */
 (function () {
@@ -149,7 +149,16 @@
     });
     bSol.setAttribute('aria-label', 'Afficher la solution');
     majInd();
-    (opts.rappel === false ? [bInd, bEx, bSol] : [bRap, bInd, bEx, bSol]).forEach(b => barre.appendChild(b));
+    // aides autorisées (séance, réglages du professeur dans Éléa) ; sans la solution, la question peut être passée (0 point)
+    const A = opts.aides || { rappel: opts.rappel !== false, indice: true, exemple: true, solution: true };
+    const bPas = bouton('btn-small', '⏭ Passer', () => {
+      if (fini) return;
+      bPas.disabled = true;
+      bilan.innerHTML = '<div class="callout pm-msg">Question passée : 0 point.</div>';
+      terminer(0);
+    });
+    bPas.setAttribute('aria-label', 'Passer la question (0 point)');
+    [[A.rappel, bRap], [A.indice, bInd], [A.exemple, bEx], [A.solution, bSol], [!A.solution, bPas]].forEach(x => { if (x[0]) barre.appendChild(x[1]); });
     carte.appendChild(barre);
     [zRap, zInd, zEx].forEach(z => carte.appendChild(z));
 
@@ -325,7 +334,7 @@
       if (fini) return;
       fini = true;
       actifs().forEach(x => x.ed.fin());
-      bSol.disabled = true;
+      bSol.disabled = bPas.disabled = true;
       majFormulaire();
       if (opts.surFin) opts.surFin(pts, act, { aide, diff: q.diff });
       setTimeout(() => EPM.versVue(act.firstChild ? act : bilan), 40);

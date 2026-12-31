@@ -69,7 +69,8 @@
     ] },
     { nom: 'Compétences', succes: [
       { id: 'maitrise', ic: '🏅', nom: 'Maîtrise', cond: 'Compétences maîtrisées au moins une fois (Platine : toutes celles de ta classe)',
-        seuils: () => { const n = permises().length; return [3, 6, 9, n]; }, val: E => maitrisees(E) },
+        // moins de 10 compétences (choix du professeur dans Éléa) : le quart, la moitié, les trois quarts, toutes
+        seuils: () => { const n = permises().length; return n >= 10 ? [3, 6, 9, n] : [0.25, 0.5, 0.75, 1].map(x => Math.max(1, Math.ceil(x * n))); }, val: E => maitrisees(E) },
       { id: 'isaac', ic: '🍎', nom: 'Le défi d’Isaac', cond: 'Jours où toutes les compétences de ta classe sont maîtrisées en même temps',
         seuils: [1, 3, 7, 15], u: 'j', val: E => (E.e.toutMaitrise || []).length,
         astuce: E => {
@@ -93,6 +94,14 @@
       { id: 'copiepropre', ic: '📝', nom: 'Copie propre', cond: 'Séances papier terminées avec toutes les réponses trouvées', seuils: [3, 10, 30, 60], val: E => E.c.papier5 || 0 }
     ] }
   ];
+
+  // réglages du professeur (Éléa) : sans les succès de ce qu'il a masqué ou retiré
+  if (EPM.prof) {
+    const garde = s => (s.id === 'explorateur' ? EPM.voit('decouverte') : ['papiercrayon', 'horsecran', 'copiepropre'].indexOf(s.id) >= 0 ? EPM.voit('papier')
+      : /^famille-/.test(s.id) ? permises(s.id.slice(8)).length > 0 : true);
+    categories.forEach(c => { c.succes = c.succes.filter(garde); });
+    for (let i = categories.length - 1; i >= 0; i--) if (!categories[i].succes.length) categories.splice(i, 1);
+  }
 
   // état de départ (première fois) : calculé d'après le suivi déjà enregistré
   function depart() {

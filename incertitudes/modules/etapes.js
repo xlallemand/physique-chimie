@@ -2,22 +2,21 @@
    Étapes de cours communes à la 2de et à la 1re spécialité (moteur assets/cours.js).
    Chaque fonction INC.ETAPES.nom(titre, …données) renvoie une étape (c) => carte ; les exemples et les valeurs
    sont donnés par la page de chaque niveau.
-     variabilite(t), instrument(t), decalage(t)   la mesure varie ; influence de l'instrument et du protocole ; mesures décalées
+     variabilite(t), resserre(t), instrument(t)   la mesure varie ; dispersion ; influence de l'instrument et du protocole
      histogramme(t, D1, D2)       D = { txt, L, vals, dec, nom, unite }
      dispersion(t, P)             P = { nom, unite, dec, vals, a: [titre, eff], b: [titre, eff] } : deux histogrammes
      moyenne(t, D1, D2)           moyenne : le calcul est montré, l'élève reconnaît le bon calcul et la bonne valeur
      ecartType(t, P)              deux histogrammes et leurs écarts-types
      sens(t, C1, C2)              signification de l'incertitude-type : barre de 2 u(x) de chaque côté
-     ecrire(t, o)                 écrire un résultat ; o = { ex: [[nom, x, u, unite], …], at: [[titre, nom, x, u, unite], …] }
      comparer(t, C1, C2, L)       C1 compatible, C2 non compatible ; L : situations d'« À toi »
      interpreter(t, G)            G = { nom, unite, ref, lignes, txt } : plusieurs groupes sur le même graphique
-     retenir(cles, liens, suite)  « À retenir » ; suite : HTML placé après les encadrés (INC.infographie de lecture.js)
-   Les étapes communes aux quatre applications (lire une calculatrice, lire un tableur, évaluer u) sont dans lecture.js.
+   Les étapes communes aux quatre applications (lire une calculatrice ou un tableur, évaluer u, écrire un résultat,
+   mesures décalées, « À retenir ») sont dans lecture.js, à charger avant ce fichier.
    ============================================================ */
 (function () {
   'use strict';
   const INC = window.INC, { exemple } = window.COURS;
-  const { o, fr, rac, demo, versCours, fmt, cs, SIG, stats, compter, etaler, figHisto, figBarre, partieHisto, partieBarre, partieConclure, figC, P95, proche, ecrireU, ecrireX, decimales, resultat, fq } = INC;
+  const { o, fr, rac, demo, versCours, fmt, cs, SIG, stats, compter, etaler, figHisto, figBarre, partieHisto, partieBarre, partieConclure, figC, P95, proche, fq } = INC;
   const lst = (L, dec, U) => INC.ecrireSerie(L, dec).replace('</p>', ` (en ${U})</p>`);
   const h = (D, x) => figHisto(Object.assign({ vals: D.vals, eff: compter(D.L, D.vals), dec: D.dec, nom: D.nom, unite: D.unite }, x));
 
@@ -70,10 +69,10 @@
   /* ---------- Ce que veut dire l'incertitude-type ---------- */
   const sens = (t, C1, C2) => c => {
     const k = c.carte(t), a = +(C1.x - 2 * C1.u).toFixed(6), b = +(C1.x + 2 * C1.u).toFixed(6);
-    c.ajouter(k, `<div class="cours-bloc"><p>Une mesure varie : une seule valeur ne suffit pas. On l'accompagne de son <b>incertitude-type</b>, notée <b>u(x)</b>.</p>
-        <div class="cle"><p>u(x) estime l'<b>étendue des valeurs</b> que l'on peut raisonnablement donner à la grandeur mesurée. Elle a la même unité que x.</p>
+    c.ajouter(k, `<div class="cours-bloc"><p>Une mesure varie : une seule valeur ne suffit pas. Accompagne-la de son <b>incertitude-type</b>, notée <b>u(x)</b>.</p>
+        <div class="cle"><p>${INC.DEF_U}</p><p>Elle a la même unité que x.</p>
           <p>Petite u(x) : mesure précise. Grande u(x) : mesure peu précise.</p></div>
-        <p>On la représente par une <b>barre</b> qui va de x − 2 u(x) à x + 2 u(x).</p>
+        <p>Représente-la par une <b>barre</b> de 2 u(x) de chaque côté de la mesure : elle va de x − 2 u(x) à x + 2 u(x).</p>
         <div class="cle"><p>La barre a environ <b>${P95} de chances</b> de contenir la vraie valeur.</p></div></div>
       ${exemple(`<p>${C1.t}</p>${demo([`2 u(${C1.n}) = 2 × ${fmt(C1.u)}`, `= ${fmt(+(2 * C1.u).toFixed(6))} ${C1.U}`, `${fmt(C1.x, C1.d)} − ${fmt(+(2 * C1.u).toFixed(6))} = ${fmt(a, C1.d)} ${C1.U}`, `${fmt(C1.x, C1.d)} + ${fmt(+(2 * C1.u).toFixed(6))} = ${fmt(b, C1.d)} ${C1.U}`])}${figBarre({ x: C1.x, u: C1.u, nom: C1.n, unite: C1.U })}`)}`);
     c.aToi(k, [
@@ -83,27 +82,14 @@
     return k;
   };
 
-  /* ---------- Écrire un résultat ---------- */
-  const solE = (nom, x, u, U) => { const d = decimales(u); return demo(['> 2 chiffres significatifs :', `u(${nom}) = ${ecrireU(u)} ${U}`, `> ${d ? `${d} décimale${d > 1 ? 's' : ''}` : 'Aucune décimale'} :`, `${nom} = ${ecrireX(x, u)} ${U}`]); };
-  const ecrire = (t, P) => c => {
-    const k = c.carte(t);
-    c.ajouter(k, `<div class="cours-bloc"><div class="cle"><p><b class="cle-titre">1.</b> Arrondis l'incertitude-type à <b>2 chiffres significatifs</b>.</p><p><b class="cle-titre">2.</b> Arrondis la valeur à la <b>même dernière décimale</b>.</p><p><b class="cle-titre">3.</b> Écris « x = … avec l'incertitude-type u(x) = … », avec les unités.</p></div>
-        <p>Écrire plus de chiffres ferait croire que la mesure est plus précise qu'elle ne l'est.</p></div>
-      ${P.ex.map(e => exemple(`<p>La calculatrice donne ${e[0]} = ${fmt(e[1])} ${e[3]} et u(${e[0]}) = ${fmt(e[2])} ${e[3]}.</p>${solE(...e)}<p class="inc-res">${resultat(e[0], e[1], e[2], e[3])}</p>`)).join('')}`);
-    c.aToi(k, [
-      { titre: 'Combien de chiffres significatifs ?', parties: [versCours({ type: 'grille', q: 'Compte les chiffres significatifs.', options: [o('1', '1'), o('2', '2'), o('3', '3')], lignes: [{ id: 1, label: '0,035', bonne: '2', indice: 'Les zéros placés avant le premier chiffre non nul ne comptent pas.' }, { id: 2, label: '0,20', bonne: '2', indice: 'Le zéro de droite compte, celui de gauche non.' }, { id: 3, label: '0,4', bonne: '1', indice: 'Le zéro de gauche ne compte pas.' }, { id: 4, label: '1,25', bonne: '3', indice: 'Tous les chiffres comptent.' }] })] },
-    ].concat(P.at.map(a => ({ titre: a[0], enonce: `<p>${a[1]} = ${fmt(a[2])} ${a[4]} et u(${a[1]}) = ${fmt(a[3])} ${a[4]}.</p>`, parties: [versCours({ type: 'resultat', q: 'Écris le résultat.', nom: a[1], x: a[2], u: a[3], unite: a[4], solution: solE(a[1], a[2], a[3], a[4]) })] }))));
-    return k;
-  };
-
   /* ---------- Comparer à une valeur de référence ---------- */
   const comparer = (t, C1, C2, L) => c => {
-    const k = c.carte(t), ex = (C, ti) => exemple(`<p>${C.t}</p>${figC(C)}<p>${INC.compatible(C) ? 'La valeur de référence est <b>dans</b> la barre.' : 'La valeur de référence est <b>en dehors</b> de la barre.'}</p><p>${INC.compatible(C) ? C.oui : C.non}</p>`, ti);
-    c.ajouter(k, `<div class="cours-bloc"><p>La <b>valeur de référence</b> x<sub>ref</sub> est la valeur attendue : elle vient d'une table de données, d'une étiquette ou d'un constructeur.</p>
+    const k = c.carte(t), ex = (C, ti) => exemple(`<p>${C.t}</p>${figC(C)}<p>${INC.compatible(C) ? 'La valeur de référence est <b>dans</b> la barre.</p><p>La mesure est compatible avec la valeur de référence.' : 'La valeur de référence est <b>en dehors</b> de la barre.</p><p>La mesure n\'est pas compatible avec la valeur de référence.'}</p>${INC.suiteConclusion(C)}`, ti);
+    c.ajouter(k, `<div class="cours-bloc"><p>La <b>valeur de référence</b> x<sub>ref</sub> vient d'une table de données, d'une étiquette ou d'un constructeur.</p>
         <div class="cle"><p><b class="cle-titre">1.</b> Place la mesure, puis la barre : <b>2 u(x) de chaque côté</b>.</p><p><b class="cle-titre">2.</b> Place la valeur de référence.</p>
-          <p><b class="cle-titre">3.</b> Dans la barre : mesure <b>compatible</b> avec la référence.</p><p>En dehors de la barre : mesure <b>non compatible</b>.</p></div>
+          <p><b class="cle-titre">3.</b> Dans la barre : mesure <b>compatible</b> avec la valeur de référence.</p><p>En dehors de la barre : mesure <b>non compatible</b>.</p></div>
         <p>La barre a environ ${P95} de chances de contenir la vraie valeur : une valeur de référence en dehors est très peu probable si tout s'est bien passé.</p></div>
-      ${ex(C1, 'Exemple : valeurs compatibles')}${ex(C2, 'Exemple : valeurs non compatibles')}`);
+      ${ex(C1, 'Exemple : mesure compatible')}${ex(C2, 'Exemple : mesure non compatible')}`);
     c.aToi(k, L.map(C => ({ titre: C.titre, enonce: `<p>${C.t}</p>`, parties: [versCours(partieBarre(C)), versCours(partieConclure(C))] })));
     return k;
   };
@@ -159,18 +145,5 @@
       versCours(fq.choix('Quel protocole choisir ?', [o('p', 'Mesurer une pile de 100 feuilles, puis diviser par 100.'), o('u', 'Mesurer une feuille, dix fois de suite.'), o('g', 'Écraser la feuille avant de la mesurer.')], 'p', { colonne: true, indices: { u: 'Une feuille est bien plus fine qu\'une graduation : la règle ne peut pas la mesurer.', g: 'Ce serait mesurer une autre épaisseur.' }, solution: '<p>L\'erreur de lecture est partagée entre les 100 feuilles.</p>' })) ] }]);
     return k;
   };
-  const decalage = t => c => {
-    const k = c.carte(t), ax = { nom: 'm', unite: 'g', min: 98, max: 104, pas: 1, dec: 0, ref: 100, nomRef: 'masse exacte' };
-    c.ajouter(k, `<div class="cours-bloc"><p>Un appareil mal réglé décale toutes les mesures dans le même sens.</p><div class="cle"><p>Des mesures <b>resserrées</b> ne sont pas forcément <b>justes</b>.</p></div></div>
-      ${exemple(`<p>On pèse une masse de 100 g avec deux balances.</p>${figPoints(Object.assign({ lignes: [{ nom: 'balance 1', L: [99.5, 100, 100, 100, 100.5] }, { nom: 'balance 2', L: [102.5, 103, 103, 103, 103.5] }] }, ax))}<p>La balance 2 est aussi régulière que la balance 1, mais elle n'a pas été remise à zéro.</p>`)}`);
-    c.aToi(k, [{ titre: 'Une troisième balance', enonce: figPoints(Object.assign({ lignes: [{ nom: 'balance 3', L: [98.5, 99, 99.5, 100, 100.5, 101, 101.5] }] }, ax)), parties: [
-      versCours(fq.choix('Que dire de ses mesures ?', [o('e', 'Étalées autour de la masse exacte.'), o('d', 'Resserrées, mais décalées.'), o('j', 'Resserrées et proches de la masse exacte.')], 'e', { colonne: true, indice: 'Regarde la largeur du groupe de points, puis sa position par rapport au trait pointillé.', solution: '<p>Elles sont dispersées, mais pas décalées.</p>' })) ] }]);
-    return k;
-  };
-  const retenir = (cles, liens, suite) => c => {
-    const k = c.carte('À retenir');
-    c.ajouter(k, cles.map(x => `<div class="cle">${x}</div>`).join('') + (suite || '') + `<div class="er-actions">${liens.map((l, i) => `<a class="${i || suite ? 'btn-secondary' : 'btn-primary'}" style="text-decoration:none" href="${l[0]}">${l[1]}</a>`).join('')}</div>`);
-    return k;
-  };
-  INC.ETAPES = Object.assign(INC.ETAPES || {}, { histogramme, dispersion, moyenne, ecartType, sens, ecrire, comparer, interpreter, retenir, variabilite, resserre, instrument, decalage, deux, lst });
+  INC.ETAPES = Object.assign(INC.ETAPES || {}, { histogramme, dispersion, moyenne, ecartType, sens, comparer, interpreter, variabilite, resserre, instrument, deux, lst });
 })();

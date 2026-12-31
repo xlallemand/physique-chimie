@@ -20,6 +20,14 @@
    INC.stats(liste)                                  { n, som, som2, moy, s, sigma, u, min, max, med, q1, q3 }
    INC.decimales(u), INC.ecrireU(u), INC.ecrireX(x, u)   2 chiffres significatifs pour u, même décimale pour x
    INC.resultat(nom, x, u, unite, gr)                « x = … avec l'incertitude-type u(x) = … »
+   INC.tolU(u)                                       tolérance sur une incertitude-type calculée (accepte l'arrondi à 2 chiffres significatifs)
+
+   TEXTES COMMUNS AUX QUATRE APPLICATIONS (écrits une seule fois)
+   INC.GL, MOLL, MS, GML, NKG, WM2                   unités composées
+   INC.DEF_U                                         définition de l'incertitude-type u(x)
+   INC.ARRONDI                                       pourquoi arrondir un résultat
+   INC.CEL                                           « célérité », ou « célérité (vitesse) » en 2de et en STI2D
+   INC.PM(ex)                                        encadré « le signe ± » : jamais pour u(x) (1re et Terminales) ; ex : écriture à ne pas utiliser
 
    NAVIGATION
    INC.PLAN, INC.menu(cle), INC.accueil(zone)
@@ -371,7 +379,6 @@
 
   /* Écrire le résultat d'une mesure : p.nom, p.x, p.u (valeurs non arrondies), p.unite, p.gr (nom dans u(…))
      u attendue avec 2 chiffres significatifs, x avec la même dernière décimale : les zéros écrits comptent.
-     p.pm : écriture « x = … ± … » sur une seule ligne
      p.uLibre : tolérance relative sur u (arrondis des étapes précédentes), 0,5 % par défaut sur la valeur arrondie */
   function pResultat(zone, p, api) {
     const d = el('div', 'inc-resultat');
@@ -382,14 +389,7 @@
     l2.appendChild(cu.el); l2.insertAdjacentHTML('beforeend', `<span class="ph-unite">${p.unite}</span>`);
     // icône calculatrice quand l'incertitude-type est à calculer
     if (p.calc || /^Calcule/.test(p.q || '')) l2.insertAdjacentHTML('beforeend', CALC);
-    if (p.pm) {
-      // « x = … ± … unité » : les deux cases sur la même ligne
-      l1.querySelector('.ph-unite').remove();
-      const s = el('span', 'inc-gab-grp', '<span class="ph-lab">±</span>');
-      s.appendChild(cu.el); s.insertAdjacentHTML('beforeend', `<span class="ph-unite">${p.unite}</span>`);
-      if (p.calc || /^Calcule/.test(p.q || '')) s.insertAdjacentHTML('beforeend', CALC);
-      l1.appendChild(s); d.appendChild(l1);
-    } else { d.appendChild(l1); d.appendChild(l2); }
+    d.appendChild(l1); d.appendChild(l2);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     [cx, cu].forEach((c, k) => {
@@ -710,6 +710,8 @@
   // incertitude-type : 2 chiffres significatifs ; valeur : même dernière décimale
   const ecrireU = u => { const d = decimales(u); return d ? fmt(u, d) : fmt(+u.toPrecision(2)); };
   const ecrireX = (x, u) => { const d = decimales(u); return fmt(d || u < 100 ? +x.toFixed(d) : Math.round(x / 10) * 10, d); };
+  // tolérance sur une incertitude-type à calculer : l'arrondi à 2 chiffres significatifs est toujours accepté
+  const tolU = u => Math.pow(10, -decimales(u)) * .51 + u * .01;
   const resultat = (nom, x, u, unite, gr) => `${nom} = ${ecrireX(x, u)} ${unite} avec l'incertitude-type u(${gr || nom}) = ${ecrireU(u)} ${unite}`;
 
   /* ============================================================
@@ -810,16 +812,17 @@
   const PLAN = [
     { n: 1, titre: 'Vocabulaire et écriture d\'un résultat', desc: 'Valeur de référence, valeur mesurée, incertitude-type, incertitude relative, loi normale ; écrire x = … avec u(x) = …', fiche: 'fiche_1',
       parties: [{ nom: 'Vocabulaire et écriture d\'un résultat', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Incertitude de type A', desc: 'Beaucoup de mesures : moyenne, écart-type et incertitude-type à la calculatrice, mode d\'emploi illustré de ta calculatrice', fiche: 'fiche_2',
+    { n: 2, titre: 'Évaluation de type A', desc: 'À savoir faire : lire la moyenne et l\'écart-type sur ta calculatrice, en déduire l\'incertitude-type d\'une mesure et celle, plus petite, de la moyenne', fiche: 'fiche_2',
       sousModules: true,
       parties: [
-        { nom: 'Incertitude de type A', slug: 'type-a', cours: 'module_2_cours', noms: { cours: 'Cours : incertitude de type A' } },
+        { nom: 'Évaluation de type A', slug: 'type-a', cours: 'module_2_cours', noms: { cours: 'Cours : évaluation de type A' } },
         { nom: 'Ma calculatrice', simulation: 'module_2_calculatrice', noms: { simulation: 'Ma calculatrice : mode d\'emploi et vérification' } },
-        { nom: 'Incertitude de type A', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Incertitude de type B et grandeur calculée', desc: 'Une seule mesure : graduation, tolérance, notice d\'un appareil (digits et pourcentage) ; grandeur calculée : formule composée ou simulation de Monte-Carlo', fiche: 'fiche_3',
+        { nom: 'Répéter une mesure', externe: { app: 'repeter-mesure', page: 'index', nom: 'Simulateur : répéter une mesure', appNom: 'Répéter une mesure' } },
+        { nom: 'Évaluation de type A', questions: 'module_2_questions' }] },
+    { n: 3, titre: 'Évaluation de type B et grandeur calculée', desc: 'Une seule mesure : graduation, tolérance, notice d\'un appareil (digits et pourcentage) ; grandeur calculée : formule composée ou simulation de Monte-Carlo', fiche: 'fiche_3',
       sousModules: true,
       parties: [
-        { nom: 'Incertitude de type B', slug: 'type-b', cours: 'module_3a_cours', noms: { cours: 'Cours a : incertitude de type B' } },
+        { nom: 'Évaluation de type B', slug: 'type-b', cours: 'module_3a_cours', noms: { cours: 'Cours a : évaluation de type B' } },
         { nom: 'Notice d\'un appareil', slug: 'notice', cours: 'module_3b_cours', noms: { cours: 'Cours b : le digit et la précision Δ' } },
         { nom: 'Notice : la bonne ligne', slug: 'ligne', cours: 'module_3b2_cours', noms: { cours: 'Cours c : choisir la bonne ligne de la notice' } },
         { nom: 'Grandeur calculée', slug: 'composee', cours: 'module_3c_cours', noms: { cours: 'Cours d : incertitude d\'une grandeur calculée' } },
@@ -833,17 +836,31 @@
         { nom: 'Exploiter un résultat', questions: 'module_4_questions' }] },
     { n: 5, titre: 'Exercices', desc: 'Situations de laboratoire et de type bac, guidées pas à pas', exercices: 'module_5', exNom: 'Exercices 1 à 7', nbEx: 7 },
   ];
-  // une autre application qui utilise ce moteur (incertitudes-sti2d/) déclare son plan avant ce fichier : window.INC_APP
+  // une autre application qui utilise ce moteur (incertitudes-sti2d/, -1re/, -2de/) déclare son plan avant ce fichier : window.INC_APP
   const APP = window.INC_APP || { nom: 'Incertitudes de mesure', id: 'incertitudes', cleEx: 'incertitudes-exercices', plan: PLAN };
   window.SOM.init(APP);
+
+  /* ============================================================
+     TEXTES COMMUNS AUX QUATRE APPLICATIONS
+     ============================================================ */
+  const UNITES = { GL: 'g·L<sup>−1</sup>', MOLL: 'mol·L<sup>−1</sup>', MS: 'm·s<sup>−1</sup>', GML: 'g·mL<sup>−1</sup>', NKG: 'N·kg<sup>−1</sup>', WM2: 'W·m<sup>−2</sup>' };
+  const DEF_U = 'u(x) estime la <b>variabilité de la mesure</b>. Elle donne une idée de l\'étendue des valeurs que l\'on peut raisonnablement donner à x.';
+  const ARRONDI = 'Le nombre de chiffres qu\'on écrit doit être en accord avec la précision de la mesure (le u).';
+  // le mot « vitesse » accompagne « célérité » en 2de et en STI2D
+  const CEL = /-(2de|sti2d)$/.test(APP.id) ? 'célérité (vitesse)' : 'célérité';
+  // ± : tolérance (ou précision) d'un appareil, jamais une incertitude-type
+  const PM = ex => `<div class="inc-eviter"><p><b class="cle-titre">Le signe ±</b></p><p>Il est marqué sur les appareils et dans leurs notices : « 10 mL ± 0,02 mL ». Il annonce la <b>tolérance</b>, aussi appelée <b>précision</b>.</p>
+      <p>Ne l'utilise jamais pour u(x). N'écris pas : ${ex}</p></div>`;
+
   const menu = cle => window.SOM.menu(cle);
   const accueil = zone => window.SOM.accueil(zone);
 
   window.INC = Object.assign(window.INC || {}, {
     MOINS, fmt, cs, sci, lire, proche, fr, demo, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC, STAT,
     question, serie, confettis, fig, monter, outil, cap, fenetre,
-    rac, carre, XB, XREF, XEXP, SIG, stats, decimales, ecrireU, ecrireX, resultat,
+    rac, carre, XB, XREF, XEXP, SIG, stats, decimales, tolU, ecrireU, ecrireX, resultat,
+    DEF_U, ARRONDI, CEL, PM,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg, svgTxt,
-  });
+  }, UNITES);
   window.INC.PLAN = APP.plan; window.INC.menu = menu; window.INC.accueil = accueil;
 })();

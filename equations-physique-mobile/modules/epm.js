@@ -35,13 +35,30 @@
      EPM.blocRappel(id)             rappel de la compétence (élément), lien vers la fiche ; EPM.monterCalc(el) : calculs illustrés
      EPM.decouverteFaits() ; EPM.marquerDecouverte(k)
      EPM.accueil(zone) ; EPM.pageSuivi(zone) ; EPM.pageFiches(zone)
+     EPM.voit(m)                    module ou bloc visible (toujours, sauf réglage du professeur dans Éléa) ; EPM.NB : questions par séance
+     EPM.choixAuto() ; EPM.choixEleve()   choix automatique en cours ; l'élève peut le changer
      EPM.el, EPM.bouton, EPM.esc, EPM.virg, EPM.pluriel, EPM.versVue, EPM.confettis
+
+   Réglages du professeur (dans Éléa seulement : Elea27/commun/elea-page.js les donne avant ce script ;
+   absents partout ailleurs, l'application est alors complète) :
+     EPM.prof = {
+       classe, classeLibre       niveau choisi ; l'élève peut-il changer de classe ?
+       comps: { <id>: true }     compétences proposées ; notees : celles qui sont notées, ou null (note des séances)
+       choix                     'eleve' (automatique ou « Je choisis »), 'auto' (toujours automatique), 'impose' (toutes, à tour de rôle)
+       nb, diff                  questions par séance ; difficulté 'p' (progressive), 1, 2 ou 3 (fixe)
+       aides: { rappel, indice, exemple, solution }                         aides pendant les séances
+       modules: { decouverte, suivi, fiches, papier, succes, visite }       ce qui est visible
+       travail()                 texte (HTML) : séances demandées et règle de la note
+     }
    ============================================================ */
 (function () {
   'use strict';
   const EPM = window.EPM = window.EPM || {};
   const C = EPM.C, R = C.R;
   const APP = 'equations-physique-mobile';
+  const P = EPM.prof || null;                       // réglages du professeur (Éléa)
+  const voit = m => !P || !!P.modules[m];
+  const NB = P ? P.nb : 5;                          // questions par séance
 
   /* ---------- Plan de l'application (sommaire, accueil, index de recherche du portail) ---------- */
   const PLAN = [
@@ -54,6 +71,18 @@
     { n: 4, titre: 'Fiches des compétences', desc: 'Chaque compétence expliquée : règle, exemple, méthode, piège.',
       parties: [{ nom: 'Fiches des compétences', cours: 'fiches', noms: { cours: 'Fiches des compétences' } }] }
   ];
+  // réglages du professeur : modules masqués retirés (les autres renumérotés), nombre de questions
+  const cleDe = m => { const pt = m.parties[0]; return pt.questions || pt.entrainement || pt.cours; };
+  if (P) {
+    for (let i = PLAN.length - 1; i >= 0; i--) if (cleDe(PLAN[i]) !== 'seance' && !voit(cleDe(PLAN[i]))) PLAN.splice(i, 1);
+    PLAN.forEach((m, i) => {
+      m.n = i + 1;
+      if (cleDe(m) === 'suivi' && !voit('succes')) m.desc = 'Les compétences que tu maîtrises et celles à travailler en priorité.';
+      if (cleDe(m) !== 'seance') return;
+      m.desc = NB + ' équations ' + (P.choix === 'impose' ? 'sur les compétences choisies par ton professeur' : 'choisies d’après ton suivi') + ', à résoudre en déplaçant les grandeurs.';
+      m.parties[0].noms.questions = 'Séance de ' + NB + ' questions';
+    });
+  }
   // sommaire sans coches (le suivi des compétences suffit), modules d'une seule page en liens directs
   SOM.init({ nom: 'Équations en physique (smartphone)', id: APP, coches: false, liensDirects: true, mobile: true, plan: PLAN });
 
@@ -114,11 +143,27 @@
     ecrire(CLE_REG, S);
     ecoutes.forEach(fn => fn(cle));
   }
-  const permise = id => C.permise(id, S.classe);
+  // compétence proposée : celles de la classe ; avec des réglages du professeur, celles qu'il a choisies
+  // (si l'élève peut changer de classe : aussi celles des classes suivantes, ou seulement celles d'une classe précédente)
+  const rangClasse = c => C.CLASSES.findIndex(x => x[0] === c);
+  function permise(id) {
+    if (!P) return C.permise(id, S.classe);
+    if (!P.classeLibre || S.classe === P.classe) return !!P.comps[id];
+    if (rangClasse(S.classe) < rangClasse(P.classe)) {      // (si aucune ne convient à cette classe : toutes celles du professeur)
+      return !!P.comps[id] && (C.permise(id, S.classe) || !C.liste.some(c => P.comps[c.id] && C.permise(c.id, S.classe)));
+    }
+    return !!P.comps[id] || (C.permise(id, S.classe) && !C.permise(id, P.classe));
+  }
+  if (P && !P.classeLibre) S.classe = P.classe;
+  // qui choisit les compétences des séances (réglage du professeur, sinon l'élève)
+  const choixEleve = () => !P || P.choix === 'eleve';
+  const impose = !!P && P.choix === 'impose';
+  const choixAuto = () => (choixEleve() ? S.auto : P.choix === 'auto');
   const NOM_CLASSE = { '2de': '2de', '1re': '1re', tle: 'Terminale' };
-  const compsChoisies = () => C.liste.filter(c => S.comps[c.id] && permise(c.id)).map(c => c.id);
+  // compétences travaillées à tour de rôle : cochées par l'élève, ou toutes celles du professeur
+  const compsChoisies = () => C.liste.filter(c => (S.comps[c.id] || !choixEleve()) && permise(c.id)).map(c => c.id);
   function resumeReglages() {
-    return ['Classe : ' + NOM_CLASSE[S.classe], S.auto ? 'Compétences : automatique' : 'Compétences : ' + pluriel(compsChoisies().length, 'choisie')];
+    return ['Classe : ' + NOM_CLASSE[S.classe], choixAuto() ? 'Compétences : automatique' : 'Compétences : ' + pluriel(compsChoisies().length, 'choisie')];
   }
   // étiquette de la classe d'une compétence (rien pour celles de 2de)
   const tagClasse = c => c.classe === '2de' ? '' : ' <span class="pm-niv">' + NOM_CLASSE[c.classe] + '</span>';
@@ -187,17 +232,21 @@
   function contenuReglages(z) {
     z.innerHTML = '';
     // la classe : compétences proposées
-    const s0 = el('div', 'pm-sect');
-    s0.appendChild(el('h4', '', 'Ma classe'));
-    s0.appendChild(segment(C.CLASSES, S.classe, v => { changer('classe', v); contenuReglages(z); }, 'Ma classe'));
-    s0.appendChild(el('p', 'pm-petit', S.classe === '2de' ? 'Sans puissance n, log, ln ni 1/x, et en combinant deux équations au plus : le reste est vu en 1re et en Terminale.'
-      : S.classe === '1re' ? 'Toutes les compétences sauf ln et e<sup>x</sup> et les combinaisons de Terminale (jusqu’à quatre équations).' : 'Toutes les compétences.'));
-    z.appendChild(s0);
+    if (!P || P.classeLibre) {
+      const s0 = el('div', 'pm-sect');
+      s0.appendChild(el('h4', '', 'Ma classe'));
+      s0.appendChild(segment(C.CLASSES, S.classe, v => { changer('classe', v); contenuReglages(z); }, 'Ma classe'));
+      if (P) s0.appendChild(el('p', 'pm-petit', 'Classe choisie par ton professeur : ' + NOM_CLASSE[P.classe] + '.'));
+      else s0.appendChild(el('p', 'pm-petit', S.classe === '2de' ? 'Sans puissance n, log, ln ni 1/x, et en combinant deux équations au plus : le reste est vu en 1re et en Terminale.'
+        : S.classe === '1re' ? 'Toutes les compétences sauf ln et e<sup>x</sup> et les combinaisons de Terminale (jusqu’à quatre équations).' : 'Toutes les compétences.'));
+      z.appendChild(s0);
+    }
     // ce que l'élève travaille
     const s1 = el('div', 'pm-sect');
     s1.appendChild(el('h4', '', 'Ce que tu travailles'));
-    s1.appendChild(segment([[1, 'Automatique (conseillé)'], [0, 'Je choisis']], S.auto ? 1 : 0, v => { changer('auto', !!+v); contenuReglages(z); }, 'Choix des compétences'));
-    if (S.auto) s1.appendChild(el('p', 'pm-petit', 'L’application choisit d’après ton suivi : d’abord les compétences de base, puis les suivantes quand leurs prérequis sont maîtrisés. Elle revient sur ce qui te pose problème et fait réviser ce que tu sais.'));
+    if (choixEleve()) s1.appendChild(segment([[1, 'Automatique (conseillé)'], [0, 'Je choisis']], S.auto ? 1 : 0, v => { changer('auto', !!+v); contenuReglages(z); }, 'Choix des compétences'));
+    if (!choixEleve() && !choixAuto()) s1.appendChild(el('p', 'pm-petit', 'Ton professeur a choisi les compétences : les séances les font travailler à tour de rôle.'));
+    else if (choixAuto()) s1.appendChild(el('p', 'pm-petit', 'L’application choisit d’après ton suivi : d’abord les compétences de base, puis les suivantes quand leurs prérequis sont maîtrisés. Elle revient sur ce qui te pose problème et fait réviser ce que tu sais.'));
     else choixComps(s1);
     z.appendChild(s1);
     // textes d'explication de l'éditeur : inutiles quand on a l'habitude
@@ -208,6 +257,7 @@
     z.appendChild(s2);
     z.appendChild(el('p', 'pm-petit', EPM.noteReglages || 'Un changement de classe ou de compétences s’applique à la prochaine séance.'));
     // visite guidée (modules/tutoriel.js, chargé sur l'accueil) : ouverte sur place, ou depuis l'accueil (index.html#visite)
+    if (!voit('visite')) return;
     const s3 = el('div', 'pm-sect');
     s3.appendChild(el('h4', '', 'Visite guidée'));
     const rv = el('a', 'btn-small', 'Revoir la visite guidée');
@@ -250,6 +300,20 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && panneau) fermerReglages(); });
 
   /* ---------- Navigation : sommaire commun + bouton Réglages ---------- */
+  // en-tête de la page selon les réglages du professeur : numéro du module, nombre de questions, aides
+  function entetePage(cle) {
+    const m = PLAN.find(x => cleDe(x) === cle), h = document.getElementById('entete');
+    const lead = document.querySelector('.app-hero-lead');
+    if (lead) lead.textContent = 'Isole une grandeur dans une formule de physique en déplaçant ses éléments du bout du doigt. ' +
+      (voit('decouverte') ? 'Commence par la découverte des méthodes, puis entraîne-toi' : 'Entraîne-toi') + ' en séances de ' + NB + ' questions : l’application suit tes compétences.';
+    if (!m || !h) return;
+    const b = h.querySelector('.er-badge');
+    if (b) b.textContent = b.textContent.replace(/MODULE \d+/, 'MODULE ' + m.n);
+    if (cle !== 'seance') return;
+    h.querySelector('.er-titre').textContent = 'Séance de ' + NB + ' questions';
+    h.querySelector('.er-contexte').innerHTML = 'Isole la grandeur demandée en <b>déplaçant les éléments</b> de l’équation : chaque étape est vérifiée.' +
+      (P.aides.rappel || P.aides.indice || P.aides.exemple ? ' Les <b>aides</b> sont là pendant toute la question.' : '');
+  }
   function fermerSommaire() {
     const h = document.documentElement;
     if (!h.classList.contains('som-ouvert')) return;
@@ -259,6 +323,7 @@
   }
   function menu(cle) {
     SOM.menu(cle);
+    if (P) entetePage(cle);
     const nav = document.getElementById('app-nav');
     if (!nav) return;
     // ordinateur : dans le sommaire, sous le nom de l'application
@@ -334,7 +399,7 @@
     const s = stats(id);
     let st;
     if (s.n) st = s.taux >= 0.8 ? (s.n >= MIN_OCC ? 'm' : 'e') : s.taux >= 0.5 ? 'f' : 't';
-    else st = prerequisOk(id, memo) ? 'n' : 'v';
+    else st = impose || prerequisOk(id, memo) ? 'n' : 'v';      // compétences imposées : pas de prérequis à attendre
     memo[id] = st;
     return st;
   }
@@ -361,19 +426,19 @@
     if (s.n < 2 || s.taux < 0.6) return 1;
     return s.taux < 0.8 || s.n < MIN_OCC ? 2 : 3;
   }
-  /* Plan d'une séance de 5 questions : [{ comp, raison }]
+  /* Plan d'une séance de NB questions (5, ou le choix du professeur) : [{ comp, raison }]
      - ids donnés (adresse #comp=…) ou réglage « Je choisis » : ces compétences, à tour de rôle
-       (plus de 5 : les 5 vues le moins récemment, les autres viennent aux séances suivantes) ;
+       (plus de NB : les NB vues le moins récemment, les autres viennent aux séances suivantes) ;
      - automatique : compétences de la classe dont les prérequis sont maîtrisés. D'abord celles à
        retravailler, sinon une nouvelle compétence (la plus basse dans la progression) ; 3 ou 4 questions
-       dessus, une autre compétence à travailler ou nouvelle, et une compétence maîtrisée à réviser. */
+       sur 5 dessus, une autre compétence à travailler ou nouvelle, et une compétence maîtrisée à réviser. */
   function planSeance(ids) {
     const memo = {}, st = id => statut(id, memo);
-    const choisis = ids && ids.length ? ids.filter(id => R[id]) : (!S.auto ? compsChoisies() : []);
+    const choisis = ids && ids.length ? ids.filter(id => R[id]) : (!choixAuto() ? compsChoisies() : []);
     const plan = [];
     if (choisis.length) {
-      const l = choisis.slice().sort((a, b) => (choisis.length > 5 ? stats(a).der - stats(b).der : 0) || R[a].niveau - R[b].niveau);
-      for (let i = 0; plan.length < 5; i++) plan.push({ comp: l[i % l.length], raison: 'choisie' });
+      const l = choisis.slice().sort((a, b) => (choisis.length > NB ? stats(a).der - stats(b).der : 0) || R[a].niveau - R[b].niveau);
+      for (let i = 0; plan.length < NB; i++) plan.push({ comp: l[i % l.length], raison: 'choisie' });
       return plan.sort((a, b) => R[a.comp].niveau - R[b.comp].niveau);
     }
     const cand = C.liste.filter(c => permise(c.id) && prerequisOk(c.id, memo));
@@ -387,11 +452,13 @@
     if (!F.length && M.length) F.push({ comp: M.shift().id, raison: 'révision' });
     if (!F.length) F.push({ comp: C.liste[0].id, raison: 'nouvelle' });
     const rev = M.length ? { comp: M[0].id, raison: 'révision' } : null;
-    const n1 = F.length > 1 ? 3 : (rev ? 4 : 5);
-    for (let i = 0; i < n1; i++) plan.push(F[0]);
-    if (F.length > 1) for (let i = 0; i < (rev ? 1 : 2); i++) plan.push(F[1]);
-    if (rev) plan.push(rev);
-    return plan.slice(0, 5).map(p => Object.assign({}, p)).sort((a, b) => R[a.comp].niveau - R[b.comp].niveau);
+    // pour 5 questions : révision 1, deuxième compétence 1 (2 sans révision), le reste sur la première
+    const un = Math.max(1, Math.round(NB / 5));
+    const n3 = rev ? un : 0, n2 = F.length > 1 ? (rev ? un : Math.max(1, Math.round(2 * NB / 5))) : 0;
+    for (let i = 0; i < NB - n2 - n3; i++) plan.push(F[0]);
+    for (let i = 0; i < n2; i++) plan.push(F[1]);
+    for (let i = 0; i < n3; i++) plan.push(M[i] ? { comp: M[i].id, raison: 'révision' } : rev);
+    return plan.map(p => Object.assign({}, p)).sort((a, b) => R[a.comp].niveau - R[b.comp].niveau);
   }
   const notes = () => suivi.notes.slice();
 
@@ -415,27 +482,33 @@
   function blocRappel(id) {
     const c = R[id], b = el('div', 'pm-rappel');
     b.innerHTML = '<p class="pm-rappel-t">' + c.titre + '</p>' + contenuHTML(c) +
-      '<a class="pm-lien-fiche" href="fiches.html#' + id + '" target="_blank" rel="noopener">Voir la fiche ↗</a>';
+      (voit('fiches') ? '<a class="pm-lien-fiche" href="fiches.html#' + id + '" target="_blank" rel="noopener">Voir la fiche ↗</a>' : '');
     return b;
   }
 
   /* =====================================================================
      Accueil de l'application
      ===================================================================== */
-  const cleDe = m => { const pt = m.parties[0]; return pt.questions || pt.entrainement || pt.cours; };
+  // ce que le professeur demande (Éléa) : séances et règle de la note
+  function blocTravail() {
+    const t = P && P.travail ? P.travail() : '';
+    return t ? el('div', 'callout callout-accent pm-conseil pm-travail', t) : null;
+  }
   function accueil(zone) {
     zone.innerHTML = '';
+    const tr = blocTravail();
+    if (tr) zone.appendChild(tr);
     // conseil : la Découverte d'abord, puis les séances
     const nf = decouverteFaits().length, nd = EPM.DECOUVERTE ? EPM.DECOUVERTE.length : 19;
     const conseil = el('div', 'callout callout-accent pm-conseil');
     conseil.innerHTML = nf >= nd ? '<b>Découverte terminée.</b> Entraîne-toi maintenant avec les séances de résolution : l’application choisit les compétences à travailler.'
       : '<b>Par où commencer ?</b> Fais d’abord la <b>Découverte des méthodes</b> : chaque équation montre une règle, une à la fois. Entraîne-toi ensuite avec les <b>séances de résolution</b>.';
-    zone.appendChild(conseil);
+    if (voit('decouverte')) zone.appendChild(conseil);
     // les modules : chaque ligne ouvre directement la page du module
     const liste = el('div', 'som-modules');
     PLAN.forEach(m => {
       const d = el('div', 'som-module');
-      const cpt = m.n === 1 ? '<span class="som-compte">' + nf + '/' + nd + '</span>' : '';
+      const cpt = cleDe(m) === 'decouverte' ? '<span class="som-compte">' + nf + '/' + nd + '</span>' : '';
       const a = el('a', 'som-ligne', '<span class="som-badge">' + m.n + '</span><span class="som-ligne-t">' + esc(m.titre) + '<small>' + esc(m.desc) + '</small></span>' + cpt +
         '<span class="som-chev" aria-hidden="true">›</span>');
       a.href = 'modules/' + cleDe(m) + '.html';
@@ -484,21 +557,23 @@
     const memo = {}, st = id => statut(id, memo);
     const nb = suivi.notes.length;
     const ctx = document.querySelector('#entete .er-contexte');
-    if (ctx) ctx.innerHTML = nb ? 'Calculé sur tes <b>' + pluriel(nb, 'séance') + '</b> (les 10 dernières questions de chaque compétence). Une compétence se débloque quand ses prérequis sont maîtrisés.'
-      : 'Fais la Découverte puis tes premières séances : chaque question est rangée avec sa compétence. Une compétence se débloque quand ses prérequis sont maîtrisés.';
+    const debloque = impose ? '' : ' Une compétence se débloque quand ses prérequis sont maîtrisés.';
+    if (ctx) ctx.innerHTML = nb ? 'Calculé sur tes <b>' + pluriel(nb, 'séance') + '</b> (les 10 dernières questions de chaque compétence).' + debloque
+      : (voit('decouverte') ? 'Fais la Découverte puis tes premières séances' : 'Fais tes premières séances') + ' : chaque question est rangée avec sa compétence.' + debloque;
     zone.innerHTML = '';
     // priorités
     const pr = el('div', 'er-card pm-prio');
     pr.appendChild(el('h3', 'pm-h3', 'À travailler en priorité'));
-    const P = priorites();
-    if (P.length) {
+    const L3 = priorites();
+    if (L3.length) {
       const ol = el('ol', 'pm-prio-l');
-      P.forEach(id => ol.appendChild(el('li', '', '<b>' + R[id].titre + '</b> <span class="pm-petit">· ' + LIBS[st(id)].toLowerCase() + ' · ' + Math.round(taux(id) * 100) + ' %</span> <a class="pm-lien-fiche" href="fiches.html#' + id + '">fiche</a>')));
+      L3.forEach(id => ol.appendChild(el('li', '', '<b>' + R[id].titre + '</b> <span class="pm-petit">· ' + LIBS[st(id)].toLowerCase() + ' · ' + Math.round(taux(id) * 100) + ' %</span>' + (voit('fiches') ? ' <a class="pm-lien-fiche" href="fiches.html#' + id + '">fiche</a>' : ''))));
       pr.appendChild(ol);
-    } else pr.appendChild(el('p', 'pm-petit', nb ? 'Aucune compétence fragile pour l’instant : continue avec le mode automatique.' : 'Tes priorités apparaîtront ici après quelques séances.'));
+    } else pr.appendChild(el('p', 'pm-petit', nb ? 'Aucune compétence fragile pour l’instant : continue avec ' + (choixEleve() ? 'le mode automatique.' : 'les séances.') : 'Tes priorités apparaîtront ici après quelques séances.'));
     const r = el('div', 'pm-rangee pm-prio-b');
-    const a = el('a', 'btn-primary', P.length ? 'Séance sur ces compétences →' : 'Commencer une séance →');
-    a.href = 'seance.html' + (P.length ? '#comp=' + P.join(',') : '');
+    const cible = L3.length && choixEleve();            // compétences choisies par le professeur : séance ordinaire
+    const a = el('a', 'btn-primary', cible ? 'Séance sur ces compétences →' : 'Commencer une séance →');
+    a.href = 'seance.html' + (cible ? '#comp=' + L3.join(',') : '');
     r.appendChild(a);
     const der = suivi.notes.slice(-7).map(x => x[2]);
     if (der.length) r.appendChild(el('span', 'pm-petit pm-notes', 'Dernières notes : ' + der.slice(-3).map(virg).join(' · ') + ' /20 ' + courbe(der)));
@@ -511,6 +586,8 @@
     tete.appendChild(el('span', 'pm-tag', 'Classe : ' + NOM_CLASSE[S.classe]));
     c.appendChild(tete);
     const ordre = ['m', 'e', 'f', 't', 'n', 'v'];
+    // le professeur ne note pas toutes les compétences affichées (Éléa) : celles qu'il note sont signalées
+    const signale = P && P.notees && C.liste.some(x => permise(x.id) && !P.notees[x.id]);
     C.familles.forEach(f => {
       const Lc = C.liste.filter(x => x.famille === f.id && permise(x.id));
       if (!Lc.length) return;
@@ -530,7 +607,7 @@
       const cc = el('div', 'pm-grp-c');
       Lc.forEach(x => {
         const s = st(x.id);
-        const l = el('div', 'pm-ligne-r' + (s === 'v' ? ' pm-plus-tard' : ''), '<span class="pm-puce pm-s-' + s + '" aria-hidden="true"></span><span>' + x.titre + tagClasse(x) +
+        const l = el('div', 'pm-ligne-r' + (s === 'v' ? ' pm-plus-tard' : ''), '<span class="pm-puce pm-s-' + s + '" aria-hidden="true"></span><span>' + x.titre + tagClasse(x) + (signale && P.notees[x.id] ? ' <span class="pm-niv pm-notee">notée</span>' : '') +
           ' <span class="pm-sr">(' + LIBS[s].toLowerCase() + ')</span></span><span class="pm-pct">' + (s === 'v' ? 'plus tard' : s === 'n' ? 'pas encore vue'
           : Math.round(taux(x.id) * 100) + ' % <small>(' + pluriel(stats(x.id).n, 'question') + ')</small>') + '</span>');
         if (s === 'v') l.title = 'D’abord : ' + prerequisDe(x.id).filter(p => st(p) !== 'm').map(p => R[p].titre.replace(/<[^>]+>/g, '')).join(' ; ');
@@ -539,12 +616,12 @@
       g.appendChild(cc);
       c.appendChild(g);
     });
-    c.appendChild(el('div', 'pm-legende', ordre.map(s => '<span><span class="pm-puce pm-s-' + s + '" aria-hidden="true"></span>' + LIBS[s] + '</span>').join('')));
-    c.appendChild(el('p', 'pm-petit', 'Maîtrisée : au moins 80 % de réussite sur les 10 dernières questions (4 questions au moins ; avant, elle est « en bonne voie »). Une question compte 1 si elle est résolue sans erreur, 0,5 après une erreur, 0 si tu as affiché la solution. Une compétence n’est proposée en mode automatique que si ses prérequis sont maîtrisés.'
-      + (S.classe !== 'tle' ? ' Les compétences de ' + (S.classe === '2de' ? '1re et de Terminale' : 'Terminale') + ' apparaissent si tu changes ta classe dans les réglages.' : '')));
+    c.appendChild(el('div', 'pm-legende', ordre.filter(s => s !== 'v' || !impose).map(s => '<span><span class="pm-puce pm-s-' + s + '" aria-hidden="true"></span>' + LIBS[s] + '</span>').join('')));
+    c.appendChild(el('p', 'pm-petit', 'Maîtrisée : au moins 80 % de réussite sur les 10 dernières questions (4 questions au moins ; avant, elle est « en bonne voie »). Une question compte 1 si elle est résolue sans erreur, 0,5 après une erreur, 0 si tu as ' + (P && !P.aides.solution ? 'passé la question' : 'affiché la solution') + '.' + (impose ? '' : ' Une compétence n’est proposée en mode automatique que si ses prérequis sont maîtrisés.')
+      + (S.classe !== 'tle' && (!P || P.classeLibre) ? ' Les compétences de ' + (S.classe === '2de' ? '1re et de Terminale' : 'Terminale') + ' apparaissent si tu changes ta classe dans les réglages.' : '')));
     zone.appendChild(c);
     // succès, après les compétences (modules/mes-succes.js) ; adresse suivi.html#succes : amenés à l'écran
-    if (typeof EPM.carteSucces === 'function') {
+    if (typeof EPM.carteSucces === 'function' && voit('succes')) {
       zone.appendChild(EPM.carteSucces());
       if (location.hash === '#succes' && !pageSuivi.vu) { pageSuivi.vu = true; setTimeout(() => versVue(document.getElementById('succes'), 'start'), 60); }
     }
@@ -567,12 +644,16 @@
      Fiches des compétences (pastilles des familles, compétences en lignes dépliables)
      ===================================================================== */
   function pageFiches(zone) {
-    const FI = { choix: C.familles[0].id, comp: null };
+    // réglages du professeur : seulement les compétences proposées (et celle demandée par l'adresse)
+    const montree = c => !P || permise(c.id) || FI.comp === c.id;
+    const familles = () => C.familles.filter(f => C.liste.some(c => c.famille === f.id && montree(c)));
+    const FI = { choix: null, comp: null };
+    FI.choix = familles()[0].id;
     // adresse fiches.html#AD (famille) ou #AD2 (compétence ouverte)
     function lireAncre() {
       const h = decodeURIComponent(location.hash.slice(1));
       if (R[h]) { FI.choix = R[h].famille; FI.comp = h; }
-      else if (C.familles.some(f => f.id === h)) { FI.choix = h; FI.comp = null; }
+      else if (familles().some(f => f.id === h)) { FI.choix = h; FI.comp = null; }
     }
     function ligneComp(c) {
       const d = el('div', 'pm-fr' + (FI.comp === c.id ? ' ouvert' : ''));
@@ -587,14 +668,15 @@
       t.setAttribute('aria-expanded', FI.comp === c.id);
       d.appendChild(t);
       if (FI.comp === c.id) {
-        const pre = c.prerequis.length ? '<p class="pm-petit">Avant : ' + c.prerequis.map(p => '<a class="pm-lien-fiche" href="#' + p + '">' + R[p].titre + '</a>').join(' · ') + '</p>' : '';
+        const avant = P ? prerequisDe(c.id) : c.prerequis;
+        const pre = avant.length ? '<p class="pm-petit">Avant : ' + avant.map(p => '<a class="pm-lien-fiche" href="#' + p + '">' + R[p].titre + '</a>').join(' · ') + '</p>' : '';
         const x = el('div', 'pm-fr-c', contenuHTML(c) + '<div class="pm-piege"><b class="cle-titre">Attention.</b> ' + c.piege + '</div>' + pre);
         const r = el('div', 'pm-rangee');
         const a = el('a', 'btn-secondary pm-pt', 'M’entraîner sur cette compétence →');
         a.href = 'seance.html#comp=' + c.id;
-        r.appendChild(a);
+        if (!P || (choixEleve() && permise(c.id))) r.appendChild(a);
         const k = EPM.DECOUVERTE ? EPM.DECOUVERTE.findIndex(p => (p.co ? p.comp === c.id : EPM.B.parCle[p.cle] && EPM.B.parCle[p.cle].cible.comp === c.id)) : -1;
-        if (k >= 0) { const b = el('a', 'btn-small', 'Voir dans la Découverte'); b.href = 'decouverte.html#' + (k + 1); r.appendChild(b); }
+        if (k >= 0 && voit('decouverte')) { const b = el('a', 'btn-small', 'Voir dans la Découverte'); b.href = 'decouverte.html#' + (k + 1); r.appendChild(b); }
         x.appendChild(r);
         d.appendChild(x);
       }
@@ -604,7 +686,7 @@
       zone.innerHTML = '';
       const ch = el('div', 'pm-chips');
       ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', 'Familles de compétences');
-      C.familles.forEach(f => {
+      familles().forEach(f => {
         const b = bouton('', esc(f.nom), () => { FI.choix = f.id; FI.comp = null; history.replaceState(null, '', '#' + f.id); dessiner(); });
         b.setAttribute('aria-pressed', f.id === FI.choix);
         ch.appendChild(b);
@@ -615,7 +697,7 @@
       c.appendChild(el('h3', 'pm-h3', esc(f.nom)));
       c.appendChild(el('p', 'pm-intro', esc(f.desc)));
       const g = el('div', 'pm-liste-r');
-      C.liste.filter(x => x.famille === f.id).forEach(x => g.appendChild(ligneComp(x)));
+      C.liste.filter(x => x.famille === f.id && montree(x)).forEach(x => g.appendChild(ligneComp(x)));
       c.appendChild(g);
       zone.appendChild(c);
       monterCalc(zone);                                            // calculs illustrés et flèches (fiche ouverte)
@@ -628,7 +710,7 @@
   }
 
   Object.assign(EPM, {
-    PLAN, LIBS, NOM_CLASSE, el, bouton, esc, virg, pluriel, versVue, confettis, monterCalc,
+    PLAN, NB, voit, choixAuto, choixEleve, blocTravail, LIBS, NOM_CLASSE, el, bouton, esc, virg, pluriel, versVue, confettis, monterCalc,
     menu, reglages: () => S, regler: changer, ouvrirReglages, fermerReglages, surReglages: fn => ecoutes.push(fn), resumeReglages, compsChoisies, choixComps, permise,
     enregistrer, statut: id => statut(id), taux, stats, priorites, planSeance, niveauDe, notes, blocRappel, contenuHTML,
     decouverteFaits, marquerDecouverte, accueil, pageSuivi, pageFiches

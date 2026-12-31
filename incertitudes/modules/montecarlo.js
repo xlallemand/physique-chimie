@@ -65,9 +65,9 @@
   function simMonteCarlo(zone) {
     const bilan = `<div class="inc-bilan">
       <div class="cle"><p>Le programme tire au hasard chaque grandeur mesurée autour de sa valeur, calcule le résultat, et recommence un très grand nombre de fois.</p></div>
-      <div class="cle"><p>Je fournis la valeur et l'incertitude-type, ou la tolérance : u = ${fr('tolérance', rac('3'))}.</p></div>
+      <div class="cle"><p>Fournis la valeur et l'incertitude-type, ou la tolérance (ou précision) Δ : u = ${fr('Δ', rac('3'))}.</p></div>
       <div class="cle"><p>Moyenne des résultats → G. Écart-type des résultats → u(G).</p></div>
-      <div class="cle"><p>Pour diminuer u(G), j'agis sur la grandeur qui a la plus grande incertitude relative. Souvent, il suffit de la rendre plus grande.</p></div></div>`;
+      <div class="cle"><p>Pour diminuer u(G), agis sur la grandeur qui a la plus grande incertitude relative. Souvent, il suffit de la rendre plus grande.</p></div></div>`;
     let ctx = null, part = 1, anim = 0, trame = 0, pret = false;
     const C_ = INC.cadre(zone, {
       badge: 'MODULE 3 · SIMULATEUR', titre: 'Monte-Carlo', cls: 'inc-sim-mc',

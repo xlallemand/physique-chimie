@@ -4,7 +4,7 @@
    Situations du même type que celles du bac STI2D, avec des valeurs inventées (ce ne sont pas les données des sujets).
      1. batterie d'un robot : type A, conformité           2. passage d'un train : moyenne, σ donné, chiffres significatifs
      3. température d'une boisson : deux notices            4. dégivrage : notice d'un multimètre, choix du calibre
-     5. poêle à granulés : wattmètre, écart (seule question avec P ± u(P))       6. douche solaire : solarimètre, comparer deux mesures
+     5. poêle à granulés : wattmètre, écart        6. douche solaire : solarimètre, comparer deux mesures
      7. effaroucheur d'oiseaux : outil numérique            8. rendement d'un panneau : outil, source, amélioration
      9. trou de forage : relation fournie                   10. électrolyseur : compatibilité, rôle de u
      11. panneau photovoltaïque : type A, écart en nombre d'incertitudes-types, interprétation
@@ -21,12 +21,12 @@
   const res = (q, nom, x, u, unite, correction, opts) => Object.assign({ type: 'resultat', q, nom, x, u, unite, correction }, opts);
   const grille = (q, lignes, correction) => ({ type: 'grille', q, options: [o('o', 'oui'), o('n', 'non')], lignes: lignes.map((l, i) => ({ id: i, label: l[0], bonne: l[1], indice: l[2] })), correction });
   const corr = p => { const c = Object.assign({}, p, { correction: p.solution }); delete c.solution; return c; };
-  const zs = (C, q) => corr(INC.partieZ(C, q)), conclure = (C, q) => corr(INC.partieConclure(C, q));
+  const zs = (C, q) => corr(INC.partieZ(C, q)), conclure = (C, q) => corr(INC.partieConclureZ(C, q));
   const uDelta = (gr, d, aff, U) => nombre(`Calcule u(${gr}).`, `u(${gr}) =`, d / Math.sqrt(3), U, aff, demo([`u(${gr}) = ${fr(fmt(+d.toPrecision(3)), rac('3'))}`, `= ${aff} ${U}`]), { diag: v => (proche(v, d, .02) ? 'C\'est Δ : divise par √3.' : proche(v, d / 3, .02) ? 'Divise par √3, pas par 3.' : '') });
 
   /* ---------- 1. Batterie d'un robot ---------- */
   const E1 = stats([12.58, 12.61, 12.55, 12.63, 12.57, 12.60, 12.54, 12.59, 12.62, 12.56]);
-  const C1 = { n: 'U', x: 12.585, r: 12.6, u: .0096, U: 'V', d: 3, nr: 'la valeur attendue', nx: 'la moyenne des mesures', oui: 'La batterie est conforme.', non: 'La batterie n\'est pas conforme.' };
+  const C1 = { n: 'U', x: 12.585, r: 12.6, u: .0096, U: 'V', d: 3, nr: 'la valeur de référence', nx: 'la moyenne des mesures', oui: 'La batterie est conforme.', non: 'La batterie n\'est pas conforme.' };
   const ex1 = { id: '1', groupe: 'a', titre: 'La batterie d\'un robot', desc: 'Dix tensions à traiter à la calculatrice, puis conclure sur la conformité',
     contexte: `<p>On mesure dix fois la tension à vide U de la batterie d'un robot.</p>${ecrireSerie(E1.L, 2)}<p class="er-petit">Valeurs en V, n = 10.</p><p>Pour une batterie conforme, la valeur de référence est 12,600 V.</p>`,
     parties: () => partiesSerie(E1, { unite: 'V', nom: 'U', moy: 'Ū', dec: 2, correction: true }).concat([
@@ -74,7 +74,7 @@
     contexte: `<p>Un wattmètre mesure la puissance P de la résistance d'allumage d'un poêle.</p>${INC.figEcran({ val: '1262', unite: 'W', nom: 'Wattmètre', digit: false })}<p>Notice : Δ = ± (1 % + 5 digits).</p><p>Formule fournie : ${FU('P')}</p><p>On a aussi mesuré U = 230 V et I = 5,42 A.</p>`,
     parties: () => [
       Object.assign(corr(P5.delta), { q: 'Détermine la précision Δ du wattmètre.' }), uDelta('P', INC.precision(N5), '10', 'W'),
-      res('Le sujet impose une écriture déconseillée : « Écrire la puissance sous la forme P ± u(P). »', 'P', 1262, INC.uNotice(N5), 'W', '<p class="inc-res">P = 1 262 ± 10 W</p><p>À éviter quand l\'énoncé ne l\'impose pas. Écris plutôt :</p><p class="inc-res">P = 1 262 W avec l\'incertitude-type u(P) = 10 W</p>', { pm: true }),
+      res('Écris le résultat.', 'P', 1262, INC.uNotice(N5), 'W', '<p class="inc-res">P = 1 262 W avec l\'incertitude-type u(P) = 10 W</p>'),
       nombre('Calcule U × I.', 'U × I =', 230 * 5.42, 'W', '1 247', demo(['230 × 5,42 = 1 247 W']), { rel: .001 }),
       zs(C5, 'Estime l\'écart entre U × I et P en nombre d\'incertitudes-types.'),
       choix('Conclus et interprète.', [['r', 'z ≤ 2 : P et U × I sont compatibles, la relation P = U × I est vérifiée pour cette résistance.'], ['n', 'z > 1 : P et U × I ne sont pas compatibles, le wattmètre est en panne.'], ['d', 'Il y a 15 W d\'écart : la relation P = U × I est fausse.']], 'r', '<p>L\'écart de 15 W s\'explique par l\'incertitude de mesure.</p>', { indices: { n: 'Le seuil est 2.', d: '15 W, c\'est seulement 1,5 incertitude-type.' } })] };
@@ -90,11 +90,11 @@
       choix('Justifie que la puissance surfacique est la même pour les deux mesures.', [['b', 'z = 0,93 ≤ 2 : les deux mesures sont compatibles.'], ['p', '786 et 812 sont des nombres proches.'], ['m', 'C\'est le même Soleil.']], 'b', '<p>L\'écart est plus petit que 2 incertitudes-types : il s\'explique par l\'incertitude de mesure.</p>', { indices: { p: '« Proches » ne suffit pas : compare l\'écart à l\'incertitude-type.', m: 'L\'éclairement change au cours de la journée. Utilise les mesures.' } })] };
 
   /* ---------- 7. Effaroucheur d'oiseaux ---------- */
-  const S7 = { id: 'effaroucheur', titre: 'Vitesse du son', G: 'v', unite: MS, formule: `v = ${fr('d', 'Δt')}`, desc: '', calc: v => v.d / v.dt * 1000,
+  const S7 = { id: 'effaroucheur', titre: 'Célérité (vitesse) du son', G: 'v', unite: MS, formule: `v = ${fr('d', 'Δt')}`, desc: '', calc: v => v.d / v.dt * 1000,
     gr: [{ id: 'd', nom: 'd', unite: 'm', x: 12, u: .012, d: .02, xt: '12,00', ut: '0,012', dt: '0,020', src: 'télémètre' }, { id: 'dt', nom: 'Δt', unite: 'ms', x: 35.1, u: .4, xt: '35,1', ut: '0,40', src: 'oscilloscope' }], faible: 'dt' };
   const C7 = { n: 'v', x: 341.9, r: 340, u: 3.9, U: MS, d: 1, nr: 'la valeur de référence', nx: 'la valeur mesurée', oui: 'La mesure est validée.', non: 'La mesure n\'est pas validée.' };
-  const ex7 = { id: '7', groupe: 'b', titre: 'L\'effaroucheur d\'oiseaux', desc: 'Vitesse du son avec l\'outil numérique, validité, amélioration',
-    contexte: `<p>Un effaroucheur émet un son. Deux micros séparés de la distance d le reçoivent avec un décalage Δt : v = ${fr('d', 'Δt')}.</p><p>d = 12,00 m, précision Δ = 0,020 m, u(d) = 0,012 m</p><p>Δt = 35,1 ms, u(Δt) = 0,40 ms</p><p>L'outil convertit lui-même les millisecondes en secondes.</p><p>Valeur de référence : 340 ${MS}.</p>`,
+  const ex7 = { id: '7', groupe: 'b', titre: 'L\'effaroucheur d\'oiseaux', desc: 'Célérité (vitesse) du son avec l\'outil numérique, validité, amélioration',
+    contexte: `<p>Un effaroucheur émet un son. Deux micros séparés de la distance d le reçoivent avec un décalage Δt : v = ${fr('d', 'Δt')}.</p><p>d = 12,00 m, précision Δ = 0,020 m, u(d) = 0,012 m</p><p>Δt = 35,1 ms, u(Δt) = 0,40 ms</p><p>L'outil convertit lui-même les millisecondes en secondes.</p><p>Il fait 15 °C. Valeur de référence à cette température : 340 ${MS}.</p>`,
     parties: () => INC.partiesOutil(S7).concat([zs(C7, 'Avec v = 341,9 m·s<sup>−1</sup> et u(v) = 3,9 m·s<sup>−1</sup>, calcule l\'écart avec la référence en nombre d\'incertitudes-types.'), conclure(C7, 'La mesure est-elle validée ?'), INC.partiePoids(S7),
       grille('Ces modifications réduisent-elles nettement u(v) ?', [['Éloigner les deux micros', 'o', 'Δt est plus grande avec la même u(Δt) : son incertitude relative diminue.'], ['Mesurer d au millimètre', 'n', 'd ne pèse presque rien : 0,1 % contre 1,1 %.'], ['Faire 10 mesures de Δt et prendre la moyenne', 'o', 'L\'incertitude-type est divisée par √10.']], '<p>Il faut agir sur Δt, la source principale.</p>')]) };
 

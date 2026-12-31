@@ -22,7 +22,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 4 · COURS</span>
     <h2 class="er-titre">Sources d'erreur et amélioration du protocole</h2>
-    <p class="er-contexte">Pour améliorer une mesure, inutile de tout changer : il faut d'abord trouver la source d'erreur <b>qui pèse le plus</b>.</p>
+    <p class="er-contexte">Pour améliorer une mesure, inutile de tout changer : trouve d'abord la source d'erreur <b>qui pèse le plus</b>.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -39,8 +39,8 @@ const TI = COMPOSEES[2], R = relatives(TI, valeurs(TI), incert(TI));
 function etape1(c_) {
   const carte = c_.carte('1. Quelle source pèse le plus ?');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>On calcule l'<b>incertitude relative</b> ${fr('u(x)', 'x')} de chaque grandeur mesurée. La plus grande désigne la source d'erreur qui pèse le plus.</p></div>
-      <p>On ne compare pas directement les incertitudes-types : 0,1 mL et 0,0005 ${MOLL} n'ont pas la même unité.</p>
+      <div class="cle"><p>Calcule l'<b>incertitude relative</b> ${fr('u(x)', 'x')} de chaque grandeur mesurée. La plus grande désigne la source d'erreur qui pèse le plus.</p></div>
+      <p>Ne compare pas directement les incertitudes-types : 0,1 mL et 0,0005 ${MOLL} n'ont pas la même unité.</p>
     </div>
     ${exemple(`<p>Titrage : c<sub>B</sub> = 0,100 ${MOLL}, u(c<sub>B</sub>) = 0,0005 ${MOLL}</p><p>V<sub>E</sub> = 12,4 mL, u(V<sub>E</sub>) = 0,10 mL</p><p>V<sub>A</sub> = 10,0 mL, u(V<sub>A</sub>) = 0,012 mL</p>
       ${demo([`${fr('u(c<sub>B</sub>)', 'c<sub>B</sub>')} = ${fr('0,0005', '0,100')} = 0,50 %`, `${fr('u(V<sub>E</sub>)', 'V<sub>E</sub>')} = ${fr('0,10', '12,4')} = 0,81 %`, `${fr('u(V<sub>A</sub>)', 'V<sub>A</sub>')} = ${fr('0,012', '10,0')} = 0,12 %`])}
@@ -54,12 +54,12 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Améliorer le protocole');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>On agit d'abord sur la source qui pèse le plus. Trois moyens :</p>
-        <p><b class="cle-titre">Un meilleur instrument</b> : plus petite graduation ou tolérance (pipette jaugée plutôt qu'éprouvette).</p>
+      <div class="cle"><p>Agis d'abord sur la source qui pèse le plus. Trois moyens :</p>
+        <p><b class="cle-titre">Un meilleur instrument</b> : plus petite graduation, ou tolérance (précision) plus petite (pipette jaugée plutôt qu'éprouvette).</p>
         <p><b class="cle-titre">Une plus grande valeur mesurée</b> : u(x) reste la même, ${fr('u(x)', 'x')} diminue (20 oscillations plutôt qu'une).</p>
         <p><b class="cle-titre">Plusieurs mesures</b> : la moyenne de n mesures a une incertitude-type divisée par ${INC.rac('n')}.</p></div>
     </div>
-    ${exemple(`<p>Titrage précédent : la source principale est V<sub>E</sub> (0,81 %). On peut :</p>
+    ${exemple(`<p>Titrage précédent : la source principale est V<sub>E</sub> (0,81 %). Trois possibilités :</p>
       <ul class="inc-liste"><li>verser goutte à goutte près de l'équivalence, ou utiliser une burette mieux graduée ;</li><li>diluer la solution titrante pour verser un plus grand volume V<sub>E</sub> ;</li><li>recommencer le titrage plusieurs fois et faire la moyenne.</li></ul>
       <p>Changer la pipette de V<sub>A</sub> (0,12 %) ne servirait presque à rien.</p>`)}`);
   c_.aToi(carte, [{ titre: 'Célérité du son, suite', enonce: '<p>La durée Δt pèse le plus (1,1 % contre 0,17 % pour la distance).</p>', parties: [
@@ -73,8 +73,8 @@ function etape2(c_) {
 }
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Je compare les incertitudes <b>relatives</b> : la plus grande désigne la source principale.</p></div>
-    <div class="cle"><p>J'améliore cette source : meilleur instrument, plus grande valeur mesurée, ou plusieurs mesures.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Compare les incertitudes <b>relatives</b> : la plus grande désigne la source principale.</p></div>
+    <div class="cle"><p>Améliore cette source : meilleur instrument, plus grande valeur mesurée, ou plusieurs mesures.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions du module 4 →</a><a class="btn-secondary" style="text-decoration:none" href="fiche_4.html">Fiche récapitulative</a><a class="btn-secondary" style="text-decoration:none" href="module_5.html">Exercices</a></div>`);
   return carte;
 }

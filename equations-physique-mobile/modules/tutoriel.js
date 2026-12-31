@@ -42,6 +42,7 @@
   const APP = 'equations-physique-mobile';
   const CLE = APP + '-tutoriel';
   const el = EPM.el;
+  const P = EPM.prof || null;                     // réglages du professeur (Éléa), voir epm.js
 
   function lire() { try { const v = JSON.parse(localStorage.getItem(CLE)); return v && typeof v === 'object' ? v : null; } catch (e) { return null; } }
   function ecrire(v) { try { localStorage.setItem(CLE, JSON.stringify(v)); } catch (e) { /* stockage indisponible : la visite marche pour cette page */ } }
@@ -64,15 +65,16 @@
   // data-z : écran(s) de la visite où la zone est entourée (les autres zones sont grisées)
   function imageMenu() {
     const ligne = (n, t, zone) => '<div class="tu-m-ligne tu-g" data-z="' + zone + '"><span class="tu-m-num">' + n + '</span><span class="tu-m-st">' + t + '</span><span class="tu-m-chev">›</span></div>';
-    const P = EPM.PLAN || [];
-    const nom = k => (P[k] && P[k].titre) || ['Découverte des méthodes', 'Séance de résolution', 'Mon suivi', 'Fiches des compétences'][k];
+    // modules du plan (sans ceux que le professeur a masqués dans Éléa) ; zone : clé de la page du module
+    const PL = (EPM.PLAN || []).map(m => { const p = m.parties[0]; return { n: m.n, t: m.titre, z: p.questions || p.entrainement || p.cours }; });
+    const nom = k => PL[k].t;
     return '<div class="tu-m" aria-hidden="true">' +
       '<div class="tu-m-barre"><span class="tu-m-ou tu-g"><span class="tu-m-num plein">1</span><span class="tu-m-ou-t"><small>' + nom(0) + '</small><b>' + nom(0) + '</b></span><span class="tu-m-ouchev">▴</span></span>' +
         '<span class="tu-m-rond tu-g" data-z="reglages">⚙</span></div>' +
       '<div class="tu-m-som">' +
         '<div class="tu-m-tete"><b class="tu-g">Équations en physique (smartphone)</b><span class="tu-m-pil tu-g">⌂ Accueil</span></div>' +
         '<div class="tu-m-pils"><span class="tu-m-pil tu-g" data-z="reglages">⚙ Réglages</span><span class="tu-m-pil tu-g" data-z="sauvegarde installation">⤓ Sauvegarde</span></div>' +
-        ligne(1, nom(0), 'decouverte') + ligne(2, nom(1), 'seance') + ligne(3, nom(2), 'suivi') + ligne(4, nom(3), 'fiches') +
+        PL.map(m => ligne(m.n, m.t, m.z)).join('') +
       '</div></div>' +
       '<div class="tu-vig" hidden></div>';
   }
@@ -137,12 +139,12 @@
 
     { id: 'seance', zone: 'seance', rendu: () =>
       titre('La séance de résolution') +
-      texte('<b>5 équations</b> à résoudre, choisies d’après tes progrès.') },
+      texte('<b>' + EPM.NB + ' équations</b> à résoudre, choisies ' + (EPM.choixEleve() || EPM.choixAuto() ? 'd’après tes progrès.' : 'par ton professeur.')) },
 
     { id: 'suivi', zone: 'suivi', rendu: () =>
       titre('Ton suivi') +
       ligneIllu('Les <b>compétences</b> à travailler, avec ton avancement.', ILLU_COMP) +
-      ligneIllu('Et des <b>succès</b> à débloquer.', ILLU_SUCC) },
+      (EPM.voit('succes') ? ligneIllu('Et des <b>succès</b> à débloquer.', ILLU_SUCC) : '') },
 
     { id: 'fiches', zone: 'fiches', rendu: () =>
       titre('Les fiches des compétences') +
@@ -157,6 +159,13 @@
       texte('Tu auras une icône sur ton écran d’accueil. L’application fonctionnera sans réseau et ta progression sera protégée.') +
       '<div class="tu-install-z" aria-live="polite">' + blocInstall() + '</div>' }
   ];
+
+  // réglages du professeur (Éléa) : sans les écrans de ce qu'il a masqué ou choisi lui-même
+  if (P) {
+    const sans = { classe: !P.classeLibre, automatique: P.choix !== 'eleve', decouverte: !EPM.voit('decouverte'), suivi: !EPM.voit('suivi'), fiches: !EPM.voit('fiches') };
+    for (let i = ECRANS.length - 1; i >= 0; i--) if (sans[ECRANS[i].id]) ECRANS.splice(i, 1);
+    ECRANS[ECRANS.length - 1].dernier = true;
+  }
 
   /* ---------- Installation (dernier écran), selon l'appareil ---------- */
   function blocInstall() {
@@ -202,7 +211,7 @@
     pied.hidden = !!E.sansPied;
     pied.innerHTML = E.sansPied ? '' : (E.dernier ? '<button type="button" class="btn-secondary tu-retour" data-precedent aria-label="Précédent">←</button>'
         : '<button type="button" class="btn-secondary" data-precedent>← Précédent</button>') +
-      (E.dernier ? '<a class="btn-primary tu-fin" href="modules/decouverte.html" data-terminer>Commencer la Découverte →</a>'
+      (E.dernier ? '<a class="btn-primary tu-fin" href="modules/' + (EPM.voit('decouverte') ? 'decouverte.html" data-terminer>Commencer la Découverte' : 'seance.html" data-terminer>Commencer une séance') + ' →</a>'
         : '<button type="button" class="btn-primary" data-suivant' + (E.bloque && E.bloque() ? ' disabled' : '') + '>Suivant →</button>');
     corps.scrollTop = 0;
     if (focus) { const h = boite.querySelector('#tu-titre'); if (h) h.focus({ preventScroll: true }); }
@@ -240,7 +249,8 @@
 
   function ouvrirVisite(debut) {
     const v = lire();
-    etat.choisie = !!(v && (v.choisie || (debut && v.fini)));      // revoir la visite : la classe est déjà choisie
+    // revoir la visite, ou classe donnée par le professeur (Éléa) : la classe est déjà choisie
+    etat.choisie = !!P || !!(v && (v.choisie || (debut && v.fini)));
     etat.i = 0;
     if (!debut && v && typeof v.etape === 'string') { const k = ECRANS.findIndex(x => x.id === v.etape); if (k > 0) etat.i = k; }
     if (etat.i > I_CLASSE && !etat.choisie) etat.choisie = true;     // reprise après l'écran de la classe
@@ -317,7 +327,7 @@
       return;
     }
     const v = lire();
-    if (v ? !v.fini : nouveau()) ouvrirVisite(false);
+    if (EPM.voit('visite') && (v ? !v.fini : nouveau())) ouvrirVisite(false);
   });
   // adresse changée sans rechargement (index.html#visite depuis l'accueil)
   addEventListener('hashchange', () => {

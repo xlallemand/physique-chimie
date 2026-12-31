@@ -24,7 +24,7 @@
 
   /* ---------- Compléments propres à la Découverte (les infographies sont dans les compétences : champ schema) ---------- */
   const PLUS = {
-    CV1: '<div class="callout callout-accent"><b>Compétence clé.</b> C’est la conversion dont tu auras besoin dans presque tous les exercices de physique : les formules s’utilisent avec les unités du Système international (m, s, kg, A, W, J…). Elle revient dans chaque séance, et le <a href="defi.html">défi chrono</a> te fait gagner en vitesse.</div>'
+    CV1: '<div class="callout callout-accent"><b>Compétence clé.</b> C’est la conversion dont tu auras besoin dans presque tous les exercices de physique : les formules s’utilisent avec les unités du Système international (m, s, kg, A, W, J…). ' + (CN.voit('defi') ? 'Elle revient dans chaque séance, et le <a href="defi.html">défi chrono</a> te fait gagner en vitesse.' : '') + '</div>'
   };
   // questions de l'étape : niveau 1 (guidé) puis niveau 2 ; la compétence clé en a trois
   const QUESTIONS = id => id === 'CV1' ? [1, 1, 2] : [1, 2];
@@ -111,11 +111,11 @@
           if (f.length >= NE) SOM.marquer({ fait: true });
           const ns = CN.succesApres ? CN.succesApres([], null) : [];
           const bloc = ns.length && CN.blocSucces ? CN.blocSucces(ns) : null;
-          if (bloc) act.parentNode.insertBefore(bloc, act);
+          if (bloc && CN.voit('succes')) act.parentNode.insertBefore(bloc, act);
           if (k < NE - 1) {
             const fin = C.themeDe(E[k + 1]) !== th;
             act.appendChild(bouton('btn-primary', fin ? 'Parcours suivant : ' + C.THEMES.find(x => x.id === C.themeDe(E[k + 1])).nom + ' →' : 'Étape suivante →', () => aller(k + 1)));
-            if (fin) { const s = el('a', 'btn-secondary', 'Séance sur ce thème'); s.href = 'seance.html'; s.addEventListener('click', () => CN.regler('theme', th)); act.appendChild(s); }
+            if (fin) { const s = el('a', 'btn-secondary', 'Séance sur ce thème'); s.href = CN.lienSeance(th); s.addEventListener('click', () => CN.regler('theme', th)); if (CN.themesDe('note').concat(CN.themesDe('libre')).some(t => t[0] === th)) act.appendChild(s); }
           } else if (f.length < NE) {
             // dernière étape, mais il en reste à faire : retour à la première étape pas encore faite
             const r = E.findIndex((x, j) => f.indexOf(j) < 0);

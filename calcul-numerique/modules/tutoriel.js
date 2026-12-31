@@ -40,6 +40,7 @@
   const APP = 'calcul-numerique';
   const CLE = APP + '-tutoriel';
   const el = X.el;
+  const PROF = X.prof || null;                     // réglages du professeur (Éléa), voir cn.js
 
   function lire() { try { const v = JSON.parse(localStorage.getItem(CLE)); return v && typeof v === 'object' ? v : null; } catch (e) { return null; } }
   function ecrire(v) { try { localStorage.setItem(CLE, JSON.stringify(v)); } catch (e) { /* stockage indisponible : la visite marche pour cette page */ } }
@@ -57,18 +58,18 @@
 
   // image du menu déroulant (bandeau « où suis-je » + sommaire), mêmes libellés que l'application ;
   // data-z : écran(s) de la visite où la zone est entourée (les autres zones sont grisées)
-  const ZONES = ['decouverte', 'seance', 'defi', 'suivi', 'fiches'];
   function imageMenu() {
     const ligne = (n, t, zone) => '<div class="tu-m-ligne tu-g" data-z="' + zone + '"><span class="tu-m-num">' + n + '</span><span class="tu-m-st">' + t + '</span><span class="tu-m-chev">›</span></div>';
-    const P = X.PLAN || [];
-    const nom = k => (P[k] && P[k].titre) || ['Découverte', 'Séance de 5 questions', 'Défi chrono : conversions', 'Mon suivi', 'Fiches des compétences'][k];
+    // modules du plan (sans ceux que le professeur a masqués dans Éléa) ; zone : clé de la page du module
+    const PL = (X.PLAN || []).map(m => { const p = m.parties[0]; return { n: m.n, t: m.titre, z: p.questions || p.entrainement || p.cours }; });
+    const nom = k => PL[k].t;
     return '<div class="tu-m" aria-hidden="true">' +
       '<div class="tu-m-barre"><span class="tu-m-ou tu-g"><span class="tu-m-num plein">1</span><span class="tu-m-ou-t"><small>' + nom(0) + '</small><b>' + nom(0) + '</b></span><span class="tu-m-ouchev">▴</span></span>' +
         '<span class="tu-m-rond tu-g" data-z="reglages">⚙</span></div>' +
       '<div class="tu-m-som">' +
         '<div class="tu-m-tete"><b class="tu-g">Calcul numérique</b><span class="tu-m-pil tu-g">⌂ Accueil</span></div>' +
         '<div class="tu-m-pils"><span class="tu-m-pil tu-g" data-z="reglages">⚙ Réglages</span><span class="tu-m-pil tu-g" data-z="sauvegarde installation">⤓ Sauvegarde</span></div>' +
-        ZONES.map((z, k) => ligne(k + 1, nom(k), z)).join('') +
+        PL.map(m => ligne(m.n, m.t, m.z)).join('') +
       '</div></div>' +
       '<div class="tu-vig" hidden></div>';
   }
@@ -104,18 +105,20 @@
         texte('Sur ordinateur, tu peux masquer le pavé et taper au clavier. Sur un écran tactile, il reste toujours affiché.') },
 
     { id: 'test',
-      vig: () => vignette('Test de positionnement', X.C.THEMES.map(t => [t.id, t.nom]), null),
+      vig: () => vignette('Test de positionnement', X.C.THEMES.filter(t => X.testPossible(t.id)).map(t => [t.id, t.nom]), null),
       rendu: () => titre('Le test de positionnement') +
-        texte('Tu as déjà de bonnes bases ? Six questions difficiles sur un thème : ce que tu réussis est compté comme <b>acquis</b>, et tu passes à la suite.') },
+        texte('Tu as déjà de bonnes bases ? ' + (PROF ? 'Des' : 'Six') + ' questions difficiles sur un thème : ce que tu réussis est compté comme <b>acquis</b>, et tu passes à la suite.') },
 
     { id: 'decouverte', zone: 'decouverte', rendu: () =>
       titre('La découverte') +
       texte('Trois parcours guidés : <b>puissances de 10</b>, <b>écrire un résultat</b> et <b>conversions</b>. Une notion, un exemple, puis à toi.') +
       '<p class="tu-note">Pour bien commencer.</p>' },
 
-    { id: 'seance', zone: 'seance', rendu: () =>
-      titre('La séance de 5 questions') +
-      texte('<b>5 questions</b> choisies d’après tes progrès, dans le thème de ton choix. Des <b>aides</b> si tu bloques.') },
+    { id: 'seance', zone: 'seance', rendu: () => (PROF
+      ? titre(PROF.entrainement ? 'Les séances' : 'La séance') +
+        texte((PROF.entrainement ? 'La <b>séance notée</b> : ' : '') + '<b>' + PROF.nb + ' questions</b> choisies ' + (PROF.choix === 'impose' ? 'par ton professeur.' : 'd’après tes progrès.') + (PROF.entrainement ? ' L’<b>entraînement</b> : le thème de ton choix, sans note.' : ''))
+      : titre('La séance de 5 questions') +
+        texte('<b>5 questions</b> choisies d’après tes progrès, dans le thème de ton choix. Des <b>aides</b> si tu bloques.')) },
 
     { id: 'defi', zone: 'defi', rendu: () =>
       titre('Le défi chrono') +
@@ -123,7 +126,7 @@
 
     { id: 'suivi', zone: 'suivi', rendu: () =>
       titre('Ton suivi') +
-      texte('Les <b>compétences</b> à travailler, avec ton avancement. Et des <b>succès</b> à débloquer.') },
+      texte('Les <b>compétences</b> à travailler, avec ton avancement.' + (X.voit('succes') ? ' Et des <b>succès</b> à débloquer.' : '')) },
 
     { id: 'fiches', zone: 'fiches', rendu: () =>
       titre('Les fiches des compétences') +
@@ -138,6 +141,14 @@
       texte('Tu auras une icône sur ton écran d’accueil. L’application fonctionnera sans réseau et ta progression sera protégée.') +
       '<div class="tu-install-z" aria-live="polite">' + blocInstall() + '</div>' }
   ];
+
+  // réglages du professeur (Éléa) : sans les écrans de ce qu'il a masqué ou choisi lui-même
+  if (PROF) {
+    const sans = { automatique: PROF.choix !== 'eleve' && !PROF.entrainement, test: !X.C.THEMES.some(t => X.testPossible(t.id)) };
+    ['decouverte', 'defi', 'suivi', 'fiches'].forEach(m => { sans[m] = !X.voit(m); });
+    for (let i = ECRANS.length - 1; i >= 0; i--) if (sans[ECRANS[i].id]) ECRANS.splice(i, 1);
+    ECRANS[ECRANS.length - 1].dernier = true;
+  }
 
   /* ---------- Installation (dernier écran), selon l'appareil ---------- */
   function blocInstall() {
@@ -180,7 +191,7 @@
     pied.hidden = !!E.sansPied;
     pied.innerHTML = E.sansPied ? '' : (E.dernier ? '<button type="button" class="btn-secondary tu-retour" data-precedent aria-label="Précédent">←</button>'
         : '<button type="button" class="btn-secondary" data-precedent>← Précédent</button>') +
-      (E.dernier ? '<a class="btn-primary tu-fin" href="modules/decouverte.html" data-terminer>Commencer la Découverte →</a>'
+      (E.dernier ? '<a class="btn-primary tu-fin" href="modules/' + (X.voit('decouverte') ? 'decouverte.html" data-terminer>Commencer la Découverte' : 'seance.html" data-terminer>Commencer une séance') + ' →</a>'
         : '<button type="button" class="btn-primary" data-suivant>Suivant →</button>');
     corps.scrollTop = 0;
     if (focus) { const h = boite.querySelector('#tu-titre'); if (h) h.focus({ preventScroll: true }); }
@@ -275,7 +286,7 @@
       return;
     }
     const v = lire();
-    if (v ? !v.fini : nouveau()) ouvrirVisite(false);
+    if (X.voit('visite') && (v ? !v.fini : nouveau())) ouvrirVisite(false);
   });
   // adresse changée sans rechargement (index.html#visite depuis l'accueil)
   addEventListener('hashchange', () => {

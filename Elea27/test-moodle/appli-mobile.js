@@ -1,4 +1,5 @@
-// Test local : application mobile (Équations en physique) dans UNE activité SCORM, élève neuf (jamais ouvert l'activité).
+// Test local : application mobile (Équations en physique) dans UNE activité SCORM, élève neuf (jamais ouvert l'activité),
+// réglages par défaut (rien d'enregistré par le professeur ; réglages : reglages-prof.js).
 // Visite guidée (sans sauvegarde), pastilles, plein écran dans le lecteur Moodle, séance jouée (solutions affichées),
 // suivi complété par le stockage du lanceur, « Quitter l'activité », retour : tout est retrouvé ;
 // puis rapport « Objectifs » vu par l'enseignant « prof » (Prof1234!).
@@ -13,7 +14,7 @@ async function connecter(ctx, login, mdp) {
   const p = await ctx.newPage();
   await p.goto(BASE + '/login/index.php');
   await p.fill('#username', login); await p.fill('#password', mdp);
-  await p.click('#loginbtn'); await p.waitForLoadState('networkidle');
+  await Promise.all([p.waitForURL(u => !u.pathname.includes('/login')), p.click('#loginbtn')]);
   return p;
 }
 // cadres : lanceur (elea/lanceur.html) et page de l'application
@@ -56,7 +57,7 @@ async function cadres(p) {
   await app.click('text=Commencer →');
   for (let q = 0; q < 5; q++) {
     await p.waitForTimeout(500);
-    await app.locator('text=Afficher la solution').first().click();
+    await app.locator('[aria-label="Afficher la solution"]').first().click();
     await p.waitForTimeout(700);
     await app.locator('button:has-text("Question suivante →"), button:has-text("Voir mon résultat →")').first().click();
   }
@@ -95,7 +96,7 @@ async function cadres(p) {
   const entetes = await pp.locator('table th').allTextContents();
   const ligne = await pp.locator('table tbody tr', { hasText: LOGIN + '@' }).first().locator('td').allTextContents();
   console.log('5. rapport :', entetes.length, 'colonnes');
-  entetes.forEach((h, i) => { if (/C\d|S\d|Grade|Note|Score/i.test(h)) console.log('   ', h.trim(), '→', (ligne[i] || '').trim()); });
+  entetes.forEach((h, i) => { if (/C\d|S\d|T1|Grade|Note|Score/i.test(h)) console.log('   ', h.trim(), '→', (ligne[i] || '').trim()); });
   await pp.goto(BASE + '/grade/report/grader/index.php?id=' + (await pp.evaluate(() => M.cfg.courseId)));
   await pp.screenshot({ path: OUT + '/m6-carnet.png' });
   await b.close();

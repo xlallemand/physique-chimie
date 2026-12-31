@@ -1,9 +1,9 @@
 /* ============================================================
-   Bases communes aux applications « Incertitudes de mesure » de 2de (incertitudes-2de/) et de 1re spécialité
-   (incertitudes-1re/) : pas de z-score, la comparaison à une valeur de référence se fait sur un graphique.
+   Figures et questions communes aux applications « Incertitudes de mesure ».
+   En 2de et en 1re spécialité, pas de z-score : la comparaison à une valeur de référence se fait sur un graphique
+   (figBarre, partieBarre, partieConclure). Les Terminales utilisent figPoints (mesures décalées).
    Se charge après inc.js, figures.js, situations.js et calculatrices.js.
 
-   INC.tolU(u)              tolérance sur une incertitude-type calculée (accepte l'arrondi à 2 chiffres significatifs)
    INC.P95, INC.CHANCES     « 95 % » et « environ 95 % de chances » : la barre de 2 u(x) de chaque côté d'une mesure a environ
                             95 % de chances de contenir la vraie valeur (loi normale) ; écrit une seule fois
    FIGURES (à la largeur disponible)
@@ -20,17 +20,12 @@
    INC.partieConclure(C)    compatible ou non ; INC.figC(C) : figure de la situation C
      C = { id, t, n (symbole), x, r (référence, facultative), u, U (unité), d, oui, non,
            quoi : 'moyennes' quand x est la moyenne d'une série }
-   PAGES
-   INC.pageExercices(o)     liste des exercices, puis un exercice à la fois
-   INC.pageCalculatrice(o)  mode d'emploi de la calculatrice, puis vérification
    ============================================================ */
 (function () {
   'use strict';
   const INC = window.INC;
   const { fig, fmt, txt, svg, svgTxt, fl, COUL, ENCRE, ENCRE2, f1, el, o: opt, fq, demo, boutonValider, secouer } = INC;
   const P95 = '95 %', CHANCES = `environ ${P95} de chances`, sans = h => String(h).replace(/<[^>]+>/g, ''), net = v => +v.toFixed(9);
-  // tolérance sur une incertitude-type à calculer : l'arrondi à 2 chiffres significatifs est toujours accepté
-  const tolU = u => Math.pow(10, -INC.decimales(u)) * .51 + u * .01;
   // texte SVG avec un contour blanc : il reste lisible au-dessus d'un trait
   const halo = (x, y, t, o) => txt(x, y, t, o).replace('<text ', '<text paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" ');
 
@@ -201,78 +196,14 @@
   /* ---------- Conclure sur le graphique ---------- */
   const compatible = C => Math.abs(C.x - C.r) <= 2 * C.u;
   const figC = C => figBarre({ x: C.x, u: C.u, ref: C.r, nom: C.n, unite: C.U });
+  // information propre à la situation, après la conclusion (facultative)
+  const suiteConclusion = C => { const s = compatible(C) ? C.oui : C.non; return s ? `<p>${s}</p>` : ''; };
   function partieConclure(C, q) {
     const ok = compatible(C), R = `${C.n}<sub>ref</sub>`;
     return fq.choix(q || 'La mesure est-elle compatible avec la valeur de référence ?', [opt('oui', `Oui : ${R} est dans la barre.`), opt('non', `Non : ${R} est en dehors de la barre.`), opt('dif', 'Non : les deux valeurs sont différentes.')], ok ? 'oui' : 'non', { colonne: true, melanger: false,
       indices: { dif: 'Une mesure n\'est presque jamais égale à la valeur de référence. Regarde si la valeur de référence est dans la barre.', oui: 'Regarde le trait pointillé : il est en dehors de la barre.', non: 'Regarde le trait pointillé : il est dans la barre.' },
-      solution: `<p>${ok ? 'La valeur de référence est dans la barre : elle est compatible avec la mesure.' : 'La valeur de référence est en dehors de la barre : elle n\'est pas compatible avec la mesure.'}</p><p>${ok ? C.oui : C.non}</p>` });
+      solution: `<p>${ok ? `${R} est dans la barre : la mesure est compatible avec la valeur de référence.` : `${R} est en dehors de la barre : la mesure n'est pas compatible avec la valeur de référence.`}</p>${suiteConclusion(C)}` });
   }
 
-  /* ============================================================
-     PAGE D'EXERCICES (même présentation que incertitudes/modules/module_5.html)
-     o = { app, page, cle (stockage), n (numéro du module), intro } ; contenu : INC.EXERCICES, INC.GROUPES_EX
-     Barème par question : 2 points, 1 après une erreur, 0 si la correction est affichée.
-     ============================================================ */
-  function pageExercices(P) {
-    const app = P.app, EX = INC.EXERCICES;
-    const lireR = () => { try { return JSON.parse(localStorage.getItem(P.cle)) || {}; } catch (e) { return {}; } };
-    const noter = (id, pts, max) => { try { const r = lireR(); if (!r[id] || pts / max > r[id].pts / r[id].max) r[id] = { pts, max }; localStorage.setItem(P.cle, JSON.stringify(r)); } catch (e) { /* stockage indisponible */ } };
-    function liste() {
-      const res = lireR();
-      app.innerHTML = `<div class="er-card"><span class="er-badge">MODULE ${P.n} · EXERCICES</span><h2 class="er-titre">Exercices</h2><p class="er-contexte">${P.intro}</p>
-          <p class="er-petit" style="margin-top:8px">Barème de chaque question : 2 points juste du premier coup, 1 point après une erreur, 0 point si tu regardes la correction.</p></div>
-        ${INC.GROUPES_EX.map(g => `<div class="er-card ph-ex-groupe"><h3 class="cours-titre">${g.titre}</h3><div class="ph-ex-liste">${EX.filter(e => e.groupe === g.id).map(e => { const r = res[e.id];
-          return `<button type="button" class="ph-ex-carte${r ? ' fait' : ''}" data-id="${e.id}"><span class="ph-ex-num">${r ? '✓' : e.id}</span><span><span class="ph-ex-titre" style="display:block">Exercice ${e.id} : ${e.titre}</span><span class="ph-ex-desc" style="display:block">${e.desc}</span>${r ? `<span class="ph-ex-score" style="display:block">Meilleur score : ${r.pts} / ${r.max}</span>` : ''}</span></button>`; }).join('')}</div></div>`).join('')}`;
-      app.querySelectorAll('.ph-ex-carte').forEach(b => { b.onclick = () => exercice(EX.findIndex(e => e.id === b.dataset.id)); });
-      window.scrollTo(0, 0);
-    }
-    function exercice(i) {
-      const e = EX[i], ps = e.parties(), max = ps.length * 2, suivant = EX[i + 1];
-      app.innerHTML = `<div class="er-card"><div class="ph-ex-nav"><span class="er-badge" style="margin:0">MODULE ${P.n} · EXERCICE ${e.id}</span><button type="button" class="ph-retour-liste" data-a="liste">← Liste des exercices</button></div><h2 class="er-titre" style="margin-top:8px">${e.titre}</h2></div>
-        <div class="er-card ph-contexte">${e.contexte}</div><div class="er-card ph-question"><div data-a="parties"></div><div data-a="bilan"></div></div>`;
-      window.scrollTo(0, 0);
-      app.querySelector('[data-a="liste"]').onclick = liste;
-      // évite qu'un double appui sur « Exercice suivant » réponde à la nouvelle question
-      app.style.pointerEvents = 'none'; setTimeout(() => { app.style.pointerEvents = ''; }, 350);
-      INC.question(app.querySelector('[data-a="parties"]'), { parties: ps }, { fin(_, etat) {
-        const pts = etat.details.reduce((s, d) => s + (d.vue ? 0 : d.erreurs ? 1 : 2), 0), b = app.querySelector('[data-a="bilan"]');
-        noter(e.id, pts, max);
-        b.innerHTML = `<div class="${pts ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${pts ? 'er-ok' : ''}">Exercice terminé : ${pts} / ${max} points.</b></p>${pts === max ? '<p>Tout juste du premier coup, bravo !</p>' : '<p>Relis les corrections, puis refais l\'exercice plus tard pour vérifier.</p>'}</div>
-          <div class="er-actions"><button type="button" class="btn-secondary" data-a="re">↺ Refaire</button><button type="button" class="btn-secondary" data-a="liste2">Liste des exercices</button>${suivant ? `<button type="button" class="btn-primary" data-a="suiv">Exercice ${suivant.id} →</button>` : ''}</div>`;
-        b.querySelector('[data-a="re"]').onclick = () => exercice(i);
-        b.querySelector('[data-a="liste2"]').onclick = liste;
-        if (suivant) b.querySelector('[data-a="suiv"]').onclick = () => exercice(i + 1);
-        if (pts === max) INC.confettis();
-        setTimeout(() => b.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
-      } }, 'exercice');
-    }
-    liste();
-    INC.menu(P.page);
-  }
-
-  /* ============================================================
-     PAGE « MA CALCULATRICE » (comme incertitudes/modules/module_2_calculatrice.html) : mode d'emploi, puis vérification
-     o = { guide, verif (zones), suite [href, texte], tailles (nombres de mesures), nbParties (2 : moyenne et écart-type) }
-     Page faite quand deux séries ont été traitées sans afficher la réponse.
-     ============================================================ */
-  function pageCalculatrice(P) {
-    INC.modeEmploi(P.guide);
-    let reussies = 0, num = 0; const ordre = INC.melanger(INC.SERIES_A), zone = P.verif;
-    (function serie() {
-      num++;
-      const ex = num === 1, c = ex ? { gr: 'm', moy: 'm̄', unite: 'g', dec: 2 } : ordre[(num - 2) % ordre.length], t = ex ? { L: INC.SERIE_EX, st: INC.stats(INC.SERIE_EX) } : INC.tirerSerie(c, INC.hasard(P.tailles));
-      zone.innerHTML = `<h3 class="cours-titre">${ex ? 'Vérifie : la série de l\'exemple' : 'Une autre série'}</h3><div class="ph-enonce"><p>${ex ? 'On pèse 5 fois le même objet :' : c.txt(t.L.length)}</p>${INC.ecrireSerie(t.L, c.dec)}<p class="er-petit">Valeurs en ${c.unite}. n = ${t.L.length}. ${ex ? '' : 'Efface d\'abord la série précédente !'}</p></div><div data-p></div><div data-b></div>`;
-      INC.question(zone.querySelector('[data-p]'), { parties: INC.partiesSerie(t.st, { unite: c.unite, nom: c.gr, moy: c.moy, dec: c.dec }).slice(0, P.nbParties) }, { fin(p) {
-        if (p) reussies++;
-        const ok = reussies >= 2, b = zone.querySelector('[data-b]');
-        if (ok) window.SOM.marquer({ fait: true });
-        b.innerHTML = `<div class="${p ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${p ? 'er-ok' : ''}">${p ? (ok ? 'Tu maîtrises ta calculatrice.' : 'Série réussie. Encore une pour être sûr.') : 'Réponse affichée : refais une série.'}</b></p></div>
-          <div class="er-actions"><button type="button" class="${ok ? 'btn-secondary' : 'btn-primary'}" data-re>Une autre série →</button>${ok ? `<a class="btn-primary" style="text-decoration:none" href="${P.suite[0]}">${P.suite[1]}</a>` : ''}</div>`;
-        b.querySelector('[data-re]').onclick = () => { serie(); zone.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-        setTimeout(() => b.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
-      } }, 'cours');
-    })();
-  }
-
-  Object.assign(INC, { P95, CHANCES, tolU, figBarre, dessinerBarre, figHisto, figPoints, compter, etaler, partieHisto, partieBarre, compatible, figC, partieConclure, pageExercices, pageCalculatrice, halo, sansBalises: sans });
+  Object.assign(INC, { P95, CHANCES, figBarre, dessinerBarre, figHisto, figPoints, compter, etaler, partieHisto, partieBarre, compatible, suiteConclusion, figC, partieConclure, halo, sansBalises: sans });
 })();

@@ -14,6 +14,8 @@
 <script src="situations.js"></script>
 <script src="calculatrices.js"></script>
 <script src="notice.js"></script>
+<script src="questions.js"></script>
+<script src="banque-tle.js"></script>
 </head>
 <body>
 <div id="app-nav"></div>
@@ -28,33 +30,13 @@
    9. exploiter ce qu'il affiche   10. comprendre Monte-Carlo
    ============================================================ */
 const { o, fq, fr, rac, carre, demo, fmt, cs, hasard, melanger, proche, TYPE_B, COMPOSEES, incert, valeurs, uComposee, relatives, codeHtml, partieProgramme, ecrireU, ecrireX, decimales } = INC;
-function typeAB() {
-  return { theme: 'Type A ou type B', parties: [{ type: 'grille', q: 'Quel type d\'évaluation de l\'incertitude-type faut-il faire ?', options: [o('a', 'type A'), o('b', 'type B')], lignes: melanger([
-    { id: 1, label: '12 groupes mesurent la même distance focale.', bonne: 'a', indice: 'Plusieurs mesures de la même grandeur : on peut faire des statistiques.' },
+const { typeAB, quelle, fournie, graduation2, relancer } = INC.QT;
+// situations à classer : type A ou type B
+const AB = [
+    { id: 1, label: '12 groupes mesurent la même distance focale.', bonne: 'a', indice: 'Une série de mesures de la même grandeur : fais des statistiques.' },
     { id: 2, label: 'On pèse une seule fois un solide.', bonne: 'b', indice: 'Avec une seule mesure, pas de statistiques possibles.' },
-    { id: 3, label: 'On chronomètre 10 fois la même chute.', bonne: 'a', indice: 'Plusieurs mesures de la même grandeur : on peut faire des statistiques.' },
-    { id: 4, label: 'On prélève une fois 10,0 mL à la pipette jaugée.', bonne: 'b', indice: 'Une seule mesure : on utilise la tolérance de la pipette.' }]).slice(0, 3), solution: '<p>Type A : beaucoup de mesures de la même grandeur, traitées par statistiques. Type B : une seule mesure.</p>' }] };
-}
-function quelle() {
-  const S = hasard(TYPE_B.filter(a => !a.fournie));
-  return { theme: 'Choisir la formule', enonce: `<p>On fait une seule mesure avec ${S.nom}. L'énoncé ne donne aucune formule d'incertitude.</p>`, parties: [fq.choix(`Que vaut u(${S.gr}) ?`, [o('3', fr('graduation', rac('3'))), o('6', fr('graduation', rac('6'))), o('n', fr('σ<sub>n−1</sub>', rac('n'))), o('2', fr('graduation', '2'))], '3', { indices: { 6: 'Cette formule (règle, deux lectures) serait fournie. Celle à connaître est avec √3.', n: 'C\'est le type A : il faudrait plusieurs mesures.', 2: 'La formule à connaître est avec √3.' }, solution: `<p>u(${S.gr}) = ${fr('graduation', rac('3'))}, la seule formule à connaître.</p>` })] };
-}
-const diagB = S => v => {
-  const h = INC.lire(S.h);
-  return proche(v, h, .01) ? 'Tu as oublié de diviser par la racine.' : S.b === 12 && proche(v, h / Math.sqrt(3), .02) ? 'Tu as oublié le 2 du dénominateur.' : S.b === 12 && proche(v, h / 2 * Math.sqrt(3), .02) ? 'Mets le dénominateur entre parenthèses.'
-    : S.b === 3 && proche(v, h / 3, .02) ? 'Divise par √3, pas par 3.' : S.b === 6 && proche(v, h / 6, .02) ? 'Divise par √6, pas par 6.' : S.b === 6 && proche(v, h / Math.sqrt(3), .02) ? 'La formule fournie est avec √6.' : '';
-};
-const calcB = S => [`u(${S.gr}) = ${fr(S.h, S.bh || rac(S.b))}`, `= ${ecrireU(S.u)} ${S.unite}`];
-const partieU = S => fq.nombre(`Calcule u(${S.gr}), avec 2 chiffres significatifs.`, `u(${S.gr}) =`, S.u, S.unite, { signe: false, calc: true, tol: Math.pow(10, -decimales(S.u)) * .6, affiche: ecrireU(S.u), diag: diagB(S), solution: demo(calcB(S)) });
-let F, G;
-function fournie(k) {
-  const S = F[k];
-  return { theme: 'Formule fournie', enonce: `<p>On utilise ${S.nom} : ${S.donnee}.</p><p>Formule fournie : u(${S.gr}) = ${S.formule}</p>`, parties: [partieU(S)] };
-}
-function graduation2() {
-  const S = G[0];
-  return { theme: 'Écrire le résultat', enonce: `<p>Avec ${S.nom}, on lit ${S.gr} = ${fmt(S.x)} ${S.unite}. Aucune formule n'est fournie.</p>`, parties: [{ type: 'resultat', q: `Calcule u(${S.gr}), puis écris le résultat.`, nom: S.gr, x: S.x, u: S.u, unite: S.unite, solution: demo(calcB(S).concat([`> Même dernière décimale :`, `${S.gr} = ${ecrireX(S.x, S.u)} ${S.unite}`])) }] };
-}
+    { id: 3, label: 'On chronomètre 10 fois la même chute.', bonne: 'a', indice: 'Une série de mesures de la même grandeur : fais des statistiques.' },
+    { id: 4, label: 'On prélève une fois 10,0 mL à la pipette jaugée.', bonne: 'b', indice: 'Une seule mesure : on utilise la tolérance de la pipette.' }];
 let R;
 function tirerR() {
   const S = hasard([COMPOSEES[1], COMPOSEES[2], COMPOSEES[3]]), v = valeurs(S), u = {};
@@ -92,11 +74,11 @@ function exploiter() {
 function comprendre() {
   return { theme: 'Monte-Carlo', parties: [hasard([
     fq.choix('Dans une simulation de Monte-Carlo, que fait le programme ?', [o('s', 'Il simule un grand nombre d\'expériences, puis calcule moyenne et écart-type.'), o('m', 'Il refait les mesures à notre place, avec des capteurs.'), o('f', 'Il applique la formule composée une seule fois.')], 's', { colonne: true, indices: { m: 'Il n\'y a aucun capteur : tout est tiré au hasard à partir de tes valeurs.', f: 'Il n\'utilise pas cette formule : il calcule G des milliers de fois.' }, solution: '<p>Il tire au hasard les grandeurs mesurées, calcule G à chaque fois, puis traite toutes les valeurs.</p>' }),
-    fq.choix('On donne la tolérance t d\'une fiole. Que fait le programme ?', [o('d', 'Il calcule u = t ÷ √3.'), o('r', 'Il prend u = t.'), o('i', 'Il l\'ignore.')], 'd', { indices: { r: 'La tolérance n\'est pas l\'incertitude-type : il faut diviser par √3.', i: 'La tolérance sert à calculer l\'incertitude-type.' }, solution: `<p>u = ${fr('t', rac('3'))}</p>` }),
-    fq.choix('Tu relances la même simulation. Que constates-tu ?', [o('p', 'Des résultats très légèrement différents'), o('i', 'Exactement les mêmes chiffres'), o('d', 'Des résultats sans rapport')], 'p', { colonne: true, indices: { i: 'Les tirages sont faits au hasard : les derniers chiffres changent.', d: 'Avec un très grand nombre de tirages, la moyenne et l\'écart-type changent très peu.' }, solution: '<p>Les tirages changent, mais ils sont si nombreux que la moyenne et l\'écart-type varient très peu.</p>' })])] };
+    fq.choix('On donne la tolérance Δ d\'une fiole. Que fait le programme ?', [o('d', 'Il calcule u = Δ ÷ √3.'), o('r', 'Il prend u = Δ.'), o('i', 'Il l\'ignore.')], 'd', { indices: { r: 'La tolérance n\'est pas l\'incertitude-type : il faut diviser par √3.', i: 'La tolérance sert à calculer l\'incertitude-type.' }, solution: `<p>u = ${fr('Δ', rac('3'))}</p>` }),
+    relancer()])] };
 }
 INC.serie({ app: document.getElementById('app'), badge: 'MODULE 3 · QUESTIONS', titre: 'Type B et grandeur calculée', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
-  questions: () => { F = melanger(TYPE_B.filter(a => a.fournie)); G = melanger(TYPE_B.filter(a => !a.fournie)); tirerR(); return [typeAB(), hasard([quelle, () => fournie(0)])(), INC.QN.digit(), hasard([INC.QN.notice, INC.QN.ligne])(), graduation2(), composee(), versU(), programmeQ(), exploiter(), comprendre()]; },
+  questions: () => { tirerR(); return [typeAB(AB), hasard([quelle, fournie])(), INC.QN.digit(), hasard([INC.QN.notice, INC.QN.ligne])(), graduation2(), composee(), versU(), programmeQ(), exploiter(), comprendre()]; },
   revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_4a_cours.html', label: 'Module 4 : exploiter un résultat →' } });
 INC.menu('module_3_questions');
 </script>

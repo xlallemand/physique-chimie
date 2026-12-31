@@ -17,6 +17,7 @@
 <script src="../../incertitudes/modules/calculatrices.js"></script>
 <script src="../../incertitudes/modules/bases.js"></script>
 <script src="donnees.js"></script>
+<script src="../../incertitudes/modules/questions.js"></script>
 <script src="../../incertitudes/modules/banque.js"></script>
 </head>
 <body>
@@ -27,7 +28,7 @@
 /* Série du module 2 : 10 questions, valeurs tirées au hasard (incertitudes/modules/banque.js).
    Sens de u(x), barre, série traitée à la calculatrice jusqu'à u, écriture du résultat. */
 const Q = INC.QB;
-INC.serie({ app: document.getElementById('app'), badge: 'MODULE 2 · QUESTIONS', titre: 'Incertitude-type de type A', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 2 · QUESTIONS', titre: 'Évaluation de type A', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
   questions: () => { Q.melange(); return [Q.sensU(), Q.barre(0), Q.serie(0), Q.serie(1), Q.serie(2), Q.nombre(), Q.calculU(false), Q.arrondirU(), Q.ecrire(0), Q.erreur()]; },
   revoir: { href: 'module_2_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_3_cours.html', label: 'Module 3 : type B →' } });
 INC.menu('module_2_questions');

@@ -839,6 +839,18 @@ td.inc-nobr { display: table-cell; }
 
 /* fiches : l'exemple reste entier à l'impression */
 @media print { .som-fiche #exemple { break-inside: avoid; page-break-inside: avoid; } }
+/* fiches imprimées : mise en page resserrée (moins de feuilles), aucun bouton */
+@media print {
+  .som-fiche .er-card { margin: 0 0 6px; }
+  .som-fiche .er-titre { margin: 2px 0 4px; }
+  .som-fiche h3.cours-titre { margin: 4px 0 6px; padding-bottom: 3px; font-size: 1.15rem; }
+  .som-fiche figure, .som-fiche .inc-fig { margin: 4px 0; padding: 0; }
+  .som-fiche .er-card > p:not(.ph-formule), .som-fiche .cle p:not(.ph-formule), .som-fiche .cle li { font-size: .94rem; }
+  .som-fiche p { margin: 3px 0; line-height: 1.4; }
+  .som-fiche .cle { margin: 6px 0; padding: 8px 14px; }
+  .som-fiche .ph-formule { margin: 4px 0; }
+  .som-fiche a[class*="btn-"] { display: none !important; }
+}
 
 /* une mesure / la moyenne de n mesures (fiches) */
 .inc-deux-u { align-items: stretch; margin: 10px 0; }
@@ -866,3 +878,9 @@ a.inc-info-c:focus-visible { outline: 3px solid var(--accent); outline-offset: 3
   .inc-info-c { flex: none; width: 100%; max-width: 320px; }
   .inc-info-fl { flex: none; transform: rotate(90deg); margin: 8px 0; }
 }
+
+/* encadré « le signe ± » (INC.PM) : ce qu'il ne faut pas écrire */
+.inc-eviter { background: var(--danger-bg); border-radius: 18px; padding: 14px 18px; margin: 12px 0; }
+.inc-eviter p { margin: 0; }
+.inc-eviter p + p { margin-top: 8px; }
+.inc-eviter .cle-titre { color: var(--danger-text); }

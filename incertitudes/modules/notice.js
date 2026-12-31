@@ -1,5 +1,5 @@
 /* ============================================================
-   Notice d'un appareil numérique : précision Δ donnée par un pourcentage de la valeur lue et un nombre de digits.
+   Notice d'un appareil numérique : précision Δ (ou tolérance) donnée par un pourcentage de la valeur lue et un nombre de digits.
    Partagé par « Incertitudes de mesure » (Tle spé, incertitudes/) et sa version STI2D (incertitudes-sti2d/).
      Δ = p % × valeur lue + n × (1 digit)     u(x) = Δ / √3 (formule fournie)
      1 digit = une unité du dernier chiffre affiché
@@ -18,8 +18,7 @@
 (function () {
   'use strict';
   const INC = window.INC;
-  const { fmt, cs, fr, rac, demo, proche, o, fq, hasard, melanger, versCours, ecrireU, ecrireX, resultat, decimales, fig, outil, svg, svgTxt, txt, fl, COUL, ENCRE, ENCRE2, f1 } = INC;
-  const WM2 = 'W·m<sup>−2</sup>', MS = 'm·s<sup>−1</sup>';
+  const { fmt, cs, fr, rac, demo, proche, o, fq, hasard, melanger, versCours, ecrireU, ecrireX, resultat, decimales, fig, outil, svg, svgTxt, txt, fl, COUL, ENCRE, ENCRE2, f1, WM2, MS } = INC;
 
   /* ---------- Appareils ---------- */
   const APPAREILS = [
@@ -66,9 +65,9 @@
   /* ---------- Calculs, une étape par ligne ---------- */
   // pourcentage de la valeur lue : 3 chiffres s'ils sont exacts, sinon un de plus (la somme écrite redonne Δ)
   const ecrirePc = A => { const v = A.p / 100 * A.x; return cs(v, proche(v, +v.toPrecision(3), 1e-9) ? 3 : 4); };
-  const demoDelta = A => ['> Pourcentage de la valeur lue :', `${fr(fmt(A.p), '100')} × ${ecrireLu(A)} = ${ecrirePc(A)} ${A.unite}`,
+  const demoDelta = A => ['> Pourcentage de la valeur lue :', `${fr(fmt(A.p), '100')} × ${ecrireLu(A)} = ${ecrirePc(A)} ${A.unite}`,
     `> 1 digit = ${fmt(A.res)} ${A.unite}, donc :`, `${digits(A.nd)} = ${A.nd} × ${fmt(A.res)}`, `= ${fmt(A.nd * A.res)} ${A.unite}`,
-    '> On ajoute :', `Δ = ${ecrirePc(A)} + ${fmt(A.nd * A.res)}`, `= ${DL(A)} ${A.unite}`];
+    '> Ajoute les deux :', `Δ = ${ecrirePc(A)} + ${fmt(A.nd * A.res)}`, `= ${DL(A)} ${A.unite}`];
   const demoU = A => [`u(${A.gr}) = ${fr('Δ', rac('3'))}`, `= ${fr(DL(A), rac('3'))}`, `= ${ecrireU(uNotice(A))} ${A.unite}`];
 
   /* ---------- Écran d'un appareil : le dernier chiffre est encadré ---------- */
@@ -159,8 +158,8 @@
     },
     // notices plus simples : une valeur fixe, ou un pourcentage seul
     autre() {
-      const S = hasard([{ t: 'La notice d\'un thermomètre indique « précision : ± 0,5 °C ». On lit T = 21,4 °C.', gr: 'T', x: 21.4, d: .5, U: '°C', l: ['Δ = 0,5 °C'] }, { t: 'La notice d\'un sonomètre indique « précision : ± 1,5 dB ». On lit L = 68,3 dB.', gr: 'L', x: 68.3, d: 1.5, U: 'dB', l: ['Δ = 1,5 dB'] },
-        { t: 'La notice d\'un capteur de pression indique « précision : ± 2 % de la valeur lue ». On lit p = 3,45 bar.', gr: 'p', x: 3.45, d: .069, U: 'bar', l: [`Δ = ${fr('2', '100')} × 3,45`, '= 0,069 bar'] }, { t: 'La notice d\'un débitmètre indique « précision : ± 3 % de la valeur lue ». On lit D = 12,6 L·min<sup>−1</sup>.', gr: 'D', x: 12.6, d: .378, U: 'L·min<sup>−1</sup>', l: [`Δ = ${fr('3', '100')} × 12,6`, '= 0,378 L·min<sup>−1</sup>'] }]);
+      const S = hasard([{ t: 'La notice d\'un thermomètre indique « précision : ± 0,5 °C ». On lit T = 21,4 °C.', gr: 'T', x: 21.4, d: .5, U: '°C', l: ['Δ = 0,5 °C'] }, { t: 'La notice d\'un sonomètre indique « tolérance : ± 1,5 dB ». On lit L = 68,3 dB.', gr: 'L', x: 68.3, d: 1.5, U: 'dB', l: ['Δ = 1,5 dB'] },
+        { t: 'La notice d\'un capteur de pression indique « précision : ± 2 % de la valeur lue ». On lit p = 3,45 bar.', gr: 'p', x: 3.45, d: .069, U: 'bar', l: [`Δ = ${fr('2', '100')} × 3,45`, '= 0,069 bar'] }, { t: 'La notice d\'un débitmètre indique « tolérance : ± 3 % de la valeur lue ». On lit D = 12,6 L·min<sup>−1</sup>.', gr: 'D', x: 12.6, d: .378, U: 'L·min<sup>−1</sup>', l: [`Δ = ${fr('3', '100')} × 12,6`, '= 0,378 L·min<sup>−1</sup>'] }]);
       return { theme: 'Une notice plus simple', enonce: `<p>${S.t}</p><p>Formule fournie : ${FU(S.gr)}</p>`, parties: [{ type: 'resultat', q: `Calcule u(${S.gr}), puis écris le résultat.`, nom: S.gr, x: S.x, u: S.d / Math.sqrt(3), unite: S.U,
         diag: (vx, vu) => (vu == null ? '' : proche(vu, S.d, .02) ? 'C\'est Δ : divise par √3.' : proche(vu, 2 / Math.sqrt(3), .02) || proche(vu, 3 / Math.sqrt(3), .02) ? 'Calcule d\'abord le pourcentage de la valeur lue.' : ''),
         solution: demo(S.l.concat([`u(${S.gr}) = ${fr(fmt(S.d), rac('3'))}`, `= ${ecrireU(S.d / Math.sqrt(3))} ${S.U}`])) + `<p class="inc-res">${resultat(S.gr, S.x, S.d / Math.sqrt(3), S.U)}</p>` }] };
@@ -176,7 +175,7 @@
       c_.ajouter(carte, `<div class="cours-bloc">
           <div class="cle"><p><b class="cle-titre">1 digit</b> = <b>une unité du dernier chiffre affiché</b>.</p><p>C'est le plus petit changement que l'écran peut montrer.</p></div>
           ${figEcran({ val: '12,47', unite: 'V', nom: 'Voltmètre', digit: '1 digit = 0,01 V' })}
-          <p>Le dernier chiffre est celui des centièmes : quand il augmente de 1, on passe de 12,47 V à 12,48 V. Donc 1 digit = 0,01 V.</p>
+          <p>Le dernier chiffre est celui des centièmes : quand il augmente de 1, l'écran passe de 12,47 V à 12,48 V. Donc 1 digit = 0,01 V.</p>
           <div class="crs-attention"><p><b class="cle-titre">« 3 digits »</b>, ce n'est ni 3 V, ni 3 chiffres sur l'écran.</p><p>C'est 3 fois la valeur d'un digit : 3 × 0,01 V = 0,03 V.</p></div>
           ${outilCalibres()}
           <p>Sur un calibre trop grand, un digit vaut plus : la mesure est moins précise.</p>
@@ -198,9 +197,9 @@
     function etape2(c_) {
       const carte = c_.carte('2. De la notice à l\'incertitude-type');
       c_.ajouter(carte, `<div class="cours-bloc">
-          <p>La notice donne la précision Δ de l'appareil, par exemple :</p><p class="ph-formule grand">Δ = ± (0,5 % + 3 digits)</p>
+          <p>La notice donne la <b>précision</b> Δ de l'appareil, aussi appelée <b>tolérance</b>. Elle est annoncée par le signe ± :</p><p class="ph-formule grand">Δ = ± (0,5 % + 3 digits)</p>
           <div class="cle"><p>Δ est la somme de deux termes :</p><ul class="inc-liste"><li><b>le pourcentage</b>, appliqué à la <b>valeur lue</b> ;</li><li><b>les digits</b>, convertis dans l'unité de la mesure.</li></ul>
-            <p>Puis on calcule l'incertitude-type avec la formule fournie :</p><p class="ph-formule">u(x) = ${fr('Δ', rac('3'))}</p></div>
+            <p>Calcule ensuite l'incertitude-type avec la formule fournie par l'énoncé :</p><p class="ph-formule">u(x) = ${fr('Δ', rac('3'))}</p></div>
           <p>Autres écritures possibles :</p>
           <div class="ph-defile"><table class="inc-tab"><thead><tr><th>Notice</th><th>Précision Δ</th></tr></thead><tbody><tr><td class="inc-nobr">± 0,5 °C</td><td>directement 0,5 °C</td></tr><tr><td class="inc-nobr">± 2 %</td><td>2 % de la valeur lue</td></tr><tr><td class="inc-nobr">± (0,8 % + 2 dgt)</td><td>0,8 % de la valeur lue + 2 digits</td></tr></tbody></table></div>
         </div>
@@ -218,7 +217,7 @@
       const carte = c_.carte('Choisir la bonne ligne de la notice'), B = ligne('v200', 48.6), I = ligne('i10', 8.24), P = partiesNotice(I);
       c_.ajouter(carte, `<div class="cours-bloc">
           <p>Un multimètre a plusieurs fonctions et plusieurs calibres. La précision dépend des deux.</p>${tableNotice()}
-          <div class="cle"><p>1. Je cherche la <b>fonction</b> : tension ou intensité, continue ou alternative.</p><p>2. Je cherche le <b>calibre</b> utilisé.</p><p>3. Je lis la précision Δ sur cette ligne.</p></div>
+          <div class="cle"><p>1. Cherche la <b>fonction</b> : tension ou intensité, continue ou alternative.</p><p>2. Cherche le <b>calibre</b> utilisé.</p><p>3. Lis la précision Δ sur cette ligne.</p></div>
         </div>
         ${exemple(`<p>On mesure une tension continue sur le calibre 200 V. L'écran affiche 48,6 V.</p>${tableNotice(MULTIMETRE, 'v200')}${demo(demoDelta(B).concat(demoU(B)))}<p class="inc-res">${resultat('U', B.x, uNotice(B), 'V')}</p>`)}`);
       c_.aToi(carte, [{ titre: 'L\'intensité d\'un panneau solaire', enonce: `<p>On mesure une intensité continue sur le calibre 10 A. L'écran affiche 8,24 A.</p>${tableNotice()}<p>Formule fournie : ${FU('I')}</p>`, parties: [
@@ -228,13 +227,13 @@
     function aRetenir(c_) {
       const carte = c_.carte('À retenir');
       c_.ajouter(carte, (opts.partie === 'ligne'
-        ? `<div class="cle"><p>La précision dépend de la fonction et du calibre du multimètre.</p><p>Je lis Δ sur la ligne de la fonction et du calibre utilisés.</p></div><div class="cle"><p>1 digit = une unité du dernier chiffre affiché : sa valeur change avec le calibre.</p></div>`
-        : `<div class="cle"><p>1 digit = une unité du dernier chiffre affiché.</p></div><div class="cle"><p>Δ = pourcentage de la valeur lue + nombre de digits × valeur d'un digit.</p></div><div class="cle"><p class="ph-formule">u(x) = ${fr('Δ', rac('3'))}</p><p>Cette formule est fournie.</p></div>`) + `
+        ? `<div class="cle"><p>La précision dépend de la fonction et du calibre du multimètre.</p><p>Lis Δ sur la ligne de la fonction et du calibre utilisés.</p></div><div class="cle"><p>1 digit = une unité du dernier chiffre affiché : sa valeur change avec le calibre.</p></div>`
+        : `<div class="cle"><p>1 digit = une unité du dernier chiffre affiché.</p></div><div class="cle"><p>Δ : <b>précision</b>, ou <b>tolérance</b>. C'est elle qu'annonce le signe ± de la notice.</p><p>Δ = pourcentage de la valeur lue + nombre de digits × valeur d'un digit.</p></div><div class="cle"><p class="ph-formule">u(x) = ${fr('Δ', rac('3'))}</p><p>Cette formule est fournie par l'énoncé.</p></div>`) + `
         <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="${opts.suite[0]}">${opts.suite[1]}</a><a class="btn-secondary" style="text-decoration:none" href="${opts.fiche}">Fiche récapitulative</a></div>`);
       return carte;
     }
     return opts.partie === 'ligne' ? [etape3, aRetenir] : [etape1, etape2, aRetenir];
   }
 
-  Object.assign(INC, { APPAREILS, MULTIMETRE, ligneNotice: ligne, tirerAppareil, precision, uNotice, ecrireNotice, ecrireLu, demoDelta, demoU, figEcran, tableNotice, partiesNotice, enonceNotice, QN, coursNotice, FU, WM2 });
+  Object.assign(INC, { APPAREILS, MULTIMETRE, ligneNotice: ligne, tirerAppareil, precision, uNotice, ecrireNotice, ecrireLu, demoDelta, demoU, figEcran, tableNotice, partiesNotice, enonceNotice, QN, coursNotice, FU });
 })();
