@@ -204,6 +204,8 @@
     const v = lire(s);
     if (isNaN(v)) return false;
     if (affichee != null && v === lire(affichee)) return true;
+    // grand nombre écrit en entier : 11 000 est l'arrondi à 2 chiffres de 10 552
+    if (Math.abs(valeur) >= 100 && v === +valeur.toPrecision(/(3|trois) chiffres/.test(p.q || '') ? 3 : 2)) return true;
     const t = String(s).replace(/[^\d.,]/g, '').replace(',', '.'), d = (t.split('.')[1] || '').length;
     const chiffres = t.replace('.', '').replace(/^0+/, '').length;
     return chiffres >= (/(3|trois) chiffres/.test(p.q || '') ? 3 : 2) && Math.abs(v - valeur) <= .5 * Math.pow(10, -d) * (1 + 1e-6);
