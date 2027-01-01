@@ -315,6 +315,12 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   .prg-fl { width: 48px; text-align: right; }
   .prg-fl .app-f { display: inline-grid; }
   .prg tr.ch:hover .app-f, .prg-carte.ch:hover .app-f { background: var(--c); color: #fff; }
+  /* tablette : les liens annexes trop longs passent à la ligne, le tableau ne dépasse pas de la page */
+  @media (max-width: 980px) {
+    .prg th, .prg tr:not(.prg-sec) td { padding-left: 8px; padding-right: 8px; }
+    .prg .prg-sim { white-space: normal; border-radius: 14px; }
+    .prg .prg-tit a.prg-parcours { white-space: nowrap; }   /* la flèche reste à côté du texte */
+  }
   /* intertitre « Outils mathématiques » à la fin du tableau et des cartes */
   .prg tr.prg-sec td { padding: 14px 12px 0; background: transparent; font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
   p.prg-sec { margin: 10px 4px 0; font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
