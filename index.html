@@ -750,19 +750,19 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     { titre: 'Lecture graphique', dom: 'maths', niv: LYCEE, dossier: 'lecture-graphique',
       desc: 'Lire précisément une valeur sur un graphique.',
       mots: ['graphique', 'courbe', 'abscisse', 'ordonnée', 'échelle', 'lire une valeur'] },
-    { titre: 'Incertitudes de mesure', dom: 'maths', niv: ['spe'], dossier: 'incertitudes', sims: ['monte-carlo'],
+    { titre: 'Incertitudes de mesure', dom: 'maths', niv: ['spe'], dossier: 'incertitudes', sims: ['monte-carlo', 'repeter-mesure'],
       desc: 'Type A à la calculatrice, type B, notice d\'un appareil, Monte-Carlo, z-score et sources d\'erreur.',
       mots: ['incertitude-type', 'incertitude relative', 'erreur', 'écart-type', 'moyenne', 'type A', 'type B', 'Monte-Carlo', 'z-score', 'tolérance', 'graduation', 'valeur de référence', 'dispersion', 'loi normale', 'chiffres significatifs', 'calculatrice', 'mode d\'emploi', 'NumWorks', 'Casio', 'TI-83', 'fx-92', 'protocole', 'digit', 'notice', 'multimètre', 'précision', 'Python', 'programme Python'] },
-    { titre: 'Incertitudes de mesure (STI2D)', dom: 'maths', niv: ['sti'], dossier: 'incertitudes-sti2d',
+    { titre: 'Incertitudes de mesure (STI2D)', dom: 'maths', niv: ['sti'], dossier: 'incertitudes-sti2d', sims: ['repeter-mesure'],
       desc: 'Calculatrice, notice d\'un appareil, outil numérique, comparaison à une valeur de référence.',
       mots: ['incertitude-type', 'incertitude relative', 'erreur', 'écart-type', 'moyenne', 'type A', 'type B', 'notice', 'digit', 'multimètre', 'précision', 'nombre d\'incertitudes-types', 'compatible', 'conformité', 'z-score', 'Monte-Carlo', 'outil numérique', 'incertitude composée', 'valeur de référence', 'chiffres significatifs', 'calculatrice', 'mode d\'emploi', 'NumWorks', 'Casio', 'TI-83', 'fx-92', 'protocole'] },
-    { titre: 'Incertitudes de mesure (1re spé)', dom: 'maths', niv: ['1re'], dossier: 'incertitudes-1re',
+    { titre: 'Incertitudes de mesure (1re spé)', dom: 'maths', niv: ['1re'], dossier: 'incertitudes-1re', sims: ['repeter-mesure'],
       desc: 'Histogramme au tableur, type A, type B, comparaison à une valeur de référence sur un graphique.',
       mots: ['incertitude-type', 'erreur', 'variabilité', 'dispersion', 'histogramme', 'tableur', 'Excel', 'LibreOffice', 'écart-type', 'moyenne', 'type A', 'type B', 'graduation', 'tolérance', 'barre d\'erreur', 'valeur de référence', 'compatible', 'chiffres significatifs', 'calculatrice', 'mode d\'emploi', 'NumWorks', 'Casio', 'TI-83', 'fx-92', 'protocole', 'instrument'] },
-    { titre: 'Incertitudes de mesure (2de)', dom: 'maths', niv: ['2de'], dossier: 'incertitudes-2de',
+    { titre: 'Incertitudes de mesure (2de)', dom: 'maths', niv: ['2de'], dossier: 'incertitudes-2de', sims: ['repeter-mesure'],
       desc: 'Variabilité, histogramme au tableur, incertitude-type, comparaison à une valeur de référence sur un graphique.',
       mots: ['incertitude-type', 'erreur', 'variabilité', 'dispersion', 'histogramme', 'tableur', 'Excel', 'LibreOffice', 'écart-type', 'moyenne', 'barre d\'erreur', 'valeur de référence', 'compatible', 'chiffres significatifs', 'calculatrice', 'mode d\'emploi', 'NumWorks', 'Casio', 'TI-83', 'fx-92', 'protocole', 'instrument'] },
-    { titre: 'Répéter une mesure', dom: 'maths', niv: LYCEE, dossier: 'repeter-mesure',
+    { titre: 'Répéter une mesure', dom: 'maths', niv: LYCEE, dossier: 'repeter-mesure', annexe: true,
       desc: 'Simulateur : histogramme des mesures, incertitude-type d\'une mesure et de la moyenne.',
       mots: ['incertitude-type', 'incertitudes de mesure', 'simulateur', 'histogramme', 'dispersion', 'variabilité', 'écart-type', 'moyenne', 'type A', 'nombre de mesures', 'racine de n', 'valeur de référence', 'compatible', 'précision', 'instrument', 'protocole', 'bécher', 'éprouvette graduée', 'pipette jaugée', 'pendule', 'chronomètre', 'vitesse du son'] },
     { titre: 'Équations du 1er degré', dom: 'maths', niv: ['col'], dossier: 'equations-college', mobile: true,
@@ -794,7 +794,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
        une nouvelle entrée (1re STI2D…) fait apparaître son onglet, rien d'autre à écrire ;
        les outils mathématiques du niveau (APPS de domaine maths qui portent ce niveau) sont
        ajoutés tout seuls à la fin, sous l'intertitre « Outils mathématiques » (outil: true) ;
-       leurs liens annexes s'écrivent dans APPS (sims : ids de SIMULATEURS)
+       leurs liens annexes s'écrivent dans APPS (sims : ids de SIMULATEURS) ;
+       annexe: true dans APPS : pas de ligne à elle, seulement un lien annexe d'une autre ligne
        chapitre = { titre, app, dom, sims, hors, parcours }
          titre : titre du chapitre (affiché dans le tableau)
          app   : dossier de l'application du chapitre (son avancement, sa description, le lien de la ligne) ;
@@ -829,7 +830,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     'carte-grandeurs': { nom: 'Carte des grandeurs (rappels de chimie, Tle spé)', lien: 'rappels-chimie/modules/module_1_carte.html' },
     'dissolution': { nom: "Dissolution d'un solide ionique", lien: 'dissolution/index.html' },
     'dilution': { nom: "Dilution d'une solution", lien: 'dilution/index.html' },
-    'monte-carlo': { nom: 'Simulateur de Monte-Carlo', lien: 'incertitudes/modules/module_3_simulation.html' }
+    'monte-carlo': { nom: 'Simulateur de Monte-Carlo', lien: 'incertitudes/modules/module_3_simulation.html' },
+    'repeter-mesure': { nom: 'Répéter une mesure', lien: 'repeter-mesure/index.html' }
   };
   const PROGRESSIONS = [
     { id: 'sti', nom: 'Terminale STI2D', court: 'Tle STI2D', chapitres: [
@@ -912,7 +914,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   ];
   // Outils mathématiques du niveau à la fin ; numéro de chaque chapitre (null : hors numérotation), application et domaine
   PROGRESSIONS.forEach(P => {
-    APPS.filter(a => a.dom === 'maths' && a.niv.includes(P.id))
+    APPS.filter(a => a.dom === 'maths' && !a.annexe && a.niv.includes(P.id))
       .forEach(a => P.chapitres.push({ titre: a.titre, app: a.dossier, outil: true, sims: a.sims }));
     let n = 0;
     P.chapitres.forEach(c => {
