@@ -574,6 +574,8 @@
     nouvelleInconnue(); reserve(); afficherQ();
     // lien depuis le cours (module_3_simulation.html#raisonner) : onglet « Raisonner » ouvert
     if (location.hash === '#raisonner') setTimeout(() => C.onglet('rais'), 0);
+    // lien depuis la présentation (#simulation) : onglet « Simulation » ouvert
+    if (location.hash === '#simulation') setTimeout(() => C.onglet('sim'), 0);
   }
 
   // bilan : la démonstration complète (fenêtre « Bilan »)
