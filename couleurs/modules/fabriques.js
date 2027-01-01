@@ -46,8 +46,11 @@
   /* ---------- synthèse additive ---------- */
   // disques bien placés pour 2 ou 3 lumières
   const disques = M => (M.length === 2 ? [[.36, .5], [.64, .5]] : [[.5, .36], [.4, .63], [.6, .63]]).map(([x, y], k) => ({ x, y, r: M.length === 2 ? .4 : .33, m: M[k] }));
-  // rayon et écart ramenés à la hauteur : les disques se chevauchent quelle que soit la largeur
-  const poser = (M, W, H) => disques(M).map(d => Object.assign(d, { x: .5 + (d.x - .5) * Math.min(1, 1.9 * H / W) }));
+  // rayon et écart ramenés à la hauteur : mêmes proportions quelle que soit la largeur, le tout réduit sur un écran très étroit
+  const poser = (M, W, H) => {
+    const D = disques(M), k = Math.min(1, (W / 2 - 6) / Math.max(...D.map(d => (Math.abs(d.x - .5) * 1.9 + d.r) * H)));
+    return D.map(d => Object.assign(d, { x: .5 + (d.x - .5) * 1.9 * H / W * k, y: .5 + (d.y - .5) * k, r: d.r * k }));
+  };
   const figScene = (M, cache) => fig(W => { const w = Math.min(W, 460), H = 210; return COU.svgScene(w, poser(M, w, H), { H, cache }); }, 'cou-fig');
 
   function superposer(M) {
