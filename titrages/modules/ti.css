@@ -33,7 +33,7 @@ sub, sup { font-size: .7em; line-height: 0; }
   background: var(--cle-bg); border-radius: 16px; padding: 10px 12px 10px 16px; margin: 14px 0;
 }
 .ph-lien-app p { font-size: .92rem; color: var(--ink); font-weight: 600; }
-.ph-lien-app a { text-decoration: none; }
+.ph-lien-app a { color: var(--accent-ink); font-weight: 600; text-decoration: none; }
 .er-retour a { color: var(--accent-ink); font-weight: 700; }   /* lien dans un indice (ex. trigonométrie, Cinématique) : couleur du thème */
 .ph-grille2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 640px) { .ph-grille2 { grid-template-columns: 1fr; } }
@@ -556,6 +556,15 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ti-en-choix .ti-sch-cadre[data-r], .ti-sch-cadre.sc-over { border-color: var(--accent); background: var(--cle-bg); }
 .ti-sch-cadre.ko { border-color: var(--danger); background: var(--danger-bg); }
 .ti-sim-fig .ti-sch { position: absolute; inset: 0; height: auto; max-width: 600px; margin: 0 auto; }
+/* téléphone : les deux cadres se suivent sans se chevaucher et le schéma grandit avec eux ;
+   les hauteurs minimales gardent chaque trait (à 32 % et 82 % du dessin) face à son cadre */
+@media (max-width: 599px) {
+  .ti-sch:not(.ti-sim-fig .ti-sch) { height: auto; min-height: 270px; align-items: flex-start; }
+  .ti-sch:not(.ti-sim-fig .ti-sch) .ti-sch-svg { height: 270px; }
+  .ti-sch:not(.ti-sim-fig .ti-sch) .ti-sch-cadres { align-self: stretch; display: flex; flex-direction: column; justify-content: space-around; gap: 10px; }
+  .ti-sch:not(.ti-sim-fig .ti-sch) .ti-sch-cadre { position: static; transform: none; min-height: 80px; }
+  .ti-sch:not(.ti-sim-fig .ti-sch) .ti-sch-bur { min-height: 96px; }
+}
 
 /* étiquettes (données, espèces) */
 .ti-chip {

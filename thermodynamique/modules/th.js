@@ -64,7 +64,7 @@
   }
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
-    const e = Math.floor(Math.log10(Math.abs(v) || 1));
+    const e = Math.floor(Math.log10(Math.abs(+v.toPrecision(n)) || 1));   // rang après arrondi : 999,7 donne 1 000, pas 1,00e+3
     if (e >= n) return sci(v, n);      // jamais plus de n chiffres significatifs : 385 → 3,9 × 10²
     return (v * (1 + 1e-12)).toPrecision(n).replace('-', MOINS).replace('.', ',');
   }
@@ -464,7 +464,8 @@
         etat.details.push({ vue, erreurs: erreursIci });
         const titre = vue ? (mode === 'exercice' ? 'Correction' : 'Réponse') : (erreursIci ? 'C\'est juste.' : 'Juste !');
         const sol = p.solution || p.correction;
-        if (sol || vue || note) {
+        if (vue && !sol) ret.innerHTML = '';   // réponse déjà en place dans le tableau ou la figure, rien à ajouter
+        else if (sol || note) {
           ret.innerHTML = `<div class="${vue ? 'callout' : 'callout-success'} er-retour ph-solution"><p><b class="${vue ? '' : 'er-ok'}">${titre}</b>${note ? ' ' + note : ''}</p>${sol ? `<div>${sol}</div>` : ''}</div>`;
         } else if (!silencieux) {
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';

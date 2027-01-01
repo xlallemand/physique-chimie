@@ -391,7 +391,8 @@
         finie = true;
         aide.remove();
         const titre = vue ? 'Réponse' : (etat.erreurs ? 'C\'est juste.' : 'Juste !');
-        ret.innerHTML = p.solution || vue || note
+        ret.innerHTML = vue && !p.solution ? ''   // réponse déjà en place dans le tableau ou la figure, rien à ajouter
+          : p.solution || note
           ? `<div class="${vue ? 'callout' : 'callout-success'} er-retour crs-solution"><p><b class="${vue ? '' : 'er-ok'}">${titre}</b>${note ? ' ' + note : ''}</p>${p.solution ? `<div>${p.solution}</div>` : ''}</div>`
           : '<p class="crs-ok">✓ Juste</p>';
         finies++;

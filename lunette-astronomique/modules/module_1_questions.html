@@ -119,7 +119,7 @@ function grandissement() {
     solution: demo([`γ = ${fr(OAp, OA)}`, `= ${fr(cs(k.ap, 2), cs(k.a, 2))}`, `≈ ${cs(k.g, 2)}`]) })] };
 }
 function taille() {
-  const k = cas(), t = k.g * k.h;
+  const k = cas(), t = +k.g.toPrecision(2) * k.h;   // avec la valeur de γ donnée dans l'énoncé
   return { theme: 'Taille de l\'image', enonce: `<p>${donnees(k)}</p><p>Le grandissement vaut γ = ${cs(k.g, 2)}.</p>`, parties: [nb(`Calcule ${ApBp}.`, `${ApBp} =`, t, 'cm', { rel: .03, affiche: cs(t, 2),
     diag: v => (proche(v, -t, .03) ? 'γ < 0 : l\'image est renversée, A′B′ est négatif.' : proche(v, k.h / k.g, .03) ? `${ApBp} = γ × ${AB}.` : `γ = ${fr(ApBp, AB)}, donc ${ApBp} = γ × ${AB}.`),
     solution: demo([`${ApBp} = γ × ${AB}`, `= ${cs(k.g, 2)} × ${cs(k.h, 2)}`, `≈ ${cs(t, 2)} cm`]) })] };

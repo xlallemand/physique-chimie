@@ -50,12 +50,13 @@ function composee() {
   return { theme: S.titre, enonce: `<p>${S.formule}</p>${S.gr.map(g => `<p>${g.nom} = ${fmt(v[g.id])} ${g.unite} et u(${g.nom}) = ${fmt(u[g.id])} ${g.unite}</p>`).join('')}<p>Formule fournie :</p><p class="ph-formule">${INC.formuleU(S)}</p>`,
     parties: [fq.nombre('Calcule l\'incertitude relative, en %.', `${fr(`u(${S.G})`, S.G)} =`, rel * 100, '%', { signe: false, calc: true, rel: .05, affiche: cs(rel * 100, 2),
       diag: x => (proche(x, rel, .05) ? 'Multiplie par 100 pour l\'avoir en %.' : proche(x, rel * rel * 100, .05) || proche(x, rel * rel, .05) ? 'Il manque la racine carrée.' : proche(x, t.reduce((a, b) => a + b, 0) * 100, .02) ? 'Mets chaque terme au carré avant de les ajouter, puis prends la racine carrée.' : proche(x, R.uG, .05) ? 'C\'est u, pas l\'incertitude relative.' : ''),
-      solution: demo(S.gr.map((g, i) => `${fr(`u(${g.nom})`, g.nom)} = ${cs(t[i], 2)}`).concat([`${rac(t.map(x => `${cs(x, 2)}<sup>2</sup>`).join(' + '))} = ${cs(rel, 2)}`, `= ${cs(rel * 100, 2)} %`])) })] };
+      solution: demo(S.gr.map((g, i) => `${fr(`u(${g.nom})`, g.nom)} = ${cs(t[i], 4)}`).concat([`${rac(t.map(x => `${cs(x, 4)}<sup>2</sup>`).join(' + '))} = ${cs(Math.hypot(...t.map(x => +x.toPrecision(4))), 4)}`, `= ${cs(rel * 100, 2)} %`])) })] };
 }
 function versU() {
-  const { S, rel, G: g, uG } = R;
-  return { theme: 'De relative à u', enonce: `<p>Suite de la question précédente : ${S.G} = ${cs(g, 4)} ${S.unite} et l'incertitude relative vaut ${cs(rel, 3)} (soit ${cs(rel * 100, 3)} %).</p>`, parties: [{ type: 'resultat', q: `Calcule u(${S.G}), puis écris le résultat.`, nom: S.G, x: g, u: uG, unite: S.unite,
-    diag: (vx, vu) => (vu != null && proche(vu, rel, .05) ? `Tu as recopié l'incertitude relative : multiplie-la par ${S.G}.` : ''), solution: demo([`u(${S.G}) = ${cs(rel, 3)} × ${cs(g, 4)}`, `= ${ecrireU(uG)} ${S.unite}`, `${S.G} = ${ecrireX(g, uG)} ${S.unite}`]) }] };
+  // u calculée avec les valeurs écrites dans l'énoncé ; le calcul gardé en mémoire dans la calculatrice est accepté aussi
+  const { S, rel, G: g } = R, gE = +g.toPrecision(4), uG = +rel.toPrecision(3) * gE;
+  return { theme: 'De relative à u', enonce: `<p>Suite de la question précédente : ${S.G} = ${cs(g, 4)} ${S.unite} et l'incertitude relative vaut ${cs(rel, 3)} (soit ${cs(rel * 100, 3)} %).</p>`, parties: [{ type: 'resultat', q: `Calcule u(${S.G}), puis écris le résultat.`, nom: S.G, x: gE, u: uG, aussi: [[g, R.uG]], unite: S.unite,
+    diag: (vx, vu) => (vu != null && proche(vu, rel, .05) ? `Tu as recopié l'incertitude relative : multiplie-la par ${S.G}.` : ''), solution: demo([`u(${S.G}) = ${cs(rel, 3)} × ${cs(g, 4)}`, `= ${ecrireU(uG)} ${S.unite}`, `${S.G} = ${ecrireX(gE, uG)} ${S.unite}`]) }] };
 }
 let P;
 function programmeQ() {

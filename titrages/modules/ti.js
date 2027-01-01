@@ -73,7 +73,7 @@
   }
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
-    const e = Math.floor(Math.log10(Math.abs(v) || 1));
+    const e = Math.floor(Math.log10(Math.abs(+v.toPrecision(n)) || 1));   // rang après arrondi : 999,7 donne 1 000, pas 1,00e+3
     if (e >= n) return fmt(Math.round(marge(v)));
     return marge(v).toPrecision(n).replace('-', MOINS).replace('.', ',');
   }
@@ -81,7 +81,7 @@
     if (v === 0) return '0';
     let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +marge(v / Math.pow(10, e)).toFixed((c || 2) - 1);
     if (Math.abs(m) >= 10) { m /= 10; e++; }
-    return `${fmt(m, (c || 2) - 1)} × 10<sup>${String(e).replace('-', MOINS)}</sup>`;
+    return `${fmt(m, (c || 2) - 1)} × 10<sup>${String(e).replace('-', MOINS)}</sup>`;
   }
   // lecture d'une saisie : « 2,3 », « −0,5 »
   function lire(s) {
@@ -95,7 +95,7 @@
   function unite(v, u, n) {
     const P = [[1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm']];
     const a = Math.abs(v), [f, pre] = P.find(([x]) => a >= x * .9995) || P[P.length - 1];
-    return `${fmt(+(v / f).toPrecision(n || 3))} ${pre}${u}`;
+    return `${fmt(+(v / f).toPrecision(n || 3))} ${pre}${u}`;
   }
   // fabriques de parties de question (cours, séries, exercices)
   const o = (id, label) => ({ id, label });
@@ -486,7 +486,8 @@
         etat.details.push({ vue, erreurs: erreursIci });
         const titre = vue ? (mode === 'exercice' ? 'Correction' : 'Réponse') : (erreursIci ? 'C\'est juste.' : 'Juste !');
         const sol = p.solution || p.correction;
-        if (sol || vue || note) {
+        if (vue && !sol) ret.innerHTML = '';   // réponse déjà en place dans le tableau ou la figure, rien à ajouter
+        else if (sol || note) {
           ret.innerHTML = `<div class="${vue ? 'callout' : 'callout-success'} er-retour ph-solution"><p><b class="${vue ? '' : 'er-ok'}">${titre}</b>${note ? ' ' + note : ''}</p>${sol ? `<div>${sol}</div>` : ''}</div>`;
         } else if (!silencieux) {
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';

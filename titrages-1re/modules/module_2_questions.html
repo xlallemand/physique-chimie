@@ -37,7 +37,7 @@
    Série du module 2 : 10 questions, titrages colorimétriques seulement (tirées au hasard à chaque série).
    1. couleur du bécher avant ou juste après l'équivalence    2. changement de couleur à l'équivalence
    3. quel bécher est à l'équivalence ?                        4. pourquoi la couleur change
-   5. rôle de l'empois d'amidon                                6. réactif limitant avant ou après l'équivalence
+   5. rôle de l'empois d'amidon                                6. réactif limitant avant ou après l'équivalence, lecture du graphique des quantités restantes
    7. et 8. indicateur coloré                                  9. V_éq d'après les observations
    10. concentration inconnue à partir de ces observations
    ============================================================ */
@@ -89,18 +89,33 @@ function limitant() {
   const S = T1.situation(S => S.nature === 'redox'), c = T1.COULEURS[S.k], av = hasard([true, false]), T = F(S.bur.esp), B = F(S.bec.esp);
   return { theme: 'Réactif limitant', enonce: intro(S) + `<p>${av ? 'On vient de commencer à verser' : 'On a versé plus que le volume équivalent'} : la solution du bécher est ${av ? c.avant : c.apres}.</p>`,
     parties: [fq.choix('Quel est le réactif limitant ?', melanger([o('T', T), o('B', B)]), av ? 'T' : 'B', { indices: { T: `Après l'équivalence, ${T} est versé en excès : ce n'est pas lui qui manque.`, B: `Avant l'équivalence, il reste encore ${TI.de(B)} dans le bécher.` },
-      solution: `<p>${av ? `Avant l'équivalence, ${T} est entièrement consommé dès qu'il est versé : il est limitant.` : `Après l'équivalence, ${B} a entièrement disparu : c'était le réactif limitant, et ${T} est en excès.`}</p>` })] };
+      solution: `<p>${av ? `Avant l'équivalence, ${T} est entièrement consommé dès qu'il est versé : il est limitant.` : `Après l'équivalence, ${B} a entièrement disparu : c'était le réactif limitant, et ${T} est en excès.`}</p>` })].concat(lectureQuantites(S)) };
+}
+// 6 (suite) : lecture du graphique des quantités restantes, pour un titrage semblable (volume équivalent entier)
+function lectureQuantites(S) {
+  const { a, b } = TI.coefs(S), T = F(S.bur.esp), B = F(S.bec.esp), Veq = entre(7, 13), q = { A: S.bur.esp, B: S.bec.esp, a, b, c: 1.0e-2, Veq, Vmax: 20, numeros: true, masque: true };
+  return [
+    fq.choix(`Un autre groupe a tracé les quantités restantes dans le bécher en fonction du volume versé. Que représente la courbe 1 ?`, melanger([o('B', `la quantité ${TI.de(B)}`), o('T', `la quantité ${TI.de(T)}`)]), 'B', {
+      indices: { T: `${T} est versé petit à petit : au début, il n'y en a pas dans le bécher.` }, figure: z => { z.innerHTML = T1.figQuantites(q); },
+      solution: `<p>${B} est dans le bécher dès le départ et il est consommé : sa quantité diminue (courbe 1).</p><p>${T} est consommé dès qu'il est versé, puis s'accumule après l'équivalence (courbe 2).</p>` }),
+    { type: 'nombre', q: 'Lis le volume équivalent sur ce graphique.', label: 'V<sub>éq</sub> =', unite: 'mL', valeur: Veq, rel: .3 / Veq, signe: false, affiche: fmt(Veq, 1),
+      diag: () => 'À l\'équivalence, les deux réactifs sont entièrement consommés : cherche le volume pour lequel les deux courbes sont à zéro.',
+      solution: `<p>Les deux quantités sont nulles pour V = ${fmt(Veq, 1)} mL : V<sub>éq</sub> = ${fmt(Veq, 1)} mL.</p>` }];
 }
 // 9. et 10. V_éq d'après les observations, puis la concentration
 function observations(calcul) {
   const S = S_(MN.concat(IODE)), c = T1.COULEURS[S.k], v = S.bur.V.v;
   // la dernière ligne avant, puis la première goutte (0,1 mL) qui fait changer la couleur de façon durable
   const L = [[v - 2, c.avant], [v - 1, c.avant], [v - .1, c.avant], [v, c.apres === 'rose-violet' ? 'rose pâle' : c.apres], [v + 1, c.apres]];
-  const nom = S.bur.sol, tab = `<div class="crs-defile"><table class="crs-tab"><thead><tr><th>Volume versé (mL)</th>${L.map(x => `<td>${fmt(x[0], 1)}</td>`).join('')}</tr></thead><tbody><tr><th>Couleur (après agitation)</th>${L.map(x => `<td>${x[1]}</td>`).join('')}</tr></tbody></table></div>`;
+  const nom = S.bur.sol,
+    // sur téléphone, un volume par ligne : le changement de couleur est visible sans défiler
+    TV = 'Volume versé (mL)', TC = 'Couleur (après agitation)',
+    tab = `<div class="crs-defile t1-large"><table class="crs-tab"><thead><tr><th>${TV}</th>${L.map(x => `<td>${fmt(x[0], 1)}</td>`).join('')}</tr></thead><tbody><tr><th>${TC}</th>${L.map(x => `<td>${x[1]}</td>`).join('')}</tr></tbody></table></div>
+      <table class="crs-tab t1-etroit"><thead><tr><th>${TV}</th><th>${TC}</th></tr></thead><tbody>${L.map(x => `<tr><td>${fmt(x[0], 1)}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table>`;
   const base = intro(S) + tab;
   if (!calcul) return { theme: 'Volume à l\'équivalence', enonce: base, parties: [{ type: 'nombre', q: 'Quel est le volume versé à l\'équivalence ?', label: 'V<sub>éq</sub> =', unite: 'mL', valeur: v, rel: .001, signe: false, affiche: fmt(v, 1),
     diag: x => (TI.proche(x, v + 1, .001) ? 'La couleur avait déjà changé avant : prends le premier volume pour lequel la nouvelle couleur persiste.' : x < v ? 'À ce volume, la couleur n\'a pas encore changé.' : 'Cherche dans le tableau le premier volume pour lequel la couleur a changé.'),
-    solution: `<p>La solution reste ${c.avant} jusqu'à ${fmt(v - .1, 1)} mL et change de couleur à ${fmt(v, 1)} mL : V<sub>éq</sub> = ${fmt(v, 1)} mL.</p>` }] };
+    solution: `<p>La solution reste ${c.avant} jusqu'à ${fmt(v - .1, 1)} mL et change de couleur à ${fmt(v, 1)} mL : V<sub>éq</sub> = ${fmt(v, 1)} mL.</p>` }] };
   return { theme: 'Du changement de couleur à la concentration', enonce: base + `<p>${S.bur.c.s} = ${S.bur.c.t} (${nom}) ; volume prélevé V<sub>0</sub> = ${S.bec.V.t}.</p>`,
     parties: [Object.assign(T1.parties(S, ['valeur'])[0], { q: `Lis V<sub>éq</sub> dans le tableau, puis calcule la concentration ${S.bec.c.s} ${TI.de(F(S.bec.esp))}.` })] };
 }

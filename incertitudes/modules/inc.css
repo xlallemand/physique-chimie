@@ -843,6 +843,7 @@ td.inc-nobr { display: table-cell; }
 @media print {
   .som-fiche .er-card { margin: 0 0 6px; }
   .som-fiche .er-titre { margin: 2px 0 4px; }
+  .er-page.som-fiche { padding-bottom: 0; }   /* pas de bouton flottant sur le papier : sinon une page blanche en plus */
   .som-fiche h3.cours-titre { margin: 4px 0 6px; padding-bottom: 3px; font-size: 1.15rem; }
   .som-fiche figure, .som-fiche .inc-fig { margin: 4px 0; padding: 0; }
   .som-fiche .er-card > p:not(.ph-formule), .som-fiche .cle p:not(.ph-formule), .som-fiche .cle li { font-size: .94rem; }

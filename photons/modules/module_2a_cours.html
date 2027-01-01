@@ -61,7 +61,7 @@ function etape1(c_) {
     ${exemple(`<p>Un atome de sodium passe du niveau E<sub>2</sub> = −3,03 eV au niveau fondamental E<sub>1</sub> = −5,14 eV.</p>
       ${PHO.figNiveaux({ niveaux: NA, de: 1, vers: 0, sorte: 'emission', lambda: 589, titre: 'Niveaux d\'énergie du sodium : désexcitation de E2 vers E1 avec émission d\'un photon' })}
       ${demo(['> l\'atome descend vers un niveau plus bas : il émet un photon.', 'ΔE = E<sub>2</sub> − E<sub>1</sub>', '= −3,03 − (−5,14)', '= 2,11 eV',
-        '> en joules :', 'ΔE = 2,11 × 1,60 × 10<sup>−19</sup> ≈ 3,38 × 10<sup>−19</sup> J', `λ = ${fr('hc', 'ΔE')}`, `= ${fr('6,63 × 10<sup>−34</sup> × 3,00 × 10<sup>8</sup>', '3,38 × 10<sup>−19</sup>')}`, `≈ ${c('5,89 × 10<sup>−7</sup> m = 589 nm')}`,
+        '> en joules :', 'ΔE = 2,11 × 1,60 × 10<sup>−19</sup> = 3,376 × 10<sup>−19</sup> J', `λ = ${fr('hc', 'ΔE')}`, `= ${fr('6,63 × 10<sup>−34</sup> × 3,00 × 10<sup>8</sup>', '3,376 × 10<sup>−19</sup>')}`, `≈ ${c('5,89 × 10<sup>−7</sup> m = 589 nm')}`,
         '> lumière jaune-orangé : celle des lampes à vapeur de sodium.'])}`)}`);
   const t = hasard(TRANS), a = HY[t[0]], b = HY[t[1]], em = b.e < a.e, d = Math.abs(b.e - a.e), l = H * C / (d * EV) * 1e9;
   const dom = { UV: 'uv', visible: 'vis', IR: 'ir' }[domaine(l)];

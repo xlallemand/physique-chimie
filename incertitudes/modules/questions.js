@@ -22,7 +22,9 @@
   }
   function erreur([n, x, u, U]) {
     const X = ecrireX(x, u), V = ecrireU(u), b = hasard(['ok', 'd', 'c', 'u']), T = (a, c, e) => `${n} = ${a} ${U} avec l'incertitude-type u(${n}) = ${c}${e ? '' : ' ' + U}`, d = decimales(u);
-    const q = b === 'ok' ? T(X, V) : b === 'd' ? T(d ? fmt(x, d - 1) : fmt(x, 1), V) : b === 'c' ? T(X, cs(u, 3)) : T(X, V, true);
+    // trois chiffres pour u : la valeur s'arrête à la même décimale, pour qu'il ne reste qu'une erreur
+    const u3 = cs(u, 3), d3 = (u3.split(',')[1] || '').length;
+    const q = b === 'ok' ? T(X, V) : b === 'd' ? T(d ? fmt(x, d - 1) : fmt(x, 1), V) : b === 'c' ? T(fmt(x, d3), u3) : T(X, V, true);
     return { theme: 'Trouver l\'erreur', enonce: `<p>Un élève écrit :</p><p class="inc-res">${q}</p>`, parties: [fq.choix('Que faut-il en penser ?', [o('ok', 'Tout est correct.'), o('d', 'La valeur n\'a pas la même dernière décimale que l\'incertitude-type.'), o('c', 'L\'incertitude-type n\'a pas 2 chiffres significatifs.'), o('u', 'Il manque une unité.')], b, { colonne: true, melanger: false, indice: 'Vérifie dans l\'ordre : unités, 2 chiffres significatifs pour u, même dernière décimale.', solution: `<p>Écriture correcte :</p><p class="inc-res">${T(X, V)}</p>` })] };
   }
   function lireEcran(st, sig) {

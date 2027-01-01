@@ -64,7 +64,7 @@ function airesDurees() {
     solution: '<p>2<sup>e</sup> loi de Kepler (loi des aires) : aires égales pendant des durées égales ; près du Soleil, l\'arc est plus long, la planète va plus vite.</p>' })] };
 }
 function constanteK() {
-  const [nom, a, Tj] = hasard([['Mars', 227.92e9, 686.980], ['Jupiter', 778.57e9, 4332.59], ['Vénus', 108.21e9, 224.701], ['Saturne', 1426.7e9, 10759.22]]), T = Tj * 86400, k = T * T / a ** 3;
+  const [nom, a, Tj] = hasard([['Mars', 2.279e11, 686.980], ['Jupiter', 7.786e11, 4332.59], ['Vénus', 1.082e11, 224.701], ['Saturne', 1.427e12, 10759.22]]), T = +(Tj * 86400).toPrecision(4), k = T * T / a ** 3;
   return { theme: '3<sup>e</sup> loi de Kepler : loi des périodes', enonce: `<p>${nom} : a = ${sci(a, 4)} m et T = ${fmt(Tj)} jours.</p>`,
     parties: [sc('Calcule le rapport T<sup>2</sup> / a<sup>3</sup>, en unités SI.', 'T<sup>2</sup> / a<sup>3</sup> =', k, S2M3, {
       diag: x => (proche(x, k / 86400 ** 2, .03) ? 'Convertis T en secondes.' : proche(x, Math.sqrt(k), .05) ? 'T au carré et a au cube.' : 'T en s (1 jour = 86 400 s), a en m.'),

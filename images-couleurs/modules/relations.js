@@ -21,7 +21,8 @@
 
   const CAS_REELS = [[2, -6], [4, -12], [10, -30], [10, -15], [4, -6], [6, -9], [5, -15], [3, -8], [12, -20], [5, -30], [6, -30], [8, -40]];
   const CAS_LOUPES = [[5, -3], [6, -4], [10, -6], [4, -3], [12, -4], [12, -8], [15, -10], [20, -12]];
-  const n = v => cs(v, 2);
+  // deux chiffres significatifs ; un troisième quand la valeur tombe juste avec lui : 22,5 cm et pas 23 cm
+  const n = v => cs(v, Math.abs(v) >= 10 && Math.abs(v - +v.toPrecision(2)) > 1e-9 && Math.abs(v - +v.toPrecision(3)) < 1e-9 ? 3 : 2);
   const par_ = v => (v < 0 ? `(${n(v)})` : n(v));                 // nombre négatif entre parenthèses dans un produit
   function cas(liste, h) {
     const [f, a] = hasard(liste), ap = 1 / (1 / f + 1 / a), g = ap / a;

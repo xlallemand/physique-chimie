@@ -33,7 +33,7 @@ const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const vA = 'v<sub>A</sub>', vB = 'v<sub>B</sub>', EC_ = 'E<sub>c</sub>', ECA = 'E<sub>c</sub>(A)', ECB = 'E<sub>c</sub>(B)';
 const v2 = x => `${x}<sup>2</sup>`;
-const r3 = v => +v.toPrecision(3);
+const r3 = v => +v.toPrecision(3), r5 = v => +v.toPrecision(5);   // r5 : valeurs intermédiaires des corrections
 const CHUTE = { sens: 'bas', objet: 'pomme', forces: ['P'], d: 'h' }, LANCER = { sens: 'haut', objet: 'balle', forces: ['P'], d: 'h' };
 const FREIN = { sens: 'droite', objet: 'voiture', forces: ['P', 'RN', 'f'] }, DEMAR = { sens: 'droite', objet: 'voiture', forces: ['P', 'RN', 'Fm', 'f'] };
 const g = 9.81, gTxt = 'g = 9,81 N·kg<sup>−1</sup>';
@@ -59,7 +59,7 @@ const ENONCE = [
 function qChute(avecEq) {
   const [qui, m, mkg] = hasard([['Une pomme', '100 g', .1], ['Une bille', '20 g', .02], ['Un pot de fleurs', '1,5 kg', 1.5], ['Une balle', '60 g', .06]]);
   const h = hasard([1.5, 2, 3, 4, 6, 10, 15, 20]), v = Math.sqrt(2 * g * h), Wp = mkg * g * h;
-  const egal = Math.abs(r3(Wp) - Wp) < 1e-9 ? '=' : '≈';
+  const egal = Math.abs(r5(Wp) - Wp) < 1e-9 ? '=' : '≈';
   const ps = [];
   if (avecEq) ps.push(partieEquation(CHUTE, { solution: `<p>Le poids, seule force qui travaille, est dans le sens du déplacement : ${W('P')} = m g h.</p>` }));
   ps.push(fq.nombre(`Calcule ${vB}, la vitesse en arrivant au sol (3 chiffres significatifs).`, `${vB} =`, v, 'm/s', { calc: true, signe: false, rel: .01, affiche: fmt(r3(v)),
@@ -67,9 +67,9 @@ function qChute(avecEq) {
     solution: resolution({
       ecA: ['> En A, lâché sans vitesse :', `${ECA} = 0 J`],
       ecB: ['> En B :', `${ECB} = ½ m ${v2(vB)}`],
-      travaux: [[`${W('P')} = m × g × h`, `= ${fmt(mkg)} × ${fmt(g)} × ${fmt(h)}`, `${egal} ${fmt(r3(Wp))} J`]],
-      theoreme: [`${ECB} − ${ECA} = ${W('P')}`, `½ m ${v2(vB)} − 0 = ${fmt(r3(Wp))}`, `⟺ ${vB} = ${rac(fr('2 × ' + fmt(r3(Wp)), 'm'))}`,
-        `= ${rac(fr('2 × ' + fmt(r3(Wp)), fmt(mkg)))}`, `≈ ${c(fmt(r3(v)) + ' m/s')}`],
+      travaux: [[`${W('P')} = m × g × h`, `= ${fmt(mkg)} × ${fmt(g)} × ${fmt(h)}`, `${egal} ${fmt(r5(Wp))} J`]],
+      theoreme: [`${ECB} − ${ECA} = ${W('P')}`, `½ m ${v2(vB)} − 0 = ${fmt(r5(Wp))}`, `⟺ ${vB} = ${rac(fr('2 × ' + fmt(r5(Wp)), 'm'))}`,
+        `= ${rac(fr('2 × ' + fmt(r5(Wp)), fmt(mkg)))}`, `≈ ${c(fmt(r3(v)) + ' m/s')}`],
       apres: `<p>La masse se simplifie : ${vB} = ${rac('2 g h')}.</p>`,
     }) }));
   return { theme: 'Vitesse après une chute', enonce: `<p>${qui} de ${m} tombe sans vitesse initiale d'une hauteur de ${fmt(h)} m (${gTxt} ; on néglige l'air).</p>`,
@@ -119,10 +119,10 @@ function qForce(avecEq) {
   ps.push({ type: 'sci', calc: true, q: 'Calcule la valeur f de la force de frottement (3 chiffres significatifs).', label: 'f =', valeur: f, unite: 'N', cs: 3, rel: .01,
     diag: x => (proche(x, .5 * m * kmh * kmh / d, .02) ? 'Convertis la vitesse en m/s (÷ 3,6).' : proche(x, 2 * f, .02) ? 'N\'oublie pas le ½.' : proche(x, ec, .02) ? 'Il faut encore diviser par AB.' : proche(x, -f, .02) ? 'La valeur d\'une force est positive.' : 'f = ½ m v<sub>A</sub>² / AB.'),
     solution: resolution({
-      ecA: ['> En A :', `${vA} = ${fr(kmh, '3,6')} = ${fmt(v)} m/s`, `${ECA} = ½ m ${v2(vA)}`, `= ½ × ${fmt(m)} × ${fmt(v)}<sup>2</sup>`, `= ${sci(ec, 3)} J`],
+      ecA: ['> En A :', `${vA} = ${fr(kmh, '3,6')} = ${fmt(v)} m/s`, `${ECA} = ½ m ${v2(vA)}`, `= ½ × ${fmt(m)} × ${fmt(v)}<sup>2</sup>`, `= ${sci(ec, 4)} J`],
       ecB: ['> En B, à l\'arrêt :', `${ECB} = 0 J`],
       travaux: travauxRoute(`= −f × ${d}`),
-      theoreme: [`${ECB} − ${ECA} = ${SW}`, `0 − ${sci(ec, 3)} = 0 + 0 − f × ${d}`, `⟺ f = ${fr(sci(ec, 3), d)}`, `≈ ${c(sci(f, 3) + ' N')}`],
+      theoreme: [`${ECB} − ${ECA} = ${SW}`, `0 − ${sci(ec, 4)} = 0 + 0 − f × ${d}`, `⟺ f = ${fr(sci(ec, 4), d)}`, `≈ ${c(sci(f, 3) + ' N')}`],
     }) });
   return { theme: 'Force de freinage', enonce: `<p>Une voiture de ${fmt(m)} kg roule à ${kmh} km/h. Elle freine et s'arrête sur ${d} m. Les frottements sont supposés constants.</p>`,
     figure: z => { z.innerHTML = schemaMvt(FREIN, { m: fmt(m) + ' kg', vA: kmh + ' km/h', vB: '0', d: d + ' m', f: '?' }); }, parties: ps };
@@ -149,10 +149,10 @@ function qDistance() {
     parties: [fq.nombre('Calcule la distance de freinage AB (3 chiffres significatifs).', 'AB =', AB, 'm', { calc: true, signe: false, rel: .01, affiche: fmt(r3(AB)),
       diag: x => (proche(x, .5 * m * kmh * kmh / f, .02) ? 'Convertis la vitesse en m/s (÷ 3,6).' : proche(x, 2 * AB, .02) ? 'N\'oublie pas le ½.' : proche(x, -AB, .02) ? 'Une distance est positive.' : 'AB = ½ m v<sub>A</sub>² / f.'),
       solution: resolution({
-        ecA: ['> En A :', `${vA} = ${fr(kmh, '3,6')} = ${fmt(v)} m/s`, `${ECA} = ½ m ${v2(vA)}`, `= ½ × ${fmt(m)} × ${fmt(v)}<sup>2</sup>`, `= ${sci(ec, 3)} J`],
+        ecA: ['> En A :', `${vA} = ${fr(kmh, '3,6')} = ${fmt(v)} m/s`, `${ECA} = ½ m ${v2(vA)}`, `= ½ × ${fmt(m)} × ${fmt(v)}<sup>2</sup>`, `= ${sci(ec, 4)} J`],
         ecB: ['> En B, à l\'arrêt :', `${ECB} = 0 J`],
         travaux: travauxRoute(`= −${sci(f, 2)} × AB`),
-        theoreme: [`${ECB} − ${ECA} = ${SW}`, `0 − ${sci(ec, 3)} = 0 + 0 − ${sci(f, 2)} × AB`, `⟺ AB = ${fr(sci(ec, 3), sci(f, 2))}`, `≈ ${c(fmt(r3(AB)) + ' m')}`],
+        theoreme: [`${ECB} − ${ECA} = ${SW}`, `0 − ${sci(ec, 4)} = 0 + 0 − ${sci(f, 2)} × AB`, `⟺ AB = ${fr(sci(ec, 4), sci(f, 2))}`, `≈ ${c(fmt(r3(AB)) + ' m')}`],
       }) })] };
 }
 /* ---------- Démarrage : force de frottement ---------- */

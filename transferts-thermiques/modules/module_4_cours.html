@@ -60,9 +60,9 @@ function etape1(c_) {
         <p>Toutes les couches ont la <b>même surface</b> S. Ensuite : Φ = ΔT / R.</p></div>
     </div>
     ${exemple(`<p>Un mur de 20 m<sup>2</sup> : 15 cm de béton (λ = 1,28) et 5 cm de polystyrène (λ = 0,030) ; 20 °C dedans, 0 °C dehors.</p>
-      ${paroiRemplie(EX1, { R: [sci(R1, 2), sci(R2, 2), cs(R, 2)], phi: Math.round(20 / R) + ' W', sens: 1, aria: 'Mur en deux couches, béton et polystyrène, avec les valeurs de l\'exemple' })}
-      <p class="crs-calc">R<sub>1</sub> = ${fr('0,15', '1,28 × 20')} ≈ 5,9 × 10<sup>−3</sup> K·W<sup>−1</sup> ; R<sub>2</sub> = ${fr('0,05', '0,030 × 20')} ≈ 8,3 × 10<sup>−2</sup> K·W<sup>−1</sup><br>
-      R = R<sub>1</sub> + R<sub>2</sub> ≈ <span class="c">0,089 K·W<sup>−1</sup></span> ; Φ = ${fr('20 − 0', '0,089')} ≈ <span class="c">224 W</span>, de l'intérieur vers l'extérieur.</p>`)}`);
+      ${paroiRemplie(EX1, { R: [sci(R1, 3), sci(R2, 3), cs(R, 3)], phi: Math.round(20 / R) + ' W', sens: 1, aria: 'Mur en deux couches, béton et polystyrène, avec les valeurs de l\'exemple' })}
+      <p class="crs-calc">R<sub>1</sub> = ${fr('0,15', '1,28 × 20')} ≈ 5,86 × 10<sup>−3</sup> K·W<sup>−1</sup> ; R<sub>2</sub> = ${fr('0,05', '0,030 × 20')} ≈ 8,33 × 10<sup>−2</sup> K·W<sup>−1</sup><br>
+      R = R<sub>1</sub> + R<sub>2</sub> ≈ <span class="c">0,0892 K·W<sup>−1</sup></span> ; Φ = ${fr('20 − 0', '0,0892')} ≈ <span class="c">224 W</span>, de l'intérieur vers l'extérieur.</p>`)}`);
   const [a, b] = hasard([[0.0156, 0.5], [0.013, 0.208], [5.3e-4, 0.071], [0.0116, 0.178]]);
   const [x, y, z] = hasard([[0.002, 0.25, 0.012], [1.4e-3, 0.116, 6.04e-3], [0.0074, 0.24, 0.0074]]);
   c_.aToi(carte, [

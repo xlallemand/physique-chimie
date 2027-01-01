@@ -86,10 +86,10 @@ function etape2(c_) {
       { type: 'nombre', q: 'Calcule la masse m prélevée.', label: 'm =', valeur: m, rel: .02, signe: false, affiche: cs(m, 3), unite: 'g' + CALC,
         diag: v => (proche(v, m / 1000, .03) ? (forme === 'gl' ? 'Avec ρ en g·L<sup>−1</sup>, convertis le volume en litres.' : `La densité s'utilise comme ρ en ${GML} : garde V en mL.`)
           : proche(v, m * 1000, .03) ? 'Avec ρ en g·L<sup>−1</sup>, le volume doit être en litres.' : proche(v, V / e.d, .03) ? 'On multiplie : m = ρ × V.' : `m = ρ × V, avec ρ = ${fmt(e.d)} ${GML} et V en mL.`),
-        solution: demo([forme === 'gl' ? `m = ${fmt(e.d * 1000)} × ${fmt(V / 1000)}` : `m = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${cs(m, 3)} g`]) },
+        solution: demo([forme === 'gl' ? `m = ${fmt(e.d * 1000)} × ${fmt(V / 1000)}` : `m = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${fmt(+m.toPrecision(4))} g`]) },
       { type: 'nombre', q: 'Calcule la quantité de matière n (3 chiffres significatifs).', label: 'n =', valeur: n, rel: .02, signe: false, affiche: cs(n, 3), unite: 'mol' + CALC,
         diag: v => (proche(v, V / e.M, .03) ? 'Le volume n\'est pas une masse : divise la masse m par M.' : proche(v, e.M / m, .03) ? 'C\'est l\'inverse : n = m / M.' : 'n = m / M, avec la masse trouvée juste avant.'),
-        solution: demo([`n = ${fr(cs(m, 3), fmt(e.M))}`, `= ${cs(n, 3)} mol`]) }] },
+        solution: demo([`n = ${fr(fmt(+m.toPrecision(4)), fmt(e.M))}`, `= ${cs(n, 3)} mol`]) }] },
   ]);
   return carte;
 }

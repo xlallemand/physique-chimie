@@ -68,7 +68,7 @@
   }
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
-    const e = Math.floor(Math.log10(Math.abs(v) || 1));
+    const e = Math.floor(Math.log10(Math.abs(+v.toPrecision(n)) || 1));   // rang après arrondi : 999,7 donne 1 000, pas 1,00e+3
     if (e >= n) return sci(v, n);      // 1 507 170 → 1,5 × 10⁶ : jamais plus de n chiffres significatifs
     return v.toPrecision(n).replace('-', MOINS).replace('.', ',');
   }
@@ -204,6 +204,8 @@
     const v = lire(s);
     if (isNaN(v)) return false;
     if (affichee != null && v === lire(affichee)) return true;
+    // grand nombre écrit en entier : 11 000 est l'arrondi à 2 chiffres de 10 552
+    if (Math.abs(valeur) >= 100 && v === +valeur.toPrecision(/(3|trois) chiffres/.test(p.q || '') ? 3 : 2)) return true;
     const t = String(s).replace(/[^\d.,]/g, '').replace(',', '.'), d = (t.split('.')[1] || '').length;
     const chiffres = t.replace('.', '').replace(/^0+/, '').length;
     return chiffres >= (/(3|trois) chiffres/.test(p.q || '') ? 3 : 2) && Math.abs(v - valeur) <= .5 * Math.pow(10, -d) * (1 + 1e-6);
@@ -481,7 +483,8 @@
         etat.details.push({ vue, erreurs: erreursIci });
         const titre = vue ? (mode === 'exercice' ? 'Correction' : 'Réponse') : (erreursIci ? 'C\'est juste.' : 'Juste !');
         const sol = p.solution || p.correction;
-        if (sol || vue || note) {
+        if (vue && !sol) ret.innerHTML = '';   // réponse déjà en place dans le tableau ou la figure, rien à ajouter
+        else if (sol || note) {
           ret.innerHTML = `<div class="${vue ? 'callout' : 'callout-success'} er-retour ph-solution"><p><b class="${vue ? '' : 'er-ok'}">${titre}</b>${note ? ' ' + note : ''}</p>${sol ? `<div>${sol}</div>` : ''}</div>`;
         } else if (!silencieux) {
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';

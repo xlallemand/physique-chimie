@@ -153,23 +153,25 @@ function calcDI(cherche) {
 function figureDI(cherche) {
   const [l, e, phrase] = hasard(NOTA), [nm, D, b, a] = hasard(FIGS_DI);
   const ell = 2 * nm * 1e-9 * D / (b * 1e-3) * 1e3, i = nm * 1e-9 * D / (a * 1e-3) * 1e3;   // mm
+  // dimensions recalculées avec les mesures écrites dans la correction (ℓ au mm, i au dixième de mm)
+  const bC = 2 * nm * 1e-6 * D / Math.round(ell), aC = nm * 1e-6 * D / (Math.round(i * 10) / 10);   // mm
   const enonce = `<p>${phrase(l, e)} Laser${NB}: λ${NB}=${NB}${nm}${NB}nm${NB}; écran à D${NB}=${NB}${fmt(D, 2)}${NB}m.</p>${formulesCours(false)}${figDiffInter({ nm, D, b, a })}`;
   if (cherche === 'ell') return { theme: 'Exploiter la figure : largeur d\'une fente', enonce,
     parties: [
       nb('Mesure la largeur ℓ de la tache centrale.', 'ℓ =', ell, 'mm', { rel: .05, calc: false, cs: 2,
         diag: x => (proche(x, ell / 2, .08) ? 'C\'est la demi-largeur : mesure ℓ d\'une zone sombre à l\'autre.' : proche(x, i, .15) ? 'Ça, c\'est l\'interfrange : ℓ est la largeur de toute la tache centrale.' : 'ℓ : entre les milieux des deux zones sombres qui bordent la tache centrale.'),
         solution: `<p>ℓ${NB}≈${NB}${fmt(ell, 0)}${NB}mm (entre les milieux des deux zones sombres qui bordent la tache centrale).</p>` }),
-      nb(`Calcule la largeur ${l} d'une fente, en mm.`, l + ' =', b, 'mm', { rel: .07, cs: 2,
+      nb(`Calcule la largeur ${l} d'une fente, en mm.`, l + ' =', bC, 'mm', { rel: .07, cs: 2,
         diag: x => (proche(x, a, .1) ? `Ça, c'est la distance entre les fentes${NB}: la largeur d'une fente se calcule avec ℓ (diffraction).` : proche(x, b / 2, .1) ? 'θ = ℓ / 2D : n\'oublie pas le facteur 2.' : proche(x, b / 1000, .1) ? 'Ce résultat est en mètres : donne-le en mm.' : `θ${NB}=${NB}λ${NB}/${NB}${l} et θ${NB}=${NB}ℓ${NB}/${NB}2D, avec λ et ℓ en mètres.`),
-        solution: demo(['θ = ' + fr('λ', l) + ' et θ = ' + fr('ℓ', '2D'), '⟺ ' + l + ' = ' + fr('2λD', 'ℓ'), '= ' + fr(`2 × ${nm} × ${P9} × ${fmt(D, 2)}`, `${fmt(ell, 0)} × ${P3}`), `≈ ${sci(b * 1e-3, 2)} m`, `= ${deux(b)} mm`]) })] };
+        solution: demo(['θ = ' + fr('λ', l) + ' et θ = ' + fr('ℓ', '2D'), '⟺ ' + l + ' = ' + fr('2λD', 'ℓ'), '= ' + fr(`2 × ${nm} × ${P9} × ${fmt(D, 2)}`, `${fmt(ell, 0)} × ${P3}`), `≈ ${sci(bC * 1e-3, 2)} m`, `= ${DI.cs(bC, 2)} mm`]) })] };
   return { theme: 'Exploiter la figure : distance entre les fentes', enonce,
     parties: [
       nb('Mesure l\'interfrange i, sur plusieurs interfranges.', 'i =', i, 'mm', { rel: .06, cs: 2,
         diag: x => (proche(x, ell, .08) ? 'Ça, c\'est ℓ : i est la distance entre deux franges brillantes voisines.' : 'Mesure L sur plusieurs interfranges au centre, compte-les (n), puis i = L / n.'),
         solution: `<p>Sur plusieurs interfranges au centre${NB}: i${NB}≈${NB}${fmt(i, 1)}${NB}mm.</p>` }),
-      nb(`Calcule la distance ${e} entre les fentes, en mm.`, e + ' =', a, 'mm', { rel: .07, cs: 2,
+      nb(`Calcule la distance ${e} entre les fentes, en mm.`, e + ' =', aC, 'mm', { rel: .07, cs: 2,
         diag: x => (proche(x, b, .1) ? `Ça, c'est la largeur d'une fente${NB}: la distance entre les fentes se calcule avec i (interférences).` : proche(x, a / 1000, .1) ? 'Ce résultat est en mètres : donne-le en mm.' : `i${NB}=${NB}λD${NB}/${NB}${e}, avec λ et i en mètres.`),
-        solution: demo(['i = ' + fr('λD', e), '⟺ ' + e + ' = ' + fr('λD', 'i'), '= ' + fr(`${nm} × ${P9} × ${fmt(D, 2)}`, `${fmt(i, 1)} × ${P3}`), `≈ ${sci(a * 1e-3, 2)} m`, `= ${fmt(a, 2)} mm`]) })] };
+        solution: demo(['i = ' + fr('λD', e), '⟺ ' + e + ' = ' + fr('λD', 'i'), '= ' + fr(`${nm} × ${P9} × ${fmt(D, 2)}`, `${fmt(i, 1)} × ${P3}`), `≈ ${sci(aC * 1e-3, 2)} m`, `= ${DI.cs(aC, 2)} mm`]) })] };
 }
 
 DI.serie({

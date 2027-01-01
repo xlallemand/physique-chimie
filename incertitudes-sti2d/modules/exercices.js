@@ -111,7 +111,7 @@
     parties: () => [
       nombre('Calcule g.', 'g =', g9, 'm·s<sup>−2</sup>', '9,77', demo(['g = 2 × 2,21<sup>2</sup>', '= 9,77 m·s<sup>−2</sup>']), { rel: .004, diag: v => (proche(v, 4 * k9 * k9, .01) ? 'Seul k est au carré, pas le 2.' : '') }),
       nombre(`Calcule ${fr('u(g)', 'g')}.`, `${fr('u(g)', 'g')} =`, 2 * .03 / k9, '', '0,027', demo([`${fr('u(g)', 'g')} = 2 × ${fr('0,03', '2,21')}`, '= 0,027']), { diag: v => (proche(v, .03 / k9, .04) ? 'Tu as oublié le 2.' : proche(v, 6 / k9, .04) ? 'C\'est la valeur en %. Écris-la ici sans le pourcentage.' : '') }),
-      res('Calcule u(g), puis écris le résultat.', 'g', g9, u9, 'm·s<sup>−2</sup>', demo(['u(g) = 0,0271 × 9,77', '= 0,27 m·s<sup>−2</sup>', '> Même dernière décimale :', 'g = 9,77 m·s<sup>−2</sup>']), { calc: true, diag: (vx, vu) => (vu != null && proche(vu, 2 * .03 / k9, .06) ? 'C\'est l\'incertitude relative : multiplie-la par g.' : '') }),
+      res('Calcule u(g), puis écris le résultat.', 'g', g9, u9, 'm·s<sup>−2</sup>', demo(['> Avec la valeur gardée dans la calculatrice :', 'u(g) = 0,02715 × 9,77', '= 0,27 m·s<sup>−2</sup>', '> Même dernière décimale :', 'g = 9,77 m·s<sup>−2</sup>']), { calc: true, aussi: [[9.77, .027 * 9.77]], diag: (vx, vu) => (vu != null && proche(vu, 2 * .03 / k9, .06) ? 'C\'est l\'incertitude relative : multiplie-la par g.' : '') }),
       zs(C9, 'Compare avec la valeur de la première expérience, en nombre d\'incertitudes-types.'), conclure(C9)] };
 
   /* ---------- 10. Électrolyseur ---------- */

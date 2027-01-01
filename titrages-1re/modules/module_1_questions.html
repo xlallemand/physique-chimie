@@ -37,7 +37,7 @@
    3. équation d'oxydoréduction, autant d'électrons       4. équation d'oxydoréduction à multiplier
    5. établir la relation à l'équivalence (toujours présente)
    6. relation à l'équivalence (coefficients différents)
-   7. remplacer les n par les c × V du schéma             8. isoler et calculer la concentration inconnue
+   7. remplacer les n par les c × V du schéma             8. isoler et calculer la concentration inconnue
    9. quantité de matière titrée                          10. masse avec dissolution dans une fiole jaugée
    Les réactions acide-base et de précipitation sont toujours données.
    ============================================================ */
@@ -84,7 +84,7 @@ function relation() {
 // 7. remplacer les n par c × V
 function cv() {
   const S = tirer();
-  return { theme: 'Remplacer n par c × V', enonce: texte(S, true) + `<p>À l'équivalence : ${TI.atelier.relationHTML(S)}</p>`, parties: T1.parties(S, ['cv']) };
+  return { theme: 'Remplacer n par c × V', enonce: texte(S, true) + `<p>À l'équivalence : ${TI.atelier.relationHTML(S)}</p>`, parties: T1.parties(S, ['cv']) };
 }
 // 8. isoler puis calculer la concentration inconnue
 function calcul() {
@@ -98,13 +98,13 @@ function quantite() {
   const k = (x, h) => (x === 1 ? '' : x + NB) + h, kn = (x, h) => (x === 1 ? '' : `${x}${NB}×${NB}`) + h;   // kn : devant un nombre
   return { theme: 'Quantité de matière', enonce: texte(S, true),
     parties: [{ type: 'sci', q: `Calcule la quantité de matière de ${F(S.bec.esp)} dans le bécher.`, label: `n<sub>${F(S.bec.esp)}</sub> =`, valeur: n, cs: 2, rel: .02, unite: 'mol', calc: true,
-      diag: v => (proche(v, n * 1000, .03) ? 'V<sub>éq</sub> doit être en L : 1 mL = 10<sup>−3</sup> L.'
+      diag: v => (proche(v, n * 1000, .03) ? 'V<sub>éq</sub> doit être en L : 1 mL = 10<sup>−3</sup> L.'
         : a !== b && proche(v, nA, .03) ? `Tu as oublié les coefficients : n<sub>${F(S.bec.esp)}</sub> = ${fr(b, a)} × n<sub>${F(S.bur.esp)}</sub>.`
         : a !== b && proche(v, a / b * nA, .03) ? 'Les coefficients sont inversés.'
         : proche(v, S.bur.c.v * S.bec.V.v * 1e-3 * b / a, .03) ? 'C\'est V<sub>éq</sub> (volume versé par la burette) qu\'il faut utiliser.' : 'Vérifie ton calcul.'),
       solution: demo([`${fr(`n<sub>${F(S.bur.esp)}</sub>`, a)} = ${fr(`n<sub>${F(S.bec.esp)}</sub>`, b)}`,
         `⟺ n<sub>${F(S.bec.esp)}</sub> = ${fr(k(b, `${S.bur.c.s}${NB}×${NB}${S.bur.V.s}`), a)}`,
-        `= ${fr(kn(b, `${sci(S.bur.c.v, 2)} × ${sci(S.bur.V.v * 1e-3, 3)}`), a)}`, `≈ <span class="c">${sci(n, 2)} mol</span>`]) }] };
+        `= ${fr(kn(b, `${sci(S.bur.c.v, 2)} × ${sci(S.bur.V.v * 1e-3, 3)}`), a)}`, `≈ <span class="c">${sci(n, 2)} mol</span>`]) }] };
 }
 // 10. masse dans un comprimé ou un sachet de vitamine C, dissous dans une fiole jaugée
 function masse() {
@@ -113,14 +113,14 @@ function masse() {
   const cb = [1.00e-2, 2.00e-2, 5.00e-2, 5.00e-3, 1.00e-1].find(c => { const v = mvis / M / (Vf * 1e-3) * Vp / c; return v >= 8 && v <= 20; }) || 1.00e-2;
   const Veq = Math.round(mvis / M / (Vf * 1e-3) * Vp / cb * 10) / 10;   // mL, arrondi au dixième
   const ca = cb * Veq / Vp, m = ca * Vf * 1e-3 * M;
-  return { theme: 'Masse dans un comprimé', enonce: `<p>On dissout un comprimé de ${esp('vitamine C')} dans une fiole jaugée de ${fmt(Vf, 1)} mL (solution S). On prélève ${fmt(Vp, 1)} mL de S, qu'on titre par une solution de ${esp('soude')} de concentration c<sub>b</sub> = ${sci(cb, 3)} ${MOLL}. Le volume versé à l'équivalence est ${fmt(Veq, 1)} mL.</p><p>Réaction de titrage : ${TI.equation([[1, 'C6H8O6'], [1, 'HO^-']], [[1, 'C6H7O6^-'], [1, 'H2O']])} ; M = ${M} g·mol<sup>−1</sup>.</p>`,
+  return { theme: 'Masse dans un comprimé', enonce: `<p>On dissout un comprimé de ${esp('vitamine C')} dans une fiole jaugée de ${fmt(Vf, 1)} mL (solution S). On prélève ${fmt(Vp, 1)} mL de S, qu'on titre par une solution de ${esp('soude')} de concentration c<sub>b</sub> = ${sci(cb, 3)} ${MOLL}. Le volume versé à l'équivalence est ${fmt(Veq, 1)} mL.</p><p>Réaction de titrage : ${TI.equation([[1, 'C6H8O6'], [1, 'HO^-']], [[1, 'C6H7O6^-'], [1, 'H2O']])} ; M = ${M} g·mol<sup>−1</sup>.</p>`,
     parties: [{ type: 'nombre', q: 'Calcule la masse de vitamine C dans le comprimé, en mg.', label: 'm =', valeur: m * 1000, rel: .02, unite: 'mg', calc: true, signe: false, affiche: cs(m * 1000, 3),
-      diag: v => (proche(v, m * 1000 * Vp / Vf, .03) ? `Ceci est la masse dans les ${fmt(Vp, 1)} mL prélevés : le comprimé est dans toute la fiole (${fmt(Vf, 1)} mL).`
-        : proche(v, m, .03) ? `Tu as la masse en g : 1 g = 1${NB}000 mg.`
+      diag: v => (proche(v, m * 1000 * Vp / Vf, .03) ? `Ceci est la masse dans les ${fmt(Vp, 1)} mL prélevés : le comprimé est dans toute la fiole (${fmt(Vf, 1)} mL).`
+        : proche(v, m, .03) ? `Tu as la masse en g : 1 g = 1${NB}000 mg.`
         : proche(v, ca * Vf * 1e-3 * 1000, .03) || proche(v, ca * Vf * 1e-3, .03) ? 'Ceci est une quantité de matière : multiplie par M.' : 'Commence par la concentration de S, puis la quantité de matière dans la fiole, puis la masse.'),
-      solution: demo(['> la concentration d\'abord :', `c<sub>a</sub> = ${fr(`c<sub>b</sub>${NB}×${NB}V<sub>éq</sub>`, 'V<sub>prélevé</sub>')}`, `= ${fr(`${sci(cb, 3)} × ${fmt(Veq, 1)}`, fmt(Vp, 1))}`, `≈ ${sci(ca, 3)} ${MOLL}`,
-        '> dans toute la fiole :', 'n = c<sub>a</sub> × V<sub>fiole</sub>', `= ${sci(ca, 3)} × ${fmt(Vf * 1e-3, 4)}`, `≈ ${sci(ca * Vf * 1e-3, 3)} mol`,
-        'm = n × M', `= ${sci(ca * Vf * 1e-3, 3)} × ${M}`, `≈ ${cs(m, 3)} g`, `= <span class="c">${cs(m * 1000, 3)} mg</span>`]) }] };
+      solution: demo(['> la concentration d\'abord :', `c<sub>a</sub> = ${fr(`c<sub>b</sub>${NB}×${NB}V<sub>éq</sub>`, 'V<sub>prélevé</sub>')}`, `= ${fr(`${sci(cb, 3)} × ${fmt(Veq, 1)}`, fmt(Vp, 1))}`, `≈ ${sci(ca, 3)} ${MOLL}`,
+        '> dans toute la fiole :', 'n = c<sub>a</sub> × V<sub>fiole</sub>', `= ${sci(ca, 3)} × ${fmt(Vf * 1e-3, 4)}`, `≈ ${sci(ca * Vf * 1e-3, 3)} mol`,
+        'm = n × M', `= ${sci(ca * Vf * 1e-3, 3)} × ${M}`, `≈ ${cs(m, m > .9995 ? 4 : 3)} g`, `= <span class="c">${cs(m * 1000, 3)} mg</span>`]) }] };
 }
 
 TI.serie({

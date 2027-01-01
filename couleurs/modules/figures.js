@@ -105,7 +105,22 @@
         const I = zone(Z), cache = o.cache && Z.length > 1, t = cache ? '?' : COU.nommer(I[1], I[2], I[4]);
         if (best[0] < (t.length > 7 ? 24 : 15) || !(I[1] + I[2] + I[4])) return;
         const lum = .3 * I[1] + .59 * I[2] + .11 * I[4];
-        s += `<g pointer-events="none">${T(best[1], best[2] + 4.5, t, { t: cache ? 22 : t.length > 7 ? 11.5 : 13, g: 800, c: cache || lum < .45 ? '#ffffff' : '#16181d' })}</g>`;
+        // le nom entier tient dans sa zone : sinon il est déplacé, puis écrit un peu plus petit
+        let taille = cache ? 22 : t.length > 7 ? 11.5 : 13;
+        const place = (x, y, tt) => {
+          const l = tt * .3 * t.length + 2, h = tt * .42; let m = 1e9;
+          [-1, 0, 1].forEach(a => [-1, 1].forEach(b => {
+            const u = x + a * l, v = y + b * h; m = Math.min(m, u, W - u, v, H - v);
+            P.forEach((d, k) => { const e = d.r - Math.hypot(u - d.x, v - d.y); m = Math.min(m, Z.includes(k) ? e : -e); });
+          }));
+          return m;
+        };
+        if (!cache && place(best[1], best[2], taille) < 0) for (let tt = taille; tt >= 9; tt -= .5) {
+          let b2 = [0, 0, 0];
+          for (let x = 4; x < W; x += 4) for (let y = 4; y < H; y += 4) { const m = place(x, y, tt); if (m > b2[0]) b2 = [m, x, y]; }
+          if (b2[0] > 0 || tt === 9) { if (b2[0] > 0) best = b2; taille = tt; break; }
+        }
+        s += `<g pointer-events="none">${T(best[1], best[2] + taille * .35, t, { t: taille, g: 800, c: cache || lum < .45 ? '#ffffff' : '#16181d' })}</g>`;
       });
     }
     if (o.glisser) P.forEach((d, k) => { s += c(d, `fill="transparent" class="cou-disque" data-d="${k}" tabindex="0" role="button" aria-label="Disque ${NOM[d.m]} : glisse-le, ou déplace-le avec les flèches du clavier"`); });
@@ -180,14 +195,14 @@
   function svgSurface(W, src, m, o) {
     o = o || {};
     W = Math.min(W, 520);
-    const H = 208, ys = 132, L = prim(src), res = src & m, col = (W - 66) / 3, id = 'sf' + (++nId), t = W < 380 ? 10.5 : 12;
+    const H = 208, ys = 132, L = prim(src), res = src & m, col = (W - (W < 260 ? 56 : 66)) / 3, id = 'sf' + (++nId), t = W < 260 ? 9.5 : W < 380 ? 10.5 : 12;
     let s = `<defs>${hachures(id)}</defs><rect x="14" y="${ys}" width="${W - 28}" height="30" rx="4" fill="${o.cache ? `url(#${id})` : HEX[res]}" stroke="${GRIS}"/>`;
     s += T(W / 2, ys + 20, o.cache ? '?' : (o.nom || 'surface') + ' : couleur perçue ' + NOM[res], { t: o.cache ? 16 : W < 380 ? 11.5 : 13, g: 800, c: o.cache ? '#ffffff' : TEXTE(res) });
     s += oeil(W - 26, 26);
     L.forEach((p, k) => {
       const x = 14 + col * (k + (3 - L.length) / 2 + .55), diff = m & p;
       s += fl(x - 34, 40, x - 3, ys - 3, RAYON[p], { ep: 3, lt: 11 });
-      s += T(x - 36, 32, FEM[p], { t, g: 800, c: RAYON[p] });
+      s += T(Math.max(x - 36, 14 + t * .3 * FEM[p].length), 32, FEM[p], { t, g: 800, c: RAYON[p] });   // jamais contre le bord gauche
       if (o.cache) return;
       if (diff) {
         // diffusion : dans toutes les directions, une flèche plus marquée vers l'œil

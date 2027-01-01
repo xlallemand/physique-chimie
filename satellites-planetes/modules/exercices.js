@@ -419,11 +419,11 @@
           diag: v => (proche(v, EB.M2 / 1e6, .05) ? 'R doit être en mètres : 3 390 km = 3,39 × 10<sup>6</sup> m.' : 'Commence par isoler g dans T<sub>p</sub> = 2π √(L / g).'),
           etapes: [
             nombre(`Isole g dans T<sub>p</sub> = 2π ${rac(fr('L', 'g'))} et calcule sa valeur.`, 'g =', EB.g, MS2,
-              demo([`T<sub>p</sub><sup>2</sup> = 4π<sup>2</sup> ${fr('L', 'g')}`, `⟺ g = ${fr('4π<sup>2</sup> L', 'T<sub>p</sub><sup>2</sup>')}`, `= ${fr('4π<sup>2</sup> × 1,00', '3,26<sup>2</sup>')}`, `≈ ${c_(P(fmt(EB.g, 2), MS2))}`]), { rel: .015, affiche: fmt(EB.g, 2) }),
+              demo([`T<sub>p</sub><sup>2</sup> = 4π<sup>2</sup> ${fr('L', 'g')}`, `⟺ g = ${fr('4π<sup>2</sup> L', 'T<sub>p</sub><sup>2</sup>')}`, `= ${fr('4π<sup>2</sup> × 1,00', '3,26<sup>2</sup>')}`, `≈ ${c_(P(fmt(EB.g, 3), MS2))}`]), { rel: .015, affiche: fmt(EB.g, 3) }),
             scient('Calcule M<sub>2</sub> = g R<sup>2</sup> / G.', 'M<sub>2</sub> =', EB.M2, 'kg',
-              demo([`M<sub>2</sub> = ${fr('g R<sup>2</sup>', 'G')}`, `= ${fr(`${fmt(EB.g, 2)} × (3 390 × 10<sup>3</sup>)<sup>2</sup>`, '6,67 × 10<sup>−11</sup>')}`, `≈ ${c_(P(sci(EB.M2, 3), 'kg'))}`])),
+              demo([`M<sub>2</sub> = ${fr('g R<sup>2</sup>', 'G')}`, `= ${fr(`${fmt(EB.g, 3)} × (3 390 × 10<sup>3</sup>)<sup>2</sup>`, '6,67 × 10<sup>−11</sup>')}`, `≈ ${c_(P(sci(EB.M2, 3), 'kg'))}`])),
           ],
-          correction: demo([`g = ${fr('4π<sup>2</sup> L', 'T<sub>p</sub><sup>2</sup>')} = ${fr('4π<sup>2</sup> × 1,00', '3,26<sup>2</sup>')} ≈ ${P(fmt(EB.g, 2), MS2)}`, `M<sub>2</sub> = ${fr('g R<sup>2</sup>', 'G')}`, `= ${fr(`${fmt(EB.g, 2)} × (3 390 × 10<sup>3</sup>)<sup>2</sup>`, '6,67 × 10<sup>−11</sup>')}`, `≈ ${c_(P(sci(EB.M2, 3), 'kg'))}`]) }),
+          correction: demo([`g = ${fr('4π<sup>2</sup> L', 'T<sub>p</sub><sup>2</sup>')} = ${fr('4π<sup>2</sup> × 1,00', '3,26<sup>2</sup>')} ≈ ${P(fmt(EB.g, 3), MS2)}`, `M<sub>2</sub> = ${fr('g R<sup>2</sup>', 'G')}`, `= ${fr(`${fmt(EB.g, 3)} × (3 390 × 10<sup>3</sup>)<sup>2</sup>`, '6,67 × 10<sup>−11</sup>')}`, `≈ ${c_(P(sci(EB.M2, 3), 'kg'))}`]) }),
         choix('5. Les deux méthodes sont-elles cohérentes ?', [['ok', `Oui : les deux valeurs diffèrent de moins de 1 % (écart relatif ≈ ${fmt(EB.ecart * 100, 1)} %).`], ['non', 'Non : elles diffèrent d\'un facteur 10.'], ['seule', 'On ne peut pas comparer deux méthodes différentes.']], 'ok',
           demo([`> Écart relatif :`, `${fr('|M<sub>1</sub> − M<sub>2</sub>|', 'M<sub>1</sub>')} = ${fr(`|${sci(EB.M1, 3)} − ${sci(EB.M2, 3)}|`, sci(EB.M1, 3))}`, `≈ ${fmt(EB.ecart * 100, 1)} %`, '> Les deux méthodes donnent la même masse, à moins de 1 % près.']), {
             indices: { non: 'Compare les deux valeurs trouvées : même puissance de 10 et nombres très proches.', seule: 'Les deux méthodes donnent la même grandeur, la masse de Mars : on peut calculer leur écart relatif.' } }),

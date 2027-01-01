@@ -118,6 +118,7 @@ body {
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
 h1, h2, h3, h4 { letter-spacing: -.02em; }
+a { color: var(--accent-ink); }   /* un lien sans style propre prend la couleur du thème, jamais le bleu du navigateur */
 
 /* ============ PARTIE IMPORTANTE D'UN COURS ============ */
 .cle {
@@ -666,6 +667,13 @@ button.bg-slate-700:disabled { background: var(--line-strong); color: #fff; }
   .er-card:has(> .er-badge) { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }   /* étiquette et titre de la fiche avec la suite */
   .te-fiche .sch-cont { zoom: .8; }   /* schéma complet du réseau (vertical) : tient sur une page avec son titre */
   p, li { orphans: 3; widows: 3; }
+  /* fiche qui débordait de quelques lignes sur une page de plus : cadres rapprochés et texte à peine réduit
+     (classe « fiche-serree » posée sur la page de la fiche ; « fiche-serree-2 » et « fiche-serree-3 » : plus réduit) */
+  .fiche-serree { zoom: .95; }
+  .fiche-serree-2 { zoom: .9; }
+  .fiche-serree-3 { zoom: .84; }
+  .som-fiche.fiche-serree .er-card, .cin-fiche.fiche-serree .er-card, .te-fiche.fiche-serree .er-card { margin-bottom: 8px; }
+  .fiche-serree .cle, .fiche-serree .callout { padding-block: 8px; margin-block: 6px; }
   .som-fiche .cle:has(.nom-familles) { break-inside: auto; page-break-inside: auto; }   /* tableau des familles : plus haut qu'une page, coupé entre deux lignes */
   /* rien n'est caché derrière un défilement */
   .som-formule, .crs-formule, .crs-calc, .som-defile, .crs-defile, .orga-defile, .ab-gam, .fi-pan { overflow: visible !important; }

@@ -86,13 +86,18 @@ function etape1(c_) {
     indices, solution }] });
   c_.aToi(carte, [
     QCM('Une batterie de téléphone', 'Sous quelle forme une batterie chargée stocke-t-elle l\'énergie ?', 'ch',
-      { el: 'La batterie fournit de l\'énergie électrique quand elle se décharge, mais elle la stocke sous une autre forme, dans des réactions chimiques.' },
+      { el: 'La batterie fournit de l\'énergie électrique quand elle se décharge, mais elle la stocke sous une autre forme, dans des réactions chimiques.',
+        th: 'La batterie chauffe un peu quand on l\'utilise : c\'est une perte, pas l\'énergie stockée.',
+        me: 'Rien ne bouge dans une batterie : cherche du côté des réactions chimiques.',
+        ra: 'Une batterie ne stocke pas de lumière : l\'énergie vient de réactions chimiques.' },
       '<p>Une batterie stocke de l\'énergie <b>chimique</b> ; elle la convertit en énergie électrique quand on l\'utilise.</p>'),
     QCM('Un panneau solaire', 'Quelle forme d\'énergie un panneau solaire reçoit-il ?', 'ra',
-      { el: 'C\'est ce qu\'il fournit. Il reçoit la lumière du soleil.', th: 'Le soleil chauffe le panneau, mais ce qui le fait fonctionner, c\'est la lumière.' },
+      { el: 'C\'est ce qu\'il fournit. Il reçoit la lumière du soleil.', th: 'Le soleil chauffe le panneau, mais ce qui le fait fonctionner, c\'est la lumière.',
+        ch: 'Aucune réaction chimique dans un panneau solaire : il reçoit la lumière du soleil.', me: 'Rien ne bouge dans un panneau solaire : il reçoit la lumière du soleil.' },
       '<p>Le panneau reçoit l\'énergie <b>rayonnante</b> (lumineuse) du soleil.</p>'),
     QCM('Un ventilateur', 'Quelle forme d\'énergie utile un ventilateur fournit-il ?', 'me',
-      { el: 'Il reçoit de l\'énergie électrique ; ce qu\'on attend de lui, c\'est que les pales tournent.', ch: 'Aucune réaction chimique dans un ventilateur : regarde ce que font les pales.', th: 'Le ventilateur chauffe un peu : c\'est de l\'énergie perdue, pas utile.' },
+      { el: 'Il reçoit de l\'énergie électrique ; ce qu\'on attend de lui, c\'est que les pales tournent.', ch: 'Aucune réaction chimique dans un ventilateur : regarde ce que font les pales.', th: 'Le ventilateur chauffe un peu : c\'est de l\'énergie perdue, pas utile.',
+        ra: 'Un ventilateur n\'éclaire pas : regarde ce que font les pales.' },
       '<p>Les pales tournent : le ventilateur fournit de l\'énergie <b>mécanique</b>.</p>'),
   ]);
   return carte;

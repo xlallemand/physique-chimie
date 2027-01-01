@@ -171,7 +171,8 @@
         aide.remove(); bRep.remove();
         const titre = vue ? 'Réponse' : (erreursIci ? 'C\'est juste.' : 'Juste !');
         const sol = p.solution;
-        if (sol || vue || note) {
+        if (vue && !sol) ret.innerHTML = '';   // réponse déjà en place dans le tableau ou la figure, rien à ajouter
+        else if (sol || note) {
           ret.innerHTML = `<div class="${vue ? 'callout' : 'callout-success'} er-retour ph-solution"><p><b class="${vue ? '' : 'er-ok'}">${titre}</b>${note ? ' ' + note : ''}</p>${sol ? `<div>${sol}</div>` : ''}</div>`;
         } else if (!silencieux) {
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';

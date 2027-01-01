@@ -131,7 +131,7 @@ new COURS.Cours(document.getElementById('etapes'), [
     const dyn = c.querySelector('[data-x="dyn"]'), lect = c.querySelector('[data-x="lecture"]'), curseur = c.querySelector('input[type="range"]');
     const tmin = -2, tmax = Math.log10(11);
     function lire() {
-      const t = tmin + (tmax - tmin) * curseur.value / 1000, x = Math.pow(10, t), y = Math.log10(x);
+      const t = Math.round((tmin + (tmax - tmin) * curseur.value / 1000) * 100) / 100, x = Math.pow(10, t), y = Math.log10(x);
       dyn.innerHTML = `<line x1="${g.px(x)}" y1="${g.py(y)}" x2="${g.px(x)}" y2="${g.py(0)}" class="ph-lecture"/>
         <line x1="${g.px(x)}" y1="${g.py(y)}" x2="${g.px(0)}" y2="${g.py(y)}" class="ph-lecture"/>
         <circle cx="${g.px(x)}" cy="${g.py(y)}" r="7" class="ph-point-mobile"/>`;
