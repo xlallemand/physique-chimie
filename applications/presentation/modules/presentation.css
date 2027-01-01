@@ -259,9 +259,12 @@ mark { padding: 0; background: var(--cle-bg); color: var(--accent-ink); font-wei
 /* flèche du niveau précédent vers le niveau de la diapo */
 .apres::before { content: ''; position: absolute; left: 50%; top: -1.2rem; width: 2.2rem; height: .95rem; margin-left: -1.1rem; background: var(--accent); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .avant .rien { display: grid; place-items: center; height: 5.2rem; font-size: 1.15rem; color: var(--ink-3); }
-.acquis { display: block; padding: .5rem; border-radius: 1rem; background: var(--sheet); }
-.acquis + .acquis { margin-top: .6rem; }
-.acquis .fig { height: 8.6rem; }
+/* une nouveauté, et quatre acquis du niveau précédent */
+.nouveau { grid-template-columns: 1fr 2fr; }
+.nouveau > :first-child .apres .fig { height: 9.6rem; }
+.acquis-l { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.acquis { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: .7rem .8rem .8rem; border-radius: 1rem; background: var(--sheet); text-align: center; font-size: 1.15rem; line-height: 1.2; letter-spacing: -.01em; }
+.acquis .fig { height: 8.1rem; }
 .acquis:hover { background: var(--cle-bg); }
 /* première année : pas de niveau précédent, grandes illustrations */
 .seules .paire { padding: 1.2rem; }
@@ -306,6 +309,7 @@ mark { padding: 0; background: var(--cle-bg); color: var(--accent-ink); font-wei
 .f-blanc { fill: var(--sheet); }
 .f-bord { stroke: var(--line-strong); stroke-width: 1.6; }
 .f-touche { fill: var(--ink-3); }
+.f-case { fill: var(--sheet); stroke: var(--line-strong); stroke-width: 1.5; }
 .f-entete { fill: var(--cle-bg); }
 .f-etq { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 1.4; }
 
@@ -431,7 +435,8 @@ a.pastille:hover { background: var(--accent); color: var(--sheet); }
   .regle-img { height: auto; }
   .regle .regle-t { min-height: 0; }
   .lecture { grid-template-columns: 1fr 9.5rem; }
-  .apres .fig, .seules .apres .fig, .acquis .fig { height: auto; }
+  .apres .fig, .seules .apres .fig, .nouveau > :first-child .apres .fig, .acquis .fig { height: auto; }
+  .acquis-l { grid-template-columns: 1fr; }
   .facon-img .ecran figcaption { flex-direction: column; align-items: center; justify-content: flex-end; min-height: 5.4rem; font-size: .95rem; text-align: center; }
   .fenetre { padding: 1.2rem 1rem 1.4rem; }
   .fenetre .tete { flex-direction: row; }
