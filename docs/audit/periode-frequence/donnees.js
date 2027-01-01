@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "periode-frequence",
  "titre": "Audit : période et fréquence d'un signal",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>L'accueil affiche maintenant une fiche pour le module 1. La série garde quatre mesures complètes et compte six questions courtes.</p>",
  "verifie": [
   "Code des quatre types de questions relu : périodes, conversions, fréquences et messages d'erreur justes.",

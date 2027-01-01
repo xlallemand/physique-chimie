@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "cinematique",
  "titre": "Audit : cinématique",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>12 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 26 pages sans erreur à 390 et 1280 px, 16 exercices ouverts, repris et terminés, réponses affichées toujours acceptées, typographie. Non testé : Safari sur iPhone. À toi de comparer la courbe de l’exercice 15 avec la figure de ton livre : même corrigée, elle donne environ 2 300 m de chute avant l’ouverture, pas 3 000 m.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 9 cours, les 9 séries, les 16 exercices et les 5 fiches, réponses et corrections comprises.",

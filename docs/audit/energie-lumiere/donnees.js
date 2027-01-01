@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "energie-lumiere",
  "titre": "Audit : énergie lumineuse et photons",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>9 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>9 propositions appliquées. 17 pages, les séries 1 à 3 et les exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 5 pages de cours, les 2 activités, les 4 séries, les 5 exercices et les 4 fiches, réponses et corrections comprises.",

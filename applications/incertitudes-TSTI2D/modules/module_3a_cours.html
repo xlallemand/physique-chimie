@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : évaluation de type B — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes-TSpe/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes-TSpe/modules/inc.js"></script>
+<script src="../../incertitudes-TSpe/modules/figures.js"></script>
+<script src="../../incertitudes-TSpe/modules/situations.js"></script>
+<script src="../../incertitudes-TSpe/modules/calculatrices.js"></script>
+<script src="../../incertitudes-TSpe/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="../../incertitudes-TSpe/modules/glisser.js"></script>
+<script src="comparer.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../incertitudes-TSpe/modules/lecture.js"></script>
+<script src="../../incertitudes-TSpe/modules/etapes-tle.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS</span>
+    <h2 class="er-titre">Évaluation de type B</h2>
+    <p class="er-contexte">Tu n'as fait <b>qu'une seule mesure</b> : pas de statistiques possibles. L'incertitude-type se calcule à partir de l'appareil.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 3, première partie : évaluation de type B.
+   1. Si la formule est fournie par l'énoncé : remplacer, calculer ; le signe ± annonce la tolérance (ou précision) Δ
+   2. Si elle ne l'est pas : graduation / √3
+   Étapes communes aux deux Terminales : etapes-tle.js ; communes aux quatre applications : lecture.js.
+   ============================================================ */
+const E = INC.ETAPES, { fr, rac, demo } = INC;
+new COURS.Cours(document.getElementById('etapes'), [
+  E.formuleFournie('1. Si la formule est fournie par l\'énoncé', {
+    ex: ['Exemple : un thermomètre', `<p>Un thermomètre affiche 4,6 °C. Sa notice indique « ± 0,5 °C » : Δ = 0,5 °C.</p>${demo([`u(T) = ${fr('0,5', rac('3'))}`, '= 0,29 °C', '> Même dernière décimale (2 décimales) :'])}<p class="inc-res">${INC.resultat('T', 4.6, .5 / Math.sqrt(3), '°C')}</p>`],
+    at: { titre: 'Un sonomètre', enonce: 'Un sonomètre affiche L = 72,4 dB. Sa notice indique « ± 1,5 dB ».', gr: 'L', x: 72.4, a: 1.5, unite: 'dB' } }),
+  E.graduation('2. Si la formule n\'est pas fournie par l\'énoncé', { titre: 'Un manomètre', enonce: 'On lit p = 2,6 bar sur un manomètre gradué tous les 0,1 bar.', gr: 'p', x: 2.6, g: .1, unite: 'bar' }),
+  E.retenirTypeB() ]);
+INC.menu('module_3a_cours');
+</script>
+</body>
+</html>

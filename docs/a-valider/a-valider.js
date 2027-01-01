@@ -31,7 +31,7 @@
   const nR = P.filter(p => p.tour === 'resultat').length, nC = P.length - nR;
   const options = l => l.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
   zone.innerHTML = `<h1>Audits${nb}: tout ce qui reste à valider</h1>
-    <p class="au-ou">Audits 1 et 2 réunis, ${D.date}, branche TSpe</p>
+    <p class="au-ou">Audits 1 et 2 réunis, ${D.date}</p>
     <div class="au-carte">
       <p><b>${nR} modifications faites</b>${nb}: tu valides le résultat, tu demandes une retouche (Modifier) ou tu fais annuler (Refuser).</p>
       <p><b>${nC} propositions de priorité basse</b>${nb}: rien n'est fait, tu choisis.</p>
@@ -130,7 +130,7 @@
 
   // --- copie des choix ---
   function texte() {
-    const l = ['Audits 1 et 2 : mes choix', '(Dépôt xlallemand/physique-chimie, branche TSpe, travaille et pousse dessus : lis docs/a-valider/METHODE.md, enregistre ces choix puis applique-les.)'];
+    const l = ['Audits 1 et 2 : mes choix', '(Dépôt xlallemand/physique-chimie, branche developpements, travaille et pousse dessus : lis docs/a-valider/METHODE.md, enregistre ces choix puis applique-les.)'];
     P.forEach(p => { const e = etat[p.k] || {}, m = (e.m || '').trim(); if (e.c || m) l.push(`${p.id} : ${e.c ? e.c.toUpperCase() : 'SANS CHOIX'}${m ? ' ; ' + m.replace(/\s*\n\s*/g, ' / ') : ''}`); });
     return l.join('\n');
   }

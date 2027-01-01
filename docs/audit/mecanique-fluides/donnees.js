@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "mecanique-fluides",
  "titre": "Audit : mécanique des fluides",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 18 pages sans erreur à 390 et 1280 px, 6 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 9 cours, les 3 séries, les 6 exercices et les 3 fiches, réponses et corrections comprises.",

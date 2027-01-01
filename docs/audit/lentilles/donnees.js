@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "lentilles",
  "titre": "Audit : image par une lentille convergente",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>L'accueil affiche maintenant un cours et une fiche pour le module 1. La série compte 27 réponses, contre 49 auparavant.</p>",
  "verifie": [
   "Toutes les configurations recalculées à partir du code : positions, tailles, grandissements et arrondis justes.",

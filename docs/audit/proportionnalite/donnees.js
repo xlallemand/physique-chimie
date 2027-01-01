@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "proportionnalite",
  "titre": "Audit : proportionnalité",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les six séries partagent maintenant un seul moteur : 10 questions tirées au hasard, choix mélangés, valeurs qui changent, explication à chaque question, 2 points du premier coup, 1 après une erreur, 0 si la réponse est affichée. Les fiches écrivent un calcul par ligne.</p>",
  "verifie": [
   "Code des six séries relu en entier : classements directe / inverse / aucune et réponses justes.",

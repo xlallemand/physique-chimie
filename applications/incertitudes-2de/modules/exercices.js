@@ -1,6 +1,6 @@
 /* ============================================================
    Exercices du module 5 (application « Incertitudes de mesure (2de) »).
-   Même format que incertitudes/modules/exercices.js : { id, groupe, titre, desc, contexte (HTML), parties: () => [p] }.
+   Même format que incertitudes-TSpe/modules/exercices.js : { id, groupe, titre, desc, contexte (HTML), parties: () => [p] }.
      1. bécher ou éprouvette : lire deux histogrammes          2. période d'un pendule : histogramme, moyenne, écart-type
      3. célérité (vitesse) du son : u (formule fournie), écriture, barre  4. métal inconnu : quelle valeur de référence est dans la barre ?
      5. trois groupes, trois récipients                        6. eau qui bout : mesure non compatible, chercher pourquoi

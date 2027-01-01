@@ -66,7 +66,7 @@
   function texte() {
     // la deuxième ligne permet de coller le texte dans n'importe quelle session, sans rien ajouter
     const l = [`Audit ${A.dossier} : ${A.phase ? 'mes choix après modification' : 'mes choix'}`,
-      `(Dépôt xlallemand/physique-chimie, branche ${A.branche || 'TSpe'}, travaille et pousse dessus : lis docs/${SERIE}/METHODE.md, enregistre ces choix puis applique-les.)`];
+      `(Dépôt xlallemand/physique-chimie, branche ${A.branche || 'developpements'}, travaille et pousse dessus : lis docs/${SERIE}/METHODE.md, enregistre ces choix puis applique-les.)`];
     props.forEach(p => { const e = etat[p.id] || {}; if (e.c || e.m) l.push(`${p.id} : ${e.c ? e.c.toUpperCase() : 'SANS CHOIX'}${e.m ? ' ; ' + e.m.replace(/\s*\n\s*/g, ' / ') : ''}`); });
     return l.join('\n');
   }

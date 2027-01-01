@@ -1,0 +1,48 @@
+/* ============================================================
+   Styles propres à « Incertitudes de mesure (STI2D) » : outil numérique.
+   Le reste (étiquettes à glisser comprises) vient de incertitudes-TSpe/modules/inc.css. Couleurs : variables de assets/theme.css.
+   ============================================================ */
+/* outil numérique */
+.sti-outil { padding: 12px; border: 1.5px solid var(--line-strong); border-radius: 14px; background: var(--sheet); }
+.sti-outil-t { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; margin: 0 0 8px; font-weight: 800; }
+.sti-outil-t span { font-weight: 700; }
+.sti-outil-tab { width: 100%; border-collapse: collapse; }
+.sti-outil-tab th, .sti-outil-tab td { padding: 5px 4px; text-align: center; }
+.sti-outil-tab thead th { font-size: .82rem; color: var(--ink-2); border-bottom: 1px solid var(--line-strong); }
+.sti-outil-tab tbody th { font-size: 1.05rem; }
+.sti-calcul { margin: 0; color: var(--ink-2); font-weight: 700; }
+.sti-res { padding: 10px 14px; border-radius: 14px; background: var(--cle-bg); }
+.sti-res p { margin: 2px 0; }
+.sti-apres { margin-top: 10px; }
+.sti-apres:empty { display: none; }
+
+/* poids des sources */
+.sti-poids { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.sti-poids-l { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 6px 14px; align-items: center; }
+.sti-poids-l p { margin: 0; }
+.sti-poids-l > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 46px; font-size: .95rem; }
+.sti-barre { flex: 1 1 120px; height: 14px; border-radius: 4px; background: var(--paper); overflow: hidden; }
+.sti-barre i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+
+/* montage à modifier */
+.sti-montage { display: flex; flex-direction: column; gap: 12px; }
+.sti-schema.mobile svg { cursor: ew-resize; touch-action: pan-y; }
+.sti-schema svg { display: block; width: 100%; height: auto; }
+.sti-reg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.sti-but { margin: 0; }
+
+/* écart en nombre d'incertitudes-types */
+.sti-formule { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0; font-weight: 700; }
+.sti-fr { display: inline-flex; flex-direction: column; align-items: center; }
+.sti-fr > span { padding: 5px 8px; }
+.sti-fr > span:first-child { border-bottom: 2px solid var(--ink); }
+.sti-leg { text-align: center; margin: 6px 0 0; }
+
+.er-contexte + .inc-defis-puces { margin-top: 12px; }
+.sti-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+
+@media (max-width: 560px) {
+  .sti-outil { padding: 10px 6px; }
+  .sti-outil-tab th, .sti-outil-tab td { padding: 4px 2px; }
+  .sti-poids-l, .sti-reg { grid-template-columns: minmax(0, 1fr); }
+}

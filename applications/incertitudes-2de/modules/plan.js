@@ -1,6 +1,6 @@
 /* ============================================================
    Plan de l'application « Incertitudes de mesure (2de) » (outil mathématique, Seconde).
-   Moteur, figures et modes d'emploi des calculatrices : incertitudes/modules/ (inc.js, figures.js, situations.js,
+   Moteur, figures et modes d'emploi des calculatrices : incertitudes-TSpe/modules/ (inc.js, figures.js, situations.js,
    calculatrices.js, inc.css). Communs à la 2de et à la 1re : bases.js (histogrammes, barre de 2 u de chaque côté, page
    d'exercices), etapes.js (étapes de cours), banque.js (questions), tableur.js, bases.css.
    Propres à cette application : donnees.js (situations), exercices.js. Ce fichier se charge AVANT inc.js.

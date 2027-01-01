@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "modele-oeil",
  "titre": "Audit : modèle de l'œil",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>3 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : série de questions faite quatre fois en entier (390 et 1280 px), avec réponses justes, fausses et affichées ; quatre essais du simulateur réussis, page rechargée entre deux ; pages de « Lentille convergente », qui renvoient ici, ouvertes sans erreur ; typographie. Non testé : un téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",

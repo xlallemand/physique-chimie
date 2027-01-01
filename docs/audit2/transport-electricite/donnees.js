@@ -2,7 +2,7 @@ window.AUDIT = {
  "dossier": "transport-electricite",
  "serie": "audit2",
  "titre": "Second audit : Chapitre 4 : Transport et distribution de l'électricité",
- "date": "24 décembre 2026, branche TSpe",
+ "date": "24 décembre 2026",
  "resume": "<p>Rien relevé lors du second audit. La relecture ligne à ligne a donné la suite.</p>",
  "verifie": [
   "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",

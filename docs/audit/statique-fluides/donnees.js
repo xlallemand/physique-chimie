@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "statique-fluides",
  "titre": "Audit : statique des fluides",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>7 propositions appliquées. 15 pages, les séries 1, 3 et 4 et les exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 6 pages de cours, les 4 séries, les 9 exercices et les 4 fiches, réponses et corrections comprises.",

@@ -1,6 +1,6 @@
 /* ============================================================
-   Situations de l'application « Incertitudes de mesure (1re spé) » : cours (étapes incertitudes/modules/etapes.js) et
-   séries (incertitudes/modules/banque.js). INC.HISTOS, SERIES_A, TAILLES, REFS, GROUPES, RESULTATS : même format que
+   Situations de l'application « Incertitudes de mesure (1re spé) » : cours (étapes incertitudes-TSpe/modules/etapes.js) et
+   séries (incertitudes-TSpe/modules/banque.js). INC.HISTOS, SERIES_A, TAILLES, REFS, GROUPES, RESULTATS : même format que
    incertitudes-2de/modules/donnees.js.
    Propre à la 1re : évaluation de type B (une seule mesure), formules toujours fournies, toutes de la forme a / √3.
    INC.TYPES_B          { id, nom, gr, U, x, a, quoi : 'graduation' | 'tolérance t' | 'précision Δ', h (nom dans la formule), sc (échelle à lire) }

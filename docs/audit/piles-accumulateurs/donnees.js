@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "piles-accumulateurs",
  "titre": "Audit : piles et accumulateurs",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Ce dossier avait été appliqué avec les autres chapitres, mais son rapport manquait.</p>",
  "verifie": [
   "Lecture du texte affiché par les 4 cours, les 4 séries, les 5 exercices et les 4 fiches, réponses et corrections comprises.",

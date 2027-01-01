@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "avancement-reaction",
  "titre": "Audit : avancement d'une réaction",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Un module 8 part de masses et de solutions, les proportions stœchiométriques sont évaluées, et sur téléphone le tableau reste visible pendant qu'on le complète.</p>",
  "verifie": [
   "Lecture du texte affiché par les 4 cours et les 5 fiches, réponses comprises.",

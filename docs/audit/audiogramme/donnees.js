@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "audiogramme",
  "titre": "Audit : passer un audiogramme",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>2 modifications réalisées</b>. Refusée, donc non appliquée : AU-02. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : test passé en entier à 390 et 1280 px, puis les trois questions avec toutes les mauvaises réponses ; page sans erreur, typographie. AU-02 refusé : rien n'a été changé pour le son de 50 Hz. Non testé : téléphone réel, Safari sur iPhone, son écouté.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de la page et de tout le code : réglage, montée du niveau, détection des appuis trop tôt, tracé.",

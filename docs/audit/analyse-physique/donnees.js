@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "analyse-physique",
  "titre": "Audit : méthodes physiques d'analyse",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>16 modifications réalisées</b>. Refusées, donc non appliquées : AP-12, AP-17. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture complète des 10 cours, des 4 séries, des 21 exercices, des 4 fiches, de l'atelier IR et du simulateur.",

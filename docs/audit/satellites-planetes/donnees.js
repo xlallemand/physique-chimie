@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "satellites-planetes",
  "titre": "Audit : satellites et planètes",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>14 modifications réalisées sur 14.</b> Chaque modification a son propre commit : on peut en annuler une sans toucher aux autres, ou presque (les plus anciennes peuvent demander une retouche).</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p><p>Non testé : Safari sur iPhone, un vrai lecteur d'écran et le glisser au doigt.</p>",
  "verifie": [
   "Lecture complète des 7 pages de cours, des 2 séries, des 13 exercices et des défis des deux simulateurs. Aucune erreur de physique trouvée.",

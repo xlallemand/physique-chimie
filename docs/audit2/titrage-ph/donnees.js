@@ -2,7 +2,7 @@ window.AUDIT = {
  "dossier": "titrage-ph",
  "serie": "audit2",
  "titre": "Second audit : TP : titrage pH-métrique du Destop",
- "date": "24 décembre 2026, branche TSpe",
+ "date": "24 décembre 2026",
  "resume": "<p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (TP2-01), aucune de priorité haute.</p>",
  "verifie": [
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",

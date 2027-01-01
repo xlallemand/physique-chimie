@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "oxydoreduction-STI2D",
  "titre": "Audit : oxydoréduction (STI2D)",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Le cours et les fiches prennent une réaction qui se produit (Fe³⁺ attaque le cuivre), les espèces des exercices 2 et 3 sont échangées, les réponses à 2 chiffres sont acceptées et les corrections de quantité de matière sont écrites ligne par ligne.</p>",
  "verifie": [
   "Lecture du texte affiché par les 6 pages de cours, les 3 séries, les 2 entraînements, les 11 exercices et les 5 fiches, réponses et corrections comprises.",

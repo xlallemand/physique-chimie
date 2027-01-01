@@ -1,6 +1,6 @@
 /* ============================================================
-   Situations de l'application « Incertitudes de mesure (2de) » : cours (étapes incertitudes/modules/etapes.js) et
-   séries (incertitudes/modules/banque.js).
+   Situations de l'application « Incertitudes de mesure (2de) » : cours (étapes incertitudes-TSpe/modules/etapes.js) et
+   séries (incertitudes-TSpe/modules/banque.js).
    INC.HISTOS      contextes d'histogrammes : première valeur v0, pas entre deux valeurs, dec (décimales)
    INC.SERIES_A    séries à traiter à la calculatrice ; INC.TAILLES : nombres de mesures
    INC.REFS        comparaisons à une valeur de référence (t : énoncé, m : même énoncé sans la référence) ;

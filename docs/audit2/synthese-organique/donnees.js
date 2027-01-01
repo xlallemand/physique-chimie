@@ -2,7 +2,7 @@ window.AUDIT = {
  "dossier": "synthese-organique",
  "serie": "audit2",
  "titre": "Second audit : Synthèse organique",
- "date": "24 décembre 2026, branche TSpe",
+ "date": "24 décembre 2026",
  "resume": "<p>Rien relevé lors du second audit. La relecture ligne à ligne a donné la suite.</p>",
  "verifie": [
   "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",

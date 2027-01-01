@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "ondes-doppler",
  "titre": "Audit : ondes et effet Doppler",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 20 pages sans erreur, typographie, 15 exercices joués et repris à 390 px, arrondis. Non testé : vrai téléphone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 10 cours, les 3 séries, les 15 exercices et les 3 fiches, réponses et corrections comprises.",

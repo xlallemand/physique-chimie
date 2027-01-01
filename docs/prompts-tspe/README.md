@@ -13,7 +13,7 @@ Un fichier par chapitre (`chapitre-NN.md`, NN = numéro du dossier du cours dans
 
    puis, dans une nouvelle session, après avoir essayé les maquettes :
    > Lis `docs/prompts-tspe/chapitre-NN.md` et exécute l'étape 2. Maquette retenue : … Remarques : …
-3. Une session par prompt. La session travaille et pousse sur la branche `TSpe`, puis met à jour l'avancement (`00-commun.md` §10).
+3. Une session par prompt. La session travaille et pousse sur la branche `developpements`, puis met à jour l'avancement (`00-commun.md` §10).
 
 ## Ordre
 

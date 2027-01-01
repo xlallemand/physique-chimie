@@ -6,22 +6,22 @@
 <title>Module 1 : exploiter une série de mesures — Incertitudes de mesure (1re spé)</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
-<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
-<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../incertitudes-TSpe/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes-TSpe/modules/bases.css">
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <link rel="stylesheet" href="../../assets/cours.css">
 <script src="../../assets/sommaire.js"></script>
 <script src="plan.js"></script>
-<script src="../../incertitudes/modules/inc.js"></script>
-<script src="../../incertitudes/modules/figures.js"></script>
-<script src="../../incertitudes/modules/situations.js"></script>
-<script src="../../incertitudes/modules/calculatrices.js"></script>
-<script src="../../incertitudes/modules/bases.js"></script>
+<script src="../../incertitudes-TSpe/modules/inc.js"></script>
+<script src="../../incertitudes-TSpe/modules/figures.js"></script>
+<script src="../../incertitudes-TSpe/modules/situations.js"></script>
+<script src="../../incertitudes-TSpe/modules/calculatrices.js"></script>
+<script src="../../incertitudes-TSpe/modules/bases.js"></script>
 <script src="donnees.js"></script>
 <script src="../../assets/cours.js"></script>
-<script src="../../incertitudes/modules/glisser.js"></script>
-<script src="../../incertitudes/modules/lecture.js"></script>
-<script src="../../incertitudes/modules/etapes.js"></script>
+<script src="../../incertitudes-TSpe/modules/glisser.js"></script>
+<script src="../../incertitudes-TSpe/modules/lecture.js"></script>
+<script src="../../incertitudes-TSpe/modules/etapes.js"></script>
 </head>
 <body>
 <div id="app-nav"></div>
@@ -35,7 +35,7 @@
 </div>
 
 <script>
-/* Cours du module 1 : variabilité, instrument et protocole, histogramme, écart-type, lire une calculatrice et un tableur (étapes : etapes.js et lecture.js de incertitudes/modules/) */
+/* Cours du module 1 : variabilité, instrument et protocole, histogramme, écart-type, lire une calculatrice et un tableur (étapes : etapes.js et lecture.js de incertitudes-TSpe/modules/) */
 const E = INC.ETAPES;
 const vals = (v0, pas, n) => Array.from({ length: n }, (_, i) => +(v0 + i * pas).toFixed(6));
 const D1 = { txt: 'Douze groupes mesurent la distance focale f \' de la même lentille.', L: [12.5, 12.4, 12.5, 12.6, 12.5, 12.3, 12.6, 12.5, 12.4, 12.7, 12.5, 12.6], vals: vals(12.3, .1, 5), dec: 1, nom: 'f \'', unite: 'cm' };

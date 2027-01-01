@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "cinetique-chimique",
  "titre": "Audit : cinétique chimique",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>9 modifications réalisées</b>, dont 2 selon tes consignes (CC-07, CC-08). Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 24 pages sans erreur à 390 et 1280 px, 29 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. Aussi corrigés : cours 3a, « À toi » sur la constante de vitesse bloqué environ une fois sur quatre ; série 3, deux résultats affichés à 2 chiffres étaient refusés. Non testé : programme Python lancé dans un vrai éditeur, téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 11 cours, les 4 séries, les 28 exercices et les 4 fiches, réponses et corrections comprises.",

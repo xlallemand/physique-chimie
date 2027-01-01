@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "fractions-college",
  "titre": "Audit : les fractions (collège)",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>L'aide ne cache plus le calcul sur téléphone, et une compétence travaille le sens des fractions.</p>",
  "verifie": [
   "15 compétences × 3 niveaux × 200 tirages : chaque ligne des solutions détaillées redonnée au correcteur, toutes acceptées, et la dernière toujours reconnue comme réponse finale.",

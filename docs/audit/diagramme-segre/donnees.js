@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "diagramme-segre",
  "titre": "Audit : diagramme de Segré",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : page ouverte à 360, 390 et 1280 px, défis 1, 3, 7 et 8 faits avec des erreurs, 21 pages de « Transformations nucléaires » rouvertes (données partagées), typographie. Défi 6 (famille de l'uranium) non refait. Non testé : téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",

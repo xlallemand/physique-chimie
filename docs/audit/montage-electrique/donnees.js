@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "montage-electrique",
  "titre": "Audit : réaliser un montage électrique",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>3 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 5 pages et les 12 pages de « Circuit RC » (même dessin de schémas) sans erreur à 390 et 1280 px, typographie, montage RC câblé en entier avec 9 erreurs de branchement, 6 schémas du module 2 et 4 branchements d'oscilloscope faits jusqu'au bout. Non testé : fils tirés au doigt sur un vrai téléphone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",

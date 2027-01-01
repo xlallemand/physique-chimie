@@ -10,7 +10,7 @@
 'use strict';
 const path = require('path'), fs = require('fs'), { chromium } = require('playwright');
 const DEPOT = path.resolve(__dirname, '../../..'), RACINE = path.join(DEPOT, 'applications');   // RACINE : dossier des applications
-const APPS = { spe: 'incertitudes', sti: 'incertitudes-sti2d', pre: 'incertitudes-1re', sec: 'incertitudes-2de' };
+const APPS = { spe: 'incertitudes-TSpe', sti: 'incertitudes-TSTI2D', pre: 'incertitudes-1re', sec: 'incertitudes-2de' };
 const lire = f => fs.readFileSync(path.join(RACINE, f), 'utf8');
 
 /* ---------- Script injecté : relève les textes donnés aux moteurs COURS et INC ---------- */
@@ -117,7 +117,7 @@ if (require.main === module) (async () => {
   await nav.close();
   if (erreurs.length) { console.error(erreurs.join('\n')); process.exit(1); }
 
-  /* ---------- Quelles pages chargent quel fichier de incertitudes/modules/ ---------- */
+  /* ---------- Quelles pages chargent quel fichier de incertitudes-TSpe/modules/ ---------- */
   const fichiers = {};
   for (const [a, d] of Object.entries(APPS)) for (const f of [`${d}/index.html`].concat(fs.readdirSync(path.join(RACINE, d, 'modules')).filter(f => f.endsWith('.html')).map(f => `${d}/modules/${f}`)))
     for (const m of lire(f).matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)) {
@@ -131,7 +131,7 @@ if (require.main === module) (async () => {
   const corps = f => { const s = lire(f); return s.slice(s.indexOf('<div id="app-nav">')).split('\n'); };
   const copies = [];
   for (const [a, b] of [...'module_1_cours module_1_questions module_2_cours module_2_calculatrice module_2_questions module_3a_cours module_3b_cours module_3b2_cours module_3_questions module_4_questions module_4b_cours fiche_1 fiche_2 fiche_3 fiche_4'.split(' ').map(x => [x, x]), ['module_4a_cours', 'module_5a_cours'], ['module_5', 'module_6']]) {
-    const A = corps(`incertitudes/modules/${a}.html`), B = new Set(corps(`incertitudes-sti2d/modules/${b}.html`)), n = x => x.reduce((s, l) => s + l.trim().length, 0);
+    const A = corps(`incertitudes-TSpe/modules/${a}.html`), B = new Set(corps(`incertitudes-TSTI2D/modules/${b}.html`)), n = x => x.reduce((s, l) => s + l.trim().length, 0);
     const tot = n(A), com = n(A.filter(l => B.has(l)));
     copies.push({ a, b, ko: +(com / 1024).toFixed(1), pct: Math.round(com / tot * 100) });
   }

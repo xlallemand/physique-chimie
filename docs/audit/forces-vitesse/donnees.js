@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "forces-vitesse",
  "titre": "Audit : somme des forces et variation de la vitesse",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les règles du cours sont dessinées, et l'élève construit maintenant Δv à partir de v₁ et v₂.</p>",
  "verifie": [
   "Série jouée 4 fois en entier, réponses affichées puis mauvaises réponses essayées : tout est cohérent, chaque erreur reçoit une explication.",

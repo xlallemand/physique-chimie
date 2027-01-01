@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "equilibrer-reactions",
  "titre": "Audit : équilibrer une réaction",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>2 modifications réalisées</b>, dont 1 selon ta consigne (ER-01). Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 10 pages sans erreur à 390 et 1280 px, 3 séries de 10 réactions avec des ions faites en entier à chaque largeur, les 23 réactions vérifiées par le calcul (atomes, charge, plus petits entiers), typographie. « Combustions », qui utilise le même moteur, s'ouvre sans erreur. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture des 2 cours, des 2 fiches et de tous les diagnostics du code.",

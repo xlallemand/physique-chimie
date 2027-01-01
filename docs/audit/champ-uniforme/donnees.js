@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "champ-uniforme",
  "titre": "Audit : mouvement dans un champ uniforme",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>19 modifications réalisées sur 19.</b> Chaque modification a son propre commit : on peut en annuler une sans toucher aux autres, ou presque (les plus anciennes peuvent demander une retouche).</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p><p>Non testé : Safari sur iPhone, un vrai lecteur d'écran, le glisser au doigt et le lien vers la vidéo du CEA.</p>",
  "verifie": [
   "Lecture complète du code propre à l'application : 5 modules de cours, fiches, séries, 18 exercices, 3 simulateurs, repère interactif.",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "puissances-10",
  "titre": "Audit : puissances de 10",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les quatre entraînements sont récrits avec les mêmes questions et les mêmes champs que le cours : 10 questions tirées au hasard, deux essais, un indice selon l'erreur, corrections un calcul par ligne. L'application n'utilise plus de style extérieur. Le pavé numérique à l'écran a disparu des entraînements : on saisit comme dans le cours, avec le clavier et le bouton ± pour le signe.</p>",
  "verifie": [
   "Trois cours et trois fiches lus : justes.",

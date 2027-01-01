@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "spectres-etoiles",
  "titre": "Audit : spectres et étoiles",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>6 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les modules 1 à 3 ont maintenant un cours court et une fiche, la première série passe à 10 questions, et les textes sur les étoiles sont corrigés.</p>",
  "verifie": [
   "Code des quatre modules relu : types de spectres, raies des éléments et températures justes.",

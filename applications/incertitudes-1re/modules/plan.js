@@ -1,6 +1,6 @@
 /* ============================================================
    Plan de l'application « Incertitudes de mesure (1re spé) » (outil mathématique, Première spécialité).
-   Moteur, figures et modes d'emploi des calculatrices : incertitudes/modules/ (inc.js, figures.js, situations.js,
+   Moteur, figures et modes d'emploi des calculatrices : incertitudes-TSpe/modules/ (inc.js, figures.js, situations.js,
    calculatrices.js, inc.css). Communs à la 2de et à la 1re : bases.js, etapes.js, banque.js, tableur.js,
    bases.css (voir incertitudes-2de/modules/plan.js). Propres à cette application : donnees.js (situations, évaluation
    de type B), exercices.js. Ce fichier se charge AVANT inc.js.

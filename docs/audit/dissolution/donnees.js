@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "dissolution",
  "titre": "Audit : dissolution d'un solide ionique",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : aucune erreur à 360, 390, 768 et 1280 px ; équation entière pour les 16 solides (vide, avec les plus gros ions, réponse affichée) ; compteur retrouvé après rechargement. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Les 16 solides ouverts à 390 px : formules, ions, équations.",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "travail-force",
  "titre": "Audit : travail d'une force",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>3 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : page ouverte sans erreur à 390 et 1280 px, l'exercice ajouté fait aux deux largeurs (deux mauvaises réponses, puis la bonne), typographie. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de toutes les questions, solutions et messages d'erreur du code (5 sections, 11 défis, exercices).",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "radioactivite",
  "titre": "Audit : radioactivité",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>8 propositions appliquées, 1 refusée. 22 pages, les séries 1, 2 et 5 et les 11 exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 9 pages de cours, l'activité, les 5 séries, les 11 exercices et les 5 fiches, réponses et corrections comprises.",

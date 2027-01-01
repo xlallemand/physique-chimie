@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "mouvements-rotation",
  "titre": "Audit : mouvements de rotation",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>7 propositions appliquées, MR-02 refusée. 15 pages, la série 4 et les exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 5 pages de cours, les 4 séries, les 9 exercices et les 4 fiches, réponses et corrections comprises.",

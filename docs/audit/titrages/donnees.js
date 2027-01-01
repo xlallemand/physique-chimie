@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "titrages",
  "titre": "Audit : titrages",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>10 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 22 pages sans erreur à 390 et 1280 px, 12 exercices ouverts, repris et terminés, réponses affichées acceptées (1 350 valeurs), droites placées à la souris à 390 px, typographie. Non testé : droites au doigt sur un vrai téléphone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 9 cours, les 3 séries, les 12 exercices et les 3 fiches, réponses et corrections comprises.",

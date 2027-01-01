@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "principe-dynamique",
  "titre": "Audit : principe fondamental de la dynamique",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Contrôles : 22 pages sans erreur à 390 et 1280 px, 320 questions tirées dans les séries 3 et 4 sans anomalie, typographie. Non testé : Safari sur iPhone.</p>",
  "verifie": [
   "Lecture du texte affiché par les 10 pages de cours, l'atelier, les 3 séries, les 11 exercices et les 3 fiches, réponses et corrections comprises.",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "changements-etat",
  "titre": "Audit : changements d'état",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>10 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>10 propositions appliquées. Les pages, les séries 3 et 5 et les exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 9 pages de cours, l'entraînement, les 5 séries, les 8 exercices et les 5 fiches, réponses et corrections comprises.",

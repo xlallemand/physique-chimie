@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "nomenclature-1re",
  "titre": "Audit : nomenclature (1re)",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les mêmes choix que pour l'application de Terminale. Les quatre séries ont 10 questions, et une série interrompue reprend où l'élève s'est arrêté.</p>",
  "verifie": [
   "900 molécules fabriquées au hasard (alcanes, alcools, aldéhydes, cétones, acides) : le nom relu par le moteur redonne toujours la même molécule. Ce moteur avait été comparé à un logiciel indépendant pour l'audit de « Nomenclature » (Terminale).",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "lecture-graphique",
  "titre": "Audit : lecture graphique",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les deux entraînements passent de 10 à 11 questions. La solution affichée peut être demandée à chaque étape. L'outil est partagé avec « Période et fréquence » et « Puissance active » : leurs pages s'ouvrent sans erreur et restent inchangées.</p>",
  "verifie": [
   "19 des 20 questions résolues de bout en bout avec des distances calculées au millimètre : tableau accepté, calcul accepté, résultat à moins de 2 % de la valeur tracée, 3 points sur 3. La 20e (voix, valeur maximale) est seulement relue.",
