@@ -119,8 +119,11 @@ a.tel:hover, a.fen:hover { border-color: var(--accent); }
 .accueil .sur { margin-bottom: 1.1rem; }
 .qr { display: block; padding: 1.1rem; border-radius: 2rem; background: var(--sheet); border: 1px solid var(--line-strong); }
 .qr svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
-.adresse { margin-top: 1.2rem; padding: .85rem 1rem 1rem; border-radius: 1.4rem; background: var(--ink); color: var(--sheet); font-size: 2.3rem; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; text-align: center; }
-.adresse:hover { background: var(--accent-ink); }
+/* adresse en grand, sans cadre, sur la largeur du contenu */
+.adresse { margin-top: 1rem; color: var(--accent); font-size: 2.55rem; line-height: 1.15; font-weight: 800; letter-spacing: -.03em; text-align: center; text-shadow: 0 0 .25rem var(--paper), 0 0 .25rem var(--paper), 0 0 .5rem var(--paper), 0 0 .5rem var(--paper); }   /* halo : les traces du fond ne touchent pas le texte */
+.adresse:hover { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: .15rem; text-underline-offset: .3rem; }
+/* plein écran : la barre passe par-dessus la diapo, l'adresse reste au-dessus d'elle */
+html.pe-actif .diapo[data-cle="accueil"] { padding-bottom: calc(56px + 1.6rem); }
 /* gros bouton vers le site, dans le style du bandeau d'accueil du portail */
 .bandeau { display: block; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 1.7rem; background: var(--sheet); transition: transform .15s; }
 .bandeau:hover { border-color: var(--ink); transform: translateY(-.15rem); }
@@ -400,7 +403,8 @@ mark { padding: 0; background: var(--cle-bg); color: var(--accent-ink); font-wei
   .accueil, .trois, .facons, .escalier, .reglages, .regles, .gestes, .lectures, .six, .paires, .bilan { display: flex; flex-direction: column; align-items: stretch; gap: 1.2rem; }
   .accueil { gap: 1.8rem; }
   .accueil h1 { font-size: 2.9rem; }
-  .adresse { padding: .9rem; font-size: 1.35rem; }
+  .adresse { font-size: 1.5rem; }
+  html.pe-actif .diapo[data-cle="accueil"] { padding-bottom: calc(58px + 1.5rem); }
   .sur { font-size: 1.1rem; }
   .prog-img { height: 15.5rem; }
   .prog-img .fen { width: calc(100% - 4.5rem); }
