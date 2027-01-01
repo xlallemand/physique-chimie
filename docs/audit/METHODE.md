@@ -4,7 +4,7 @@ Ce fichier suffit pour continuer l'audit dans une session neuve. L'avancement es
 
 ## Démarrer ou reprendre
 
-1. `git fetch origin TSpe && git checkout TSpe && git pull --ff-only origin TSpe`. L'enseignant a demandé que tout ce travail soit fait **et poussé sur `TSpe`**, même si la session propose une autre branche. Pas de pull request.
+1. `git fetch origin developpements && git checkout developpements && git pull --ff-only origin developpements`. L'enseignant a demandé que tout ce travail soit fait **et poussé sur `developpements`**, même si la session propose une autre branche. Pas de pull request.
 2. `python3 docs/outils/audit/suivi.py` affiche où en est chaque application et la **prochaine action**.
 3. Selon le message reçu :
    - **des choix collés du document unique** (« Audits 1 et 2 : mes choix ») : suivre [docs/a-valider/METHODE.md](../a-valider/METHODE.md) ;

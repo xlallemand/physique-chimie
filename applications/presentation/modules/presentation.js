@@ -62,7 +62,8 @@
     window.scrollTo(0, 0);
   }
   const indice = () => diapos.findIndex(d => '#/' + d.dataset.cle === location.hash);
-  const aller = k => { if (diapos[k] && k !== i) location.hash = '/' + diapos[k].dataset.cle; };
+  // affichage immédiat : deux appuis rapprochés avancent bien de deux diapos (hashchange arrive après coup)
+  const aller = k => { if (diapos[k] && k !== i) { location.hash = '/' + diapos[k].dataset.cle; afficher(k); } };
   addEventListener('hashchange', () => { fermer(); afficher(Math.max(0, indice())); });
 
   /* ---------- Menu : colonne de gauche, ou panneau par-dessus (téléphone, plein écran) ---------- */
