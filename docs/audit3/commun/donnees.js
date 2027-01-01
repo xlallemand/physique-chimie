@@ -29,7 +29,9 @@ window.AUDIT = {
    "page": "../transformations-nucleaires/modules/module_3_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-02",
@@ -43,7 +45,9 @@ window.AUDIT = {
    "page": "../incertitudes/modules/module_3_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-03",
@@ -57,7 +61,9 @@ window.AUDIT = {
    "page": "../incertitudes-1re/modules/module_2_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-04",
@@ -71,7 +77,9 @@ window.AUDIT = {
    "page": "../titrages-1re/modules/module_1_questions.html",
    "commit": "",
    "avant": "captures/04.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-05",
@@ -85,7 +93,9 @@ window.AUDIT = {
    "page": "../images-couleurs/modules/module_3_questions.html",
    "commit": "",
    "avant": "captures/05.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-06",
@@ -99,7 +109,9 @@ window.AUDIT = {
    "page": "../champ-uniforme/modules/module_3_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-07",
@@ -113,7 +125,9 @@ window.AUDIT = {
    "page": "../titrages-1re/modules/module_1a_cours.html",
    "commit": "",
    "avant": "captures/07.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-08",
@@ -127,7 +141,9 @@ window.AUDIT = {
    "page": "../titrages-1re/modules/module_2_questions.html",
    "commit": "",
    "avant": "captures/08.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-09",
@@ -141,7 +157,9 @@ window.AUDIT = {
    "page": "../acides-bases/modules/fiche_4.html",
    "commit": "",
    "avant": "captures/09.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-10",
@@ -155,7 +173,9 @@ window.AUDIT = {
    "page": "../titrages-1re/modules/module_2_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "refuser",
+   "commentaire": ""
   },
   {
    "id": "GE3-11",
@@ -169,7 +189,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-12",
@@ -183,7 +205,9 @@ window.AUDIT = {
    "page": "../couleurs/modules/module_2_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-13",
@@ -197,7 +221,9 @@ window.AUDIT = {
    "page": "../titrages-1re/modules/module_1a_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-14",
@@ -211,7 +237,9 @@ window.AUDIT = {
    "page": "../couleurs/modules/module_1_questions.html",
    "commit": "",
    "avant": "captures/14.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-15",
@@ -225,7 +253,9 @@ window.AUDIT = {
    "page": "../titrages-1re/modules/module_1a_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-16",
@@ -239,7 +269,9 @@ window.AUDIT = {
    "page": "../energie-puissance/modules/module_1_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE3-17",
@@ -253,7 +285,9 @@ window.AUDIT = {
    "page": "../titrages-1re/modules/fiche_1.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

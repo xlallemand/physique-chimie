@@ -3,16 +3,16 @@ window.SUIVI = {
  "serie": "audit3",
  "titre": "Suivi du troisième audit",
  "branche": "TSpe",
- "maj": "31/12/2026",
+ "maj": "01/01/2027",
  "lot": 3,
  "apps": [
   {
    "dossier": "commun",
    "titre": "Troisième audit : tous les points",
    "groupe": "Document unique",
-   "etape": "choix",
+   "etape": "a-appliquer",
    "prefixe": "GE3",
-   "note": "17 propositions"
+   "note": "Premier tour : 16 validées, 0 à modifier, 1 refusées"
   },
   {
    "dossier": "titrages-1re",
