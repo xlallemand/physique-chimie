@@ -10,10 +10,10 @@ window.SUIVI = {
    "dossier": "commun",
    "titre": "Troisième audit : tous les points",
    "groupe": "Document unique",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "GE3",
    "depart": "192ae71",
-   "note": "16 appliquées, GE3-10 refusée, feuilles papier : docs/corrections-papier-audit3.html"
+   "note": "Second tour : 16 à garder, 0 à modifier, 0 à annuler"
   },
   {
    "dossier": "titrages-1re",

@@ -32,7 +32,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 15 c : 1,2 est accepté. Série 3, question 10 : la correction donne 3 chiffres et tout arrondi correct à 2 chiffres est accepté."
+   "fait": "Exercice 15 c : 1,2 est accepté. Série 3, question 10 : la correction donne 3 chiffres et tout arrondi correct à 2 chiffres est accepté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-02",
@@ -49,7 +51,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'incertitude-type calculée avec les valeurs affichées est acceptée. Série 3, question 7 : u calculée avec les valeurs de l'énoncé.<br>Écart : dans l'exercice 2, le facteur est 0,0282 ; le rapport disait 0,0284, c'était une erreur de ma part."
+   "fait": "L'incertitude-type calculée avec les valeurs affichées est acceptée. Série 3, question 7 : u calculée avec les valeurs de l'énoncé.<br>Écart : dans l'exercice 2, le facteur est 0,0282 ; le rapport disait 0,0284, c'était une erreur de ma part.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-03",
@@ -66,7 +70,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une seule erreur reste dans la phrase : la valeur et l'incertitude-type à trois chiffres ont la même dernière décimale."
+   "fait": "Une seule erreur reste dans la phrase : la valeur et l'incertitude-type à trois chiffres ont la même dernière décimale.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-04",
@@ -83,7 +89,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Plus aucune écriture « e+3 ». La masse en g a un chiffre de plus que le résultat en mg."
+   "fait": "Plus aucune écriture « e+3 ». La masse en g a un chiffre de plus que le résultat en mg.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-05",
@@ -100,7 +108,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "3 chiffres pour OA′ dans toute la question, calcul de f′ refait avec cette valeur."
+   "fait": "3 chiffres pour OA′ dans toute la question, calcul de f′ refait avec cette valeur.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-06",
@@ -117,7 +127,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Toutes les égalités citées sont justes quand on les retape.<br>Trouvé en plus dans champ-uniforme, « Nombre d'étages » : avec 130 et 10, le calcul écrit donnait 13 alors que 14 était attendu. La tension totale s'affiche maintenant avec 4 chiffres, le calcul écrit donne donc bien 14."
+   "fait": "Toutes les égalités citées sont justes quand on les retape.<br>Trouvé en plus dans champ-uniforme, « Nombre d'étages » : avec 130 et 10, le calcul écrit donnait 13 alors que 14 était attendu. La tension totale s'affiche maintenant avec 4 chiffres, le calcul écrit donne donc bien 14.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-07",
@@ -134,7 +146,9 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sous 600 px, les deux cadres sont l'un sous l'autre et le schéma prend la hauteur qu'il lui faut, en 1re et en Tle."
+   "fait": "Sous 600 px, les deux cadres sont l'un sous l'autre et le schéma prend la hauteur qu'il lui faut, en 1re et en Tle.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-08",
@@ -151,7 +165,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sous 700 px, une ligne par volume versé. Le tableau d'avancement a son bord droit estompé tant qu'il reste des colonnes à voir."
+   "fait": "Sous 700 px, une ligne par volume versé. Le tableau d'avancement a son bord droit estompé tant qu'il reste des colonnes à voir.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-09",
@@ -168,7 +184,9 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les 45 fiches gagnent une page. Réduction de 5 % pour la plupart, 10 % pour cinq, 16 % pour deux : force-acides-bases 1 et transport-electricite 4. Toutes les pages ont été regardées : rien de coupé. L'écran ne change pas."
+   "fait": "Les 45 fiches gagnent une page. Réduction de 5 % pour la plupart, 10 % pour cinq, 16 % pour deux : force-acides-bases 1 et transport-electricite 4. Toutes les pages ont été regardées : rien de coupé. L'écran ne change pas.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-10",
@@ -201,7 +219,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Arrondis repris dans une vingtaine d'applications. Recalcul automatique de toutes les égalités à la fin : aucune fausse."
+   "fait": "Arrondis repris dans une vingtaine d'applications. Recalcul automatique de toutes les égalités à la fin : aucune fausse.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-12",
@@ -218,7 +238,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Plus d'encadré vide, dans les 53 moteurs de séries qui avaient ce défaut. Le bouton pour continuer s'affiche toujours."
+   "fait": "Plus d'encadré vide, dans les 53 moteurs de séries qui avaient ce défaut. Le bouton pour continuer s'affiche toujours.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-13",
@@ -235,7 +257,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Aucune coupure mal placée à 390 px et à 320 px dans Titrage (1re) ; |γ| n'est plus coupé dans le cours 2b des lentilles."
+   "fait": "Aucune coupure mal placée à 390 px et à 320 px dans Titrage (1re) ; |γ| n'est plus coupé dans le cours 2b des lentilles.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-14",
@@ -252,7 +276,9 @@ window.AUDIT = {
    "apres": "captures/14-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les noms des couleurs tiennent dans leur zone, et « rouge » ne touche plus le bord, de 320 à 1280 px."
+   "fait": "Les noms des couleurs tiennent dans leur zone, et « rouge » ne touche plus le bord, de 320 à 1280 px.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-15",
@@ -269,7 +295,9 @@ window.AUDIT = {
    "apres": "captures/15-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Graphique à curseur dans le cours 1, avec le réactif limitant écrit avant, à et après l'équivalence.<br>Écart : les deux lectures de ce graphique sont ajoutées à la question 6 de la série 2, pour garder 10 questions notées sur 20."
+   "fait": "Graphique à curseur dans le cours 1, avec le réactif limitant écrit avant, à et après l'équivalence.<br>Écart : les deux lectures de ce graphique sont ajoutées à la question 6 de la série 2, pour garder 10 questions notées sur 20.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-16",
@@ -286,7 +314,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une explication pour chacun des six choix."
+   "fait": "Une explication pour chacun des six choix.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE3-17",
@@ -303,7 +333,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les quatre défauts sont corrigés.<br>Écart : dans Répéter une mesure, u(T) pour une mesure et u(T̄) pour la moyenne sont deux grandeurs différentes ; les deux notations restent, avec la même phrase de légende.<br>Trouvé en plus : des liens en bleu brut dans huit autres applications, corrigés aussi."
+   "fait": "Les quatre défauts sont corrigés.<br>Écart : dans Répéter une mesure, u(T) pour une mesure et u(T̄) pour la moyenne sont deux grandeurs différentes ; les deux notations restent, avec la même phrase de légende.<br>Trouvé en plus : des liens en bleu brut dans huit autres applications, corrigés aussi.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"
