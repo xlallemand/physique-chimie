@@ -32,7 +32,7 @@ Changer d'étape : `python3 docs/outils/audit/suivi.py etape DOSSIER ETAPE`.
 
 - `suivi.py etape DOSSIER audit-en-cours --prefixe XX` (préfixe unique de 2 ou 3 lettres), commit et push.
 - Lire `docs/charte-applications.md`, puis le code propre à l'application (moteurs partagés de `assets/` : seulement ce qui sert).
-- Contrôles, lancés en parallèle : `node docs/outils/audit/pages.js DOSSIER`, `typo.py --egal DOSSIER`, `verif-typo.js --egal DOSSIER`, puis un parcours des séries et exercices avec de bonnes et de mauvaises réponses.
+- Contrôles, lancés en parallèle : `node docs/outils/audit/pages.js applications/DOSSIER`, `typo.py --egal applications/DOSSIER`, `verif-typo.js --egal applications/DOSSIER`, puis un parcours des séries et exercices avec de bonnes et de mauvaises réponses.
 - À chercher en priorité, d'après `lois-newton` :
   - erreurs de physique ou de chimie, réponse fausse acceptée, réponse juste refusée, tolérances ;
   - bonne réponse toujours en premier, mauvaise réponse sans explication ;
@@ -61,7 +61,7 @@ Changer d'étape : `python3 docs/outils/audit/suivi.py etape DOSSIER ETAPE`.
 - Reprise : les identifiants déjà faits se lisent avec `git log --format=%s DEPART..HEAD`.
 - `modifier` : suivre le commentaire, qui l'emporte sur la proposition. `refuser` : ne rien faire.
 - Code partagé (`assets/`, `bf.js`…) : tester aussi les autres applications qui l'utilisent (`grep -rl`).
-- À la fin : relancer les contrôles de l'étape 1, `typo.py --corriger DOSSIER`, et `python3 docs/outils/index-recherche.py` si un `PLAN` a changé.
+- À la fin : relancer les contrôles de l'étape 1, `typo.py --corriger applications/DOSSIER`, et `python3 docs/outils/index-recherche.py` si un `PLAN` a changé.
 - Captures : écrire `docs/audit/DOSSIER/captures.js` (format en tête de `docs/outils/audit/captures.js`), créer la version d'origine avec `git worktree`, lancer l'outil, **regarder les images**.
 - Remplir `fait` (ce qui a été réalisé, écarts avec la proposition) et `resume`, puis `rapport.py DOSSIER --phase resultat --copie FICHIER.html`, qui ajoute captures et commits.
 - `suivi.py etape DOSSIER a-verifier --note "…"`, commit, push, envoyer la copie autonome.

@@ -69,7 +69,7 @@
       <h2>${p.t}</h2><p><span class="au-lab">Constat.</span> ${p.constat}</p>${p.relecture && fait ? '' : `<p><span class="au-lab">Proposition.</span> ${p.prop}</p>`}
       ${fait ? `<p><span class="au-lab">Résultat.</span> ${p.fait}</p>` : ''}${p.depuis ? `<p class="av-depuis"><span class="au-lab">Depuis.</span> ${p.depuis}</p>` : ''}
       ${p.avant || p.apres ? `<div class="au-figs">${fig(p.avant, 'Avant')}${fig(p.apres, 'Après')}</div>` : ''}
-      <p class="au-ou">${p.ou}${p.page ? ` · <a href="../../${p.app.dossier}/${p.page}" target="_blank" rel="noopener">ouvrir la page ↗</a>` : ''}${(p.commit || '').split(' ').filter(Boolean).map(c => ` · <a href="https://github.com/xlallemand/applications-physique/commit/${c}" target="_blank" rel="noopener">commit ${c}</a>`).join('')}</p>
+      <p class="au-ou">${p.ou}${p.page ? ` · <a href="../../applications/${p.app.dossier}/${p.page}" target="_blank" rel="noopener">ouvrir la page ↗</a>` : ''}${(p.commit || '').split(' ').filter(Boolean).map(c => ` · <a href="https://github.com/xlallemand/physique-chimie/commit/${c}" target="_blank" rel="noopener">commit ${c}</a>`).join('')}</p>
       ${fait && (p.choix === 'modifier' || p.commentaire) ? `<p class="au-ou"><b>Ton premier choix${nb}:</b> ${p.choix === 'modifier' ? 'à modifier' : 'validée'}${p.commentaire ? ` (${net(p.commentaire)})` : ''}</p>` : ''}
       <div class="au-choix" role="group" aria-label="Choix pour ${p.id}">${CHOIX.map(c => `<button type="button" data-c="${c[0]}">${c[1]}</button>`).join('')}</div>
       <textarea aria-label="Commentaire pour ${p.id}" placeholder="Commentaire, modification souhaitée…"></textarea>`;
@@ -130,7 +130,7 @@
 
   // --- copie des choix ---
   function texte() {
-    const l = ['Audits 1 et 2 : mes choix', '(Dépôt xlallemand/applications-physique, branche TSpe, travaille et pousse dessus : lis docs/a-valider/METHODE.md, enregistre ces choix puis applique-les.)'];
+    const l = ['Audits 1 et 2 : mes choix', '(Dépôt xlallemand/physique-chimie, branche TSpe, travaille et pousse dessus : lis docs/a-valider/METHODE.md, enregistre ces choix puis applique-les.)'];
     P.forEach(p => { const e = etat[p.k] || {}, m = (e.m || '').trim(); if (e.c || m) l.push(`${p.id} : ${e.c ? e.c.toUpperCase() : 'SANS CHOIX'}${m ? ' ; ' + m.replace(/\s*\n\s*/g, ' / ') : ''}`); });
     return l.join('\n');
   }

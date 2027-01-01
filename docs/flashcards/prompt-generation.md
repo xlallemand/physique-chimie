@@ -1,6 +1,6 @@
 # Prompt : écrire les flashcards d'une application
 
-À donner à une nouvelle session, sur le dépôt `xlallemand/applications-physique`, en remplaçant **`<dossier>`** par le dossier de l'application (sa valeur `dossier` dans `APPS` du portail, par exemple `changements-etat`).
+À donner à une nouvelle session, sur le dépôt `xlallemand/physique-chimie`, en remplaçant **`<dossier>`** par le dossier de l'application (sa valeur `dossier` dans `APPS` du portail, par exemple `changements-etat`).
 
 Prérequis : le système de révision existe (`assets/revisions.js`, page `revisions.html`, outil `docs/flashcards/relecture/`).
 

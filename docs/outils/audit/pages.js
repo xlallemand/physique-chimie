@@ -1,6 +1,6 @@
 // Ouvre toutes les pages d'une application à 1280 px et 390 px :
 // erreurs JavaScript, fichiers locaux manquants, débordement horizontal, « NaN » ou « undefined » affichés.
-//   node docs/outils/audit/pages.js DOSSIER
+//   node docs/outils/audit/pages.js applications/DOSSIER
 // Déplie aussi les cours (« Afficher tout le cours »). Code de sortie 1 si un problème est trouvé.
 'use strict';
 const { chromium } = require('playwright');

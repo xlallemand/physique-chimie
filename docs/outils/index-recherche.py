@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Index de recherche du portail : génère assets/recherche-index.js.
+Index de recherche du portail : génère applications/assets/recherche-index.js.
 
 Usage (depuis la racine du dépôt) :
     python3 docs/outils/index-recherche.py             # (re)génère l'index
@@ -55,7 +55,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from typo import corriger_texte  # espaces insécables (même règle que typo.py)
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SORTIE = os.path.join(RACINE, 'assets', 'recherche-index.js')
+APPLIS = os.path.join(RACINE, 'applications')                   # dossier des applications et de assets/
+SORTIE = os.path.join(APPLIS, 'assets', 'recherche-index.js')
 NBSP = ' '
 
 # Pages dont le type n'est pas celui que donnent les règles de type_page()
@@ -265,7 +266,7 @@ def premiere_phrase(chemin):
 def plan_de(dossier):
     """PLAN de l'application (None si elle n'en a pas), et le fichier qui le déclare :
     celui qui appelle aussi SOM.init avec l'id de l'application, sinon le premier."""
-    rep = os.path.join(RACINE, dossier, 'modules')
+    rep = os.path.join(APPLIS, dossier, 'modules')
     if not os.path.isdir(rep):
         return None, None
     candidats = []
@@ -308,7 +309,7 @@ def construire():
             if m.get('exercices'):
                 k = m['exercices']
                 pages.append({'k': k, 'ty': 'exercices', 'l': m.get('exNom') or NOMS['exercices'], 'c': 'exercices',
-                              'd': premiere_phrase(os.path.join(RACINE, d, 'modules', k + '.html'))})
+                              'd': premiere_phrase(os.path.join(APPLIS, d, 'modules', k + '.html'))})
             for pt in m.get('parties') or []:
                 # page externe ↗ (module situé dans une autre application) : déjà indexée dans la sienne
                 for nature in ORDRE:
@@ -318,7 +319,7 @@ def construire():
                     l = libelle(pt, nature, m)
                     pages.append({'k': k, 'ty': nature, 'l': l,
                                   'c': EXCEPTIONS.get(f'{d}/{k}', type_page(nature, l)),
-                                  'd': premiere_phrase(os.path.join(RACINE, d, 'modules', k + '.html'))})
+                                  'd': premiere_phrase(os.path.join(APPLIS, d, 'modules', k + '.html'))})
             if m.get('fiche'):
                 pages.append({'k': m['fiche'], 'ty': 'fiche', 'l': 'Fiche' + NBSP + ': ' + m['titre'], 'c': 'fiche', 'd': ''})
             for pg in pages:

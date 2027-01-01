@@ -1,6 +1,10 @@
 # Applications de Physique-Chimie (lycée)
 
-Applications pédagogiques en HTML / CSS / JavaScript, ouvertes directement dans un navigateur (pas de serveur). Portail : `index.html` à la racine ; une application par dossier.
+Applications pédagogiques en HTML / CSS / JavaScript, ouvertes directement dans un navigateur (pas de serveur). Portail : `index.html` à la racine ; une application par dossier dans `applications/`.
+
+Le dossier `applications/` contient aussi les fichiers communs (`applications/assets/`), les parcours de travail (`applications/parcours/`) et les feuilles STI2D (`applications/exercices-sti2d/`). Dans ce fichier, la charte et les documents de `docs/`, les chemins `assets/…`, `parcours/…` et `<dossier>/…` partent de `applications/` ; `index.html`, `revisions.html`, `docs/`, `Elea27/` et `programme/` sont à la racine du dépôt. Les scripts se lancent depuis la racine.
+
+Ancienne adresse du site : le dépôt `applications-physique` redirige vers celui-ci et garde sa propre copie de `programme/`.
 
 ## Charte à respecter
 
@@ -15,7 +19,7 @@ Elle décrit le style, la présentation des pages, la navigation (sommaire de to
 ## Règles permanentes
 
 - Réponses et textes de l'interface en français, tutoiement, ton direct.
-- Espace insécable (U+00A0) avant les ponctuations doubles ( : ; ? ! ) et à l'intérieur des guillemets « », y compris dans les textes produits par JavaScript ; avant de livrer, `python3 docs/outils/typo.py --corriger DOSSIER` puis contrôle des pages rendues avec `docs/outils/verif-typo.js` (charte §7 et §10).
+- Espace insécable (U+00A0) avant les ponctuations doubles ( : ; ? ! ) et à l'intérieur des guillemets « », y compris dans les textes produits par JavaScript ; avant de livrer, `python3 docs/outils/typo.py --corriger applications/DOSSIER` puis contrôle des pages rendues avec `docs/outils/verif-typo.js` (charte §7 et §10).
 - Espace insécable (U+00A0) aussi de part et d'autre des signes `=` et `/` dans les textes affichés (y compris produits par JavaScript) : jamais de retour à la ligne autour d'eux (charte §7).
 - Exemples, démonstrations et corrections : retours à la ligne pour que ce soit lisible d'un coup d'œil, un calcul ou une étape par ligne, jamais une suite d'égalités ou de justifications sur une seule ligne (charte §7, « Démonstrations »).
 - Police sans empattement, couleurs uniquement via les variables de `assets/theme.css`.

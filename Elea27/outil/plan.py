@@ -189,7 +189,7 @@ def fichier_de_page(app, appli, page):
 
 if __name__ == '__main__':
     import sys
-    depot = Path(__file__).resolve().parents[2]
+    depot = Path(__file__).resolve().parents[2] / 'applications'
     for a in sys.argv[1:]:
         app = lire_application(depot, a)
         print(app['nom'], app['id'], 'spa' if app['spa'] else 'pages', app['cleEx'], app['fichier'].relative_to(depot))

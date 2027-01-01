@@ -1,12 +1,12 @@
 # Prompt : sauvegarder sa progression dans un fichier et la reprendre sur un autre appareil
 
-À donner tel quel à une nouvelle session, sur le dépôt `xlallemand/applications-physique`.
+À donner tel quel à une nouvelle session, sur le dépôt `xlallemand/physique-chimie`.
 
 ---
 
 ## 1. Objectif
 
-Tout visiteur du site (`https://xlallemand.github.io/applications-physique/`) doit pouvoir retrouver sa progression sur un autre appareil ou un autre navigateur, **sans compte, sans serveur et sans service extérieur**.
+Tout visiteur du site (`https://xlallemand.github.io/physique-chimie/`) doit pouvoir retrouver sa progression sur un autre appareil ou un autre navigateur, **sans compte, sans serveur et sans service extérieur**.
 
 Principe retenu par l'enseignant :
 

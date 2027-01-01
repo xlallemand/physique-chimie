@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Des applications pour s'entraîner en Physique-Chimie</title>
-<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="applications/assets/theme.css">
 <style>
 /* ============================================================
    Portail — styles de base (après assets/theme.css)
@@ -354,9 +354,9 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     .prg-leg { margin-left: 0; }
   }
 </style>
-<link rel="stylesheet" href="assets/progression.css">
-<link rel="stylesheet" href="assets/aide.css">
-<link rel="stylesheet" href="assets/revisions.css">
+<link rel="stylesheet" href="applications/assets/progression.css">
+<link rel="stylesheet" href="applications/assets/aide.css">
+<link rel="stylesheet" href="applications/assets/revisions.css">
 </head>
 <body>
 
@@ -415,9 +415,9 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 
 <footer class="pied"><div class="wrap"><div>Applications d'entraînement en Physique-Chimie · Niveau lycée</div></div></footer>
 
-<script src="assets/avancement.js"></script>
+<script src="applications/assets/avancement.js"></script>
 <!-- index des modules et des pages de toutes les applications (généré : docs/outils/index-recherche.py) -->
-<script src="assets/recherche-index.js"></script>
+<script src="applications/assets/recherche-index.js"></script>
 <script>
 /* ============================================================
    Portail — données et fonctions
@@ -828,29 +828,29 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
      Nouvelle application de chapitre : renseigner app dans son chapitre (charte §2). */
   const SIMULATEURS = {
     'lewis': { nom: 'Schémas de Lewis', lien: 'lewis/modules/module_1_manip.html' },
-    'equilibrer-reactions': { nom: 'Équilibrer une réaction', lien: 'equilibrer-reactions/index.html' },
-    'titrage-ph': { nom: 'TP titrage pH-métrique', lien: 'titrage-ph/index.html' },
-    'titrage-conductimetrique': { nom: 'Titrage conductimétrique', lien: 'titrage-conductimetrique/index.html' },
-    'bilan-forces': { nom: 'Bilan des forces', lien: 'bilan-forces/index.html' },
-    'travail-force': { nom: "Travail d'une force", lien: 'travail-force/index.html' },
-    'double-periodicite': { nom: 'Double périodicité', lien: 'double-periodicite/index.html' },
-    'audiogramme': { nom: 'Audiogramme', lien: 'audiogramme/index.html' },
-    'oscilloscope': { nom: 'Oscilloscope', lien: 'oscilloscope/index.html' },
-    'montage-electrique': { nom: 'Réaliser un montage électrique', lien: 'montage-electrique/index.html' },
-    'decroissance-radioactive': { nom: 'Désintégration radioactive', lien: 'decroissance-radioactive/index.html' },
-    'diagramme-segre': { nom: 'Diagramme de Segrè', lien: 'diagramme-segre/index.html' },
-    'oxydoreduction-spe': { nom: 'Oxydoréduction', lien: 'oxydoreduction-spe/index.html' },
-    'pile': { nom: "Schéma d'une pile", lien: 'pile/index.html' },
-    'banc-optique': { nom: "Banc d'optique", lien: 'banc-optique/index.html' },
-    'modele-oeil': { nom: "Modèle de l'œil", lien: 'modele-oeil/index.html' },
-    'gaz-parfait': { nom: 'Gaz parfait : PV = nRT', lien: 'gaz-parfait/index.html' },
-    'chromatographie': { nom: 'Chromatographie sur couche mince', lien: 'chromatographie/index.html' },
-    'spectres-etoiles': { nom: 'Spectres et étoiles', lien: 'spectres-etoiles/index.html' },
+    'equilibrer-reactions': { nom: 'Équilibrer une réaction', lien: 'applications/equilibrer-reactions/index.html' },
+    'titrage-ph': { nom: 'TP titrage pH-métrique', lien: 'applications/titrage-ph/index.html' },
+    'titrage-conductimetrique': { nom: 'Titrage conductimétrique', lien: 'applications/titrage-conductimetrique/index.html' },
+    'bilan-forces': { nom: 'Bilan des forces', lien: 'applications/bilan-forces/index.html' },
+    'travail-force': { nom: "Travail d'une force", lien: 'applications/travail-force/index.html' },
+    'double-periodicite': { nom: 'Double périodicité', lien: 'applications/double-periodicite/index.html' },
+    'audiogramme': { nom: 'Audiogramme', lien: 'applications/audiogramme/index.html' },
+    'oscilloscope': { nom: 'Oscilloscope', lien: 'applications/oscilloscope/index.html' },
+    'montage-electrique': { nom: 'Réaliser un montage électrique', lien: 'applications/montage-electrique/index.html' },
+    'decroissance-radioactive': { nom: 'Désintégration radioactive', lien: 'applications/decroissance-radioactive/index.html' },
+    'diagramme-segre': { nom: 'Diagramme de Segrè', lien: 'applications/diagramme-segre/index.html' },
+    'oxydoreduction-spe': { nom: 'Oxydoréduction', lien: 'applications/oxydoreduction-spe/index.html' },
+    'pile': { nom: "Schéma d'une pile", lien: 'applications/pile/index.html' },
+    'banc-optique': { nom: "Banc d'optique", lien: 'applications/banc-optique/index.html' },
+    'modele-oeil': { nom: "Modèle de l'œil", lien: 'applications/modele-oeil/index.html' },
+    'gaz-parfait': { nom: 'Gaz parfait : PV = nRT', lien: 'applications/gaz-parfait/index.html' },
+    'chromatographie': { nom: 'Chromatographie sur couche mince', lien: 'applications/chromatographie/index.html' },
+    'spectres-etoiles': { nom: 'Spectres et étoiles', lien: 'applications/spectres-etoiles/index.html' },
     'carte-grandeurs': { nom: 'Carte des grandeurs (rappels de chimie, Tle spé)', lien: 'rappels-chimie/modules/module_1_carte.html' },
-    'dissolution': { nom: "Dissolution d'un solide ionique", lien: 'dissolution/index.html' },
-    'dilution': { nom: "Dilution d'une solution", lien: 'dilution/index.html' },
+    'dissolution': { nom: "Dissolution d'un solide ionique", lien: 'applications/dissolution/index.html' },
+    'dilution': { nom: "Dilution d'une solution", lien: 'applications/dilution/index.html' },
     'monte-carlo': { nom: 'Simulateur de Monte-Carlo', lien: 'incertitudes/modules/module_3_simulation.html' },
-    'repeter-mesure': { nom: 'Répéter une mesure', lien: 'repeter-mesure/index.html' }
+    'repeter-mesure': { nom: 'Répéter une mesure', lien: 'applications/repeter-mesure/index.html' }
   };
   const PROGRESSIONS = [
     { id: 'sti', nom: 'Terminale STI2D', court: 'Tle STI2D', chapitres: [
@@ -1384,9 +1384,9 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   }
 
   /* ---------- Adresses et libellés d'un résultat ---------- */
-  const lienApp = a => `./${a.dossier}/index.html`;
-  const lienMod = m => `./${m.app.dossier}/index.html#module-${m.n}`;     // accueil de l'application, module déplié
-  const lienPage = p => p.mod ? `./${p.app.dossier}/modules/${p.k}.html` : lienApp(p.app);
+  const lienApp = a => `./applications/${a.dossier}/index.html`;
+  const lienMod = m => `./applications/${m.app.dossier}/index.html#module-${m.n}`;     // accueil de l'application, module déplié
+  const lienPage = p => p.mod ? `./applications/${p.app.dossier}/modules/${p.k}.html` : lienApp(p.app);
   const ICONES = { simulateur: '▸', animation: '▸', atelier: '▸', activite: 'A', cours: 'C', exercices: 'Q', fiche: '≡' };
   const ctxPage = p => !p.mod ? '' : p.c === 'fiche' ? `Module ${p.mod.n}` : `Module ${p.mod.n} : ${esc(p.mod.t)}`;
   const typesModule = r => [...new Set(r.pages.map(p => CATS[p.c]))].join(', ');
@@ -1429,9 +1429,9 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   }
   const liensSims = c => c.sims.map(s => `<a class="prg-sim" href="./${s.lien}" target="_blank" rel="noopener" title="${esc(s.nom)} (nouvelle fenêtre)"><span aria-hidden="true">▸</span>${surligner(s.nom)}${s.note ? `<small class="prg-sim-note">(${esc(s.note)})</small>` : ''}</a>`).join('');
   // Parcours de travail du chapitre (parcours/LISEZMOI.md) : lien sous le titre
-  const lienParcours = c => c.parcours ? `<a class="prg-parcours" href="./parcours/${c.parcours}.html">Parcours de travail<span aria-hidden="true"> →</span></a>` : '';
+  const lienParcours = c => c.parcours ? `<a class="prg-parcours" href="./applications/parcours/${c.parcours}.html">Parcours de travail<span aria-hidden="true"> →</span></a>` : '';
   // Lien et description d'une ligne : l'application du chapitre, sinon son parcours (compétences transversales)
-  const lienChapitre = c => c.a ? lienApp(c.a) : `./parcours/${c.parcours}.html`;
+  const lienChapitre = c => c.a ? lienApp(c.a) : `./applications/parcours/${c.parcours}.html`;
   const descChapitre = c => c.a ? c.a.desc : c.desc || '';
   function tableauProgression(P) {
     const cs = ACC.chapitres();
@@ -1661,7 +1661,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   ACC.parallaxe();
 })();
 </script>
-<script src="assets/revisions.js"></script>
+<script src="applications/assets/revisions.js"></script>
 <script>
 /* Révisions (assets/revisions.js) : pilule du bandeau et carte du jour,
    mises à jour après une reprise de progression et au retour arrière */
@@ -1674,7 +1674,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   addEventListener('pageshow', e => { if (e.persisted) maj(); });
 })();
 </script>
-<script src="assets/progression.js"></script>
-<script src="assets/aide.js"></script>
+<script src="applications/assets/progression.js"></script>
+<script src="applications/assets/aide.js"></script>
 </body>
 </html>

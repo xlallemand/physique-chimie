@@ -4,7 +4,7 @@ Un fichier par application, numéroté dans l'ordre de développement conseillé
 
 ## Utilisation
 
-1. Ouvre une session cloud sur `applications-physique`, avec le dépôt privé `xlallemand/Cours-2nde` (sinon la session l'ajoute elle-même avec `add_repo`, comme le dit `00-commun.md`).
+1. Ouvre une session cloud sur `physique-chimie`, avec le dépôt privé `xlallemand/Cours-2nde` (sinon la session l'ajoute elle-même avec `add_repo`, comme le dit `00-commun.md`).
 2. Écris seulement :
    > Lis `docs/prompts-2nde/NN-<dossier>.md` et exécute-le.
 3. Une session par application. La session travaille et pousse sur la branche `2nde`.

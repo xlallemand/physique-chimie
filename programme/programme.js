@@ -213,7 +213,7 @@
   // nouveau cadre à chaque fois : le changement d'adresse d'un cadre existant compterait dans l'historique
   function cadre(src, titre) {
     const f = document.createElement('iframe');
-    f.src = '../' + src; f.title = titre; f.allow = 'fullscreen; clipboard-write';
+    f.src = '../applications/' + src; f.title = titre; f.allow = 'fullscreen; clipboard-write';
     return f;
   }
 

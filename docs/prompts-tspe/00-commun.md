@@ -6,7 +6,7 @@ Ces prompts découlent des cours du professeur (dépôt `Cours-TSpe`), de `compe
 
 ## 1. Branche et dépôts
 
-- Travaille sur la branche **`TSpe`** de `applications-physique` : `git fetch origin TSpe && git checkout TSpe` (ou `git checkout -b TSpe origin/TSpe`), puis pousse sur `TSpe`. Si la session impose une autre branche, pars de `TSpe`, pousse sur la branche imposée et signale-le dans le compte rendu.
+- Travaille sur la branche **`TSpe`** de `physique-chimie` : `git fetch origin TSpe && git checkout TSpe` (ou `git checkout -b TSpe origin/TSpe`), puis pousse sur `TSpe`. Si la session impose une autre branche, pars de `TSpe`, pousse sur la branche imposée et signale-le dans le compte rendu.
 - Pas de pull request sans demande.
 
 ## 2. Sources : dépôt `Cours-TSpe` (lecture seule)
@@ -24,7 +24,7 @@ Ces prompts découlent des cours du professeur (dépôt `Cours-TSpe`), de `compe
 - **Vidéos et liens du cours** : reprends-les **en liens seulement** (pas de QR code, pas de vidéo intégrée), juste avant la notion qu'ils expliquent, dans un encadré discret : « ▶ Vidéo (facultative) : <ce qu'elle montre> », `target="_blank" rel="noopener"`. Le cours de l'application se suffit à lui-même. Les animations d'autres sites citées dans les fichiers `.txt` du cours servent d'inspiration ; ne les copie pas et n'y renvoie pas, sauf demande du prompt.
 - Quand une correction manuscrite ou un énoncé contient une erreur relevée dans le prompt, utilise la version corrigée du prompt ; quand tu en trouves une autre, corrige-la et signale-la dans le compte rendu.
 
-## 3. Ce qu'il faut lire dans `applications-physique`
+## 3. Ce qu'il faut lire dans `physique-chimie`
 
 1. `CLAUDE.md`, puis **en entier** `docs/charte-applications.md`. Elle prime pour la présentation, la navigation et la pédagogie ; le prompt du chapitre prime pour le contenu.
 2. Les applications de référence, seulement les fichiers utiles :

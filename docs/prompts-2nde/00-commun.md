@@ -4,7 +4,7 @@ Ce fichier est lu au début de chaque session qui fabrique une application de 2n
 
 ## 1. Branche et dépôts
 
-- Travaille sur la branche `2nde` de `applications-physique` : `git fetch origin 2nde && git checkout 2nde` (ou `git checkout -b 2nde origin/2nde`), puis pousse sur `2nde`. Si la session impose une autre branche, pars de `2nde`, pousse sur la branche imposée et signale-le dans le compte rendu.
+- Travaille sur la branche `2nde` de `physique-chimie` : `git fetch origin 2nde && git checkout 2nde` (ou `git checkout -b 2nde origin/2nde`), puis pousse sur `2nde`. Si la session impose une autre branche, pars de `2nde`, pousse sur la branche imposée et signale-le dans le compte rendu.
 - Pas de pull request sans demande.
 
 ## 2. Sources : dépôt `Cours-2nde` (lecture seule)
@@ -18,7 +18,7 @@ Ce fichier est lu au début de chaque session qui fabrique une application de 2n
 - **Économie de tokens.** Le prompt de l'application résume déjà le cours, les notations, les méthodes et les erreurs relevées dans les corrections (section 3) : ne relis pas le cours en entier. Ne lis que ce que le prompt désigne (énoncés et figures à refaire) et, au besoin, une page pour vérifier un détail.
 - Les liens des fichiers `.txt` (animations en ligne) servent d'inspiration ; ne les copie pas, le réseau peut les bloquer.
 
-## 3. Ce qu'il faut lire dans `applications-physique`
+## 3. Ce qu'il faut lire dans `physique-chimie`
 
 1. `CLAUDE.md`, puis **en entier** `docs/charte-applications.md`. Elle prime pour la présentation et la navigation ; le prompt de l'application prime pour le contenu.
 2. Les applications de référence, seulement les fichiers utiles :

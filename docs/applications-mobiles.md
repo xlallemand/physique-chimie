@@ -259,7 +259,7 @@ Copier `equations-college/modules/sauvegarde.js` et l'adapter : objet, clés, no
 
 ## 11. Vérifications avant livraison
 
-- `python3 docs/outils/typo.py --corriger mon-app`, puis `docs/outils/verif-typo.js` sur les pages rendues (espaces insécables, y compris dans les textes produits par JavaScript).
+- `python3 docs/outils/typo.py --corriger applications/mon-app`, puis `docs/outils/verif-typo.js` sur les pages rendues (espaces insécables, y compris dans les textes produits par JavaScript).
 - Playwright (Chromium déjà installé) :
   - à **390 px et 1280 px**, chaque page : pas de défilement horizontal, pas d'erreur dans la console ;
   - une **séance complète** jusqu'à la note ;
@@ -272,7 +272,7 @@ Copier `equations-college/modules/sauvegarde.js` et l'adapter : objet, clés, no
   - nombre de fichiers en cache égal à `FICHIERS.length` (aucun fichier manquant : un seul 404 fait échouer `addAll`) ;
   - manifeste présent.
 - Portail : la recherche trouve l'application, et le type « Application mobile » la montre.
-- Navigation : aucun lien vers le portail (`../index.html` depuis l'accueil, `../../index.html` depuis une page), et le bouton « Accueil » mène à l'accueil de l'application.
+- Navigation : aucun lien vers le portail (`../../index.html` depuis l'accueil, `../../../index.html` depuis une page), et le bouton « Accueil » mène à l'accueil de l'application.
 - Safari sur iPhone ne se teste pas ici : le signaler.
 
 ## 12. Succès (comme dans les jeux vidéo)

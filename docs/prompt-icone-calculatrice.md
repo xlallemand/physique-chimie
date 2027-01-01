@@ -1,6 +1,6 @@
 # Prompt : icône calculatrice dans toutes les applications déjà écrites
 
-À donner tel quel à une nouvelle session, sur le dépôt `xlallemand/applications-physique`.
+À donner tel quel à une nouvelle session, sur le dépôt `xlallemand/physique-chimie`.
 
 ---
 
