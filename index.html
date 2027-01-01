@@ -143,6 +143,15 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   .onglet[aria-selected="true"] small { color: color-mix(in srgb, var(--sheet) 75%, transparent); }
   .onglet:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .onglet.tout { margin-left: auto; }
+  /* tablette : onglets resserrés, le texte passe à la ligne plutôt que d'être coupé à droite */
+  @media (min-width: 761px) and (max-width: 980px) {
+    .onglet { flex-shrink: 1; min-width: min-content; padding-left: 14px; padding-right: 14px; text-align: left; }
+  }
+  /* très petit téléphone : mêmes onglets, marges réduites */
+  @media (max-width: 359px) {
+    .onglets-w .onglets { gap: 2px; }
+    .onglets-w .onglet { padding-left: 3px; padding-right: 3px; }
+  }
   /* onglet d'une classe : seul le tri par domaine reste (niveau et type appartiennent à « Toutes les applications ») */
   .tri.classe-on #g-niv, .tri.classe-on #g-typ { display: none; }
   @media (max-width: 760px) {
@@ -151,11 +160,13 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     /* téléphone : les onglets se partagent la largeur, le texte passe à la ligne */
     .onglets-w { padding-top: 10px; }
     .onglets { gap: 4px; }
-    .onglet { flex: 1 1 0; min-width: 0; padding: 7px 10px 8px; border-radius: 12px 12px 0 0; }
+    .onglet { flex: 1 1 0; min-width: min-content; padding: 7px clamp(4px, 2vw, 10px) 8px; border-radius: 12px 12px 0 0; }
     .onglet[aria-selected="true"] { padding-top: 11px; }
-    .onglet b { font-size: .95rem; }
-    .onglet small { font-size: .7rem; line-height: 1.3; }
+    .onglet small { line-height: 1.3; }
     .onglet.tout { margin-left: 0; }
+    /* petits écrans : texte réduit avec la largeur, pour que « applications » tienne en entier */
+    .onglet b { font-size: clamp(.74rem, 3.4vw, .95rem); }
+    .onglet small { font-size: clamp(.58rem, 2.6vw, .7rem); }
     /* en descendant dans la liste, les onglets se cachent aussi */
     .tri.replie .onglets-w { display: none; }
   }
