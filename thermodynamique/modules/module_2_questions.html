@@ -38,11 +38,11 @@ function mcdt() {
 }
 function cdt() {
   const [nom, C, ti, tf] = hasard([['Un bol de soupe', 1.05e3, 50, 42], ['Une théière pleine', 4.6e3, 85, 60], ['Une brique', 1.8e3, 15, 45]]);
-  const dU = C * (tf - ti);
-  return { theme: 'ΔU = C ΔT', enonce: `<p>${nom} (C = ${sci(C, 2)} ${UNITES.C}) passe de ${fmt(ti)} °C à ${fmt(tf)} °C.</p>`,
+  const dU = C * (tf - ti), Cs = sci(C, C === 1.05e3 ? 3 : 2);   // 1,05 × 10³ : valeur écrite en entier
+  return { theme: 'ΔU = C ΔT', enonce: `<p>${nom} (C = ${Cs} ${UNITES.C}) passe de ${fmt(ti)} °C à ${fmt(tf)} °C.</p>`,
     parties: [sc('Calcule ΔU (avec son signe).', 'ΔU =', dU, 'J', {
       diag: v => (proche(v, -dU, .03) ? 'Attention au signe : ΔT = T<sub>f</sub> − T<sub>i</sub>.' : 'ΔU = C (T<sub>f</sub> − T<sub>i</sub>) ; l\'écart est le même en °C et en K.'),
-      solution: demo(['ΔU = C (T<sub>f</sub> − T<sub>i</sub>)', `= ${sci(C, 2)} × (${fmt(tf)} − ${TH.par(ti)})`, `= ${sci(dU, 2)} J`]) })] };
+      solution: demo(['ΔU = C (T<sub>f</sub> − T<sub>i</sub>)', `= ${Cs} × (${fmt(tf)} − ${TH.par(ti)})`, `= ${sci(dU, 2)} J`]) })] };
 }
 function sens() {
   const [q, b, opts, ind] = hasard([

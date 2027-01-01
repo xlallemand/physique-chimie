@@ -118,13 +118,13 @@ function intensite() {
       solution: demo([`n(${X.m}) = ${fr(cs(m, 2), fmt(X.M))}`, `≈ ${sci(n, 3)} mol`, `${NE} = ${X.z} × n(${X.m})`, `≈ ${sci(ne, 3)} mol`, `I = ${fr(NE + ' × F', 'Δt')}`, `≈ ${fr(sci(ne, 3) + ' × 96 500', fmt(dt))}`, `≈ ${cs(I, 2)} A`]) })] };
 }
 function ampereHeure() {
-  const Qah = hasard([2.0, 3.0, 4.0, 40, 60]), Q = Qah * 3600, n = Q / F;
+  const Qah = hasard([2.0, 3.0, 4.0, 40, 60]), Q = Qah * 3600, n = Q / F, Qs = sci(Q, Qah === 2 ? 2 : 3);   // Qs : valeur exacte de Q, utilisée pour la suite
   return { theme: 'Charge en ampères-heures', enonce: `<p>Une batterie se charge avec Q = ${cs(Qah, 2)} A·h (1 A·h : 1 A pendant 1 h). ${FTXT}.</p>`,
     parties: [
       sc('Convertis Q en coulombs.', 'Q =', Q, 'C', { diag: v => (proche(v, Qah * 60, .03) ? '1 h = 3 600 s, pas 60 s.' : 'Q = I × Δt avec I en A et Δt en s : 1 A·h = 1 × 3 600 = 3 600 C.'),
-        solution: demo([`Q = ${cs(Qah, 2)} A·h`, `= ${cs(Qah, 2)} × 3 600`, `= ${sci(Q, 2)} C`]) }),
+        solution: demo([`Q = ${cs(Qah, 2)} A·h`, `= ${cs(Qah, 2)} × 3 600`, Qah === 2 ? `= ${Qs} C` : `= ${Qs} C ≈ ${sci(Q, 2)} C`]) }),
       (n < 1 ? sc : nb)(`Calcule ${NE}.`, `${NE} =`, n, 'mol', { affiche: n < 1 ? undefined : cs(n, 2), diag: v => (proche(v, Q * F, .05) ? `F mal utilisée : ${NE} = Q / F.` : proche(v, Qah / F, .05) ? 'Utilise Q en coulombs.' : `${NE} = Q / F.`),
-        solution: demo([`${NE} = ${fr('Q', 'F')}`, `= ${fr(sci(Q, 2), '96 500')}`, `≈ ${n < 1 ? sci(n, 2) : cs(n, 2)} mol`]) })] };
+        solution: demo([`${NE} = ${fr('Q', 'F')}`, `= ${fr(Qs, '96 500')}`, `≈ ${n < 1 ? sci(n, 2) : cs(n, 2)} mol`]) })] };
 }
 
 ELY.serie({

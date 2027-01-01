@@ -113,10 +113,10 @@ function nmM() {
     parties: [{ type: 'nombre', q: 'Quelle masse faut-il peser ?', label: `${i('m', e.h)} =`, valeur: m, cs: 3, unite: `g ${CALC}`, rel: .015,
       diag: v => diag(v, [[n / e.M, 'Tu as divisé : n = m / M ⟺ m = n × M.'], [e.M / n, 'm = n × M : on multiplie.'], [n * Msans(e.F), 'La masse molaire est fausse : chaque atome compte autant de fois que son indice.']]),
       solution: demo([`${i('n', e.h)} = ${fr(E(i('m', e.h)), i('M', e.h))}`, `⟺ ${E(i('m', e.h))} = ${i('n', e.h)} × ${i('M', e.h)}`, `= ${cs(n, 2)} × ${fmt(e.M, 1)}`, `≈ <span class="c">${cs(m, 3)} g</span>`, RC.deuxCS(m, 'g')]) }] };
-  return { theme: 'Masse molaire', enonce: `<p>${cs(n, 2)} mol d'une espèce ont une masse de ${cs(m, 3)} g.</p>`,
+  return { theme: 'Masse molaire', enonce: `<p>${cs(n, 2)} mol d'une espèce ont une masse de ${cs(m, 4)} g.</p>`,
     parties: [{ type: 'nombre', q: 'Quelle est sa masse molaire ?', label: 'M =', valeur: e.M, dec: 1, unite: `g/mol ${CALC}`, rel: .015,
       diag: v => diag(v, [[n / m, 'Avec les unités : M est en g/mol, donc M = m / n.'], [m * n, 'Avec les unités : M est en g/mol, donc M = m / n (on divise).']]),
-      solution: demo(['> avec les unités (g/mol) :', E('M') + ' = ' + fr('m', 'n'), `= ${fr(cs(m, 3), cs(n, 2))}`, `≈ <span class="c">${fmt(e.M, 1)} g/mol</span>`, `> c'est celle ${RC.du(e.nom)} ${e.h}.`]) }] };
+      solution: demo(['> avec les unités (g/mol) :', E('M') + ' = ' + fr('m', 'n'), `= ${fr(cs(m, 4), cs(n, 2))}`, `≈ <span class="c">${fmt(e.M, 1)} g/mol</span>`, `> c'est celle ${RC.du(e.nom)} ${e.h}.`]) }] };
 }
 
 /* ---------- 5. Volume d'un gaz ---------- */
