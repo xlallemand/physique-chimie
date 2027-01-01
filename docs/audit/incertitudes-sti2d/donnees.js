@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "incertitudes-sti2d",
  "titre": "Audit : incertitudes de mesure (STI2D)",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Les séries varient avec des situations STI2D, le cours sur la notice est coupé en deux pages, et deux écritures des exercices sont reprises.</p>",
  "verifie": [
   "Tous les textes lus ; exemples et corrections des 11 exercices recalculés : justes.",

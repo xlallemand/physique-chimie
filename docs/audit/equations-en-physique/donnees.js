@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "equations-en-physique",
  "titre": "Audit : équations en physique",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Un élève bloqué voit la résolution étape par étape, et toutes les équations tiennent dans l'écran d'un téléphone.</p>",
  "verifie": [
   "Textes des 4 méthodes, des 4 fiches et des énoncés des 4 entraînements relus : règles, unités et réciproques justes.",

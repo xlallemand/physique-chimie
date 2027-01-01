@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "incertitudes-2de",
  "titre": "Audit : incertitudes de mesure (2de)",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>2 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Même formulation qu'en 1re pour la barre ; quatre questions ont des variantes.</p>",
  "verifie": [
   "Tous les textes lus ; exemples et corrections des 6 exercices recalculés : justes.",

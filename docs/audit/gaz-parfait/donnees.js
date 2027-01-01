@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "gaz-parfait",
  "titre": "Audit : gaz parfait",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : page ouverte à 360, 390 et 1280 px, sans erreur ; figure regardée avec les quatre gaz, le piston en haut et en bas ; graphiques P = f(T) et P = f(1/V) ; typographie. Les défis et les questions n'ont pas été refaits (code inchangé). Non testé : téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "acides-bases",
  "titre": "Audit : acides et bases",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>L'équation mal affichée est corrigée, Cl⁻ et NO₃⁻ ne sont plus présentés comme des bases qui réagissent, et l'exercice de l'aquarium dit ce que le calcul néglige.</p>",
  "verifie": [
   "Lecture du texte affiché par les 6 pages de cours, les 4 séries, les 10 exercices et les 4 fiches, réponses et corrections comprises.",

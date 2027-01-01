@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "banc-optique",
  "titre": "Audit : banc d'optique",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : les quatre TP faits en entier, sur ordinateur (1280 × 720) et téléphone couché (844 × 390), page rechargée à chaque étape ; glissement d'une lentille au doigt simulé ; 667 × 375 et 740 × 360 ouverts ; typographie (238 espaces insécables ajoutées en plus). Non testé : un téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",

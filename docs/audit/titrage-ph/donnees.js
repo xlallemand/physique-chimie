@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "titrage-ph",
  "titre": "Audit : TP : titrage pH-métrique du Destop",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : aucune erreur sur les 8 pages à 390 et 1280 px, module 4 fait en entier aux deux largeurs (mauvaise réponse d'abord). L'application « Titrages », qui partage le montage, a été rouverte : aucune erreur. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture des 7 pages, des choix proposés et des messages d'erreur dans le code.",

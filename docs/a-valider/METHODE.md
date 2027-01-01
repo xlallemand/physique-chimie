@@ -6,7 +6,7 @@ L'enseignant a demandé un seul document : lui envoyer celui-ci, plus les rappor
 
 ## Reprendre avec des choix collés (« Audits 1 et 2 : mes choix »)
 
-1. `git fetch origin TSpe && git checkout TSpe && git pull --ff-only origin TSpe`. Travailler et pousser sur `TSpe`, sans pull request.
+1. `git fetch origin developpements && git checkout developpements && git pull --ff-only origin developpements`. Travailler et pousser sur `developpements`, sans pull request.
 2. Coller le texte tel quel dans un fichier temporaire, puis :
 
 ```bash

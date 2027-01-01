@@ -2,7 +2,7 @@ window.AUDIT = {
  "dossier": "commun",
  "serie": "audit2",
  "titre": "Second audit : Points communs à plusieurs applications",
- "date": "23 décembre 2026, branche TSpe",
+ "date": "23 décembre 2026",
  "resume": "<p>Défauts mineurs partagés par plusieurs applications, regroupés ici pour ne pas les répéter dans chaque rapport.</p><p><b>4 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 10 propositions de plus</b> (GE2-05 à GE2-14), aucune de priorité haute.</p><p><b>Priorités hautes et moyennes appliquées (5). 9 propositions de priorité basse attendent ton choix.</b></p>",
  "verifie": [
   "Mise en page relevée automatiquement à 390 px dans les 85 applications.",

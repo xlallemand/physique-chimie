@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "energie-nucleaire",
  "titre": "Audit : énergie nucléaire",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>7 propositions appliquées. 14 pages, les séries 1 et 2 et les 7 exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 6 pages de cours, les 3 séries, les 7 exercices et les 3 fiches, réponses et corrections comprises.",

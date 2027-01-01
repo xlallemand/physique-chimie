@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "refraction",
  "titre": "Audit : réfraction",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>La série notée ne peut plus se bloquer, les énoncés écrivent « du verre », la loi se construit sur deux lignes sur téléphone et le parcours 2 explique la réflexion totale en quelques lignes.</p>",
  "verifie": [
   "Textes des 10 pages lus, valeurs du cours et des exercices recalculées : justes.",

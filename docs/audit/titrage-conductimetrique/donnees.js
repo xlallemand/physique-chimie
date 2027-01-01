@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "titrage-conductimetrique",
  "titre": "Audit : titrage conductimétrique",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>2 modifications réalisées</b>. Refusée, donc non appliquée : TC-01. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : aucune erreur, trois titrages versés en entier jusqu'à 20 mL (mode Démonstration) à 360 et 390 px, un à 1280 px. Mode « À toi » : ouvert sans erreur, non refait en entier. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, des choix et des messages d'erreur des 4 titrages dans le code (bonnes réponses mélangées, mauvais choix tous expliqués).",

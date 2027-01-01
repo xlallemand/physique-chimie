@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "ondes-sonores",
  "titre": "Audit : ondes sonores",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>L'animation du son et la figure de la distance sont lisibles sur téléphone ; le cours parle de la protection de l'audition, des infrasons et des ultrasons.</p>",
  "verifie": [
   "Lecture du texte affiché par les 6 pages de cours, la simulation, les 4 séries, les 8 exercices et les 4 fiches, réponses et corrections comprises.",

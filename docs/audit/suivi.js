@@ -1,6 +1,6 @@
 // Suivi des audits : seule source de l'avancement (étapes : docs/audit/METHODE.md). Modifier avec docs/outils/audit/suivi.py
 window.SUIVI = {
- "branche": "TSpe",
+ "branche": "developpements",
  "maj": "25/12/2026",
  "lot": 3,
  "apps": [

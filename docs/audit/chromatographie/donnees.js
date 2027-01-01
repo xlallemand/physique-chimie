@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "chromatographie",
  "titre": "Audit : chromatographie sur couche mince",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : série du module 3 faite en entier (390 px), 200 séries tirées au hasard (toujours 10 questions, un seul rapport frontal) ; page du rapport frontal faite en entier ; index de recherche refait ; typographie. Non testé : un téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "decroissance-radioactive",
  "titre": "Audit : désintégration radioactive",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : page ouverte à 390 et 1280 px, les 5 questions faites avec toutes les erreurs, défi 1 avec une erreur, défi 6, rechargement de la page, typographie. En plus : le défi 6 ne se validait pas quand tous les noyaux avaient disparu avant 10 demi-vies (26 fois sur 40 avec 400 noyaux) ; il se valide maintenant dans tous les cas. Non testé : téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",

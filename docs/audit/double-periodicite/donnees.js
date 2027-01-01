@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "double-periodicite",
  "titre": "Audit : double périodicité d'une onde",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>3 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : page ouverte sans erreur à 375, 390, 768 et 1280 px ; défi fait en entier à 375, 390 et 1280 px, avec les erreurs prévues, puis un second avec les réponses affichées ; typographie. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Modèle relu dans le code (retard x/c, front d'onde, λ = c/f) et comparé à l'affichage à t ≈ 3 s, onde sinusoïdale et non sinusoïdale.",

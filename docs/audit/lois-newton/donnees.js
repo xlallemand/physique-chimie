@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "lois-newton",
  "titre": "Audit : lois de Newton",
- "date": "Modifications du 22/12/2026, branche TSpe (version d'origine : 9637e1c)",
+ "date": "Modifications du 22/12/2026 (version d'origine : 9637e1c)",
  "resume": "<p><b>18 modifications réalisées, 1 refusée (LN-19).</b> Chaque modification a son propre commit : on peut en annuler une sans toucher aux autres, ou presque (les plus anciennes peuvent demander une retouche).</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture complète du code propre à l'application : cours, fiches, séries, exercices, animation, atelier. Le moteur partagé <code>bf.js</code> n'a été lu qu'en partie.",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "force-acides-bases",
  "titre": "Audit : force des acides et des bases",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>9 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 21 pages sans erreur, typographie, 18 exercices joués et repris à 390 px, 7 950 réponses testées. Non testé : vrai téléphone. Des tableaux d'avancement défilent encore à 390 px (cours 1b et 4b), sans être dans tes choix.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 10 cours, les 4 séries, les 18 exercices et les 4 fiches, réponses et corrections comprises.",

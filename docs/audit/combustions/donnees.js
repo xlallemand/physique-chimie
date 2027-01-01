@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "combustions",
  "titre": "Audit : combustions",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>8 propositions appliquées. 19 pages, les séries 2 à 5 et les 9 exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 6 pages de cours, les 4 séries et l'exercice complet, les 9 exercices et les 5 fiches, réponses et corrections comprises.",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "ondes-electromagnetiques",
  "titre": "Audit : ondes électromagnétiques",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>11 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>La contradiction sur la portée des basses fréquences est levée, la règle 2 f_h est limitée à la modulation d'amplitude, et les bandes de fréquences se lisent en entier sur téléphone.</p>",
  "verifie": [
   "Lecture du texte affiché par les 7 pages de cours, la simulation, les 4 séries, les 7 exercices et les 4 fiches, réponses et corrections comprises.",

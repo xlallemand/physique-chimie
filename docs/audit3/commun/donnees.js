@@ -2,7 +2,7 @@ window.AUDIT = {
  "dossier": "commun",
  "serie": "audit3",
  "titre": "Troisième audit : nouvelles applications et contrôle général",
- "date": "31 décembre 2026, branche TSpe",
+ "date": "31 décembre 2026",
  "resume": "<p><b>16 propositions appliquées</b>, GE3-10 refusée et laissée telle quelle. Regarde surtout GE3-15 (nouveau graphique du titrage) et GE3-09 (fiches imprimées).</p><p>Réalisé autrement que prévu : GE3-02, GE3-15 et GE3-17, l'écart est écrit dans chaque carte.</p><p>Contrôles refaits à la fin : toutes les pages à 1280 et 390 px, égalités recalculées, réponses des corrections tapées dans les séries modifiées. Aucun défaut restant. <b>Non testé</b> : Safari sur iPhone et iPad, import réel dans Moodle ou Éléa.</p><p>12 lignes à reporter sur les feuilles papier : <code>docs/corrections-papier-audit3.html</code>.</p>",
  "verifie": [
   "Titrage (1re), Couleurs, Image par une lentille convergente, Répéter une mesure : code lu en entier, toutes les pages parcourues à 390 px, contenu comparé au programme, fiches imprimées quand il y en a.",

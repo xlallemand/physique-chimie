@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "rappels-chimie",
  "titre": "Audit : rappels de chimie",
- "date": "Modifications du 23/12/2026, branche TSpe (version d'origine : cd4c069)",
+ "date": "Modifications du 23/12/2026 (version d'origine : cd4c069)",
  "resume": "<p><b>20 modifications réalisées</b>, dont 3 selon tes consignes (RC-02, RC-03, RC-11). Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "19 pages ouvertes à 1280 px et 390 px, cours entièrement dépliés : aucune erreur JavaScript, aucun débordement.",

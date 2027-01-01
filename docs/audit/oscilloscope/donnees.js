@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "oscilloscope",
  "titre": "Audit : lecture d'oscilloscope",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>3 modifications réalisées</b>, dont 1 selon ta consigne (OS-01). Refusée, donc non appliquée : OS-02. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 12 pages sans erreur à 390 et 1280 px, typographie, changement de base de temps suivi par la ligne sous l'écran. OS-02 refusé : l'énoncé reste écrit deux fois. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",

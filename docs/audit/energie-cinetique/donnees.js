@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "energie-cinetique",
  "titre": "Audit : travail et énergie cinétique",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>9 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>9 propositions appliquées, dont EC-07 modifiée (g = 9,81 N·kg⁻¹ partout). 27 pages et les séries 2 et 4 rejouées sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 15 pages de cours, l'activité, les 4 séries, les 6 exercices et les 4 fiches, réponses et corrections comprises.",

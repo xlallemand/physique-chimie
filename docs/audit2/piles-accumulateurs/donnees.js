@@ -2,7 +2,7 @@ window.AUDIT = {
  "dossier": "piles-accumulateurs",
  "serie": "audit2",
  "titre": "Second audit : Chapitre 2 : Piles et accumulateurs",
- "date": "24 décembre 2026, branche TSpe",
+ "date": "24 décembre 2026",
  "resume": "<p>Rien relevé lors du second audit. La relecture ligne à ligne a donné la suite.</p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "electrolyse",
  "titre": "Audit : électrolyse",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>10 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 16 pages sans erreur à 390 et 1280 px, 11 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. À 390 px, une seule ligne défile encore : la grande formule du volume d'or dans la correction de l'exercice 10. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 4 cours, les 4 séries, les 11 exercices et les 4 fiches, réponses et corrections comprises.",

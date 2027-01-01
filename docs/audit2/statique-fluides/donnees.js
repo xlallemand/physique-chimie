@@ -2,7 +2,7 @@ window.AUDIT = {
  "dossier": "statique-fluides",
  "serie": "audit2",
  "titre": "Second audit : Chapitre 9 : Statique des fluides",
- "date": "23 décembre 2026, branche TSpe",
+ "date": "23 décembre 2026",
  "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "classification-periodique",
  "titre": "Audit : classification périodique",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>6 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Le tableau tient en entier sur un téléphone, les défis et situations réussis sont gardés, une fiche récapitulative est ajoutée.</p>",
  "verifie": [
   "Lecture du code de la série et des diagnostics, des situations du module 2 et des défis du module 1.",

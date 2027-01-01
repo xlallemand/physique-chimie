@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "conversions",
  "titre": "Audit : conversions",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Dans les séries, chaque erreur est expliquée comme dans le cours, avec des unités courantes et tous les préfixes.</p>",
  "verifie": [
   "Code des sept séries et des trois cours lu ; formules de conversion vérifiées (préfixes, carré, cube, litres, unités composées) : justes.",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "transport-electricite",
  "titre": "Audit : transport de l'électricité et risque électrique",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>10 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Contrôles : 14 pages sans erreur à 390 et 1280 px, 320 questions tirées dans chacune des 3 séries sans anomalie, typographie. Non testé : glisser le tableau au doigt, Safari sur iPhone. Les exercices 8, 12 et 14 changent : à reporter sur la feuille.</p>",
  "verifie": [
   "Lecture du texte affiché par les 4 cours, la simulation, les 3 séries, les 14 exercices et les 4 fiches, réponses et corrections comprises.",

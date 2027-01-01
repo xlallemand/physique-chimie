@@ -2,7 +2,7 @@ window.AUDIT = {
  "dossier": "dissolution",
  "serie": "audit2",
  "titre": "Second audit : Dissolution d'un solide ionique",
- "date": "24 décembre 2026, branche TSpe",
+ "date": "24 décembre 2026",
  "resume": "<p>Rien relevé lors du second audit ni à la relecture des textes. La relecture du code du simulateur a donné la suite.</p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",

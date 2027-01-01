@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "dilution",
  "titre": "Audit : dilution d'une solution",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Le Bilan ne donne plus la réponse, les réussites sont gardées et les situations au hasard se renouvellent.</p>",
  "verifie": [
   "Les 8 situations et des situations au hasard menées jusqu'au bout par un script, en mol/L puis en g/L : étiquettes, facteur de dilution, calcul, matériel, protocole. Toutes se terminent, valeurs et corrections justes.",

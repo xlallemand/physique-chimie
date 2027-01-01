@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "equations-physique-mobile",
  "titre": "Audit : équations en physique (smartphone)",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>1 modification réalisée</b>. Chaque modification a ses propres commits.</p><p>Sur téléphone, la question, l'éditeur et « Vérifier l'étape » tiennent dans l'écran pour la plupart des équations.</p>",
  "verifie": [
   "110 résolutions vérifiées ligne par ligne avec 5 jeux de valeurs chacune (2 015 lignes) : toutes les égalités sont justes, toutes les résolutions finissent sur la grandeur demandée.",

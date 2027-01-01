@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "synthese-organique",
  "titre": "Audit : synthèse organique",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>10 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 21 pages sans erreur à 390 et 1280 px, 12 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. À 390 px défilent encore : le tableau d'avancement du cours 1c (de 10 px), le calcul de masse molaire du cours 1b et le tableau des solubilités du cours 2c. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 10 cours, les 3 séries, les 12 exercices et les 3 fiches, réponses et corrections comprises.",

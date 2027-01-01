@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "photons",
  "titre": "Audit : photons",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>8 modifications réalisées</b>. Refusée, donc non appliquée : PH-05. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 12 pages sans erreur à 390 et 1280 px, 7 exercices ouverts, repris et terminés à 390 px, réponses affichées acceptées, aucun choix en double, typographie. À 390 px, quelques longs calculs des cours 1c et 2a et des exercices défilent encore (10 à 40 px). Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 5 cours, les 2 séries, les 7 exercices et les 2 fiches, réponses et corrections comprises.",

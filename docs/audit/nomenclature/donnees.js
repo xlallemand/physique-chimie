@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "nomenclature",
  "titre": "Audit : nomenclature",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>15 modifications réalisées</b>. Refusée, donc non appliquée : NO-11. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>À relire en priorité : l'énoncé de l'exercice 8 (isomères). Celui de ta feuille n'est pas dans le dépôt : j'en ai écrit un.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture complète des 12 cours, des 3 séries, des 8 ateliers, des 9 exercices, des 3 fiches et des flashcards.",

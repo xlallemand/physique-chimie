@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "oxydoreduction-spe",
  "titre": "Audit : oxydoréduction (spé)",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : les 17 pages ouvertes à 390 et 1280 px, sans erreur ; cours 1c, fiche 2 et blocs de flashcards regardés ; typographie. Non testé : téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 8 cours, les 3 séries, l'entraînement du module 4 et les 3 fiches, réponses et corrections comprises.",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "puissance-active",
  "titre": "Audit : puissances active et apparente",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Contrôles : 11 pages sans erreur à 390 et 1280 px, 640 questions de la série 4 et 320 de la série 3 tirées sans anomalie, typographie. Le composant des graphiques avec règle est partagé : lecture graphique et période et fréquence recontrôlées. Non testé : règle au doigt, Safari sur iPhone.</p>",
  "verifie": [
   "Lecture du texte affiché par les 2 cours, les 2 séries et les 4 fiches, et de toutes les questions des 2 activités (11 et 14), explications comprises.",

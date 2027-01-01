@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "pile",
  "titre": "Audit : schéma d'une pile",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : deux séries de 10 questions faites en entier (390 et 1280 px), avec schéma vide, tout faux puis tout juste ; 60 séries tirées au hasard ; pages des applications qui utilisent le même outil (oxydoréduction STI2D, équilibre et piles) ouvertes sans erreur ; typographie. Non testé : glisser au doigt sur un téléphone réel.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture de tous les textes, questions et messages d'erreur du code.",

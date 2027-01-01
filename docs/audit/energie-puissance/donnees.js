@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "energie-puissance",
  "titre": "Audit : énergie et puissance",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Contrôles : 12 pages sans erreur à 390 et 1280 px, 10 exercices ouverts, repris et terminés, typographie. Non testé : glisser au doigt, Safari sur iPhone.</p>",
  "verifie": [
   "Lecture du texte affiché par les 3 cours, les 3 séries, l'activité, les 10 exercices et les 3 fiches, réponses et corrections comprises.",

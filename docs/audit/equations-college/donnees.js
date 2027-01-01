@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "equations-college",
  "titre": "Audit : équations du premier degré (collège)",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>4 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>L'aide se lit sans perdre l'équation de vue, et chaque résolution détaillée se termine par la vérification.</p>",
  "verifie": [
   "12 compétences × 3 niveaux × 300 tirages : chaque ligne des solutions détaillées redonnée au correcteur, toutes acceptées jusqu'à la solution finale.",

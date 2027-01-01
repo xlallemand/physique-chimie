@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "calcul-numerique",
  "titre": "Audit : calcul numérique",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>8 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Une séance ou un test interrompu se reprend, et chaque mauvaise écriture d'unité a sa propre explication.</p>",
  "verifie": [
   "Lecture de tout le code des compétences PU, ES, CS, PR et CV7, et d'un tirage des 20 compétences aux trois niveaux.",

@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "atome-ions",
  "titre": "Audit : atome et ions",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>7 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Le dessin de « Former un ion » garde une taille utilisable sur tout téléphone, K⁺ et Ca²⁺ sont dans la série et le simulateur, et deux fiches « À retenir » sont ajoutées.</p>",
  "verifie": [
   "Lecture de tout le code des simulateurs et des deux séries (questions, corrections, messages d'erreur).",

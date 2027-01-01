@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "bilan-forces",
  "titre": "Audit : bilan des forces",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>Contrôles : 25 pages sans erreur à 390 et 1280 px, les séries 3 et 6 faites en entier au niveau Terminale aux deux largeurs, typographie. « Forces et vitesse », qui partage le moteur, s'ouvre sans erreur. Non testé : téléphone réel, Safari sur iPhone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 12 cours, les séries 1, 2, 4 et 5 et les 5 fiches ; séries 3 et 6 (choix du niveau) lues dans le code.",

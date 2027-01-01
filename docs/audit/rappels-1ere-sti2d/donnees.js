@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "rappels-1ere-sti2d",
  "titre": "Audit : rappels de 1ère STI2D",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>5 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>5 propositions appliquées. 8 pages, les séries 1 et 2 et les 6 exercices rejoués sans erreur.</p>",
  "verifie": [
   "Lecture du texte affiché par les 2 pages de cours, les 2 séries, les 6 exercices et les 2 fiches, réponses et corrections comprises.",

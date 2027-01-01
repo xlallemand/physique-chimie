@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "spectre-signal",
  "titre": "Audit : spectre d'un signal",
- "date": "23/12/2026, branche TSpe",
+ "date": "23/12/2026",
  "resume": "<p><b>6 modifications réalisées</b>. Chaque modification a ses propres commits.</p><p>Le fondamental n'est plus compté parmi les harmoniques, les messages d'erreur font le calcul sur la fréquence choisie, et les étiquettes des spectres ne se touchent plus sur téléphone.</p>",
  "verifie": [
   "Lecture du texte affiché par les 5 pages de cours, la simulation, les 3 séries, les 6 exercices et les 3 fiches, réponses et corrections comprises.",

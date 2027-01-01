@@ -2,7 +2,7 @@
 window.AUDIT = {
  "dossier": "transformations-acide-base",
  "titre": "Audit : transformations acide-base",
- "date": "22/12/2026, branche TSpe",
+ "date": "22/12/2026",
  "resume": "<p><b>15 modifications réalisées</b>, dont 1 selon ta consigne (AB-13). Chaque modification a ses propres commits ; les plus anciennes peuvent demander une retouche si on les annule.</p><p>AB-01 et AB-02 sont dans le même commit : refuser l’une demande une retouche de l’autre. Contrôles : 5 séries sans doublon ni refus d’une réponse affichée, 27 exercices ouverts, repris et terminés à 390 px, typographie. Non testé : Safari sur iPhone, geste au doigt sur un vrai téléphone.</p><p>Compare les captures avant et après, puis choisis Valider, Modifier (avec un commentaire) ou Refuser, qui annule la modification. « Copier mes choix », puis colle le texte dans la conversation.</p>",
  "verifie": [
   "Lecture du texte affiché par les 10 cours, les 5 séries, les 27 exercices et les 5 fiches, réponses et corrections comprises.",
