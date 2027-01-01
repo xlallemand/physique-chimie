@@ -379,10 +379,13 @@
 
   /* Écrire le résultat d'une mesure : p.nom, p.x, p.u (valeurs non arrondies), p.unite, p.gr (nom dans u(…))
      u attendue avec 2 chiffres significatifs, x avec la même dernière décimale : les zéros écrits comptent.
+     p.aussi : autres calculs justes [[x, u], …], par exemple avec les valeurs arrondies de l'énoncé
      p.uLibre : tolérance relative sur u (arrondis des étapes précédentes), 0,5 % par défaut sur la valeur arrondie */
   function pResultat(zone, p, api) {
     const d = el('div', 'inc-resultat');
     const X = ecrireX(p.x, p.u), U = ecrireU(p.u);
+    // écritures acceptées : celle qu'on affiche, puis celles de p.aussi
+    const ecritures = [[p.x, p.u]].concat(p.aussi || []).map(([x, u]) => ({ X: ecrireX(x, u), U: ecrireU(u) }));
     const cx = champ({ signe: false, aria: 'Valeur de ' + p.nom.replace(/<[^>]+>/g, '') }), cu = champ({ signe: false, aria: 'Incertitude-type' });
     const l1 = el('div', 'ph-valeur', `<span class="ph-lab">${p.nom} =</span>`), l2 = el('div', 'ph-valeur', `<span class="ph-lab">avec l'incertitude-type u(${p.gr || p.nom}) =</span>`);
     l1.appendChild(cx.el); l1.insertAdjacentHTML('beforeend', `<span class="ph-unite">${p.unite}</span>`);
@@ -404,7 +407,7 @@
       if (api.fini()) return;
       const vx = lire(cx.input.value), vu = lire(cu.input.value);
       if (isNaN(vx) || isNaN(vu)) { secouer(d); api.message('Complète les deux cases (avec une virgule si besoin).'); return; }
-      const sx = net(cx.input.value), su = net(cu.input.value), okU = su === net(U), okX = sx === net(X);
+      const sx = net(cx.input.value), su = net(cu.input.value), e = ecritures.find(t => su === net(t.U) && sx === net(t.X)) || ecritures.find(t => su === net(t.U)) || ecritures[0], okU = su === net(e.U), okX = sx === net(e.X);
       if (okX && okU) { cx.desactiver(true); cu.desactiver(true); bVal.fermer(); api.reussi(); return; }
       cx.el.classList.toggle('ko', !okX); cu.el.classList.toggle('ko', !okU);
       let h = '';
@@ -412,8 +415,8 @@
         if (proche(vu, p.u, .06) && nbCS(su) !== 2) h = `L'incertitude-type s'écrit avec <b>2 chiffres significatifs</b> : tu en as écrit ${nbCS(su)}.`;
         else if (proche(vu, p.u, .06)) h = 'L\'incertitude-type est mal arrondie : garde 2 chiffres significatifs et regarde le chiffre suivant pour arrondir.';
         else h = (p.diag && p.diag(vx, vu)) || 'La valeur de l\'incertitude-type est fausse : vérifie le calcul et l\'unité.';
-      } else if (Math.abs(vx - p.x) <= Math.pow(10, -nbDec(sx)) * .51 + p.u && nbDec(sx) !== nbDec(net(X))) {
-        h = `L'incertitude-type a ${nbDec(su)} décimale${nbDec(su) > 1 ? 's' : ''} : la valeur s'arrête à la <b>même décimale</b>${nbDec(sx) < nbDec(net(X)) ? ' (écris les zéros s\'il en faut)' : ''}.`;
+      } else if (Math.abs(vx - p.x) <= Math.pow(10, -nbDec(sx)) * .51 + p.u && nbDec(sx) !== nbDec(net(e.X))) {
+        h = `L'incertitude-type a ${nbDec(su)} décimale${nbDec(su) > 1 ? 's' : ''} : la valeur s'arrête à la <b>même décimale</b>${nbDec(sx) < nbDec(net(e.X)) ? ' (écris les zéros s\'il en faut)' : ''}.`;
       } else h = (p.diag && p.diag(vx, vu)) || 'La valeur est fausse ou mal arrondie.';
       api.erreur(h); secouer(d);
     }
