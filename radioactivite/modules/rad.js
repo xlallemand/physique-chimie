@@ -55,7 +55,7 @@
   }
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
-    const e = Math.floor(Math.log10(Math.abs(v) || 1));
+    const e = Math.floor(Math.log10(Math.abs(+v.toPrecision(n)) || 1));   // rang après arrondi : 999,7 donne 1 000, pas 1,00e+3
     if (e >= n) return fmt(Math.round(v));
     return v.toPrecision(n).replace('-', MOINS).replace('.', ',');
   }

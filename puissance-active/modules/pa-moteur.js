@@ -48,6 +48,7 @@
   }
   // nombre écrit avec n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
+    if (Math.abs(+v.toPrecision(n)) >= Math.pow(10, n)) return fmt(Math.round(v));   // 999,7 donne 1 000, pas 1,00e+3
     return v.toPrecision(n).replace('-', MOINS).replace('.', ',');
   }
   // mantisse et exposant avec cs chiffres significatifs
