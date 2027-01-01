@@ -23,6 +23,11 @@
      T1.etiquettes(zone, api, o)  étiquettes à poser dans les cases d'un modèle HTML
      T1.complexe(p)         question complexe : un champ et « Je ne sais pas par où commencer »
 
+   T1.figQuantites(q)       graphique des quantités restantes de A (burette) et de B (bécher) en fonction du volume versé
+                            q = { A, B : formules ; a, b : coefficients ; c : concentration de A (mol/L) ; Veq, Vmax (mL) ;
+                            numeros : courbes 1 (B) et 2 (A) au lieu des formules ; masque : V_éq non écrit }
+   T1.curseurQuantites(q)   le même graphique avec un curseur V et le réactif limitant écrit avant, à et après l'équivalence
+
    T1.fenetre(o)            fenêtre volante (déplaçable ; tout l'écran sur téléphone)
    ============================================================ */
 (function () {
@@ -411,6 +416,64 @@
     } }, p);
   }
 
+  /* ---------- Quantités restantes dans le bécher pendant le titrage ----------
+     Avant V_éq : A versé est consommé, B diminue ; après V_éq : il n'y a plus de B, A s'accumule. Quantités en mmol. */
+  const restes = (q, V) => ({ A: Math.max(0, q.c * (V - q.Veq)), B: Math.max(0, q.b / q.a * q.c * (q.Veq - V)) });
+  // formule écrite en indices et exposants Unicode (texte d'une figure SVG)
+  const HAUT = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻' };
+  const plate = f => { const [c, e] = f.split('^'); return c.replace(/\d/g, d => String.fromCharCode(0x2080 + +d)) + (e || '').replace(/./g, x => HAUT[x] || x); };
+  function dessinQuantites(q, W, V) {
+    const { txt, COUL } = TI, w = Math.max(250, Math.min(W, 560)), h = Math.round(Math.min(270, Math.max(210, w * .52))), x0 = 46, x1 = w - 16, y1 = 30, y0 = h - 40;
+    const nMax = Math.max(restes(q, 0).B, restes(q, q.Vmax).A), pas = [.01, .02, .05, .1, .2, .5, 1, 2].find(p => nMax / p <= 5), top = Math.ceil(nMax / pas - 1e-9) * pas + pas * .25;
+    const X = v => x0 + v / q.Vmax * (x1 - x0), Y = n => y0 - n / top * (y0 - y1), f = v => v.toFixed(1), g = [];
+    for (let v = 0; v <= q.Vmax; v += 2) g.push(`<line x1="${f(X(v))}" x2="${f(X(v))}" y1="${y1}" y2="${y0}" stroke="${COUL.grille}"/>${txt(X(v), y0 + 16, fmt(v), { a: 'middle', t: 11 })}`);
+    for (let k = 0; k * pas <= top; k++) g.push(`<line x1="${x0}" x2="${x1}" y1="${f(Y(k * pas))}" y2="${f(Y(k * pas))}" stroke="${COUL.grille}"/>${txt(x0 - 6, Y(k * pas) + 4, k ? fmt(k * pas, pas < .1 ? 2 : pas < 1 ? 1 : 0) : '0', { a: 'end', t: 11 })}`);
+    const ligne = (P, c) => `<polyline points="${P.map(([v, n]) => `${f(X(v))},${f(Y(n))}`).join(' ')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const nB = restes(q, 0).B, nA = restes(q, q.Vmax).A;
+    let s = g.join('') + `<path d="M${x0},${y1 - 6} V${y0} H${x1}" fill="none" stroke="#16181d" stroke-width="1.5"/>`;
+    s += txt(x0 - 38, 16, 'n restante (mmol)', { t: 11.5, g: 700, c: '#16181d' }) + txt(x1, h - 6, 'V versé (mL)', { a: 'end', t: 11.5, g: 700, c: '#16181d' });
+    s += `<line x1="${f(X(q.Veq))}" x2="${f(X(q.Veq))}" y1="${y1}" y2="${y0}" stroke="${COUL.constr}" stroke-width="1.6" stroke-dasharray="5 4"${q.masque ? ' visibility="hidden"' : ''}/>`;
+    if (!q.masque) s += txt(X(q.Veq), y1 - 5, 'V<tspan font-size="9" dy="3">éq</tspan>', { a: 'middle', t: 12.5, g: 800, c: COUL.constr });
+    s += ligne([[0, 0], [q.Veq, 0], [q.Vmax, nA]], COUL.bur) + ligne([[0, nB], [q.Veq, 0], [q.Vmax, 0]], COUL.bec);
+    // nom de chaque courbe, à côté de sa partie oblique
+    const mi = (v, n, dx) => [X(v) + dx, Y(n) - 6], [bx, by] = mi(q.Veq * .3, nB * .7, 6), vA = q.Veq + (q.Vmax - q.Veq) * .62, [ax, ay] = mi(vA, restes(q, vA).A, -8);
+    if (V != null) {
+      const R = restes(q, V);
+      s += `<line x1="${f(X(V))}" x2="${f(X(V))}" y1="${y1}" y2="${y0}" stroke="#16181d" stroke-width="1.2"/>` +
+        [[R.A, COUL.bur], [R.B, COUL.bec]].sort((m, n) => m[0] - n[0]).map(([n, c]) => `<circle cx="${f(X(V))}" cy="${f(Y(n))}" r="6.5" fill="${c}" stroke="#ffffff" stroke-width="2"/>`).join('');
+    }
+    // noms par-dessus le trait du curseur, avec un contour blanc : toujours lisibles
+    s += `<g stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${txt(bx, by, q.numeros ? 'courbe 1' : plate(q.B), { t: 13.5, g: 800, c: COUL.bec }) + txt(ax, ay, q.numeros ? 'courbe 2' : plate(q.A), { a: 'end', t: 13.5, g: 800, c: COUL.bur })}</g>`;
+    return TI.svg(w, h, s, q.numeros ? 'Quantités restantes des deux réactifs dans le bécher en fonction du volume versé : la courbe 1 diminue, puis reste à zéro ; la courbe 2 reste à zéro, puis augmente' : `Quantités restantes dans le bécher en fonction du volume versé : ${plate(q.B)} diminue jusqu'à V éq puis reste à zéro, ${plate(q.A)} reste à zéro puis augmente`);
+  }
+  const figQuantites = q => TI.fig(W => dessinQuantites(q, W));
+  const curseurQuantites = q => TI.outil(zone => {
+    const pas = q.Vmax / 40, A = F(q.A), B = F(q.B), n = x => `${x ? fmt(x, 3).replace(/0$/, '') : '0'}${NB}mmol`;
+    zone.innerHTML = `<div class="t1-qte"><div class="t1-qte-fig"></div>
+      <label class="ti-ad-curseur t1-qte-c"><span>V${NB}=${NB}<b data-a="v"></b></span><input type="range" min="0" max="${q.Vmax}" step="${pas}" value="${q.Veq * .4}" aria-label="Volume versé V, en millilitres"></label>
+      <ul class="t1-qte-n"><li class="bec">${B}${NB}: <b data-a="b"></b></li><li class="bur">${A}${NB}: <b data-a="a"></b></li></ul>
+      <div class="t1-qte-l" data-a="l" aria-live="polite"></div></div>`;
+    const Q = k => zone.querySelector(`[data-a="${k}"]`), c = zone.querySelector('input'), d = zone.querySelector('.t1-qte-fig');
+    let avant = '', W = 0;
+    const figure = () => { W = Math.round(d.clientWidth); if (W) d.innerHTML = dessinQuantites(q, W, +c.value); };
+    const maj = () => {
+      const V = +c.value, R = restes(q, V), e = Math.abs(V - q.Veq) < pas / 2 ? 'eq' : V < q.Veq ? (V ? 'avant' : 'zero') : 'apres';
+      figure();
+      Q('v').textContent = `${fmt(V, 1)}${NB}mL`; Q('a').textContent = n(R.A); Q('b').textContent = n(R.B);
+      if (e === avant) return;
+      avant = e;
+      Q('l').innerHTML = {
+        zero: `<p><b>Rien n'est encore versé.</b></p><p>Il n'y a que ${B} dans le bécher.</p>`,
+        avant: `<p><b>Avant l'équivalence${NB}: ${A} est limitant.</b></p><p>Chaque goutte versée est entièrement consommée. Il reste ${de(B)}.</p>`,
+        eq: `<p><b>À l'équivalence${NB}: les deux réactifs sont entièrement consommés.</b></p><p>Ils ont été introduits dans les proportions stœchiométriques.</p>`,
+        apres: `<p><b>Après l'équivalence${NB}: ${B} est limitant.</b></p><p>Il n'y en a plus dans le bécher${NB}: ${A} versé s'accumule.</p>`,
+      }[e];
+    };
+    c.addEventListener('input', maj);
+    if (window.ResizeObserver) new ResizeObserver(() => { if (Math.round(d.clientWidth) !== W) figure(); }).observe(d); else addEventListener('resize', figure);
+    maj();
+  });
+
   /* ---------- Tableau plus large que l'écran : bord droit estompé tant qu'il reste des colonnes à droite ---------- */
   const suite = d => d.classList.toggle('t1-suite', d.scrollWidth - d.clientWidth - d.scrollLeft > 4);
   let prevu = 0;
@@ -420,5 +483,5 @@
   window.addEventListener('load', () => { suites(); new MutationObserver(suites).observe(document.body, { childList: true, subtree: true }); });
   if (document.fonts) document.fonts.ready.then(suites);
 
-  window.T1 = { MODELES, SITUATIONS: window.OX ? LISTE() : [], construire, modele, situation, texte, COULEURS, couple, trou, etiquettes, tableau, casesJustes, relationCV, demoRelation, etablir, demi, partieRedox, partieFenetre, partieCouleur, bleu, couleurIndic, virage, fenetre, parties, complexe };
+  window.T1 = { MODELES, SITUATIONS: window.OX ? LISTE() : [], construire, modele, situation, texte, COULEURS, couple, trou, etiquettes, tableau, casesJustes, relationCV, demoRelation, etablir, demi, partieRedox, partieFenetre, partieCouleur, bleu, couleurIndic, virage, fenetre, parties, complexe, figQuantites, curseurQuantites };
 })();

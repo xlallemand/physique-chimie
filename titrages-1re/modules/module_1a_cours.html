@@ -59,11 +59,15 @@ function etape1(c_) {
         <li>La réaction de titrage doit être <b>totale</b> et <b>rapide</b>.</li></ul></div>
       ${schema({ bur: ['espèce titrante A', 'c<sub>A</sub> connue', 'V versé'], bec: ['espèce titrée B', 'c<sub>B</sub> inconnue', 'V<sub>B</sub> (pipette jaugée)'], petit: true })}
       <div class="cle"><p><b class="cle-titre">Équivalence.</b> C'est le moment où <b>toute l'espèce titrée B a disparu</b> : les réactifs ont été introduits dans les <b>proportions stœchiométriques</b>. Le volume de solution titrante versé à ce moment est le <b>volume équivalent V<sub>éq</sub></b>.</p></div>
-      <p>Avant l'équivalence, le réactif titrant A versé est entièrement consommé (il est limitant) ; après l'équivalence, il n'y a plus de B : A versé s'accumule.</p>
     </div>
     ${exemple(`<p>On titre les ions fer(II) Fe<sup>2+</sup> d'une solution (20,0 mL prélevés à la pipette jaugée) par une solution d'ions peroxodisulfate S<sub>2</sub>O<sub>8</sub><sup>2−</sup> de concentration connue :</p>
       <p class="crs-formule">${equation([[2, 'Fe^2+'], [1, 'S2O8^2-']], [[2, 'Fe^3+'], [2, 'SO4^2-']])}</p>
-      ${demo(['> espèce titrée (bécher) : Fe<sup>2+</sup> ; coefficient b = 2', '> espèce titrante (burette) : S<sub>2</sub>O<sub>8</sub><sup>2−</sup> ; coefficient a = 1', '> à l\'équivalence : tous les ions Fe<sup>2+</sup> ont réagi.'])}`)}`);
+      ${demo(['> espèce titrée (bécher) : Fe<sup>2+</sup> ; coefficient b = 2', '> espèce titrante (burette) : S<sub>2</sub>O<sub>8</sub><sup>2−</sup> ; coefficient a = 1', '> à l\'équivalence : tous les ions Fe<sup>2+</sup> ont réagi.'])}`)}
+    <div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Le réactif limitant change à l'équivalence.</b></p><p>Avant : l'espèce titrante A, consommée dès qu'elle est versée.</p><p>Après : l'espèce titrée B, il n'y en a plus.</p></div>
+      <p>Même titrage : déplace le curseur pour verser la solution titrante, et regarde ce qui reste dans le bécher.</p>
+      ${T1.curseurQuantites({ A: 'S2O8^2-', B: 'Fe^2+', a: 1, b: 2, c: 1.0e-2, Veq: 10, Vmax: 20 })}
+    </div>`);
   c_.aToi(carte, [
     { titre: 'Où est quoi ?', enonce: `<p>On titre une solution de ${esp('diiode')} (10,0 mL prélevés à la pipette jaugée) par une solution d'${esp('ions thiosulfate')} de concentration 1,0 × 10<sup>−2</sup> ${MOLL}.</p>`,
       parties: [

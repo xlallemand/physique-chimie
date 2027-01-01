@@ -120,7 +120,7 @@ function masse() {
         : proche(v, ca * Vf * 1e-3 * 1000, .03) || proche(v, ca * Vf * 1e-3, .03) ? 'Ceci est une quantité de matière : multiplie par M.' : 'Commence par la concentration de S, puis la quantité de matière dans la fiole, puis la masse.'),
       solution: demo(['> la concentration d\'abord :', `c<sub>a</sub> = ${fr(`c<sub>b</sub>${NB}×${NB}V<sub>éq</sub>`, 'V<sub>prélevé</sub>')}`, `= ${fr(`${sci(cb, 3)} × ${fmt(Veq, 1)}`, fmt(Vp, 1))}`, `≈ ${sci(ca, 3)} ${MOLL}`,
         '> dans toute la fiole :', 'n = c<sub>a</sub> × V<sub>fiole</sub>', `= ${sci(ca, 3)} × ${fmt(Vf * 1e-3, 4)}`, `≈ ${sci(ca * Vf * 1e-3, 3)} mol`,
-        'm = n × M', `= ${sci(ca * Vf * 1e-3, 3)} × ${M}`, `≈ ${cs(m, m > .9995 ? 4 : 3)} g`, `= <span class="c">${cs(m * 1000, 3)} mg</span>`]) }] };
+        'm = n × M', `= ${sci(ca * Vf * 1e-3, 3)} × ${M}`, `≈ ${cs(m, m > .9995 ? 4 : 3)} g`, `= <span class="c">${cs(m * 1000, 3)} mg</span>`]) }] };
 }
 
 TI.serie({
