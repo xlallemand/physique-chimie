@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes-TSpe/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes-TSpe/modules/inc.js"></script>
+<script src="../../incertitudes-TSpe/modules/figures.js"></script>
+<script src="../../incertitudes-TSpe/modules/situations.js"></script>
+<script src="../../incertitudes-TSpe/modules/calculatrices.js"></script>
+<script src="../../incertitudes-TSpe/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="../../incertitudes-TSpe/modules/glisser.js"></script>
+<script src="comparer.js"></script>
+<script src="../../incertitudes-TSpe/modules/variantes.js"></script>
+<script src="../../incertitudes-TSpe/modules/questions.js"></script>
+<script src="../../incertitudes-TSpe/modules/banque-tle.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 1 : 10 questions (valeurs tirées au hasard ; questions : banque-tle.js et questions.js).
+   1. vocabulaire : associer   2. définition de u(x)      3. incertitude relative     4. mesure la moins dispersée
+   5. intervalle à 68 %        6. loi normale : 68, 95 %  7. chiffres significatifs   8 à 10. écrire un résultat, trouver l'erreur
+   ============================================================ */
+const D = {
+  // valeurs : référence, mesure, incertitude-type
+  vocabulaire: [
+    { t: 'Le constructeur d\'un panneau solaire annonce une intensité de 8,95 A. Un groupe mesure 8,87 A, avec une incertitude-type de 0,05 A.', v: ['8,95 A', '8,87 A', '0,05 A'] },
+    { t: 'Le rendement de référence d\'un électrolyseur est 68 %. Un essai donne 62 %, avec une incertitude-type de 5 %.', v: ['68 %', '62 %', '5 %'] },
+    { t: 'La célérité (vitesse) du son dans l\'air à 20 °C est 343 m·s<sup>−1</sup>. Un élève trouve 338 m·s<sup>−1</sup>, avec une incertitude-type de 6 m·s<sup>−1</sup>.', v: ['343 m·s<sup>−1</sup>', '338 m·s<sup>−1</sup>', '6 m·s<sup>−1</sup>'] }],
+  relative: [{ g: 'U', x: 12.4, u: .3, U: 'V' }, { g: 'I', x: 5.2, u: .04, U: 'A' }, { g: 'P', x: 1420, u: 50, U: 'W' }, { g: 'd', x: 85, u: 2, U: 'cm' }],
+  resultats: [['m', 5.18347, .01528, 'g'], ['U', 12.3857, .05773, 'V'], ['I', .1, .00237, 'A'], ['Δt', 1.4283, .0117, 's'], ['v', 341.62, 2.36, INC.MS], ['T', 21.5, .2887, '°C'], ['P', 651.8, 14.2, 'W'], ['L', 78.4833, .4964, 'dB'], ['E', 786, 28.46, INC.WM2]],
+};
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 1 · QUESTIONS', titre: 'Vocabulaire et écriture d\'un résultat', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
+  questions: () => INC.QT.module1(D),
+  revoir: { href: 'module_1_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_2_cours.html', label: 'Module 2 : évaluation de type A →' } });
+INC.menu('module_1_questions');
+</script>
+</body>
+</html>

@@ -45,7 +45,7 @@ window.AUDIT = {
    "cout": "faible (5 000 à 15 000 tokens)",
    "constat": "Série 1 : la bonne réponse dit « Toute mesure varie : ici, à cause de le temps de réaction de chacun ». La même question sert à l'application de 2<sup>de</sup>.",
    "prop": "« à cause du temps de réaction ».",
-   "ou": "incertitudes/modules/banque.js, ligne 160 (fichier commun aux versions 2de et 1re)",
+   "ou": "incertitudes-TSpe/modules/banque.js, ligne 160 (fichier commun aux versions 2de et 1re)",
    "page": "modules/module_1_questions.html",
    "commit": "cb0f4d8",
    "avant": "",

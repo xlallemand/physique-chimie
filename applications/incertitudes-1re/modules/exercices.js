@@ -1,6 +1,6 @@
 /* ============================================================
    Exercices du module 5 (application « Incertitudes de mesure (1re spé) »).
-   Même format que incertitudes/modules/exercices.js : { id, groupe, titre, desc, contexte (HTML), parties: () => [p] }.
+   Même format que incertitudes-TSpe/modules/exercices.js : { id, groupe, titre, desc, contexte (HTML), parties: () => [p] }.
      1. distance focale : histogramme, moyenne, écart-type     2. sérum glucosé : type A, écriture, barre
      3. célérité du son : comparer deux protocoles             4. fiole ou éprouvette : type B, choisir la verrerie
      5. identifier un solide : type B, valeur de référence dans la barre     6. trois groupes et un titrage

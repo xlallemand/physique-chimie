@@ -734,7 +734,7 @@ window.SUIVI = {
    "note": "Tout est validé"
   },
   {
-   "dossier": "incertitudes",
+   "dossier": "incertitudes-TSpe",
    "titre": "Incertitudes de mesure",
    "groupe": "Autres applications",
    "etape": "termine",
@@ -743,7 +743,7 @@ window.SUIVI = {
    "note": "Tout est validé"
   },
   {
-   "dossier": "incertitudes-sti2d",
+   "dossier": "incertitudes-TSTI2D",
    "titre": "Incertitudes de mesure (STI2D)",
    "groupe": "Autres applications",
    "etape": "termine",

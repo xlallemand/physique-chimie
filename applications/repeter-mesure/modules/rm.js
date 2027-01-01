@@ -1,7 +1,7 @@
 /* ============================================================
    Simulateur « Répéter une mesure » : application d'un seul écran, commune aux quatre applications
    « Incertitudes de mesure » (2de, 1re spé, Tle spé, STI2D), qui l'ouvrent dans une nouvelle fenêtre (page ↗).
-   Écriture des nombres et outils de dessin : incertitudes/modules/inc.js. Styles : rm.css.
+   Écriture des nombres et outils de dessin : incertitudes-TSpe/modules/inc.js. Styles : rm.css.
 
    Chaque mesure est tirée au hasard (loi normale). On suit deux incertitudes-types :
      u(x), celle d'UNE mesure       = écart-type de la série : ne change presque pas quand n augmente (en bleu) ;

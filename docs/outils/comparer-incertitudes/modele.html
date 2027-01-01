@@ -135,7 +135,7 @@
 const APPS = ['spe', 'sti', 'pre', 'sec'];
 const NOM = { spe: 'Tle spé', sti: 'Tle STI2D', pre: '1re', sec: '2de' };
 const EN = { spe: 'en spé', sti: 'en STI2D', pre: 'en 1re', sec: 'en 2de' };
-const DOSSIER = { spe: 'incertitudes', sti: 'incertitudes-sti2d', pre: 'incertitudes-1re', sec: 'incertitudes-2de' };
+const DOSSIER = { spe: 'incertitudes-TSpe', sti: 'incertitudes-TSTI2D', pre: 'incertitudes-1re', sec: 'incertitudes-2de' };
 const STATUT = { id: 'Identique', ad: 'Adaptée', di: 'Versions différentes', pr: 'Propre à une application' };
 const $ = s => document.querySelector(s);
 const etat = { apps: new Set(APPS), filtre: 'tout', plan: '', mot: '', ouverts: new Set() };
@@ -329,9 +329,9 @@ const tabEcarts = n => `<div class="defile"><table class="tab egal cartes"><thea
 $('#ec').innerHTML = `<h3>Accordés</h3>${tabEcarts('fait')}<h3>À garder : adaptés au niveau</h3>${tabEcarts('garder')}`;
 
 /* ---------- Reporter une modification ---------- */
-const partage = Object.entries(D.fichiers).filter(([f, o]) => /^incertitudes\/modules/.test(f) && Object.keys(o.n).length > 1).sort((x, y) => Object.keys(y[1].n).length - Object.keys(x[1].n).length);
+const partage = Object.entries(D.fichiers).filter(([f, o]) => /^incertitudes-TSpe\/modules/.test(f) && Object.keys(o.n).length > 1).sort((x, y) => Object.keys(y[1].n).length - Object.keys(x[1].n).length);
 $('#re').innerHTML = `<div class="defile"><table class="tab cartes"><thead><tr><th scope="col">Si tu modifies…</th><th scope="col">Report</th><th scope="col">Où reporter</th></tr></thead><tbody>${D.PROPAGER.map(x => `<tr><th scope="row">${x.q}</th><td>${x.n === 'auto' ? '<span class="etiq s-id">Automatique</span>' : '<span class="etiq s-pr">À la main</span>'}</td><td>${x.r}</td></tr>`).join('')}</tbody></table></div>
-  <h3>Fichiers déjà partagés</h3><p>Tous sont dans <code>incertitudes/modules/</code>. Le nombre indique combien de pages chargent le fichier : après une modification, vérifie chaque application concernée.</p>
+  <h3>Fichiers déjà partagés</h3><p>Tous sont dans <code>incertitudes-TSpe/modules/</code>. Le nombre indique combien de pages chargent le fichier : après une modification, vérifie chaque application concernée.</p>
   <div class="defile"><table class="tab"><thead><tr><th scope="col">Fichier</th><th scope="col">Rôle</th>${APPS.map(a => `<th scope="col" class="n">${NOM[a]}</th>`).join('')}</tr></thead><tbody>${partage.map(([f, o]) => `<tr><th scope="row"><code>${f.split('/').pop()}</code></th><td>${D.ROLES[f] || ''}</td>${APPS.map(a => `<td class="n">${o.n[a] || '<span class="tiret">–</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 /* ---------- Mutualiser ---------- */

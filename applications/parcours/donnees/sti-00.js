@@ -67,7 +67,7 @@ const COMPETENCES = [
     q: `Un groupe mesure la capacité thermique massique de l'eau : ${n('4,05 kJ·kg<sup>−1</sup>·K<sup>−1</sup>')}, avec une incertitude-type de ${n('0,08 kJ·kg<sup>−1</sup>·K<sup>−1</sup>')}. La valeur de référence est ${n('4,18 kJ·kg<sup>−1</sup>·K<sup>−1</sup>')}. À combien d'incertitudes-types est l'écart ? Conclus.`,
     r: `${l('écart = 4,18 − 4,05', 'écart = 0,13 kJ·kg<sup>−1</sup>·K<sup>−1</sup>')}On compte cet écart en incertitudes-types :${l(`z = ${fr('0,13', '0,08')}`, 'z = 1,6')}L'écart est inférieur à 2 incertitudes-types : la mesure est compatible avec la référence.`,
     pq: 'C\'est court, toujours la même méthode, et les sujets le demandent souvent.',
-    app: ['incertitudes-sti2d', 'module_5a_cours', 'Cours : l\'écart en nombre d\'incertitudes-types'], av: [] },
+    app: ['incertitudes-TSTI2D', 'module_5a_cours', 'Cours : l\'écart en nombre d\'incertitudes-types'], av: [] },
   { id: 'deriver', ref: '0.11', palier: 1, min: 25, nom: 'Dériver ou intégrer une fonction dans un problème de physique',
     cours: 'chapitre 1, page 1, « Puissance instantanée » ; chapitre 6, page 1, « Accélération »',
     ex: ['puissance', 'acceleration', 'aire'],
@@ -101,13 +101,13 @@ const COMPETENCES = [
     q: `Un ampèremètre affiche ${n('5,26 A')}. Notice : Δ = 1,0 % de la valeur lue + 2 fois la résolution (${n('0,01 A')}). L'énoncé donne u = ${fr('Δ', rac('3'))}. Calcule l'incertitude-type et écris le résultat.`,
     r: `${l(`Δ = ${fr('1,0', '100')} × 5,26 + 2 × 0,01`, 'Δ = 0,0726 A')}${l(`u(I) = ${fr('0,0726', rac('3'))}`, 'u(I) = 0,042 A')}On garde deux chiffres significatifs pour u, et la même dernière décimale pour I :${l('I = 5,260 A, avec u(I) = 0,042 A')}`,
     pq: 'La formule est donnée : il faut surtout bien lire la notice. À travailler une fois les bases acquises.',
-    app: ['incertitudes-sti2d', 'module_3b_cours', 'Cours : la notice d\'un appareil'], av: [] },
+    app: ['incertitudes-TSTI2D', 'module_3b_cours', 'Cours : la notice d\'un appareil'], av: [] },
   { id: 'serie', ref: '0.2', palier: 2, min: 20, nom: 'Calculer une moyenne, un écart-type et l\'incertitude-type d\'une série de mesures',
     ex: [],
     q: `Cinq groupes mesurent la même durée : ${n('1,41 s')} ; ${n('1,44 s')} ; ${n('1,42 s')} ; ${n('1,45 s')} ; ${n('1,43 s')}. Avec ta calculatrice, donne la moyenne et l'écart-type, puis calcule l'incertitude-type de la moyenne.`,
     r: `La calculatrice donne :${l('moyenne = 1,43 s', 's = 0,0158 s')}Prends l'écart-type s (ou Sx), le plus grand des deux affichés.<br>Pour la moyenne de 5 mesures :${l(`u = ${fr('s', rac('5'))}`, `u = ${fr('0,0158', rac('5'))}`, 'u = 0,0071 s')}Résultat :${l('t = 1,4300 s, avec u(t) = 0,0071 s')}`,
     pq: 'Tout se fait à la calculatrice, mais il faut connaître ses menus : entraîne-toi avant l\'épreuve.',
-    app: ['incertitudes-sti2d', 'module_2_cours', 'Cours : moyenne, écart-type, incertitude de type A'], av: [] },
+    app: ['incertitudes-TSTI2D', 'module_2_cours', 'Cours : moyenne, écart-type, incertitude de type A'], av: [] },
   { id: 'groupes', ref: '0.9', palier: 2, min: 10, nom: 'Reconnaître un groupe caractéristique (programme de 1re)',
     ex: [], site: rappels(['module_1_cours', 'Cours : les groupes caractéristiques'], ['module_1_questions', 'Questions'], ['module_3', 'Exercices', 'exemples 1 à 4 et sujet de bac B : le propylène glycol']),
     q: `Nomme le groupe caractéristique et la famille de chaque molécule : ${n('CH<sub>3</sub>−CH<sub>2</sub>−OH')} et ${n('CH<sub>3</sub>−COOH')}. Combien de groupes caractéristiques contient le propylène glycol ${n('CH<sub>3</sub>−CH(OH)−CH<sub>2</sub>−OH')} ?`,
@@ -125,7 +125,7 @@ const COMPETENCES = [
     q: `Tu disposes d'une bouilloire, d'un wattmètre, d'un chronomètre, d'une balance et d'un thermomètre. Propose un protocole pour mesurer le rendement de la bouilloire. La capacité thermique massique de l'eau est donnée.`,
     r: 'Peser l\'eau, puis la verser dans la bouilloire.<br>Mesurer la température initiale de l\'eau.<br>Mettre en marche, déclencher le chronomètre et relever la puissance au wattmètre.<br>Arrêter avant l\'ébullition, relever la durée et la température finale après avoir agité.<br>Calculer l\'énergie reçue par l\'eau, avec sa masse et l\'écart de température.<br>Calculer l\'énergie électrique consommée, avec la puissance et la durée.<br>Diviser la première par la seconde.<br>Un bon protocole dit ce qu\'on mesure, avec quel appareil, et ce qu\'on calcule ensuite.',
     pq: 'Il n\'y a pas de réponse toute faite : c\'est plus facile quand le cours des chapitres est connu.',
-    app: ['incertitudes-sti2d', 'module_4b_cours', 'Cours : sources d\'erreur, améliorer un protocole'], av: ['appareils'] }
+    app: ['incertitudes-TSTI2D', 'module_4b_cours', 'Cours : sources d\'erreur, améliorer un protocole'], av: ['appareils'] }
 ];
 
 /* ------------------------------------------------------------
