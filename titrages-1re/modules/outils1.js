@@ -411,5 +411,14 @@
     } }, p);
   }
 
+  /* ---------- Tableau plus large que l'écran : bord droit estompé tant qu'il reste des colonnes à droite ---------- */
+  const suite = d => d.classList.toggle('t1-suite', d.scrollWidth - d.clientWidth - d.scrollLeft > 4);
+  let prevu = 0;
+  const suites = () => { if (!prevu) prevu = requestAnimationFrame(() => { prevu = 0; document.querySelectorAll('.crs-defile').forEach(suite); }); };
+  document.addEventListener('scroll', e => { const d = e.target; if (d.classList && d.classList.contains('crs-defile')) suite(d); }, { capture: true, passive: true });
+  window.addEventListener('resize', suites);
+  window.addEventListener('load', () => { suites(); new MutationObserver(suites).observe(document.body, { childList: true, subtree: true }); });
+  if (document.fonts) document.fonts.ready.then(suites);
+
   window.T1 = { MODELES, SITUATIONS: window.OX ? LISTE() : [], construire, modele, situation, texte, COULEURS, couple, trou, etiquettes, tableau, casesJustes, relationCV, demoRelation, etablir, demi, partieRedox, partieFenetre, partieCouleur, bleu, couleurIndic, virage, fenetre, parties, complexe };
 })();

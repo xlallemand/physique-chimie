@@ -19,6 +19,12 @@
   .t1-tab th, .t1-tab td { padding: 5px 3px; font-size: .86rem; }
   .t1-tab .t1-trou { min-width: 96px; padding: 2px 4px; font-size: .84rem; }
 }
+/* tableau « volume versé / couleur » : en ligne sur ordinateur, une ligne par volume sur téléphone */
+.t1-etroit { display: none; }
+@media (max-width: 699px) { .t1-large { display: none; } .t1-etroit { display: table; } .crs-tab.t1-etroit th { white-space: normal; } }
+/* tableau qui défile : le bord droit s'estompe tant qu'il reste des colonnes cachées (classe posée par outils1.js) */
+.crs-defile.t1-suite { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+@media print { .crs-defile.t1-suite { -webkit-mask-image: none; mask-image: none; } }
 .t1-trou > span { white-space: nowrap; }
 .t1-trou { font-variant-numeric: tabular-nums; }
 .t1-trou.ok { cursor: default; }

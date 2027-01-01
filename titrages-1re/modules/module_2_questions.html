@@ -96,7 +96,11 @@ function observations(calcul) {
   const S = S_(MN.concat(IODE)), c = T1.COULEURS[S.k], v = S.bur.V.v;
   // la dernière ligne avant, puis la première goutte (0,1 mL) qui fait changer la couleur de façon durable
   const L = [[v - 2, c.avant], [v - 1, c.avant], [v - .1, c.avant], [v, c.apres === 'rose-violet' ? 'rose pâle' : c.apres], [v + 1, c.apres]];
-  const nom = S.bur.sol, tab = `<div class="crs-defile"><table class="crs-tab"><thead><tr><th>Volume versé (mL)</th>${L.map(x => `<td>${fmt(x[0], 1)}</td>`).join('')}</tr></thead><tbody><tr><th>Couleur (après agitation)</th>${L.map(x => `<td>${x[1]}</td>`).join('')}</tr></tbody></table></div>`;
+  const nom = S.bur.sol,
+    // sur téléphone, un volume par ligne : le changement de couleur est visible sans défiler
+    TV = 'Volume versé (mL)', TC = 'Couleur (après agitation)',
+    tab = `<div class="crs-defile t1-large"><table class="crs-tab"><thead><tr><th>${TV}</th>${L.map(x => `<td>${fmt(x[0], 1)}</td>`).join('')}</tr></thead><tbody><tr><th>${TC}</th>${L.map(x => `<td>${x[1]}</td>`).join('')}</tr></tbody></table></div>
+      <table class="crs-tab t1-etroit"><thead><tr><th>${TV}</th><th>${TC}</th></tr></thead><tbody>${L.map(x => `<tr><td>${fmt(x[0], 1)}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table>`;
   const base = intro(S) + tab;
   if (!calcul) return { theme: 'Volume à l\'équivalence', enonce: base, parties: [{ type: 'nombre', q: 'Quel est le volume versé à l\'équivalence ?', label: 'V<sub>éq</sub> =', unite: 'mL', valeur: v, rel: .001, signe: false, affiche: fmt(v, 1),
     diag: x => (TI.proche(x, v + 1, .001) ? 'La couleur avait déjà changé avant : prends le premier volume pour lequel la nouvelle couleur persiste.' : x < v ? 'À ce volume, la couleur n\'a pas encore changé.' : 'Cherche dans le tableau le premier volume pour lequel la couleur a changé.'),
