@@ -371,7 +371,7 @@
         demo([`${KA} = <span class="som-fr"><span>(${xf} / V)<sup>2</sup></span><span>(c V ${M} ${xf}) / V × c°</span></span>`, `= <span class="som-fr"><span>${xf}<sup>2</sup></span><span>(c V ${M} ${xf}) c° V</span></span>`]), { indices: { v: 'Remplace chaque concentration par n / V : un V reste au dénominateur.', i: 'Les produits au numérateur.' } }),
       sc(`3. d. En déduire l'équation du second degré vérifiée par ${xf} et la résoudre : quelle valeur retient-on (3 chiffres significatifs) ?`, `${xf} =`, xf18, 'mol', 3,
         demo([`${KA} (c V ${M} ${xf}) V = ${xf}<sup>2</sup>`, '> (on remplace c° par 1)', `⟺ ${xf}<sup>2</sup> + ${KA} V ${xf} ${M} ${KA} c V<sup>2</sup> = 0`, `Δ = (${KA} V)<sup>2</sup> + 4 ${KA} c V<sup>2</sup> > 0`,
-          `${xf} = (${M}${KA} V + ${rac('Δ')}) / 2`, '> on retient la valeur positive (celle avec +)', `= 2,627 × 10<sup>${M}5</sup> mol ≈ <span class="c">2,63 × 10<sup>${M}5</sup> mol</span>`]),
+          `${xf} = (${M}${KA} V + ${rac('Δ')}) / 2`, '> on retient la valeur positive (celle avec +)', `= 2,627 × 10<sup>${M}5</sup> mol ≈ <span class="c">2,63 × 10<sup>${M}5</sup> mol</span>`]),
         { rel: .01, diag: v => (v < 0 ? 'On retient la racine positive.' : TAB.proche(v, Math.sqrt(Ka18 * c18) * V18, .02) ? 'Résous l\'équation complète, sans négliger x<sub>f</sub> devant c V.' : null) }),
       sc(`3. e. Calcule [${HB}] (3 chiffres significatifs).`, `[${HB}] =`, (xm18 - xf18) / V18, UNITE, 3,
         demo([`[${HB}]<sub>éq</sub> = (c V ${M} ${xf}) / V = (2,80 × 10<sup>${M}2</sup> × 20,0 × 10<sup>${M}3</sup> ${M} 2,63 × 10<sup>${M}5</sup>) / (20,0 × 10<sup>${M}3</sup>)`, `= <span class="c">2,67 × 10<sup>${M}2</sup> ${UNITE}</span>`]), { rel: .01 }),

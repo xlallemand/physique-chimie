@@ -157,7 +157,7 @@ function etape3(c_) {
       ${outilParoi({ e: 0.2, mat: 'beton', S: 10, Ti: 19, Te: 5 })}
     </div>
     ${exemple(`<p>Mur de 20 cm, 10 m<sup>2</sup>, 19 °C dedans et 5 °C dehors (ΔT = 14 K) :</p>
-      <p class="crs-calc">en béton (λ = 1,28) : R = ${fr('0,20', '1,28 × 10')} ≈ 0,01563 K·W<sup>−1</sup> et Φ = ${fr('14', '0,01563')} ≈ <span class="c">896 W</span><br>
+      <p class="crs-calc">en béton (λ = 1,28) : R = ${fr('0,20', '1,28 × 10')} ≈ 0,01563 K·W<sup>−1</sup> et Φ = ${fr('14', '0,01563')} ≈ <span class="c">896 W</span><br>
       en laine de verre (λ = 0,040) : R = ${fr('0,20', '0,040 × 10')} = 0,50 K·W<sup>−1</sup> et Φ = ${fr('14', '0,50')} = <span class="c">28 W</span></p>`)}`);
   const ch = (titre, q, options, bonne, indices, solution) => ({ titre, parties: [{ type: 'choix', q, options, bonne, indices, solution, melanger: false, colonne: true }] });
   c_.aToi(carte, [

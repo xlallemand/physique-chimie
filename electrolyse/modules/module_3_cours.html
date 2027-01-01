@@ -136,12 +136,12 @@ function etape3(c_) {
         { solution: `<p>I = ${fr(NE + ' × F', 'Δt')}</p>` }) ] },
     { titre: 'Volume de dioxygène', enonce: `<p>Électrolyse de l'eau avec I = ${cs(I, 2)} A pendant ${h === 0.5 ? '30 min' : h + ',0 h'}. À l'anode : 2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E}. V<sub>m</sub> = 24,0 L·mol<sup>−1</sup>.</p>`, parties: [
       sc(`Calcule ${NE}.`, `${NE} =`, ne, 'mol', { diag: v => (proche(v, I * h / F, .05) || proche(v, I * h * 60 / F, .05) ? 'Δt en secondes : 1 h = 3 600 s.' : `${NE} = ${fr('I × Δt', 'F')}`),
-        solution: demo([`${NE} = ${fr('I × Δt', 'F')}`, `= ${fr(`${cs(I, 2)} × ${fmt(dt)}`, '96 500')}`, `≈ ${sci(ne, 4)} mol ≈ ${sci(ne, 2)} mol`]) }),
+        solution: demo([`${NE} = ${fr('I × Δt', 'F')}`, `= ${fr(`${cs(I, 2)} × ${fmt(dt)}`, '96 500')}`, `≈ ${sci(ne, 4)} mol ≈ ${sci(ne, 2)} mol`]) }),
       sc('Calcule n(O<sub>2</sub>).', 'n(O<sub>2</sub>) =', nO, 'mol', { diag: v => (proche(v, ne / 2, .05) ? 'La demi-équation de O<sub>2</sub> échange 4 électrons, pas 2.' : proche(v, ne * 4, .05) ? `n(O<sub>2</sub>) = ${NE} / 4 (4 électrons pour une molécule de O<sub>2</sub>).` : `n(O<sub>2</sub>) = ${fr(NE, '4')}`),
-        solution: demo([`n(O<sub>2</sub>) = ${fr(NE, '4')}`, `≈ ${fr(sci(ne, 4), '4')}`, `≈ ${sci(nO, 4)} mol ≈ ${sci(nO, 2)} mol`]) }),
+        solution: demo([`n(O<sub>2</sub>) = ${fr(NE, '4')}`, `≈ ${fr(sci(ne, 4), '4')}`, `≈ ${sci(nO, 4)} mol ≈ ${sci(nO, 2)} mol`]) }),
       nb('Calcule le volume de dioxygène formé, en litres.', 'V(O<sub>2</sub>) =', V, 'L', { affiche: cs(V, 2),
         diag: v => (proche(v, nO / 24, .05) ? 'V = n × V<sub>m</sub> (on multiplie).' : proche(v, ne * 24 / 2, .05) ? 'Divise n(e<sup>−</sup>) par 4, pas par 2.' : 'V(O<sub>2</sub>) = n(O<sub>2</sub>) × V<sub>m</sub>.'),
-        solution: demo([`V(O<sub>2</sub>) = n(O<sub>2</sub>) × V<sub>m</sub>`, `≈ ${sci(nO, 4)} × 24,0`, `≈ ${cs(V, 2)} L`]) }) ] },
+        solution: demo([`V(O<sub>2</sub>) = n(O<sub>2</sub>) × V<sub>m</sub>`, `≈ ${sci(nO, 4)} × 24,0`, `≈ ${cs(V, 2)} L`]) }) ] },
   ]);
   return carte;
 }

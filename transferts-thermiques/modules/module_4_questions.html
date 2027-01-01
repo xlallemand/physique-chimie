@@ -103,11 +103,11 @@ const G3 = [
     const cotes = [{ nom: 'intérieur', T: ti }, { nom: 'extérieur', T: te }];
     return { theme: 'Flux à travers un mur isolé', enonce: `<p>Une paroi de ${fmt(S)} m<sup>2</sup> sépare l'intérieur (${ti} °C) de l'extérieur (${fmt(te)} °C) :</p>${paroiRemplie({ couches: cs_, cotes, S })}`,
       parties: [fq.nombre('Calcule la résistance totale (3 chiffres significatifs).', 'R =', R, KW, { calc: true, signe: false, rel: .01, affiche: cs(R, 3), diag: v => dR(v, cs_, S),
-          solution: calc(`R = ${cs_.map(x => sci(Rc(x, S), 4)).join(' + ')} = ${cs(R, 4)} ≈ ${c(cs(R, 3) + ' ' + KW)}`) }),
+          solution: calc(`R = ${cs_.map(x => sci(Rc(x, S), 4)).join(' + ')} = ${cs(R, 4)} ≈ ${c(cs(R, 3) + ' ' + KW)}`) }),
         fq.nombre('Calcule le flux thermique (3 chiffres significatifs).', 'Φ =', dT / R, 'W', { calc: true, rel: .015, affiche: fmt(r3(dT / R)),
           aussi: [{ valeur: -dT / R, note: noteFluxNeg('de l\'extérieur vers l\'intérieur', 'de l\'intérieur vers l\'extérieur') }],
           diag: v => cs_.some(x => proche(Math.abs(v), dT / Rc(x, S), .03)) ? 'Utilise la résistance <b>totale</b>.' : proche(Math.abs(v), Math.abs(ti + te) / R, .03) ? `ΔT = ${ti} − (${fmt(te)}) = ${dT} K.` : 'Φ = ΔT / R.',
-          solution: calc(`Φ = ${fr(dT, cs(R, 4))} ≈ ${c(fmt(r3(dT / R)) + ' W')}, de l'intérieur vers l'extérieur`) })] };
+          solution: calc(`Φ = ${fr(dT, cs(R, 4))} ≈ ${c(fmt(r3(dT / R)) + ' W')}, de l'intérieur vers l'extérieur`) })] };
   },
   function energie() {
     const [P, h] = hasard([[167, 0.5], [340, 2], [88, 24], [113, 10]]);

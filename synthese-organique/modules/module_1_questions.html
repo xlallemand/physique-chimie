@@ -57,7 +57,7 @@ function nLiquide() {
   return { theme: 'Liquide pur', enonce: `<p>${fmt(V, 1)}${NB}mL ${SOR.de(e.nom)} : ${rho}, M = ${fM(e.M)}${NB}${GMOL}.</p>`,
     parties: [num('Calcule la quantité de matière (3 chiffres significatifs).', 'n =', n, 'mol', {
       diag: v => (proche(v, V / e.M, .03) ? 'V × ρ oublié : calcule d\'abord la masse m = ρ × V.' : proche(v, n * 1000, .03) ? `ρ en ${GL} : V en litres.` : proche(v, n / 1000, .03) ? `ρ en ${GML} : V en mL.` : 'm = ρ × V, puis n = m / M.'),
-      solution: demo([gl ? `m = ${fmt(e.d * 1000)} × ${fmt(V / 1000)}` : `m = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${fmt(+m.toPrecision(4))}${NB}g`, `n = ${fr(fmt(+m.toPrecision(4)), fM(e.M))}`, `= ${cs(n, 3)}${NB}mol`]) })] };
+      solution: demo([gl ? `m = ${fmt(e.d * 1000)} × ${fmt(V / 1000)}` : `m = ${fmt(e.d)} × ${fmt(V, 1)}`, `= ${fmt(+m.toPrecision(4))}${NB}g`, `n = ${fr(fmt(+m.toPrecision(4)), fM(e.M))}`, `= ${cs(n, 3)}${NB}mol`]) })] };
 }
 function solution() {
   if (Math.random() < .5) {
@@ -81,7 +81,7 @@ function limitant() {
       solution: demo([`${fr("n(oléine)", "1")} = ${cs(nO, 2)}${NB}mol`, `${fr('n(HO<sup>−</sup>)', '3')} = ${cs(nH / 3, 3)}${NB}mol`, `> Le plus petit désigne le réactif limitant : ${lim === 'ol' ? 'l\'oléine' : 'les ions hydroxyde'}.`]) }),
       num('Quantité d\'ions oléate attendue (3 chiffres significatifs) :', 'n<sub>attendue</sub> =', 3 * Math.min(nO, nH / 3), 'mol', {
         diag: v => (proche(v, Math.min(nO, nH / 3), .03) ? 'Coefficient 3 de l\'ion oléate : n<sub>attendue</sub> = 3 x<sub>max</sub>.' : 'n<sub>attendue</sub> = 3 x<sub>max</sub>, avec x<sub>max</sub> donné par le réactif limitant.'),
-        solution: demo([`x<sub>max</sub> = ${fmt(+Math.min(nO, nH / 3).toPrecision(4))}${NB}mol`, `n<sub>attendue</sub> = 3 × ${fmt(+Math.min(nO, nH / 3).toPrecision(4))}`, `= ${cs(3 * Math.min(nO, nH / 3), 3)}${NB}mol`]) })] };
+        solution: demo([`x<sub>max</sub> = ${fmt(+Math.min(nO, nH / 3).toPrecision(4))}${NB}mol`, `n<sub>attendue</sub> = 3 × ${fmt(+Math.min(nO, nH / 3).toPrecision(4))}`, `= ${cs(3 * Math.min(nO, nH / 3), 3)}${NB}mol`]) })] };
 }
 function masseAttendue() {
   const e = hasard([E.aspirine, E.acetateIsoamyle, E.paracetamol, E.acetateButyle]), n = hasard([0.0362, 0.0275, 0.184, 0.158]), m = n * e.M;

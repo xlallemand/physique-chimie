@@ -56,9 +56,9 @@ function etape1(c_) {
       ${resolution({
         schema: schemaMvt(Object.assign({ angles: true }, DEMAR), { m: '800 kg', vA: '0 (démarre)', vB: '20 km/h', d: '12 m', Fm: '1,3 × 10<sup>3</sup> N', f: '?' }),
         ecA: ['> En A, la voiture démarre :', `${ECA} = 0 J`],
-        ecB: ['> En B :', `${ECB} = ½ m ${v2(vB)}`, `= ½ × 800 × (${fr('20', '3,6')})<sup>2</sup>`, '= 1,2346 × 10<sup>4</sup> J'],
+        ecB: ['> En B :', `${ECB} = ½ m ${v2(vB)}`, `= ½ × 800 × (${fr('20', '3,6')})<sup>2</sup>`, '= 1,2346 × 10<sup>4</sup> J'],
         travaux: travauxDemar('1,3 × 10<sup>3</sup>', '12', '1,56 × 10<sup>4</sup>'),
-        theoreme: [`${ECB} − ${ECA} = ${SW}`, '1,2346 × 10<sup>4</sup> − 0 = 0 + 0 + 1,56 × 10<sup>4</sup> − f × 12', '⟺ 12 f = 1,56 × 10<sup>4</sup> − 1,2346 × 10<sup>4</sup>', '= 3 254',
+        theoreme: [`${ECB} − ${ECA} = ${SW}`, '1,2346 × 10<sup>4</sup> − 0 = 0 + 0 + 1,56 × 10<sup>4</sup> − f × 12', '⟺ 12 f = 1,56 × 10<sup>4</sup> − 1,2346 × 10<sup>4</sup>', '= 3 254',
           `⟺ f = ${fr('3 254', '12')}`, `≈ ${c('271 N')}`],
         apres: '<p>Une différence est très sensible aux arrondis : garde E<sub>c</sub>(B) non arrondie dans la calculatrice.</p>',
       })}`, 'Exemple 5 (traité, classique du bac)'));

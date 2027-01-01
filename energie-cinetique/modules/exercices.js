@@ -269,10 +269,10 @@
         complete({
           schema: schemaMvt(Object.assign({ angles: true }, AVION), { m: '6,0 × 10<sup>4</sup> kg', vA: '0 m/s', vB: '270 km/h', d: '?', F: '2,4 × 10<sup>5</sup> N', f: '3,0 × 10<sup>4</sup> N' }),
           ecA: ['> En A, à l\'arrêt :', `${ECA} = 0 J`],
-          ecB: ['> En B, au décollage :', `${vB} = ${fr('270', '3,6')} = 75 m/s`, `${ECB} = ½ m ${v2(vB)}`, '= ½ × 6,0 × 10<sup>4</sup> × 75<sup>2</sup>', '= 1,6875 × 10<sup>8</sup> J'],
+          ecB: ['> En B, au décollage :', `${vB} = ${fr('270', '3,6')} = 75 m/s`, `${ECB} = ½ m ${v2(vB)}`, '= ½ × 6,0 × 10<sup>4</sup> × 75<sup>2</sup>', '= 1,6875 × 10<sup>8</sup> J'],
           travaux: [[`${W('P')} = 0 ; ${W('R')} = 0`, '> car ces forces sont ⊥ au déplacement'], [`${W('F')} = F × AB × cos 0°`, '= 2,4 × 10<sup>5</sup> × AB'],
             [`${W('f')} = f × AB × cos 180°`, '= −3,0 × 10<sup>4</sup> × AB']],
-          theoreme: [`${ECB} − ${ECA} = ${SW3}`, '1,6875 × 10<sup>8</sup> − 0 = 0 + 0 + 2,4 × 10<sup>5</sup> × AB − 3,0 × 10<sup>4</sup> × AB', '⟺ 1,6875 × 10<sup>8</sup> = 2,1 × 10<sup>5</sup> × AB',
+          theoreme: [`${ECB} − ${ECA} = ${SW3}`, '1,6875 × 10<sup>8</sup> − 0 = 0 + 0 + 2,4 × 10<sup>5</sup> × AB − 3,0 × 10<sup>4</sup> × AB', '⟺ 1,6875 × 10<sup>8</sup> = 2,1 × 10<sup>5</sup> × AB',
             `⟺ AB = ${fr('1,6875 × 10<sup>8</sup>', '2,1 × 10<sup>5</sup>')}`, `≈ ${c('804 m')}`],
           apres: '<p>1,69 × 10<sup>8</sup> J est la valeur arrondie : pour la suite, on garde 1,6875 × 10<sup>8</sup> J.</p>',
         }),

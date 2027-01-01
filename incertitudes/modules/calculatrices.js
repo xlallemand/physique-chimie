@@ -556,7 +556,7 @@
       p({ type: 'nombre', stat: true, q: `Quel est l'écart-type ${SIG} ? (Garde au moins 3 chiffres significatifs.)`, label: `${SIG} =`, valeur: st.s, unite: o.unite, rel: .015, affiche: INC.cs(st.s, 4), diag: v => diagSerie(st, 's', v, m()) },
         `<p>${SIG} = ${INC.cs(st.s, 4)} ${o.unite}</p>`),
       p({ type: 'nombre', calc: true, q: `Calcule l'incertitude-type de la moyenne, ${U}.`, label: `${U} =`, valeur: st.u, unite: o.unite, tol: Math.pow(10, -INC.decimales(st.u)) * .51 + st.u * .01, affiche: ecrireU(st.u), diag: v => diagSerie(st, 'u', v, m()) },
-        demo([`${U} = ${fr(SIG, rac('n'))}`, `= ${fr(INC.cs(st.s, 4), rac(st.n))}`, `= ${INC.cs(+st.s.toPrecision(4) / Math.sqrt(st.n), 4)} ${o.unite}`, '> 2 chiffres significatifs :', `${U} = ${ecrireU(st.u)} ${o.unite}`])),
+        demo([`${U} = ${fr(SIG, rac('n'))}`, `= ${fr(INC.cs(st.s, 4), rac(st.n))}`, `= ${INC.cs(+st.s.toPrecision(4) / Math.sqrt(st.n), 4)} ${o.unite}`, '> 2 chiffres significatifs :', `${U} = ${ecrireU(st.u)} ${o.unite}`])),
     ];
   }
 
