@@ -10,7 +10,7 @@
 //   - la présentation est dans comparateur-modele.html.
 'use strict';
 const path = require('path'), fs = require('fs'), { chromium } = require('playwright');
-const { RACINE, APPS, lire, relever } = require('./generer.js');
+const { DEPOT, RACINE, APPS, lire, relever } = require('./generer.js');
 const { ref } = require('./contenu.js'), { THEMES, ORDRE } = require('./comparateur-contenu.js');
 const NIV = ORDRE;                                // sec, pre, spe, sti
 
@@ -118,7 +118,7 @@ function paquet(adresse) {
 
   const json = JSON.stringify({ niv: NIV, themes, pages, fichiers }).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ' ');
   const theme = lire('assets/theme.css');
-  const html = lire('docs/outils/comparer-incertitudes/comparateur-modele.html').replace('/*THEME*/', () => theme).replace('/*DONNEES*/null', () => json);
-  fs.writeFileSync(path.join(RACINE, 'docs/comparateur-incertitudes.html'), html);
+  const html = lire('../docs/outils/comparer-incertitudes/comparateur-modele.html').replace('/*THEME*/', () => theme).replace('/*DONNEES*/null', () => json);
+  fs.writeFileSync(path.join(DEPOT, 'docs/comparateur-incertitudes.html'), html);
   console.log('docs/comparateur-incertitudes.html :', Math.round(html.length / 1024), 'Ko,', Object.keys(pages).length, 'pages,', themes.reduce((s, t) => s + t.l.length, 0), 'lignes de menu');
 })();

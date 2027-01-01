@@ -5,7 +5,7 @@
 # Usage : python3 generer.py
 import re, json, pathlib
 ici = pathlib.Path(__file__).parent
-racine = ici.parent.parent
+racine = ici.parent.parent / 'applications'
 
 # Seuils de fréquence, les mêmes qu'en TSpé (SEUIL_1A : définitions et formules de rang a)
 SEUIL_1A, SEUIL_2, SEUIL_3 = 0.15, 0.20, 0.08
@@ -33,7 +33,7 @@ for l in lignes('feuilles.txt'):
 for n, f in feuilles.items():
     assert (racine / f['app'] / 'index.html').exists(), f['app']
     ns = [x['n'] for x in f['feuille']]; assert len(ns) == len(set(ns)), n
-    # énoncé et correction à télécharger, chemins depuis la racine du dépôt
+    # énoncé et correction à télécharger, chemins depuis applications/
     f['pdf'], f['pdfCorrection'] = (f'exercices-sti2d/chap{n:02d}-{x}.pdf' for x in ('exercices', 'correction'))
     for x in (f['pdf'], f['pdfCorrection']): assert (racine / x).exists(), x
     if not f['page']: del f['page']; continue

@@ -1,6 +1,6 @@
 # Prompt : espaces insécables dans toutes les applications
 
-À exécuter sur le dépôt `applications-physique`. Lis d'abord `CLAUDE.md` et la charte (`docs/charte-applications.md`, §7 « Espaces insécables » et §10).
+À exécuter sur le dépôt `physique-chimie`. Lis d'abord `CLAUDE.md` et la charte (`docs/charte-applications.md`, §7 « Espaces insécables » et §10).
 
 ## 1. Objectif
 
@@ -24,7 +24,7 @@ Ne rien changer d'autre : ni le contenu, ni la présentation, ni le code.
 - La constante `SURVEILLANCE` du même fichier s'injecte dans un test Playwright pour contrôler aussi les messages qui n'apparaissent qu'après une réponse :
 
 ```js
-const { SURVEILLANCE, releve } = require('/home/user/applications-physique/docs/outils/verif-typo.js');
+const { SURVEILLANCE, releve } = require('/home/user/physique-chimie/docs/outils/verif-typo.js');
 await contexte.addInitScript(SURVEILLANCE);
 // … parcours de la page …
 console.log(await releve(page)); // [] si tout est correct

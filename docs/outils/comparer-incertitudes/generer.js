@@ -9,7 +9,7 @@
 //   - la présentation est dans modele.html.
 'use strict';
 const path = require('path'), fs = require('fs'), { chromium } = require('playwright');
-const RACINE = path.resolve(__dirname, '../../..');
+const DEPOT = path.resolve(__dirname, '../../..'), RACINE = path.join(DEPOT, 'applications');   // RACINE : dossier des applications
 const APPS = { spe: 'incertitudes', sti: 'incertitudes-sti2d', pre: 'incertitudes-1re', sec: 'incertitudes-2de' };
 const lire = f => fs.readFileSync(path.join(RACINE, f), 'utf8');
 
@@ -108,7 +108,7 @@ async function relever(nav, dossier, fichier, erreurs) {
   return r;
 }
 
-module.exports = { RACINE, APPS, lire, relever };   // réutilisés par comparateur.js
+module.exports = { DEPOT, RACINE, APPS, lire, relever };   // réutilisés par comparateur.js
 
 if (require.main === module) (async () => {
   const nav = await chromium.launch(), textes = {}, erreurs = [], file = [];
@@ -148,6 +148,6 @@ if (require.main === module) (async () => {
 
   const donnees = { date: new Date().toISOString().slice(0, 10), textes, fichiers, copies, ...contenu, LIGNES: contenu.LIGNES.map(l => ({ ...l, lien: l.lien && Object.fromEntries(Object.entries(l.lien).map(([a, x]) => [a, contenu.ref(x)[0]])), etapes: (l.etapes || []).map(e => { const r = { ...e }; Object.keys(APPS).forEach(a => { if (typeof e[a] === 'string') r[a] = contenu.ref(e[a]); }); return r; }) })) };
   const json = JSON.stringify(donnees).replace(/<\//g, '<\\/').replace(/<!--/g, '<\\!--');
-  fs.writeFileSync(path.join(RACINE, 'docs/comparaison-incertitudes.html'), lire('docs/outils/comparer-incertitudes/modele.html').replace('/*DONNEES*/null', () => json));
+  fs.writeFileSync(path.join(DEPOT, 'docs/comparaison-incertitudes.html'), lire('../docs/outils/comparer-incertitudes/modele.html').replace('/*DONNEES*/null', () => json));
   console.log('docs/comparaison-incertitudes.html :', Math.round(json.length / 1024), 'Ko de données,', contenu.LIGNES.length, 'lignes');
 })();

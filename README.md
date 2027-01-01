@@ -1,6 +1,6 @@
 <p align="center">
-  <a href="https://xlallemand.github.io/applications-physique/index.html">
-    <img src="assets/readme-bandeau.png" alt="Physique Chimie : ouvrir le site" width="100%">
+  <a href="https://xlallemand.github.io/physique-chimie/index.html">
+    <img src="applications/assets/readme-bandeau.png" alt="Physique Chimie : ouvrir le site" width="100%">
   </a>
 </p>
 

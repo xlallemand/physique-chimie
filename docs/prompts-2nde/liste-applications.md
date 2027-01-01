@@ -1,6 +1,6 @@
 # Applications de 2nde : liste à valider, puis un prompt par application
 
-Ce prompt se lance en deux étapes, dans une session cloud sur `xlallemand/applications-physique`.
+Ce prompt se lance en deux étapes, dans une session cloud sur `xlallemand/physique-chimie`.
 
 - **Étape 1** : écris seulement
   > Lis `docs/prompts-2nde/liste-applications.md` et exécute l'étape 1.
@@ -15,7 +15,7 @@ Ce prompt se lance en deux étapes, dans une session cloud sur `xlallemand/appli
 
 ## 0. Branche et dépôts
 
-- Travaille sur la branche `2nde` de `applications-physique` : `git fetch origin 2nde && git checkout 2nde`, puis pousse sur `2nde`. Si la session impose une autre branche, pars de `2nde`, pousse sur la branche imposée et signale-le dans le compte rendu.
+- Travaille sur la branche `2nde` de `physique-chimie` : `git fetch origin 2nde && git checkout 2nde`, puis pousse sur `2nde`. Si la session impose une autre branche, pars de `2nde`, pousse sur la branche imposée et signale-le dans le compte rendu.
 - Dépôt des cours `xlallemand/Cours-2nde` : s'il n'est pas dans la session, attache-le avec `add_repo` (lecture seule) et clone-le dans `/home/user/Cours-2nde`. **Ne le modifie jamais.**
 - Pas de pull request sans demande.
 
@@ -150,7 +150,7 @@ Lecture des fichiers (comme `docs/prompts-sti2d/00-commun.md` §1) :
 - `.docx` et `.pps` : `soffice --headless --convert-to pdf --outdir <scratchpad> "<fichier>"`, puis lis le PDF obtenu ;
 - texte tapé seul (programme, consignes) : `pdftotext -layout`, bien moins cher.
 
-### Dépôt `applications-physique`
+### Dépôt `physique-chimie`
 
 | Fichier | Pour |
 |---|---|
@@ -238,7 +238,7 @@ Entrée : les retours collés par l'enseignant (format du §4.4). Si un retour e
 
 **`00-commun.md`** : instructions communes à toutes les applications de 2nde, sur le modèle de `docs/prompts-sti2d/00-commun.md`, adaptées :
 - sources : `Cours-2nde` en lecture seule (`add_repo`, chemin du clone), façons de lire PDF, `.docx` et `.pps` ;
-- à lire dans `applications-physique` : `CLAUDE.md`, la charte en entier, les applications de référence ;
+- à lire dans `physique-chimie` : `CLAUDE.md`, la charte en entier, les applications de référence ;
 - structure : dossier, préfixe, `modules/`, `PLAN` et `SOM`, pages de type `simulation` (▸) et `entrainement` ou `questions` ; **pas de cours ni de fiche** ; rappels courts ; accueil en lignes dépliables ; portail `APPS` avec `niv: ['2de']` ; `AVANCEMENT` de `assets/avancement.js` ; dessin d'en-tête (`assets/hero.js`) ;
 - interactions : `assets/dragdrop.js`, cibles tactiles, boutons fléchés en complément du glisser (charte §6 « Manipulation directe »), rien qui dépende du survol, animations avec lecture, pause, vitesse et respect de `prefers-reduced-motion` ;
 - retours à l'élève : diagnostics ciblés plutôt qu'un simple « faux » ; série notée sur 20 pour chaque entraînement ;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Incertitudes : comparer les 4 applications</title>
 <!-- Page produite par docs/outils/comparer-incertitudes/generer.js : ne pas la modifier à la main. -->
-<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../applications/assets/theme.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; line-height: 1.45; font-size: 15px; background: var(--paper); }
@@ -151,7 +151,7 @@ function nomPage(p) {
   const quoi = { cours: 'cours', questions: 'questions', calculatrice: 'ma calculatrice', tableur: 'tableur', simulation: 'simulateur', outil: 'outil' }[m[3]] || 'exercices';
   return `M${m[1]} · ${quoi}${m[2] ? ` ${m[1]}${m[2]}` : ''}`;
 }
-const lienPage = (a, p) => `<a href="../${p === 'repeter-mesure' ? `${p}/index` : `${DOSSIER[a]}/modules/${p}`}.html" target="_blank">${nomPage(p)}</a>`;
+const lienPage = (a, p) => `<a href="../applications/${p === 'repeter-mesure' ? `${p}/index` : `${DOSSIER[a]}/modules/${p}`}.html" target="_blank">${nomPage(p)}</a>`;
 // lignes de texte d'un passage : cours, puis « À toi »
 function texte(e, a) {
   const r = e[a]; if (!r) return null;

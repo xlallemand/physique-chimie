@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Fabrique les feuilles d'exercices et les corrections STI2D en PDF (dossier exercices-sti2d/ à la racine du dépôt),
+# Fabrique les feuilles d'exercices et les corrections STI2D en PDF (dossier applications/exercices-sti2d/),
 # à partir des sources des fichiers Word : Cours-TSTI2D, TSTI2D/Exercices-progressifs/_sources.
 # Même mise en page que les fichiers Word ; un seul endroit à modifier pour les deux : chapitres/chapNN.txt.
 # Usage : python3 feuilles-pdf.py CHEMIN/Cours-TSTI2D            tous les chapitres
@@ -9,7 +9,7 @@
 import sys, os, re, html, base64, pathlib, subprocess, json, tempfile
 sys.dont_write_bytecode = True
 ici = pathlib.Path(__file__).resolve().parent
-sortie = ici.parent.parent / 'exercices-sti2d'
+sortie = ici.parent.parent / 'applications/exercices-sti2d'
 sources = pathlib.Path(sys.argv[1]).resolve() / 'TSTI2D/Exercices-progressifs/_sources'
 sys.path.insert(0, str(sources))
 import generer as G, equations as E, dessin as D

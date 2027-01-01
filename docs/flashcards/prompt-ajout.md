@@ -1,6 +1,6 @@
 # Prompt : ajouter ou modifier des flashcards d'une application
 
-À donner à une nouvelle session, sur le dépôt `xlallemand/applications-physique`, branche `flashcard`, après avoir rempli le bloc ci-dessous.
+À donner à une nouvelle session, sur le dépôt `xlallemand/physique-chimie`, branche `flashcard`, après avoir rempli le bloc ci-dessous.
 
 Ce prompt fait **les changements que l'enseignant demande**, et seulement eux, sur les flashcards d'une application : ajouter des cartes, modifier ou supprimer des cartes existantes, changer les prérequis d'un paquet. L'application peut déjà avoir des flashcards en place, ou pas encore. Le prompt suit les règles de [`prompt-generation.md`](prompt-generation.md) (écriture, types, figures, identifiants, mise en place, vérifications) et utilise le même outil de relecture (`docs/flashcards/relecture/`).
 

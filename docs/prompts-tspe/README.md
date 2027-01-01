@@ -4,7 +4,7 @@ Un fichier par chapitre (`chapitre-NN.md`, NN = numéro du dossier du cours dans
 
 ## Utilisation
 
-1. Ouvre une session cloud sur `applications-physique`, avec le dépôt privé `xlallemand/Cours-TSpe` (sinon la session l'ajoute elle-même avec `add_repo`, comme le dit `00-commun.md`).
+1. Ouvre une session cloud sur `physique-chimie`, avec le dépôt privé `xlallemand/Cours-TSpe` (sinon la session l'ajoute elle-même avec `add_repo`, comme le dit `00-commun.md`).
 2. Écris seulement :
    > Lis `docs/prompts-tspe/chapitre-NN.md` et exécute-le.
 

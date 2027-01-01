@@ -31,7 +31,7 @@
       <span class="au-eti">${p.id}</span><span class="au-eti type">${p.type}</span><span class="au-eti ${p.prio}">Priorité ${p.prio}</span><span class="au-eti">Coût ${p.cout}</span>
       <h2>${p.t}</h2><p><span class="au-lab">Constat.</span> ${p.constat}</p><p><span class="au-lab">Proposition.</span> ${p.prop}</p>${p.fait ? `<p><span class="au-lab">Résultat.</span> ${p.fait}</p>` : ''}
       ${p.avant || p.apres ? `<div class="au-figs">${fig(p.avant, 'Avant')}${fig(p.apres, 'Après')}</div>` : ''}
-      <p class="au-ou">${p.ou}${p.page ? ` · <a href="../../../${A.dossier}/${p.page}" target="_blank" rel="noopener">ouvrir la page ↗</a>` : ''}${p.commit ? p.commit.split(' ').map(c => ` · <a href="https://github.com/xlallemand/applications-physique/commit/${c}" target="_blank" rel="noopener">commit ${c}</a>`).join('') : ''}</p>
+      <p class="au-ou">${p.ou}${p.page ? ` · <a href="../../../applications/${A.dossier}/${p.page}" target="_blank" rel="noopener">ouvrir la page ↗</a>` : ''}${p.commit ? p.commit.split(' ').map(c => ` · <a href="https://github.com/xlallemand/physique-chimie/commit/${c}" target="_blank" rel="noopener">commit ${c}</a>`).join('') : ''}</p>
       ${dejaDit(p)}${clos(p) ? '' : `<div class="au-choix" role="group" aria-label="Choix pour ${p.id}">${CHOIX.map(c => `<button type="button" data-c="${c[0]}">${c[1]}</button>`).join('')}</div>
       <textarea aria-label="Commentaire pour ${p.id}" placeholder="Commentaire, modification souhaitée…"></textarea>`}</article>`).join('')}
     <div class="au-barre"><span data-a="compte" aria-live="polite"></span><button type="button" class="principal" data-a="copier">Copier mes choix</button></div>`;
@@ -66,7 +66,7 @@
   function texte() {
     // la deuxième ligne permet de coller le texte dans n'importe quelle session, sans rien ajouter
     const l = [`Audit ${A.dossier} : ${A.phase ? 'mes choix après modification' : 'mes choix'}`,
-      `(Dépôt xlallemand/applications-physique, branche ${A.branche || 'TSpe'}, travaille et pousse dessus : lis docs/${SERIE}/METHODE.md, enregistre ces choix puis applique-les.)`];
+      `(Dépôt xlallemand/physique-chimie, branche ${A.branche || 'TSpe'}, travaille et pousse dessus : lis docs/${SERIE}/METHODE.md, enregistre ces choix puis applique-les.)`];
     props.forEach(p => { const e = etat[p.id] || {}; if (e.c || e.m) l.push(`${p.id} : ${e.c ? e.c.toUpperCase() : 'SANS CHOIX'}${e.m ? ' ; ' + e.m.replace(/\s*\n\s*/g, ' / ') : ''}`); });
     return l.join('\n');
   }

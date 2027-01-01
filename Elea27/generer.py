@@ -23,15 +23,16 @@ from outil import mbz, mobile, paquet, plan, procedure  # noqa: E402
 
 ELEA = Path(__file__).resolve().parent
 DEPOT = ELEA.parent
+APPLIS = DEPOT / 'applications'                 # applications et fichiers communs (assets/)
 
 
 def generer(appli):
     if appli in mobile.MOBILES:                      # application mobile : une activité, réglée par le professeur dans Éléa
-        mobile.generer(DEPOT, ELEA, appli, mbz, procedure.ecrire_mobile)
+        mobile.generer(APPLIS, ELEA, appli, mbz, procedure.ecrire_mobile)
         return
-    app = plan.lire_application(DEPOT, appli)
+    app = plan.lire_application(APPLIS, appli)
     sections, acts = plan.activites(app)
-    communs, alertes = paquet.fichiers_communs(DEPOT, appli, ELEA / 'commun')
+    communs, alertes = paquet.fichiers_communs(APPLIS, appli, ELEA / 'commun')
 
     sortie = ELEA / appli
     (sortie / 'scorm').mkdir(parents=True, exist_ok=True)

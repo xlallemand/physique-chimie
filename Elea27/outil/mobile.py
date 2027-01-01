@@ -205,7 +205,7 @@ def generer(depot, elea, appli, mbz, procedure_mobile):
     classes = [c for c, _ in cfg['classes']]
     par_classe = [(nom, [c for c in cfg['comps'] if classes.index(c['classe']) <= k]) for k, (_, nom) in enumerate(cfg['classes'])]
     print(f"{titre} : {', '.join(f'{len(l)} compétences ({nom})' for nom, l in par_classe)}, {len(cfg['succes'])} succès → "
-          f"{fichier_mbz.relative_to(depot)} ({fichier_mbz.stat().st_size // 1024} Ko)")
+          f"{fichier_mbz.relative_to(elea.parent)} ({fichier_mbz.stat().st_size // 1024} Ko)")
     for alerte in alertes:
         print('  attention :', alerte)
     procedure_mobile(sortie / 'PROCEDURE.md', appli, titre, cfg, par_classe, MOBILES[appli]['procedure'])

@@ -8,7 +8,7 @@ SEUIL_1A = 0.15   # définition ou formule : 1a si elle atteint ce seuil, sinon 
 SEUIL_2 = 0.20    # autre compétence : niveau 2 à partir de ce seuil
 SEUIL_3 = 0.08    # niveau 3 à partir de ce seuil, sinon niveau 4
 ici = pathlib.Path(__file__).parent
-depot = ici.parents[1]
+depot = ici.parents[1] / 'applications'
 # --- feuilles d'exercices : { chapitre : { app, page, feuille : [{ n, titre, ids, hors }], bac } } et { compétence : [numéros] } ---
 feuilles, liens = {}, {}
 for l in (ici / 'feuilles.txt').read_text(encoding='utf-8').splitlines():

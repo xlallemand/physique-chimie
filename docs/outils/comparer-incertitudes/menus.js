@@ -8,7 +8,7 @@
 //   - la présentation est dans menus-modele.html.
 'use strict';
 const path = require('path'), fs = require('fs'), { chromium } = require('playwright');
-const { RACINE, APPS, lire } = require('./generer.js');
+const { DEPOT, RACINE, APPS, lire } = require('./generer.js');
 const { ref } = require('./contenu.js'), { THEMES, ORDRE } = require('./comparateur-contenu.js');
 const NIV = ORDRE;                                // sec, pre, spe, sti
 
@@ -62,7 +62,7 @@ const NIV = ORDRE;                                // sec, pre, spe, sti
   });
 
   const json = JSON.stringify({ menus, liens }).replace(/</g, '\\u003c');
-  const html = lire('docs/outils/comparer-incertitudes/menus-modele.html').replace('/*THEME*/', () => lire('assets/theme.css')).replace('/*DONNEES*/null', () => json);
-  fs.writeFileSync(path.join(RACINE, 'docs/comparateur-menus-incertitudes.html'), html);
+  const html = lire('../docs/outils/comparer-incertitudes/menus-modele.html').replace('/*THEME*/', () => lire('assets/theme.css')).replace('/*DONNEES*/null', () => json);
+  fs.writeFileSync(path.join(DEPOT, 'docs/comparateur-menus-incertitudes.html'), html);
   console.log('docs/comparateur-menus-incertitudes.html :', Math.round(html.length / 1024), 'Ko,', l.length, 'pages,', liens.length, 'liens');
 })();

@@ -7,7 +7,7 @@
   'use strict';
   const S = window.SUIVI, zone = document.getElementById('app');
   const NOMS = { 'a-auditer': 'À auditer', 'audit-en-cours': 'Audit commencé', 'choix': 'À toi : choix à faire', 'a-appliquer': 'Modifications à faire', 'a-verifier': 'À toi : avant/après à valider', 'termine': 'Terminé' };
-  const DEBUT = `Dépôt xlallemand/applications-physique, branche ${S.branche} (travaille et pousse dessus). Lis docs/${S.serie || 'audit'}/METHODE.md, `;
+  const DEBUT = `Dépôt xlallemand/physique-chimie, branche ${S.branche} (travaille et pousse dessus). Lis docs/${S.serie || 'audit'}/METHODE.md, `;
   const par = e => S.apps.filter(a => a.etape === e), noms = l => l.map(a => a.dossier).join(', ');
   const lot = par('a-auditer').slice(0, S.lot), appliquer = par('a-appliquer'), cours = par('audit-en-cours'), toi = par('choix').concat(par('a-verifier'));
   // même ordre que docs/outils/audit/suivi.py
