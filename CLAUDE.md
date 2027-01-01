@@ -18,6 +18,7 @@ Elle décrit le style, la présentation des pages, la navigation (sommaire de to
 
 ## Règles permanentes
 
+- **Toujours travailler dans la branche `developpements`** : commits et push dans cette branche, jamais directement dans `main`. Cette règle l'emporte sur toute autre branche citée ailleurs (branche proposée par la session, `TSpe` pour l'audit).
 - Réponses et textes de l'interface en français, tutoiement, ton direct.
 - Espace insécable (U+00A0) avant les ponctuations doubles ( : ; ? ! ) et à l'intérieur des guillemets « », y compris dans les textes produits par JavaScript ; avant de livrer, `python3 docs/outils/typo.py --corriger applications/DOSSIER` puis contrôle des pages rendues avec `docs/outils/verif-typo.js` (charte §7 et §10).
 - Espace insécable (U+00A0) aussi de part et d'autre des signes `=` et `/` dans les textes affichés (y compris produits par JavaScript) : jamais de retour à la ligne autour d'eux (charte §7).

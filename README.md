@@ -33,9 +33,21 @@ Des cours et des applications pour la Physique et la Chimie au lycée, de la sec
 
 ### Révisions
 
+#### Flashcards
+
 - À la fin d'un cours, ranger ses flashcards dans la boîte de révision.
-- Les cartes reviennent au bon moment (1, 2, 4, 7, 14, 30 puis 60 jours) : une carte sue revient plus tard, une carte ratée revient plus vite.
-- Le bouton « Révisions » indique le nombre de cartes à revoir aujourd'hui.
+- Les cartes reviennent au bon moment (1, 2, 4, 7, 14, 30 puis 60 jours) : une carte sue revient plus tard, une carte ratée revient plus vite.
+- Le bouton « Révisions » indique le nombre de cartes à revoir aujourd'hui.
+
+#### Parcours de travail
+
+- Un parcours par chapitre en Tle spé et en Tle STI2D : le lien se trouve sous le titre du chapitre, dans l'onglet de la classe.
+- Il rassemble les compétences du chapitre, de l'indispensable à « aller plus loin ». Pour chacune : la page du cours, les exercices de la feuille, une question « Vérifie-toi » et la page du site à retravailler.
+- Trois façons de travailler, avec le même suivi :
+  - **Feuille de route** : toutes les compétences du chapitre, par paliers ;
+  - **Guide-moi** : quelques questions, puis une séance adaptée au temps disponible ;
+  - **Mon programme** : trier les compétences, composer son programme, le faire vérifier, puis le suivre.
+- L'élève note chaque compétence (à travailler, presque, acquis). La fréquence de la compétence au bac s'affiche d'un clic.
 
 ### Applications pour smartphone
 
