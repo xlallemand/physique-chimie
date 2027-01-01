@@ -276,6 +276,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ox-rxo-fl { font-size: 1.5rem; font-weight: 800; color: var(--ink); padding: 0 2px; }
 .ox-rxo-fact { font-size: 1.3rem; font-weight: 800; color: var(--accent-ink); white-space: nowrap; }
 .ox-rxo-mult { display: inline-flex; align-items: center; gap: 4px; }
+.ox-rxo-mult .er-sel-off button { display: none; }   /* multiplicateur pas encore (ou plus) réglable : pas de vide à la place des flèches */
 .ox-rxo-x { font-size: 1.3rem; font-weight: 800; color: var(--ink); }
 .ox-rxo .ox-terme { padding: 2px 4px 2px 2px; border-radius: 12px; gap: 1px; }
 .ox-rxo .ox-f { font-size: 1.2rem; padding: 2px 3px; }

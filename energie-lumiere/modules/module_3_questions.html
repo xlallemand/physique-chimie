@@ -147,7 +147,7 @@ function qTransition() {
         solution: calc(`ΔE = ${f2(haut)} − (${f2(bas)}) = ${c(f2(dE) + ' eV')}`) }),
       fq.nombre('b) Calcule la longueur d\'onde du photon émis, en nm (3 chiffres significatifs).', 'λ =', nm, 'nm', { calc: true, signe: false, rel: .012, cs: 3,
         diag: v => (pr(v, lam) ? 'Ton résultat est en mètres : 1 m = 10<sup>9</sup> nm.' : pr(v, H * C / dE) || pr(v, H * C / dE * 1e9) ? 'Convertis d\'abord ΔE en joules (× 1,602 × 10<sup>−19</sup>).' : pr(v, dE * EV / H) ? 'Ça, c\'est la fréquence ; λ = c / f = h × c / ΔE.' : 'ΔE en J, puis λ = h × c / ΔE, puis en nm.'),
-        solution: calc(`ΔE = ${f2(dE)} × 1,602 × 10<sup>−19</sup> ≈ ${sci(dE * EV, 4)} J`) + calc(`λ = ${fr('h × c', 'ΔE')} = ${fr(HV + ' × ' + CV, sci(dE * EV, 4))} ≈ ${sci(lam, 3)} m = ${c(cs(nm, 3) + ' nm')}`) }),
+        solution: calc(`ΔE = ${f2(dE)} × 1,602 × 10<sup>−19</sup> ≈ ${sci(dE * EV, 4)} J`) + calc(`λ = ${fr('h × c', 'ΔE')} = ${fr(HV + ' × ' + CV, sci(dE * EV, 4))} ≈ ${sci(lam, 3)} m = ${c(cs(nm, 3) + ' nm')}`) }),
       fq.choix('c) À quel domaine appartient ce photon ?', optionsDomaine(), d, { melanger: false, indices: indicesDomaine(lam, cs(nm, 3) + ' nm'),
         indice: 'Visible : de 400 nm à 800 nm ; en dessous, ultraviolet ; au-dessus, infrarouge.',
         solution: `<p>${cs(nm, 3)} nm : ${d === 'visible' ? `lumière visible (${nomCouleur(nm)})` : NOMS_DOM[d]}.</p>` })] };

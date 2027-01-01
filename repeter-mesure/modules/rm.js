@@ -190,14 +190,19 @@
     if (e.n && e.n < N_MIN) h += `<circle cx="${f1(X(e.L[e.n - 1]))}" cy="${f1(base)}" r="4.5" fill="${COUL.x}"/>`;
     if (pret()) {
       // 2 u de chaque côté de la moyenne : une mesure (bleu), la moyenne (noir)
-      [[base + 43, e.st.s, 'une mesure', S.gr, COUL.x, COUL.bande], [base + 71, e.st.u, 'la moyenne', S.moy, ENCRE, '#c9cacd']].forEach(([y, u, nom, gr, coul, fond]) => {
-        const m = X(e.st.moy), a = Math.max(2, X(e.st.moy - 2 * u)), b = Math.min(W - 2, X(e.st.moy + 2 * u)), court = b - a < 12;
+      const barres = [[base + 43, e.st.s, 'une mesure', S.gr, COUL.x, COUL.bande], [base + 71, e.st.u, 'la moyenne', S.moy, ENCRE, '#c9cacd']].map(([y, u, nom, gr, coul, fond]) => {
+        // légende à droite de la barre, sans toucher le trait de la valeur de référence
+        const b = Math.min(W - 2, X(e.st.moy + 2 * u)), xr = X(S.ref), t = `2 u(${gr}) de chaque côté`, lt = t.length * 6.2;
+        let x = b + 8; if (xr > b - 2 && xr < x + (W - b > lt + 10 ? lt : 40)) x = xr + 8;
+        return { y, u, nom, gr, coul, fond, b, t, x, tient: W - x > lt + 2 };
+      });
+      // même écriture sur les deux barres : en entier seulement si les deux tiennent
+      const entier = barres.every(x => x.tient);
+      barres.forEach(({ y, u, nom, gr, coul, fond, b, t, x }) => {
+        const m = X(e.st.moy), a = Math.max(2, X(e.st.moy - 2 * u)), court = b - a < 12;
         h += `<rect x="${f1(a)}" y="${f1(y - 9)}" width="${f1(Math.max(1.5, b - a))}" height="18" fill="${fond}"/><path d="M${f1(a)},${f1(y - 9)} v18 M${f1(b)},${f1(y - 9)} v18${court ? '' : ` M${f1(a)},${f1(y)} H${f1(b)}`}" stroke="${coul}" stroke-width="2" fill="none"/>${court ? '' : `<circle cx="${f1(m)}" cy="${f1(y)}" r="4" fill="${coul}"/>`}`;
         h += halo(4, y + 4, nom, { t: 12, g: 800, c: coul });
-        // « 2 u » à droite de la barre, sans toucher le trait de la valeur de référence
-        const xr = X(S.ref), t = `2 u(${gr}) de chaque côté`, lt = t.length * 6.2, long = W - b > lt + 10;
-        let x = b + 8; if (xr > b - 2 && xr < x + (long ? lt : 40)) x = xr + 8;
-        h += halo(x, y + 4, W - x > lt + 2 ? t : `2 u(${gr})`, { t: 12, g: 700, c: coul });
+        h += halo(x, y + 4, entier ? t : `2 u(${gr})`, { t: 12, g: 700, c: coul });
       });
     }
     poser(c, W, H, h, `Histogramme de ${fmt(e.n)} mesures${pret() ? `. Une mesure : 2 u(${S.gr}) de chaque côté de la moyenne ; la moyenne : 2 u(${S.moy}) de chaque côté` : ''}`);

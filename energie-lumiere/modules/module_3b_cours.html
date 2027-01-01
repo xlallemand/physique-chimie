@@ -140,7 +140,7 @@ function etape4(c_) {
       <div class="cle"><p><b class="cle-titre">Méthode.</b> 1. ΔE = E<sub>haut</sub> − E<sub>bas</sub> (positif, en eV) ; 2. ΔE en J (× 1,602 × 10<sup>−19</sup>) ; 3. λ = ${fr('h × c', 'ΔE')} (ou f = ΔE / h) ; 4. le domaine.</p></div>
     </div>
     ${exemple(`<p>Hydrogène, de E<sub>3</sub> = −1,51 eV à E<sub>2</sub> = −3,40 eV :</p>
-      ${calc('ΔE = −1,51 − (−3,40) = 1,89 eV = 1,89 × 1,602 × 10<sup>−19</sup> ≈ 3,028 × 10<sup>−19</sup> J')}
+      ${calc('ΔE = −1,51 − (−3,40) = 1,89 eV = 1,89 × 1,602 × 10<sup>−19</sup> ≈ 3,028 × 10<sup>−19</sup> J')}
       ${calc(`λ = ${fr('h × c', 'ΔE')} = ${fr(HV + ' × ' + CV, '3,028 × 10<sup>−19</sup>')} ≈ ${c('6,57 × 10<sup>−7</sup> m = 657 nm')} : rouge`)}`)}`);
   const dE = 10.2, J = dE * EV, lam = H * C / J;
   c_.aToi(carte, [
