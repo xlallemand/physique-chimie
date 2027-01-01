@@ -1,6 +1,6 @@
 /* ============================================================
    Outil de relecture des flashcards (enseignant) : docs/flashcards/relecture/relecture.js
-   Repris de la maquette validée (docs/flashcards/maquettes/relecture.html).
+   Repris de la maquette validée.
    Couleurs uniquement via les variables de assets/theme.css.
    ============================================================ */
 .rl-onglets { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }

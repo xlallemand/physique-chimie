@@ -1,6 +1,6 @@
 /* ============================================================
    Outil de relecture des flashcards, pour l'enseignant
-   (voir docs/flashcards/prompt-generation.md ; maquette validée : docs/flashcards/maquettes/relecture.html)
+   (voir docs/flashcards/prompt-generation.md)
 
    Page d'une application : docs/flashcards/<dossier>/relecture.html (copie de modele.html),
    qui charge le thème, assets/revisions.js et revisions.css (les cartes s'affichent

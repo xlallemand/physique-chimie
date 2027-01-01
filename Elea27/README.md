@@ -11,7 +11,7 @@ Ce document garde les choix, les méthodes et l'état d'avancement pour reprendr
 | Étape | État |
 |---|---|
 | 1. Étude des possibilités (§2 à §4) | faite ; montage **C** et outil **Python** validés par l'enseignant |
-| 2. Premier essai léger avec `conversions/` (sans outil automatique) | fait : `conversions-essai/`, testé sur un Moodle 4.5 local (§7) |
+| 2. Premier essai léger avec `conversions/` (sans outil automatique) | fait : essai retiré depuis, remplacé par `conversions/`, testé sur un Moodle 4.5 local (§7) |
 | 3. Validation de l'import sur Éléa par l'enseignant | **validée** (12/10/2026) : restauration du `.mbz` réussie, notes remontées dans Éléa |
 | 4. Outil local `generer.py` (§6) | fait : Conversions complète et pH générés, testés sur Moodle 4.5 local (§7) ; **en attente de validation sur Éléa** |
 | 5. Autres applications | à faire après l'étape 4 (§8) |
@@ -142,7 +142,6 @@ Elea27/
     <appli>.mbz                   parcours complet à restaurer
     scorm/<appli>-NN-<page>.zip   un paquet par activité (mises à jour, secours)
     PROCEDURE.md                  contenu, import, vérifications, mise à jour
-  conversions-essai/              premier essai validé sur Éléa (archive, figé ; remplacé par conversions/)
   test-moodle/                    scripts de test sur un Moodle local (§7)
 ```
 

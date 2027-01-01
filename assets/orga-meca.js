@@ -2,7 +2,7 @@
    MECA : mécanismes réactionnels et flèches courbes
    Extension de l'outil partagé ORGA (molécules organiques), créée par l'application
    « Cinétique chimique » (docs/prompts-tspe/chapitre-15.md) à partir des maquettes
-   validées par le professeur (docs/cinetique-chimique/maquettes/ : A et C retenues).
+   validées par le professeur (A et C retenues).
    Fichier indépendant, chargé après assets/orga.js et assets/orga-dessin.js quand ils
    sont présents (il n'en modifie rien : nomenclature/, lewis/ et nomenclature-1re/
    sont inchangées) ; il s'inscrit aussi dans ORGA.meca. Styles : assets/orga-meca.css

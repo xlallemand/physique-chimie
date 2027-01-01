@@ -18,7 +18,7 @@
   try { etat = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { /* stockage indisponible */ }
   const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* idem */ } };
   const CHOIX = [['valider', 'Valider'], ['modifier', 'Modifier'], ['refuser', 'Refuser']];
-  const fig = (src, t) => src ? `<figure><figcaption>${t}</figcaption><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Capture ${t.toLowerCase()}" loading="lazy"></a></figure>` : '';
+  const fig = (src, t) => src ? `<figure><figcaption>${t}</figcaption><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Capture ${t.toLowerCase()}" loading="lazy" onerror="this.closest('figure').remove()"></a></figure>` : '';
   // second tour : une proposition refusée au premier, ou dont le résultat est validé, n'attend plus de choix
   const clos = p => !!A.phase && (p.choix === 'refuser' || (p.choix2 === 'valider' && !p.commentaire2)), props = A.props.filter(p => !clos(p));
   const dit = (c, m, t) => c ? `<p class="au-ou"><b>${t}</b> ${{ valider: 'validée', modifier: 'à modifier', refuser: 'refusée' }[c]}${m ? ` (${m.replace(/</g, '&lt;')})` : ''}</p>` : '';

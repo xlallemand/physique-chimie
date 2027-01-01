@@ -2,7 +2,7 @@
 
 À donner à une nouvelle session, sur le dépôt `xlallemand/applications-physique`, en remplaçant **`<dossier>`** par le dossier de l'application (sa valeur `dossier` dans `APPS` du portail, par exemple `changements-etat`).
 
-Prérequis : le système de révision existe (prompt [`prompt-mise-en-oeuvre.md`](prompt-mise-en-oeuvre.md) : `assets/revisions.js`, page `revisions.html`, outil `docs/flashcards/relecture/`).
+Prérequis : le système de révision existe (`assets/revisions.js`, page `revisions.html`, outil `docs/flashcards/relecture/`).
 
 ---
 
@@ -24,7 +24,7 @@ L'enseignant valide dans une **page de relecture** (`docs/flashcards/<dossier>/r
 
 1. `CLAUDE.md`, puis `docs/charte-applications.md` : la section **« Flashcards »** en entier, et §7 (écriture scientifique).
 2. `assets/revisions.js` : format des cartes (`REV.paquets`), types, classes utilisables dans les cartes.
-3. Un fichier de cartes déjà en place (`changements-etat/modules/flashcards.js`) et `docs/flashcards/maquettes/types.html` (un exemple de chaque type).
+3. Un fichier de cartes déjà en place (`changements-etat/modules/flashcards.js`) et l'en-tête de `assets/revisions.js` (format des cartes).
 4. L'outil de relecture : `docs/flashcards/relecture/` (`modele.html`, format de `donnees.js`).
 5. L'application `<dossier>`, dans cet ordre, en notant au fur et à mesure (lis chaque fichier une seule fois) :
    - le `PLAN` (dans `modules/<pref>.js`) : modules, cours et sous-modules, clés des pages ;

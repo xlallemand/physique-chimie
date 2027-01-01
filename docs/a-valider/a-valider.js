@@ -27,7 +27,7 @@
   const typo = t => t && t.replace(/(\S) (?=[:;!?](?:[\s<]|$))/g, '$1' + nb).replace(/« /g, '«' + nb).replace(/ »/g, nb + '»').replace(/ ([=/≈]) (?![^<]*>)/g, nb + '$1' + nb);
   P.forEach(p => { ['t', 'constat', 'prop', 'fait', 'ou', 'depuis', 'commentaire'].forEach(k => { p[k] = typo(p[k]); }); });
   const net = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const fig = (src, t) => src ? `<figure><figcaption>${t}</figcaption><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Capture ${t.toLowerCase()}" loading="lazy"></a></figure>` : '';
+  const fig = (src, t) => src ? `<figure><figcaption>${t}</figcaption><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Capture ${t.toLowerCase()}" loading="lazy" onerror="this.closest('figure').remove()"></a></figure>` : '';
   const nR = P.filter(p => p.tour === 'resultat').length, nC = P.length - nR;
   const options = l => l.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
   zone.innerHTML = `<h1>Audits${nb}: tout ce qui reste à valider</h1>

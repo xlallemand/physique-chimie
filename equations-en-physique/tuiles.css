@@ -1,6 +1,6 @@
 /* ============================================================
    Équations en physique : visuel commun des éléments (tuiles) des
-   éditeurs d'équation (maquette docs/maquettes/equations-effacer.html).
+   éditeurs d'équation.
    Chargé après le <style> de chaque page de module : remplace le visuel
    des tuiles, des cases, de la réserve et du fantôme de glisser.
    Comportement associé : tuiles.js. Couleurs : variables de assets/theme.css.

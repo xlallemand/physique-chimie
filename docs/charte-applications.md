@@ -492,18 +492,16 @@ Limite connue : Safari iOS n'est pas testable dans cet environnement ; le dire e
 | Exemple de cours, de série, de fiche | `module_1_cours.html`, `module_1_questions.html`, `fiche_1.html` |
 | Accueil de l'application | `cinematique/index.html` |
 | Dessins d'en-tête | `assets/hero.js` |
-| Molécules organiques (moteur partagé `ORGA`) : modèle, nomenclature, rendu des trois écritures, éditeur (glisser), conversion, outils (entourer, nommer avec aides, dessiner à partir du nom), bulles d'aide ⓘ | `assets/orga.js`, `assets/orga-dessin.js`, `assets/orga.css` ; maquettes `docs/orga/maquettes/` ; application de référence `nomenclature/` |
+| Molécules organiques (moteur partagé `ORGA`) : modèle, nomenclature, rendu des trois écritures, éditeur (glisser), conversion, outils (entourer, nommer avec aides, dessiner à partir du nom), bulles d'aide ⓘ | `assets/orga.js`, `assets/orga-dessin.js`, `assets/orga.css` ; application de référence `nomenclature/` |
 | Portail (liste des applications, tri par domaine, niveau et type, recherche) | `index.html` (racine) : `DOMAINES`, `NIVEAUX`, `APPS` (avec `mots`), `TYPES`, `IDEES` |
 | Progressions du portail (chapitres de chaque niveau, simulateurs liés) | `index.html` (racine) : `PROGRESSIONS`, `SIMULATEURS` |
 | Index de recherche du portail (modules et pages de toutes les applications, type de chaque page) | `assets/recherche-index.js`, généré par `docs/outils/index-recherche.py` (règles de type et `EXCEPTIONS`) |
-| Maquette validée de la recherche et des pastilles de type | `docs/maquettes/recherche-et-types.html` |
 | Avancement x/y de chaque application sur le portail | `assets/avancement.js` : `AVANCEMENT` |
 | Application installable sur téléphone et hors ligne (PWA, quatre applications : Fractions, Équations du 1er degré, Équations en physique (smartphone) et Calcul numérique, sur le modèle du dépôt `orthographe`) ; copie de secours de la progression dans l'application | `fractions-college/manifest.webmanifest`, `fractions-college/sw.js` (cache d'abord, mise à jour pour le lancement suivant), `fractions-college/modules/sauvegarde.js`, `fractions-college/icones/` (de même dans `equations-college/`) ; options `coches`, `liensDirects` et `mobile` de `SOM.init` (`assets/sommaire.js`) ; tout le savoir-faire : `docs/applications-mobiles.md` |
 | Succès (bronze, argent, or, platine) : moteur commun (objet `SUC`), carte « Mes succès », bloc « Nouveaux succès » ; exemple de déclaration | `assets/succes.js`, `assets/succes.css` ; `modules/mes-succes.js` de `equations-college/`, `fractions-college/`, `equations-physique-mobile/` et `calcul-numerique/` ; `docs/applications-mobiles.md` §12 |
 | Flashcards : moteur, planning, séances, page Révisions, page Flashcards, intégrations (objet `REV`) | `assets/revisions.js`, `assets/revisions.css`, `revisions.html` |
 | Flashcards d'une application (exemple) | `changements-etat/modules/flashcards.js`, `changements-etat/modules/flashcards.html` |
 | Écrire les flashcards d'une application ; outil de relecture de l'enseignant | `docs/flashcards/prompt-generation.md` ; `docs/flashcards/relecture/` |
-| Maquettes validées des flashcards | `docs/flashcards/maquettes/` |
 
 ## 13. Flashcards (révisions espacées)
 
@@ -538,7 +536,7 @@ Réponse : deux boutons « ✗ Je ne savais pas » / « ✓ Je savais », avec l
 | `revisions.html` (racine) | page Révisions ; écrans par ancre : `#reviser` (toutes applications), `#reviser-<dossier>`, `#libre-<dossier>`, `#libre-<dossier>-<paquet>` |
 | `<dossier>/modules/flashcards.js` | les cartes : `REV.paquets(info, paquets)` (format en tête de `assets/revisions.js`), chargé par une balise `<script>` |
 | `<dossier>/modules/flashcards.html` | page Flashcards de l'application : gabarit commun (`SOM.menu('flashcards')` puis `REV.pageApplication(zone)`) ; `#imprimer` : impression A4 recto verso, 8 cartes par feuille |
-| `docs/flashcards/` | prompts (mise en œuvre, génération des cartes), maquettes validées, outil de relecture de l'enseignant |
+| `docs/flashcards/` | prompts (génération et ajout de cartes), outil de relecture de l'enseignant |
 
 Contenu d'une carte : HTML écrit selon §7 ; classes `rev-formule`, `rev-unites`, `rev-fig`, `rev-tab` ; texte de la question dans un `<p>` ; `outils: ['crayon', 'calculatrice']` (carte ou face) quand il faut écrire ou calculer pour répondre : leurs icônes seules au recto (écran, impression, Anki) ; figures en **SVG autonome** (attributs de présentation, aucune classe d'une application : la page Révisions ne charge pas les moteurs des applications). L'`id` d'une carte est unique dans le dépôt et ne change jamais (l'avancement de l'élève y est attaché).
 

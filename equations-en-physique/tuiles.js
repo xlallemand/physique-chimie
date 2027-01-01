@@ -1,6 +1,6 @@
 /* ============================================================
    Équations en physique : comportement commun des éléments (tuiles)
-   des éditeurs d'équation (maquette docs/maquettes/equations-effacer.html,
+   des éditeurs d'équation (maquette validée,
    propositions 1 + réserve retenues).
 
    Effacer un élément :

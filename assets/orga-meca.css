@@ -1,8 +1,8 @@
 /* ============================================================
    MECA : mécanismes réactionnels et flèches courbes (assets/orga-meca.js)
    Styles du dessin d'un acte élémentaire et des outils A (départ puis arrivée)
-   et C (guidée par le raisonnement), repris des maquettes validées
-   (docs/cinetique-chimique/maquettes/maq.css). Préfixe mca-.
+   et C (guidée par le raisonnement), repris des maquettes validées.
+   Préfixe mca-.
    Couleurs : uniquement les variables de assets/theme.css (flèches : couleurs
    de marquage des molécules --orga-*, jamais le vert et le rouge du juste / faux).
    ============================================================ */

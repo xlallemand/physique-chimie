@@ -2,8 +2,8 @@
    Banque d'actes élémentaires de l'application « Cinétique chimique »
    (format de assets/orga-meca.js : voir son en-tête).
    CCH.ACTES : liste ; CCH.acte(id) : un acte par son identifiant ; CCH.dessinActe(id, o) : dessin seul.
-   - ex1, ex2, ex2b, ex3a, ex3b, ex4 : exemples 1 à 4 du cours (pages 9 et 10), repris des maquettes
-     (docs/cinetique-chimique/maquettes/meca.js) ; ex4 = hydroboration (décision du professeur) ;
+   - ex1, ex2, ex2b, ex3a, ex3b, ex4 : exemples 1 à 4 du cours (pages 9 et 10), repris des maquettes ;
+     ex4 = hydroboration (décision du professeur) ;
    - sn1a, sn1b : SN1 du 2-chloro-2-méthylpropane (ex. 28) ;
    - amine, alcool : protonation d'une amine, d'un alcool (ex. 26 a) ;
    - acide : acide éthanoïque et ion hydroxyde (déprotonation) ;
