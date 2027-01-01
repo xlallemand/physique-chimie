@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Présentation des applications</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/plein-ecran.css">
+<link rel="stylesheet" href="modules/presentation.css">
+</head>
+<body>
+<!-- ============================================================
+     Présentation des applications aux enseignants (diaporama).
+     Pas une application d'élève : elle n'est ni dans la liste du portail, ni dans la recherche.
+     Une diapo = une <section class="diapo"> ; data-cle : adresse (#/cle), data-groupe et data-titre : menu.
+     Ajouter, retirer ou déplacer une section suffit : le menu et la numérotation suivent (modules/presentation.js).
+     Tout lien vers une application s'ouvre dans une nouvelle fenêtre.
+     ============================================================ -->
+
+<!-- icônes : <svg class="ic"><use href="#i-nom"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-escalier" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
+  <symbol id="i-boucle" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-3.5M4 13a8 8 0 0 0 14.5 3.5"/><path d="M5 3v5h5M19 21v-5h-5"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-lien" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.700L12 17"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.500h2"/></symbol>
+  <symbol id="i-dossier" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2.500h9a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-classe" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 21l4-5 4 5M7.5 12l3-3 2.5 2 3.5-4"/></symbol>
+  <symbol id="i-prof" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3.2"/><path d="M2.5 20v-2.500A4.5 4.5 0 0 1 7 13h2a4.5 4.5 0 0 1 3.5 1.700L16 11M14 4h7v8h-3"/></symbol>
+  <symbol id="i-eleve" viewBox="0 0 24 24"><path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11.500V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.500M22 9v6"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.9-3.9"/></symbol>
+  <symbol id="i-cahier" viewBox="0 0 24 24"><path d="M5 4h13a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5zM9 4v16M12.5 9H16M12.5 12.500H16"/></symbol>
+  <symbol id="i-main" viewBox="0 0 24 24"><path d="M9 11V4.700a1.7 1.7 0 0 1 3.4 0V10l5 1a2 2 0 0 1 1.6 2.300l-.8 4.700a3.5 3.5 0 0 1-3.4 3h-3a4 4 0 0 1-3.3-1.700L5 14.500a1.6 1.6 0 0 1 2.4-2z"/></symbol>
+  <symbol id="i-cible" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-reglage" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.500v7M8.5 12h7"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8.5 16v-4M13 16V8M17.5 16v-6"/></symbol>
+</svg>
+
+<nav class="pr-menu" id="menu" aria-label="Diapos"><a class="pr-menu-t" href="#/accueil">Présentation</a></nav>
+<div class="pr-voile" id="voile" hidden></div>
+
+<main class="pr-scene" id="scene">
+
+<!-- ======================= OUVERTURE ======================= -->
+<section class="diapo diapo-bulles" data-cle="accueil" data-groupe="Ouverture" data-titre="Accueil">
+  <div class="accueil">
+    <div>
+      <p class="sur">Physique-Chimie au lycée</p>
+      <h1>Des applications pour s'entraîner</h1>
+      <p class="grand">Scannez. Suivez. Essayez en direct.</p>
+      <!-- gros bouton vers le portail, dans le style de son bandeau -->
+      <a class="bandeau" href="../../index.html" target="_blank" rel="noopener" aria-label="Ouvrir le site Physique Chimie : toutes les applications (nouvelle fenêtre)">
+        <span class="bandeau-haut"><b>Physique Chimie</b><i>De la seconde à la terminale</i></span>
+        <span class="bandeau-bas">
+          <span class="onglets"><span>Tle STI2D</span><span>Tle spé</span><span>1re spé</span><span>2de</span><span>Tout</span></span>
+          <span class="bandeau-action">Explorez toutes les applications <i>↗</i></span>
+        </span>
+      </a>
+    </div>
+    <!-- QR code de l'adresse écrite dessous (à refaire si l'adresse change) -->
+    <a class="qr" href="https://xlallemand.github.io/physique-chimie/applications/presentation/" target="_blank" rel="noopener">
+      <svg viewBox="-2 -2 41 41" role="img" aria-label="QR code de la présentation"><path fill="#16181d" d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM16 0h3v1h-3zM20 0h2v1h-2zM23 0h1v1h-1zM26 0h1v1h-1zM28 0h1v1h-1zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h3v1h-3zM16 1h2v1h-2zM19 1h3v1h-3zM23 1h1v1h-1zM26 1h1v1h-1zM28 1h1v1h-1zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h1v1h-1zM12 2h3v1h-3zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h4v1h-4zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM14 3h4v1h-4zM19 3h1v1h-1zM24 3h3v1h-3zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM12 4h2v1h-2zM17 4h3v1h-3zM21 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM12 5h5v1h-5zM19 5h2v1h-2zM22 5h1v1h-1zM24 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM8 7h1v1h-1zM10 7h3v1h-3zM14 7h7v1h-7zM22 7h3v1h-3zM26 7h1v1h-1zM28 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM14 8h1v1h-1zM16 8h1v1h-1zM19 8h3v1h-3zM24 8h1v1h-1zM26 8h3v1h-3zM30 8h1v1h-1zM33 8h1v1h-1zM35 8h2v1h-2zM2 9h3v1h-3zM8 9h1v1h-1zM10 9h1v1h-1zM13 9h4v1h-4zM23 9h1v1h-1zM25 9h2v1h-2zM31 9h1v1h-1zM34 9h2v1h-2zM1 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h3v1h-3zM15 10h1v1h-1zM17 10h1v1h-1zM21 10h5v1h-5zM28 10h4v1h-4zM33 10h2v1h-2zM0 11h1v1h-1zM5 11h1v1h-1zM7 11h4v1h-4zM12 11h1v1h-1zM15 11h1v1h-1zM18 11h2v1h-2zM22 11h1v1h-1zM25 11h1v1h-1zM27 11h2v1h-2zM31 11h1v1h-1zM33 11h2v1h-2zM3 12h2v1h-2zM6 12h3v1h-3zM11 12h4v1h-4zM17 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM25 12h3v1h-3zM29 12h8v1h-8zM0 13h3v1h-3zM4 13h1v1h-1zM9 13h1v1h-1zM14 13h3v1h-3zM18 13h2v1h-2zM21 13h1v1h-1zM24 13h1v1h-1zM26 13h8v1h-8zM35 13h2v1h-2zM0 14h2v1h-2zM5 14h2v1h-2zM9 14h3v1h-3zM13 14h2v1h-2zM17 14h5v1h-5zM32 14h1v1h-1zM34 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h1v1h-1zM15 15h1v1h-1zM17 15h2v1h-2zM21 15h2v1h-2zM24 15h1v1h-1zM27 15h6v1h-6zM35 15h2v1h-2zM3 16h4v1h-4zM8 16h2v1h-2zM11 16h2v1h-2zM14 16h9v1h-9zM25 16h1v1h-1zM28 16h1v1h-1zM33 16h2v1h-2zM1 17h1v1h-1zM4 17h2v1h-2zM7 17h3v1h-3zM11 17h1v1h-1zM13 17h2v1h-2zM16 17h1v1h-1zM19 17h7v1h-7zM27 17h1v1h-1zM29 17h2v1h-2zM34 17h3v1h-3zM0 18h2v1h-2zM3 18h1v1h-1zM6 18h2v1h-2zM13 18h1v1h-1zM15 18h2v1h-2zM19 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM26 18h2v1h-2zM29 18h1v1h-1zM31 18h1v1h-1zM35 18h2v1h-2zM0 19h3v1h-3zM4 19h2v1h-2zM7 19h3v1h-3zM12 19h2v1h-2zM17 19h3v1h-3zM22 19h3v1h-3zM26 19h4v1h-4zM33 19h1v1h-1zM35 19h1v1h-1zM2 20h2v1h-2zM5 20h5v1h-5zM13 20h2v1h-2zM16 20h3v1h-3zM20 20h2v1h-2zM27 20h3v1h-3zM31 20h3v1h-3zM36 20h1v1h-1zM2 21h4v1h-4zM9 21h3v1h-3zM16 21h1v1h-1zM18 21h3v1h-3zM23 21h1v1h-1zM28 21h1v1h-1zM33 21h1v1h-1zM1 22h1v1h-1zM3 22h1v1h-1zM6 22h1v1h-1zM10 22h2v1h-2zM13 22h1v1h-1zM17 22h1v1h-1zM20 22h4v1h-4zM31 22h1v1h-1zM0 23h1v1h-1zM3 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h2v1h-2zM22 23h1v1h-1zM24 23h3v1h-3zM32 23h4v1h-4zM0 24h4v1h-4zM6 24h4v1h-4zM14 24h1v1h-1zM18 24h3v1h-3zM25 24h2v1h-2zM29 24h2v1h-2zM32 24h1v1h-1zM34 24h1v1h-1zM3 25h3v1h-3zM12 25h2v1h-2zM16 25h3v1h-3zM20 25h2v1h-2zM24 25h2v1h-2zM27 25h6v1h-6zM35 25h2v1h-2zM1 26h2v1h-2zM4 26h1v1h-1zM6 26h2v1h-2zM10 26h1v1h-1zM13 26h4v1h-4zM18 26h4v1h-4zM26 26h1v1h-1zM31 26h1v1h-1zM34 26h2v1h-2zM0 27h1v1h-1zM4 27h1v1h-1zM7 27h2v1h-2zM11 27h2v1h-2zM14 27h1v1h-1zM16 27h1v1h-1zM21 27h3v1h-3zM28 27h5v1h-5zM35 27h1v1h-1zM2 28h1v1h-1zM6 28h1v1h-1zM9 28h3v1h-3zM14 28h2v1h-2zM20 28h2v1h-2zM24 28h2v1h-2zM27 28h8v1h-8zM8 29h1v1h-1zM12 29h2v1h-2zM15 29h1v1h-1zM17 29h1v1h-1zM20 29h6v1h-6zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM0 30h7v1h-7zM8 30h4v1h-4zM13 30h1v1h-1zM15 30h3v1h-3zM22 30h1v1h-1zM25 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h3v1h-3zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h2v1h-2zM20 31h1v1h-1zM22 31h2v1h-2zM27 31h2v1h-2zM32 31h1v1h-1zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM9 32h6v1h-6zM18 32h2v1h-2zM22 32h2v1h-2zM26 32h1v1h-1zM28 32h6v1h-6zM35 32h2v1h-2zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM8 33h6v1h-6zM15 33h1v1h-1zM17 33h2v1h-2zM20 33h1v1h-1zM23 33h1v1h-1zM27 33h1v1h-1zM29 33h2v1h-2zM32 33h2v1h-2zM36 33h1v1h-1zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM8 34h1v1h-1zM12 34h1v1h-1zM14 34h1v1h-1zM16 34h10v1h-10zM27 34h4v1h-4zM32 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h1v1h-1zM11 35h1v1h-1zM13 35h1v1h-1zM16 35h1v1h-1zM18 35h1v1h-1zM20 35h1v1h-1zM24 35h3v1h-3zM30 35h5v1h-5zM0 36h7v1h-7zM8 36h1v1h-1zM10 36h1v1h-1zM12 36h4v1h-4zM17 36h1v1h-1zM19 36h2v1h-2zM22 36h1v1h-1zM24 36h3v1h-3zM29 36h2v1h-2zM32 36h5v1h-5z"/></svg>
+      <b>Scannez la présentation</b>
+      <span>xlallemand.github.io/physique-chimie/<wbr>applications/presentation</span>
+    </a>
+  </div>
+</section>
+
+<section class="diapo diapo-papier" data-cle="programme" data-groupe="Ouverture" data-titre="Au programme">
+  <header class="tete"><div><p class="sur">Au programme</p><h2>Trois applications à découvrir</h2></div></header>
+  <div class="corps">
+    <div class="trois">
+      <article class="carte prog">
+        <div class="prog-img"><span class="tel"><img src="images/cn-question.webp" alt=""></span><span class="tel"><img src="images/cn-suivi.webp" alt=""></span></div>
+        <div class="prog-txt"><h3>Calcul numérique</h3><p>Puissances de 10, chiffres significatifs, conversions.</p>
+          <div class="boutons"><a class="ouvrir" href="../calcul-numerique/index.html" target="_blank" rel="noopener">Ouvrir</a></div></div>
+      </article>
+      <article class="carte prog">
+        <div class="prog-img"><span class="tel"><img src="images/ep-question.webp" alt=""></span><span class="tel"><img src="images/ep-fiche.webp" alt=""></span></div>
+        <div class="prog-txt"><h3>Équations en physique</h3><p>Isoler une grandeur, du bout du doigt.</p>
+          <div class="boutons"><a class="ouvrir" href="../equations-physique-mobile/index.html" target="_blank" rel="noopener">Ouvrir</a></div></div>
+      </article>
+      <article class="carte prog">
+        <div class="prog-img"><span class="fen"><img src="images/inc-rm.webp" alt=""></span></div>
+        <div class="prog-txt"><h3>Incertitudes de mesure</h3><p>Une application par niveau, fidèle au programme.</p>
+          <div class="boutons niveaux"><a class="ouvrir" href="../incertitudes/index.html" target="_blank" rel="noopener">Tle spé</a><a class="ouvrir" href="../incertitudes-1re/index.html" target="_blank" rel="noopener">1re spé</a><a class="ouvrir" href="../incertitudes-2de/index.html" target="_blank" rel="noopener">2de</a><a class="ouvrir" href="../incertitudes-sti2d/index.html" target="_blank" rel="noopener">Tle STI2D</a></div></div>
+      </article>
+    </div>
+    <p class="fil"><span>Découvrez</span><svg class="ic"><use href="#i-fleche"/></svg><span>Choisissez un usage</span><svg class="ic"><use href="#i-fleche"/></svg><span>Diffusez aux élèves</span><svg class="ic"><use href="#i-fleche"/></svg><span>Suivez dans Éléa</span></p>
+  </div>
+</section>
+
+<!-- ======================= CALCUL NUMÉRIQUE ======================= -->
+<section class="diapo" data-cle="calcul" data-groupe="Calcul numérique" data-titre="L'application">
+  <header class="tete"><div><p class="sur">Calcul numérique</p><h2>Automatisez les bases</h2></div><a class="ouvrir" href="../calcul-numerique/index.html" target="_blank" rel="noopener">Ouvrir l'application</a></header>
+  <div class="duo">
+    <div>
+      <p class="grandeur"><b>24</b> compétences, 3 thèmes</p>
+      <ul class="familles">
+        <li>Puissances de 10 <span class="points" aria-label="4 compétences"><i></i><i></i><i></i><i></i></span></li>
+        <li>Écrire un résultat <span class="points" aria-label="8 compétences"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li>
+        <li>Conversions <span class="points" aria-label="12 compétences"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li>
+      </ul>
+      <p class="atouts"><span class="pastille">Sur téléphone</span><span class="pastille">Hors ligne</span><span class="pastille">Sans compte</span><span class="pastille">Défi chrono</span><span class="pastille">Succès à débloquer</span></p>
+    </div>
+    <div class="tels">
+      <a class="tel" href="../calcul-numerique/index.html" target="_blank" rel="noopener"><img src="images/cn-accueil.webp" alt="Accueil de Calcul numérique"></a>
+      <a class="tel" href="../calcul-numerique/modules/seance.html" target="_blank" rel="noopener"><img src="images/cn-question.webp" alt="Une question sur les puissances de 10, avec le pavé"></a>
+      <a class="tel" href="../calcul-numerique/modules/suivi.html" target="_blank" rel="noopener"><img src="images/cn-suivi.webp" alt="Suivi des compétences"></a>
+    </div>
+  </div>
+</section>
+
+<section class="diapo" data-cle="calcul-facons" data-groupe="Calcul numérique" data-titre="Deux façons de faire">
+  <header class="tete"><div><p class="sur">Calcul numérique</p><h2>Choisissez entre deux façons de faire</h2></div></header>
+  <div class="facons">
+    <article class="carte facon">
+      <div class="facon-t"><span class="rond"><svg class="ic"><use href="#i-escalier"/></svg></span><div><h3>Progression linéaire</h3><p>Avancez dans l'ordre du cours.</p></div></div>
+      <div class="facon-img"><span class="fen"><img src="images/ecran-puissances.webp" alt="Cours sur l'écriture scientifique, avec son sommaire"></span></div>
+      <ul class="coche"><li>Découvrez une notion</li><li>Suivez un cours, du simple au complexe</li><li>Travaillez plutôt sur ordinateur ou tablette</li></ul>
+      <div class="boutons"><a class="ouvrir" href="../puissances-10/index.html" target="_blank" rel="noopener">Puissances de 10</a><a class="ouvrir" href="../conversions/index.html" target="_blank" rel="noopener">Conversions</a></div>
+    </article>
+    <article class="carte forte facon">
+      <div class="facon-t"><span class="rond"><svg class="ic"><use href="#i-boucle"/></svg></span><div><h3>Séances</h3><p>Laissez l'application choisir.</p></div></div>
+      <div class="facon-img"><span class="tel"><img src="images/cn-seance.webp" alt="Début d'une séance : thème et compétences choisies"></span><span class="tel"><img src="images/cn-conversion.webp" alt="Une question de conversion"></span></div>
+      <ul class="coche"><li>Entretenez les automatismes</li><li>Ciblez les fragilités de chacun</li><li>Travaillez 5 questions, sur téléphone</li></ul>
+      <div class="boutons"><a class="ouvrir" href="../calcul-numerique/index.html" target="_blank" rel="noopener">Calcul numérique</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="diapo" data-cle="calcul-lineaire" data-groupe="Calcul numérique" data-titre="Progression linéaire">
+  <header class="tete"><div><p class="sur">Calcul numérique · Progression linéaire</p><h2>Avancez pas à pas</h2></div></header>
+  <div class="corps">
+    <div class="chemins">
+      <article class="carte chemin">
+        <div class="chemin-t"><h3>Puissances de 10</h3><a class="ouvrir" href="../puissances-10/index.html" target="_blank" rel="noopener">Ouvrir</a></div>
+        <a class="fen" href="../puissances-10/index.html#course-2" target="_blank" rel="noopener"><img src="images/ecran-puissances.webp" alt="Cours de Puissances de 10"></a>
+        <ol class="etapes"><li><span class="n">1</span>Définitions</li><li><span class="n">2</span>Écriture scientifique</li><li><span class="n">3</span>Opérations</li><li><span class="n">4</span>Toutes les notions</li></ol>
+      </article>
+      <article class="carte chemin">
+        <div class="chemin-t"><h3>Conversions</h3><a class="ouvrir" href="../conversions/index.html" target="_blank" rel="noopener">Ouvrir</a></div>
+        <a class="fen" href="../conversions/index.html#cours" target="_blank" rel="noopener"><img src="images/ecran-conversions.webp" alt="Cours de Conversions"></a>
+        <ol class="etapes"><li><span class="n">1</span>Préfixes et méthode</li><li><span class="n">2</span>Quatre niveaux</li><li><span class="n">3</span>Carrés et cubes</li><li><span class="n">4</span>Unités composées</li></ol>
+      </article>
+    </div>
+    <p class="fil"><span>Cours</span><svg class="ic"><use href="#i-fleche"/></svg><span>Exemple</span><svg class="ic"><use href="#i-fleche"/></svg><span>« À toi »</span><svg class="ic"><use href="#i-fleche"/></svg><span>Entraînement noté</span><svg class="ic"><use href="#i-fleche"/></svg><span>Fiche</span></p>
+  </div>
+</section>
+
+<section class="diapo" data-cle="calcul-seances" data-groupe="Calcul numérique" data-titre="Séances">
+  <header class="tete"><div><p class="sur">Calcul numérique · Séances</p><h2>Laissez l'application cibler les besoins</h2></div><a class="ouvrir" href="../calcul-numerique/modules/seance.html" target="_blank" rel="noopener">Lancer une séance</a></header>
+  <div class="corps">
+    <div class="boucle">
+      <div class="tour"><p class="tour-t"><span class="n">1</span>Choisissez un thème</p><span class="tel"><img src="images/cn-seance.webp" alt="Choix du thème"></span></div>
+      <svg class="ic"><use href="#i-fleche"/></svg>
+      <div class="tour"><p class="tour-t"><span class="n">2</span>Répondez à 5 questions</p><span class="tel"><img src="images/cn-question.webp" alt="Question avec le pavé et les aides"></span></div>
+      <svg class="ic"><use href="#i-fleche"/></svg>
+      <div class="tour"><p class="tour-t"><span class="n">3</span>Lisez le suivi</p><span class="tel"><img src="images/cn-suivi.webp" alt="Compétences maîtrisées, fragiles, à travailler"></span></div>
+      <svg class="ic"><use href="#i-fleche"/></svg>
+      <div class="tour"><p class="tour-t"><span class="n">4</span>Recommencez : tout s'adapte</p>
+        <div class="adapter"><p><svg class="ic"><use href="#i-cible"/></svg>Compétences fragiles d'abord</p><p><svg class="ic"><use href="#i-escalier"/></svg>Prérequis avant la suite</p><p><svg class="ic"><use href="#i-reglage"/></svg>Difficulté ajustée à chaque réponse</p><p><svg class="ic"><use href="#i-boucle"/></svg>Révision des acquis</p></div></div>
+    </div>
+    <p class="compo"><b>Une séance type :</b><span><i>1</i><i>2</i><i>3</i> compétence à travailler</span><span class="b"><i>4</i> deuxième compétence</span><span class="c"><i>5</i> révision ou compétence clé</span></p>
+  </div>
+</section>
+
+<!-- ======================= ÉQUATIONS EN PHYSIQUE ======================= -->
+<section class="diapo" data-cle="equations" data-groupe="Équations en physique" data-titre="L'application">
+  <header class="tete"><div><p class="sur">Équations en physique</p><h2>Isolez une grandeur du bout du doigt</h2></div><a class="ouvrir" href="../equations-physique-mobile/index.html" target="_blank" rel="noopener">Ouvrir l'application</a></header>
+  <div class="duo">
+    <div class="tels">
+      <a class="tel" href="../equations-physique-mobile/index.html" target="_blank" rel="noopener"><img src="images/ep-accueil.webp" alt="Accueil d'Équations en physique"></a>
+      <a class="tel" href="../equations-physique-mobile/modules/seance.html" target="_blank" rel="noopener"><img src="images/ep-question.webp" alt="Équation à résoudre en déplaçant les tuiles"></a>
+      <a class="tel" href="../equations-physique-mobile/modules/fiches.html" target="_blank" rel="noopener"><img src="images/ep-fiche.webp" alt="Fiche de méthode"></a>
+    </div>
+    <div>
+      <ul class="familles">
+        <li>Produits et quotients <span class="points" aria-label="4 compétences"><i></i><i></i><i></i><i></i></span></li>
+        <li>Termes additifs <span class="points" aria-label="4 compétences"><i></i><i></i><i></i><i></i></span></li>
+        <li>Fonctions réciproques <span class="points" aria-label="8 compétences"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li>
+        <li>Combiner des équations <span class="points" aria-label="8 compétences"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li>
+      </ul>
+      <div class="carte forte"><p class="tour-t" style="margin-bottom:.9rem">Choisissez la classe : les compétences suivent</p>
+        <div class="jauge"><span>2de</span><i style="--v:62.5%"></i><b>15</b></div><div class="jauge"><span>1re</span><i style="--v:91.7%"></i><b>22</b></div><div class="jauge"><span>Terminale</span><i style="--v:100%"></i><b>24</b></div></div>
+      <p class="atouts"><span class="pastille">Vraies formules du cours</span><span class="pastille">Hors ligne</span><span class="pastille">Chaque étape vérifiée</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="diapo" data-cle="equations-facons" data-groupe="Équations en physique" data-titre="Deux façons de faire">
+  <header class="tete"><div><p class="sur">Équations en physique</p><h2>Gardez la même méthode, changez le rythme</h2></div></header>
+  <div class="facons">
+    <article class="carte facon">
+      <div class="facon-t"><span class="rond"><svg class="ic"><use href="#i-escalier"/></svg></span><div><h3>Progression linéaire</h3><p>Suivez quatre modules, dans l'ordre.</p></div></div>
+      <div class="facon-img"><a class="fen" href="../equations-en-physique/modules/module_1.html" target="_blank" rel="noopener"><img src="images/ecran-equations.webp" alt="Méthode du module 1, avec son sommaire"></a></div>
+      <ol class="etapes"><li><span class="n">1</span>Le principe</li><li><span class="n">2</span>Les fractions</li><li><span class="n">3</span>Les + et les −</li><li><span class="n">4</span>Fonctions réciproques</li></ol>
+      <div class="boutons"><a class="ouvrir" href="../equations-en-physique/index.html" target="_blank" rel="noopener">Équations en physique</a><span class="pastille gris" style="align-self:center">ordinateur, tablette</span></div>
+    </article>
+    <article class="carte forte facon">
+      <div class="facon-t"><span class="rond"><svg class="ic"><use href="#i-boucle"/></svg></span><div><h3>Séances</h3><p>Ciblez les compétences de chacun.</p></div></div>
+      <div class="facon-img"><span class="tel"><img src="images/ep-question.webp" alt="Question d'une séance"></span><span class="tel"><img src="images/ep-suivi.webp" alt="Suivi des compétences"></span></div>
+      <ul class="coche"><li>Commencez par 19 équations guidées</li><li>Enchaînez des séances de 5 équations</li></ul>
+      <div class="boutons"><a class="ouvrir" href="../equations-physique-mobile/index.html" target="_blank" rel="noopener">Version smartphone</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="diapo" data-cle="equations-seances" data-groupe="Équations en physique" data-titre="Séances">
+  <header class="tete"><div><p class="sur">Équations en physique · Séances</p><h2>Déplacez, vérifiez, progressez</h2></div><a class="ouvrir" href="../equations-physique-mobile/modules/seance.html" target="_blank" rel="noopener">Lancer une séance</a></header>
+  <div class="corps">
+    <div class="boucle">
+      <div class="tour"><p class="tour-t"><span class="n">1</span>Glissez une grandeur</p><span class="tel"><img src="images/ep-question.webp" alt="Tuiles de l'équation à déplacer"></span></div>
+      <svg class="ic"><use href="#i-fleche"/></svg>
+      <div class="tour"><p class="tour-t"><span class="n">2</span>Consultez la règle</p><span class="tel"><img src="images/ep-fiche.webp" alt="Fiche : règle, méthode, piège"></span></div>
+      <svg class="ic"><use href="#i-fleche"/></svg>
+      <div class="tour"><p class="tour-t"><span class="n">3</span>Repérez les priorités</p><span class="tel"><img src="images/ep-suivi.webp" alt="Suivi des compétences"></span></div>
+      <svg class="ic"><use href="#i-fleche"/></svg>
+      <div class="tour"><p class="tour-t"><span class="n">4</span>Gardez quatre aides à portée</p>
+        <div class="adapter"><p><svg class="ic"><use href="#i-cahier"/></svg>Rappel de la règle</p><p><svg class="ic"><use href="#i-loupe"/></svg>Indice, une étape à la fois</p><p><svg class="ic"><use href="#i-main"/></svg>Exemple résolu</p><p><svg class="ic"><use href="#i-cible"/></svg>Solution, pour 0 point</p></div></div>
+    </div>
+    <p class="compo"><b>Une séance type :</b><span><i>1</i><i>2</i><i>3</i> compétence à travailler</span><span class="b"><i>4</i> deuxième compétence</span><span class="c"><i>5</i> révision</span></p>
+  </div>
+</section>
+
+<!-- ======================= INCERTITUDES ======================= -->
+<section class="diapo diapo-papier" data-cle="incertitudes" data-groupe="Incertitudes" data-titre="Quatre niveaux">
+  <header class="tete"><div><p class="sur">Incertitudes de mesure</p><h2>Montez d'une marche chaque année</h2></div><a class="ouvrir clair" href="../repeter-mesure/index.html" target="_blank" rel="noopener">Simulateur commun</a></header>
+  <div class="escalier">
+    <a class="marche m1" href="../incertitudes-2de/index.html" target="_blank" rel="noopener"><b>2de</b><ul><li>La mesure varie</li><li>Histogramme, moyenne, écart-type</li><li>Sens de l'incertitude-type</li></ul><em>Ouvrir ↗</em></a>
+    <a class="marche m2" href="../incertitudes-1re/index.html" target="_blank" rel="noopener"><b>1re spé</b><ul><li>Évaluation de type A</li><li>Évaluation de type B, formules fournies</li><li>Comparaison sur un graphique</li></ul><em>Ouvrir ↗</em></a>
+    <a class="marche m3" href="../incertitudes-sti2d/index.html" target="_blank" rel="noopener"><b>Tle STI2D</b><ul><li>Notice d'un appareil</li><li>Incertitude composée avec un outil numérique</li><li>Écart en nombre d'incertitudes-types</li><li>Améliorer un protocole</li></ul><em>Ouvrir ↗</em></a>
+    <a class="marche m4" href="../incertitudes/index.html" target="_blank" rel="noopener"><b>Tle spé</b><ul><li>Notice d'un appareil</li><li>Incertitude composée par une formule</li><li>Simulation de Monte-Carlo en Python</li><li>z-score</li><li>Améliorer un protocole</li></ul><em>Ouvrir ↗</em></a>
+  </div>
+</section>
+
+<section class="diapo" data-cle="incertitudes-tspe-bo" data-groupe="Incertitudes" data-titre="Tle spé : le programme">
+  <header class="tete"><div><p class="sur">Incertitudes · Terminale spécialité</p><h2>Partez du programme</h2></div><a class="ouvrir" href="../incertitudes/index.html" target="_blank" rel="noopener">Ouvrir l'application</a></header>
+  <div class="corps">
+    <div class="corres">
+      <p class="corres-t"><span>Le BO demande</span><span>L'application propose</span></p>
+      <div class="corres-l"><b>Type A</b><q>Procéder à l'évaluation d'une incertitude-type par une <mark>approche statistique</mark> (évaluation de type A).</q><svg class="ic"><use href="#i-fleche"/></svg><a href="../incertitudes/modules/module_2_calculatrice.html" target="_blank" rel="noopener">Mode d'emploi de chaque calculatrice, puis vérification</a></div>
+      <div class="corres-l"><b>Type B</b><q>Procéder à l'évaluation d'une incertitude-type par une <mark>autre approche que statistique</mark> (évaluation de type B).</q><svg class="ic"><use href="#i-fleche"/></svg><a href="../incertitudes/modules/module_3b_cours.html" target="_blank" rel="noopener">Graduation, tolérance, notice : digits et pourcentage</a></div>
+      <div class="corres-l"><b>Incertitudes composées</b><q>Évaluer, à l'aide d'une <mark>formule fournie</mark>, l'incertitude-type d'une grandeur s'exprimant en fonction d'autres grandeurs dont les incertitudes-types associées sont connues.</q><svg class="ic"><use href="#i-fleche"/></svg><a href="../incertitudes/modules/module_3c_cours.html" target="_blank" rel="noopener">Concentration, titrage : calcul guidé ligne par ligne</a></div>
+      <div class="corres-l"><b>Capacité numérique</b><q>Simuler, à l'aide d'un <mark>langage de programmation</mark>, un processus aléatoire illustrant la détermination de la valeur d'une grandeur avec incertitudes-types composées.</q><svg class="ic"><use href="#i-fleche"/></svg><a href="../incertitudes/modules/module_3_simulation.html" target="_blank" rel="noopener">Simulateur de Monte-Carlo et son programme Python</a></div>
+      <div class="corres-l"><b>Valeur de référence</b><q>Comparer, le cas échéant, le résultat d'une mesure m<sub>mes</sub> à une valeur de référence m<sub>ref</sub> en utilisant le <mark>quotient |m<sub>mes</sub> − m<sub>ref</sub>| / u(m)</mark> […]</q><svg class="ic"><use href="#i-fleche"/></svg><a href="../incertitudes/modules/module_4a_cours.html" target="_blank" rel="noopener">z-score, puis causes possibles d'un écart</a></div>
+    </div>
+    <p class="source">Programme de spécialité physique-chimie de terminale générale, BO spécial n° 8 du 25 juillet 2019.</p>
+  </div>
+</section>
+
+<section class="diapo" data-cle="incertitudes-tspe" data-groupe="Incertitudes" data-titre="Tle spé : l'application">
+  <header class="tete"><div><p class="sur">Incertitudes · Terminale spécialité</p><h2>Faites manipuler, pas seulement calculer</h2></div><a class="ouvrir" href="../incertitudes/index.html" target="_blank" rel="noopener">Ouvrir l'application</a></header>
+  <div class="corps">
+    <div class="vitrine">
+      <a class="carte" href="../repeter-mesure/index.html" target="_blank" rel="noopener"><span class="vitrine-img"><img class="img" src="images/inc-rm.webp" alt="Histogramme de 100 mesures de la période d'un pendule"></span><h3>Répétez une mesure ↗</h3><p>Montrez que la moyenne se resserre, pas une mesure seule.</p></a>
+      <a class="carte" href="../incertitudes/modules/module_3b_cours.html" target="_blank" rel="noopener"><span class="vitrine-img"><img class="img" src="images/inc-digit.webp" alt="Écran d'un voltmètre : 12,47 V, 1 digit vaut 0,01 V"></span><h3>Décodez une notice ↗</h3><p>Trouvez le digit, la bonne ligne, puis la précision.</p></a>
+      <a class="carte" href="../incertitudes/modules/module_3_simulation.html" target="_blank" rel="noopener"><span class="vitrine-img"><img class="img" src="images/inc-mc.webp" alt="Histogramme de la simulation de Monte-Carlo"></span><h3>Simulez 100 000 expériences ↗</h3><p>Lancez Monte-Carlo, lisez moyenne et écart-type.</p></a>
+    </div>
+    <p class="fil"><span>Vocabulaire</span><svg class="ic"><use href="#i-fleche"/></svg><span>Type A</span><svg class="ic"><use href="#i-fleche"/></svg><span>Type B, grandeur calculée</span><svg class="ic"><use href="#i-fleche"/></svg><span>Exploiter un résultat</span><svg class="ic"><use href="#i-fleche"/></svg><span>7 exercices</span></p>
+  </div>
+</section>
+
+<section class="diapo" data-cle="incertitudes-1re" data-groupe="Incertitudes" data-titre="1re spé : les différences">
+  <header class="tete"><div><p class="sur">Incertitudes · Première spécialité</p><h2>Introduisez le type B, restez qualitatif</h2></div><a class="ouvrir" href="../incertitudes-1re/index.html" target="_blank" rel="noopener">Ouvrir l'application</a></header>
+  <div class="ecart">
+    <article class="carte bo"><h3>Ce que dit le BO</h3>
+      <blockquote>[…] celui de la classe de première introduit <mark>l'évaluation de type B</mark> d'une incertitude-type, par exemple dans le cas d'une <mark>mesure unique</mark> effectuée avec un instrument de mesure dont les caractéristiques sont données.</blockquote>
+      <blockquote>Comparer <mark>qualitativement</mark> un résultat à une valeur de référence.</blockquote>
+      <blockquote>[…] un <mark>critère quantitatif</mark> est introduit dans le programme […] de la classe de <mark>terminale</mark>. De même, les <mark>incertitudes composées</mark> sont abordées en classe de terminale.</blockquote>
+      <blockquote>Capacité numérique : Représenter l'histogramme associé à une série de mesures à l'aide d'un <mark>tableur</mark>.</blockquote>
+      <p class="source">Spécialité physique-chimie de première générale, BO spécial n° 1 du 22 janvier 2019.</p>
+    </article>
+    <div class="diff"><h3 class="tour-t">Par rapport à la Tle spé</h3>
+      <ul>
+        <li><i>=</i><b>Conservé</b><span>Type A, écart-type à la calculatrice</span></li>
+        <li class="autre"><i>~</i><b>Simplifié</b><span>Type B : formules fournies, pas de digits</span></li>
+        <li class="autre"><i>~</i><b>Remplacé</b><span>z-score → barre de 2 u(x) sur un graphique</span></li>
+        <li class="plus"><i>+</i><b>Ajouté</b><span>Atelier : histogramme au tableur</span></li>
+        <li class="moins"><i>−</i><b>Absent</b><span>Grandeur calculée, Monte-Carlo</span></li>
+      </ul>
+      <div class="diff-img"><a href="../incertitudes-1re/modules/module_4_cours.html" target="_blank" rel="noopener"><img src="images/inc-barre.webp" alt="Valeur de référence dans la barre de 2 u de chaque côté de la mesure : mesure compatible"></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="diapo" data-cle="incertitudes-2de" data-groupe="Incertitudes" data-titre="2de : les différences">
+  <header class="tete"><div><p class="sur">Incertitudes · Seconde</p><h2>Montrez d'abord que la mesure varie</h2></div><a class="ouvrir" href="../incertitudes-2de/index.html" target="_blank" rel="noopener">Ouvrir l'application</a></header>
+  <div class="ecart">
+    <article class="carte bo"><h3>Ce que dit le BO</h3>
+      <blockquote>[…] <mark>sensibiliser</mark> l'élève, à partir d'exemples simples et démonstratifs, à la <mark>variabilité</mark> des valeurs obtenues dans le cadre d'une série de mesures indépendantes d'une grandeur physique.</blockquote>
+      <blockquote>Discuter de l'influence de l'<mark>instrument de mesure</mark> et du <mark>protocole</mark>.</blockquote>
+      <blockquote>Expliquer <mark>qualitativement</mark> la signification d'une incertitude-type et l'évaluer par une approche statistique.</blockquote>
+      <blockquote>Comparer <mark>qualitativement</mark> un résultat à une valeur de référence.</blockquote>
+      <p class="source">Physique-chimie de seconde générale et technologique, BO spécial n° 1 du 22 janvier 2019.</p>
+    </article>
+    <div class="diff"><h3 class="tour-t">Par rapport à la Tle spé</h3>
+      <ul>
+        <li><i>=</i><b>Conservé</b><span>Moyenne, écart-type, écriture du résultat</span></li>
+        <li class="autre"><i>~</i><b>Simplifié</b><span>u(x) : formule toujours fournie</span></li>
+        <li class="autre"><i>~</i><b>Remplacé</b><span>z-score → barre de 2 u(x) sur un graphique</span></li>
+        <li class="plus"><i>+</i><b>Ajouté</b><span>Variabilité, instrument, protocole, tableur</span></li>
+        <li class="moins"><i>−</i><b>Absent</b><span>Mots « type A, type B », grandeur calculée</span></li>
+      </ul>
+      <div class="diff-img"><a href="../incertitudes-2de/modules/module_1_cours.html" target="_blank" rel="noopener"><img src="images/inc-points.webp" alt="Huit mesures d'une même longueur : un point par mesure"></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="diapo" data-cle="incertitudes-sti2d" data-groupe="Incertitudes" data-titre="Tle STI2D : les différences">
+  <header class="tete"><div><p class="sur">Incertitudes · Terminale STI2D</p><h2>Confiez le calcul à l'outil numérique</h2></div><a class="ouvrir" href="../incertitudes-sti2d/index.html" target="_blank" rel="noopener">Ouvrir l'application</a></header>
+  <div class="ecart">
+    <article class="carte bo"><h3>Ce que dit le BO</h3>
+      <blockquote>Utiliser un <mark>outil numérique</mark> pour évaluer l'incertitude-type composée associée à une mesure obtenue lors de la réalisation d'un protocole dans lequel interviennent plusieurs incertitudes.</blockquote>
+      <blockquote>Comparer le <mark>poids des différentes sources d'erreur</mark>, à partir de l'incertitude-type associée à chacune d'elles.</blockquote>
+      <blockquote>Faire des propositions pour <mark>améliorer un protocole</mark> de mesure.</blockquote>
+      <blockquote>Évaluer le <mark>nombre d'incertitudes-types</mark> séparant le résultat d'une mesure de la valeur de référence.</blockquote>
+      <p class="source">Spécialité physique-chimie et mathématiques de terminale STI2D, BO spécial n° 8 du 25 juillet 2019.</p>
+    </article>
+    <div class="diff"><h3 class="tour-t">Par rapport à la Tle spé</h3>
+      <ul>
+        <li><i>=</i><b>Conservé</b><span>Type A, type B, sources d'erreur, protocole</span></li>
+        <li class="autre"><i>~</i><b>Remplacé</b><span>Formule composée, Python → outil numérique</span></li>
+        <li class="autre"><i>~</i><b>Reformulé</b><span>z-score → écart en nombre d'incertitudes-types</span></li>
+        <li class="plus"><i>+</i><b>Renforcé</b><span>Notice d'un appareil : une série dédiée</span></li>
+        <li class="plus"><i>+</i><b>Ajouté</b><span>S'adapter aux énoncés du bac</span></li>
+      </ul>
+      <div class="diff-img"><a href="../incertitudes-sti2d/modules/module_4_outil.html" target="_blank" rel="noopener"><img src="images/inc-outil.webp" alt="Outil numérique : valeurs et incertitudes-types de U et I, puis résultat de la simulation"></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="diapo" data-cle="incertitudes-tableau" data-groupe="Incertitudes" data-titre="Comparer les niveaux">
+  <header class="tete"><div><p class="sur">Incertitudes de mesure</p><h2>Comparez les quatre niveaux</h2></div></header>
+  <div class="corps">
+    <div class="compare-d">
+    <table class="compare">
+      <thead><tr><td class="rien" style="box-shadow:none"></td><th><a href="../incertitudes-2de/index.html" target="_blank" rel="noopener">2de</a></th><th><a href="../incertitudes-1re/index.html" target="_blank" rel="noopener">1re spé</a></th><th><a href="../incertitudes/index.html" target="_blank" rel="noopener">Tle spé</a></th><th><a href="../incertitudes-sti2d/index.html" target="_blank" rel="noopener">Tle STI2D</a></th></tr></thead>
+      <tbody>
+        <tr><th>Série de mesures</th><td class="neuf">Histogramme au tableur, calculatrice</td><td>Histogramme au tableur, calculatrice</td><td>Calculatrice</td><td>Calculatrice</td></tr>
+        <tr><th>Type A</th><td>Sans le nom, formule fournie</td><td class="neuf">Formule à connaître</td><td>Formule à connaître</td><td>Formule à connaître</td></tr>
+        <tr><th>Type B</th><td class="rien">Hors programme</td><td class="neuf">Formule fournie</td><td class="neuf">Graduation, tolérance, notice</td><td class="neuf">Graduation, notice approfondie</td></tr>
+        <tr><th>Grandeur calculée</th><td class="rien">Hors programme</td><td class="rien">Hors programme</td><td class="neuf">Formule fournie, Monte-Carlo en Python</td><td class="neuf">Outil numérique</td></tr>
+        <tr><th>Valeur de référence</th><td class="neuf">Barre sur un graphique</td><td>Barre sur un graphique</td><td class="neuf">z-score</td><td class="neuf">Écart en nombre d'incertitudes-types</td></tr>
+        <tr><th>Exercices guidés</th><td>6</td><td>6</td><td>7</td><td>11</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="source"><span class="pastille">Bleu</span> nouveauté du niveau</p>
+  </div>
+</section>
+
+<!-- ======================= UTILISER, DIFFUSER ======================= -->
+<section class="diapo" data-cle="usages" data-groupe="Utiliser et diffuser" data-titre="Usages">
+  <header class="tete"><div><p class="sur">Utiliser</p><h2>Placez les applications au bon moment</h2></div></header>
+  <div class="corps">
+    <div class="usages">
+      <span></span><p class="moment">Avant</p><p class="moment">Pendant</p><p class="moment">Après</p>
+      <p class="qui"><span class="rond"><svg class="ic"><use href="#i-prof"/></svg></span>Enseignant</p>
+      <div class="carte usage" data-moment="Avant"><svg class="ic"><use href="#i-loupe"/></svg><b>Repérez la bonne page</b><span>Cherchez une notion, copiez son adresse.</span></div>
+      <div class="carte usage" data-moment="Pendant"><svg class="ic"><use href="#i-classe"/></svg><b>Projetez en plein écran</b><span>Animez le cours avec un simulateur.</span></div>
+      <div class="carte usage" data-moment="Après"><svg class="ic"><use href="#i-note"/></svg><b>Donnez un travail suivi</b><span>Récupérez les notes dans Éléa.</span></div>
+      <p class="qui"><span class="rond"><svg class="ic"><use href="#i-eleve"/></svg></span>Élève</p>
+      <div class="carte forte usage" data-moment="Avant"><svg class="ic"><use href="#i-cahier"/></svg><b>Découvrez la notion</b><span>Suivez un cours court, répondez aux « À toi ».</span></div>
+      <div class="carte forte usage" data-moment="Pendant"><svg class="ic"><use href="#i-main"/></svg><b>Manipulez, entraînez-vous</b><span>Avancez à votre rythme, en AP ou en TP.</span></div>
+      <div class="carte forte usage" data-moment="Après"><svg class="ic"><use href="#i-boucle"/></svg><b>Révisez</b><span>Enchaînez séances, fiches, flashcards.</span></div>
+    </div>
+    <p class="conseil"><svg class="ic"><use href="#i-cible"/></svg><span><b>Combinez :</b> découvrez en progression linéaire, entretenez en séances.</span></p>
+  </div>
+</section>
+
+<section class="diapo" data-cle="diffuser" data-groupe="Utiliser et diffuser" data-titre="Modes de diffusion">
+  <header class="tete"><div><p class="sur">Diffuser</p><h2>Choisissez un mode de diffusion</h2></div></header>
+  <div class="corps">
+    <div class="modes">
+      <article class="carte forte mode"><div class="mode-t"><span class="rond"><svg class="ic"><use href="#i-lien"/></svg></span><span class="pastille" style="background:var(--accent);color:var(--sheet)">Commencez ici</span></div><h3>Lien ou QR code</h3><p>Collez l'adresse d'une page dans l'ENT ou sur une feuille.</p>
+        <ul><li>Sans installation</li><li>Toujours à jour</li><li class="non">Avec connexion</li><li class="non">Sans note remontée</li></ul><a class="ouvrir" href="../../index.html" target="_blank" rel="noopener">Ouvrir le site</a></article>
+      <article class="carte mode"><div class="mode-t"><span class="rond"><svg class="ic"><use href="#i-tel"/></svg></span><span class="pastille">En autonomie</span></div><h3>Sur le téléphone</h3><p>Ajoutez l'application à l'écran d'accueil.</p>
+        <ul><li>Hors ligne</li><li>Toujours à jour</li><li class="non">Applications mobiles seulement</li><li class="non">Sans note remontée</li></ul><a class="ouvrir clair" href="../calcul-numerique/index.html" target="_blank" rel="noopener">Essayer</a></article>
+      <article class="carte mode"><div class="mode-t"><span class="rond"><svg class="ic"><use href="#i-note"/></svg></span><span class="pastille">Pour noter</span></div><h3>Éléa</h3><p>Importez un parcours prêt à l'emploi, puis réglez-le.</p>
+        <ul><li>Notes dans le carnet</li><li>Suivi sur tout appareil</li><li class="non">Mise à jour à la main</li><li class="non">En cours de mise au point</li></ul><a class="ouvrir clair" href="#/elea">Voir la suite</a></article>
+      <article class="carte mode"><div class="mode-t"><span class="rond"><svg class="ic"><use href="#i-dossier"/></svg></span><span class="pastille gris">En secours</span></div><h3>Fichiers</h3><p>Décompressez le dossier, ouvrez <b>index.html</b>.</p>
+        <ul><li>Hors ligne, sur clé USB</li><li>Sans installation</li><li class="non">Mise à jour à la main</li><li class="non">Sans note remontée</li></ul><a class="ouvrir clair telecharger" href="https://github.com/xlallemand/physique-chimie/archive/refs/heads/main.zip" target="_blank" rel="noopener">Télécharger</a></article>
+    </div>
+    <p class="conseil"><svg class="ic"><use href="#i-cible"/></svg><span><b>Retenez :</b> un lien pour s'entraîner, Éléa pour noter et suivre.</span></p>
+  </div>
+</section>
+
+<!-- ======================= ÉLÉA ======================= -->
+<section class="diapo" data-cle="elea" data-groupe="Éléa" data-titre="Deux formats">
+  <header class="tete"><div><p class="sur">Éléa</p><h2>Retrouvez les deux façons de faire</h2></div><span class="pastille">En cours de mise au point</span></header>
+  <div class="facons">
+    <article class="carte facon">
+      <div class="facon-t"><span class="rond"><svg class="ic"><use href="#i-escalier"/></svg></span><div><h3>Progression linéaire</h3><p>Une activité par page, une note par série.</p></div></div>
+      <div class="parcours"><b>Conversions</b><ul>
+        <li class="sect">Module 1 · Les préfixes et la méthode</li><li><i>C</i>Cours <em>✓</em></li><li><i>Ex</i>Astuces <em>✓</em></li><li><i>Q</i>Apprendre les préfixes <em>16 / 20</em></li>
+        <li class="sect">Module 2 · S'entraîner à convertir</li><li><i>E</i>Niveau 1 : nombres décimaux <em>14 / 20</em></li><li><i>E</i>Niveau 2 : puissances de 10 <em>–</em></li></ul></div>
+      <ul class="coche"><li>Ordre du cours affiché dans Éléa</li><li>Total : moyenne des séries faites</li></ul>
+    </article>
+    <article class="carte forte facon">
+      <div class="facon-t"><span class="rond"><svg class="ic"><use href="#i-boucle"/></svg></span><div><h3>Séances</h3><p>Une seule activité, réglée par l'enseignant.</p></div></div>
+      <div class="facon-img"><span class="tel"><img src="images/cn-accueil.webp" alt="Calcul numérique"></span><span class="tel"><img src="images/ep-accueil.webp" alt="Équations en physique"></span></div>
+      <ul class="coche"><li>Toute l'application dans l'activité</li><li>Progression retrouvée sur tout appareil</li><li>Une activité par note : dupliquez pour noter autre chose</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="diapo" data-cle="elea-importer" data-groupe="Éléa" data-titre="Importer">
+  <header class="tete"><div><p class="sur">Éléa</p><h2>Importez un parcours en quatre étapes</h2></div></header>
+  <div class="corps">
+    <ol class="quatre">
+      <li class="carte pas"><div class="pas-t"><span class="n">1</span><span class="rond"><svg class="ic"><use href="#i-bas"/></svg></span></div><h3>Téléchargez</h3><p>Récupérez le fichier <b>.mbz</b> de l'application.</p></li>
+      <li class="carte pas"><div class="pas-t"><span class="n">2</span><span class="rond"><svg class="ic"><use href="#i-plus"/></svg></span></div><h3>Créez</h3><p>Choisissez le gabarit <b>parcours vide</b>.</p></li>
+      <li class="carte pas"><div class="pas-t"><span class="n">3</span><span class="rond"><svg class="ic"><use href="#i-dossier"/></svg></span></div><h3>Restaurez</h3><p><b>Plus</b> → <b>Réutilisation de cours</b> → <b>Restauration</b>, puis déposez le fichier.</p></li>
+      <li class="carte pas"><div class="pas-t"><span class="n">4</span><span class="rond"><svg class="ic"><use href="#i-main"/></svg></span></div><h3>Fusionnez</h3><p>Cochez <b>Fusionner</b> avec ce cours, puis validez.</p></li>
+    </ol>
+    <div class="carte forte"><p class="tour-t" style="margin-bottom:1rem">Essayez un parcours</p>
+      <div class="boutons" style="margin:0;padding:0">
+        <a class="ouvrir telecharger" href="../../Elea27/calcul-numerique/calcul-numerique.mbz" download>Calcul numérique</a>
+        <a class="ouvrir telecharger" href="../../Elea27/equations-physique-mobile/equations-physique-mobile.mbz" download>Équations en physique</a>
+        <a class="ouvrir telecharger" href="../../Elea27/conversions/conversions.mbz" download>Conversions</a>
+        <a class="ouvrir telecharger" href="../../Elea27/ph/ph.mbz" download>pH</a>
+      </div></div>
+  </div>
+</section>
+
+<section class="diapo" data-cle="elea-regler" data-groupe="Éléa" data-titre="Régler">
+  <header class="tete"><div><p class="sur">Éléa · Séances</p><h2>Réglez l'activité, enregistrez pour la classe</h2></div></header>
+  <div class="reglages">
+    <div class="reglages-img">
+      <span class="fen"><img src="images/elea-competences.webp" alt="Panneau de l'enseignant : compétences proposées et notées"></span>
+      <span class="fen"><img src="images/elea-seances.webp" alt="Panneau de l'enseignant : choix des compétences, nombre de questions, difficulté, aides"></span>
+    </div>
+    <div class="recettes">
+      <article class="carte recette"><div class="mode-t"><h3>Pour s'entraîner</h3><span class="pastille">Réglage de départ</span></div>
+        <dl><dt>Compétences</dt><dd>choisies par l'élève ou l'application</dd><dt>Questions</dt><dd>5 par séance</dd><dt>Difficulté</dt><dd>progressive</dd><dt>Aides</dt><dd>toutes</dd><dt>Note</dt><dd>compétences</dd></dl></article>
+      <article class="carte noire recette"><div class="mode-t"><h3>Pour évaluer</h3><span class="pastille">Exemple</span></div>
+        <dl><dt>Compétences</dt><dd>imposées</dd><dt>Questions</dt><dd>10 par séance</dd><dt>Difficulté</dt><dd>au choix</dd><dt>Aides</dt><dd>aucune, fiches masquées</dd><dt>Note</dt><dd>meilleure séance, 1 demandée</dd></dl></article>
+      <p class="conseil"><svg class="ic"><use href="#i-eleve"/></svg><span>Cliquez sur <b>Essayer comme un élève</b> avant d'enregistrer.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="diapo" data-cle="elea-suivre" data-groupe="Éléa" data-titre="Suivre">
+  <header class="tete"><div><p class="sur">Éléa</p><h2>Suivez les notes et les compétences</h2></div><span class="pastille gris">Exemple fictif</span></header>
+  <div class="corps">
+    <div class="facons suivre">
+      <article class="carte pile-v"><div class="facon-t"><span class="rond"><svg class="ic"><use href="#i-note"/></svg></span><div><h3>Carnet de notes</h3><p>Lisez une colonne par activité notée.</p></div></div>
+        <table class="carnet"><thead><tr><th>Élève</th><th>Préfixes</th><th>Niveau 1</th><th>Total</th></tr></thead><tbody><tr><td>Élève A</td><td>18</td><td>15</td><td><b>16,5</b></td></tr><tr><td>Élève B</td><td>12</td><td>9</td><td><b>10,5</b></td></tr><tr><td>Élève C</td><td>16</td><td>–</td><td><b>16</b></td></tr><tr><td>Élève D</td><td>14</td><td>17</td><td><b>15,5</b></td></tr></tbody></table></article>
+      <article class="carte pile-v"><div class="facon-t"><span class="rond"><svg class="ic"><use href="#i-cible"/></svg></span><div><h3>Rapport « Objectifs »</h3><p>Repérez les familles à reprendre.</p></div></div>
+        <div><div class="jauge"><span>Puissances de 10</span><i style="--v:85%"></i><b>17</b></div><div class="jauge"><span>Écriture scientifique</span><i style="--v:70%"></i><b>14</b></div><div class="jauge"><span>Chiffres significatifs</span><i style="--v:40%"></i><b>8</b></div><div class="jauge"><span>Préfixes</span><i style="--v:90%"></i><b>18</b></div><div class="jauge"><span>Conversions</span><i style="--v:55%"></i><b>11</b></div></div>
+        <p class="source">Notes sur 20. Tableau à télécharger pour un tableur.</p></article>
+    </div>
+    <p class="conseil"><svg class="ic"><use href="#i-boucle"/></svg><span><b>Rassurez les élèves :</b> la meilleure note est gardée, recommencer ne fait jamais baisser.</span></p>
+  </div>
+</section>
+
+<section class="diapo diapo-papier" data-cle="elea-etat" data-groupe="Éléa" data-titre="Avancement">
+  <header class="tete"><div><p class="sur">Éléa</p><h2>Testez, donnez votre avis</h2></div><a class="ouvrir" href="../../index.html" target="_blank" rel="noopener">Ouvrir le site</a></header>
+  <div class="corps">
+    <div class="trois">
+      <article class="carte etat"><span class="pastille" style="align-self:flex-start">À tester dès maintenant</span><h3>Parcours fabriqués</h3><ul class="coche"><li>Calcul numérique</li><li>Équations en physique (smartphone)</li><li>Conversions</li><li>pH</li></ul></article>
+      <article class="carte etat"><span class="pastille gris" style="align-self:flex-start">En cours</span><h3>Réglages à peaufiner</h3><ul class="coche encours"><li>Panneau de l'enseignant dans Éléa</li><li>Calcul des notes</li><li>Affichage sur iPhone</li></ul></article>
+      <article class="carte etat"><span class="pastille gris" style="align-self:flex-start">À venir</span><h3>Applications suivantes</h3><ul class="coche avenir"><li>Puissances de 10</li><li>Équations en physique (ordinateur)</li><li>Incertitudes, quatre niveaux</li><li>Chapitres du lycée</li></ul></article>
+    </div>
+    <p class="conseil"><svg class="ic"><use href="#i-lien"/></svg><span><b>Commencez sans attendre :</b> partagez un lien, passez à Éléa ensuite.</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="pr-barre" id="barre">
+  <span class="pr-avance" id="avance"></span>
+  <button type="button" id="b-menu" aria-controls="menu" aria-label="Menu des diapos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="txt">Menu</span></button>
+  <span class="pr-ou" id="ou"></span>
+  <button type="button" id="prec" aria-label="Diapo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+  <span class="pr-num" id="num" aria-live="polite"></span>
+  <button type="button" id="suiv" class="pr-suiv" aria-label="Diapo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+  <!-- bouton plein écran : assets/plein-ecran.js -->
+</footer>
+
+<script src="../assets/plein-ecran.js"></script>
+<script src="modules/presentation.js"></script>
+</body>
+</html>
