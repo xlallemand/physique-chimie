@@ -238,23 +238,13 @@ html.pe-actif .diapo[data-cle="accueil"] { padding-bottom: calc(56px + 1.6rem); 
 .marche em { margin-top: auto; font-style: normal; font-weight: 800; color: var(--accent-ink); }
 .m1 { min-height: 46%; } .m2 { min-height: 62%; } .m3 { min-height: 80%; } .m4 { min-height: 98%; }
 
-/* Tle spé : le BO, une illustration, la page de l'application */
-.six { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.carte-bo { display: flex; flex-direction: column; gap: .5rem; padding: .9rem 1.2rem; border: 1px solid transparent; }
-.carte-bo h3 { font-size: 1.3rem; }
-.carte-bo:hover { border-color: var(--accent); }
-.fig-c { display: grid; place-items: center; height: 7.5rem; padding: .4rem; border-radius: .9rem; background: var(--sheet); }
-.fig-c .fig, .fig-c img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.carte-bo q, .carte-bo p { font-size: 1.02rem; line-height: 1.28; }
-.carte-bo em { margin-top: auto; font-style: normal; font-size: 1.05rem; font-weight: 800; color: var(--accent-ink); }
-.carte-bo.simu { background: var(--cle-bg); }
 q { quotes: '«\a0' '\a0»'; }
 .ensemble { white-space: nowrap; }
 mark { padding: 0; background: var(--cle-bg); color: var(--accent-ink); font-weight: 700; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .source { font-size: .9rem; color: var(--ink-2); }
 
-/* différences d'un niveau avec la Tle spé : une illustration avant, une après */
-.corps:has(> .paires), .corps:has(> .six) { gap: .7rem; }
+/* ce que chaque niveau apporte : une illustration du niveau précédent, une du niveau */
+.corps:has(> .paires) { gap: .7rem; }
 .paires { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
 .paire { display: flex; flex-direction: column; padding: .8rem 1.2rem; }
 .paire h3 { margin-bottom: .5rem; }
@@ -266,8 +256,22 @@ mark { padding: 0; background: var(--cle-bg); color: var(--accent-ink); font-wei
 .apres .pastille { background: var(--accent); color: var(--sheet); font-size: 1rem; }
 .apres .fig { height: 8.6rem; }
 .apres:hover { background: var(--cle-bg); }
-/* flèche du niveau Tle spé vers le niveau de la diapo */
+/* flèche du niveau précédent vers le niveau de la diapo */
 .apres::before { content: ''; position: absolute; left: 50%; top: -1.2rem; width: 2.2rem; height: .95rem; margin-left: -1.1rem; background: var(--accent); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.avant .rien { display: grid; place-items: center; height: 5.2rem; font-size: 1.15rem; color: var(--ink-3); }
+.acquis { display: block; padding: .5rem; border-radius: 1rem; background: var(--sheet); }
+.acquis + .acquis { margin-top: .6rem; }
+.acquis .fig { height: 8.6rem; }
+.acquis:hover { background: var(--cle-bg); }
+/* première année : pas de niveau précédent, grandes illustrations */
+.seules .paire { padding: 1.2rem; }
+.seules .apres { margin-top: .3rem; }
+.seules .apres::before { display: none; }
+.seules .apres .fig { height: 11rem; }
+/* quatre notions */
+.par4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+.par4 .paire { padding: .8rem .9rem; }
+.par4 .avant { padding: 2.3rem .6rem .5rem; }
 .paire-t { margin-top: .7rem; font-size: 1.2rem; font-weight: 800; letter-spacing: -.01em; }
 .paire q { margin-top: .3rem; font-size: 1rem; line-height: 1.3; color: var(--ink-2); }
 .bilan { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
@@ -408,7 +412,7 @@ a.pastille:hover { background: var(--accent); color: var(--sheet); }
   .mode-t { flex-wrap: wrap; gap: .4rem .8rem; }
   .tete { flex-direction: column; align-items: flex-start; gap: .9rem; margin-bottom: 1.2rem; }
   .tete h2 { font-size: 1.9rem; }
-  .accueil, .trois, .facons, .escalier, .reglages, .regles, .gestes, .lectures, .six, .paires, .bilan { display: flex; flex-direction: column; align-items: stretch; gap: 1.2rem; }
+  .accueil, .trois, .facons, .escalier, .reglages, .regles, .gestes, .lectures, .paires, .bilan { display: flex; flex-direction: column; align-items: stretch; gap: 1.2rem; }
   .accueil { gap: 1.8rem; }
   .accueil h1 { font-size: 2.9rem; }
   .adresse { font-size: 1.5rem; }
@@ -427,8 +431,7 @@ a.pastille:hover { background: var(--accent); color: var(--sheet); }
   .regle-img { height: auto; }
   .regle .regle-t { min-height: 0; }
   .lecture { grid-template-columns: 1fr 9.5rem; }
-  .fig-c { height: 8.5rem; }
-  .apres .fig { height: auto; }
+  .apres .fig, .seules .apres .fig, .acquis .fig { height: auto; }
   .facon-img .ecran figcaption { flex-direction: column; align-items: center; justify-content: flex-end; min-height: 5.4rem; font-size: .95rem; text-align: center; }
   .fenetre { padding: 1.2rem 1rem 1.4rem; }
   .fenetre .tete { flex-direction: row; }
