@@ -91,11 +91,22 @@
   }
   ['mousemove', 'pointerdown', 'focusin'].forEach(t => addEventListener(t, reveiller));
 
+  /* ---------- Fenêtres volantes : <button data-fenetre="id"> ouvre <dialog id="id"> ---------- */
+  const fenetres = [...document.querySelectorAll('dialog.fenetre')];
+  document.querySelectorAll('[data-fenetre]').forEach(b => b.addEventListener('click', () => {
+    const f = document.getElementById(b.dataset.fenetre);
+    if (f.showModal) f.showModal(); else f.setAttribute('open', '');   // navigateur ancien : sans voile
+  }));
+  const fermerFenetre = f => { if (f.close) f.close(); else f.removeAttribute('open'); };
+  // croix, ou clic à côté de la fenêtre (Échap : géré par le navigateur)
+  fenetres.forEach(f => f.addEventListener('click', e => { if (e.target === f || e.target.closest('.fermer')) fermerFenetre(f); }));
+  addEventListener('hashchange', () => fenetres.forEach(f => { if (f.open) fermerFenetre(f); }));
+
   /* ---------- Boutons, clavier, doigt ---------- */
   bPrec.addEventListener('click', () => aller(i - 1));
   bSuiv.addEventListener('click', () => aller(i + 1));
   addEventListener('keydown', e => {
-    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.ctrlKey || e.altKey || e.metaKey || fenetres.some(f => f.open)) return;   // fenêtre ouverte : les diapos ne bougent pas
     const surBouton = /^(A|BUTTON)$/.test(document.activeElement && document.activeElement.tagName);
     const vers = { ArrowRight: i + 1, PageDown: i + 1, ArrowLeft: i - 1, PageUp: i - 1, Home: 0, End: diapos.length - 1 }[e.key];
     if (vers !== undefined) { e.preventDefault(); aller(vers); }
@@ -104,11 +115,11 @@
     else if (e.key === 'm' || e.key === 'M') basculerMenu();
     else if (e.key === 'Escape') fermer();
   });
-  // balayage horizontal (pas dans une zone qui défile de côté)
+  // balayage horizontal
   let depart = null;
   scene.addEventListener('touchstart', e => {
     const t = e.touches[0];
-    depart = e.touches.length === 1 && !e.target.closest('.tels, .compare-d') ? { x: t.clientX, y: t.clientY } : null;
+    depart = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
   }, { passive: true });
   scene.addEventListener('touchend', e => {
     if (!depart) return;

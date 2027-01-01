@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Zips des applications présentées, à télécharger depuis applications/presentation/ (diapo « Télécharger les fichiers »).
+Zips des applications présentées, à télécharger depuis applications/presentation/ (fenêtre « Télécharger une application »).
 
 Usage (depuis la racine du dépôt) : python3 docs/outils/zips-presentation.py
 À relancer après toute modification d'une application de la liste APPLIS (ou de assets/) : les zips sont des copies.
-Le script met aussi à jour les tailles affichées dans la diapo (<em data-zip="…">).
+Le script met aussi à jour les tailles affichées dans cette fenêtre (<em data-zip="…">).
 
 Contenu d'un zip : index.html (ouvre l'application), applications/ (l'application et les fichiers communs
 qu'elle charge, mêmes chemins que dans le dépôt), ressources/ (police et Tailwind, pour fonctionner sans réseau).
@@ -31,10 +31,10 @@ APPLIS = {
     'conversions': ('Conversions', ['puissances-10']),
     'equations-physique-mobile': ('Équations en physique (smartphone)', []),
     'equations-en-physique': ('Équations en physique', []),
-    'incertitudes': ('Incertitudes de mesure, Tle spé', SIMULATEUR),
+    'incertitudes-TSpe': ('Incertitudes de mesure, Tle spé', SIMULATEUR),
     'incertitudes-1re': ('Incertitudes de mesure, 1re spé', SIMULATEUR),
     'incertitudes-2de': ('Incertitudes de mesure, 2de', SIMULATEUR),
-    'incertitudes-sti2d': ('Incertitudes de mesure, Tle STI2D', SIMULATEUR),
+    'incertitudes-TSTI2D': ('Incertitudes de mesure, Tle STI2D', SIMULATEUR),
 }
 
 
@@ -65,7 +65,7 @@ def fabriquer(dossier, titre, ajouts):
         def en_ligne(m):
             chemin = paquet.posixpath.normpath(paquet.posixpath.join(paquet.posixpath.dirname(c), m[2]))
             return m[0] if chemin in f or '/' not in chemin.removeprefix('applications/') else m[1] + SITE + chemin
-        t = re.sub(r'''((?:href=|lien: *|url: *)["'])((?:\.\./)+[a-z0-9-]+/(?:modules/)?[\w-]+\.html)''', en_ligne, t)
+        t = re.sub(r'''((?:href=|lien: *|url: *)["'])((?:\.\./)+[A-Za-z0-9-]+/(?:modules/)?[\w-]+\.html)''', en_ligne, t)
         f[c] = t.encode('utf-8')
 
     # sommaire commun : portail et applications absentes → site en ligne
@@ -103,7 +103,7 @@ def main():
         print(f'{dossier:28}{n:4} fichiers {ko:5} Ko')
         t, k = re.subn(rf'(<em data-zip="{dossier}">)[^<]*', lambda m: f'{m[1]}{ko}\u00a0Ko', t)
         if k != 1:
-            print(f'  attention : taille de {dossier} absente de la diapo')
+            print(f'  attention : taille de {dossier} absente de la présentation')
     page.write_text(t, encoding='utf-8')
 
 
