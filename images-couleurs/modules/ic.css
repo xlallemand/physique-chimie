@@ -35,3 +35,6 @@
   .som-fiche .ic-figs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .som-fiche .er-card > .la-dessin, .som-fiche .er-card > svg { width: 68% !important; margin: 8px auto; }
 }
+
+/* valeur absolue : les deux barres et la comparaison restent sur la même ligne */
+.ic-bloc { white-space: nowrap; }

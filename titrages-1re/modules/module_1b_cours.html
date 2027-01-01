@@ -74,7 +74,7 @@ function etape2(c_) {
       <p>Le plus souvent, les deux demi-équations n'échangent pas le même nombre d'électrons. On multiplie <b>toute</b> la demi-équation : ces multiplicateurs donnent les coefficients a et b de la relation à l'équivalence.</p>
     </div>
     ${exemple(`<p>Ions fer(II) Fe<sup>2+</sup> (bécher) titrés par les ions permanganate MnO<sub>4</sub><sup>−</sup> (burette). Couples : ${T1.couple(C.MnO4)} et ${T1.couple(C.Fe3)}.</p>
-      ${demo([demi(C.MnO4), demi(C.Fe3, true, 5), '> 5 électrons captés, 5 × 1 électron cédé : on additionne', `<b>${equation([[1, 'MnO4^-'], [8, 'H^+'], [5, 'Fe^2+']], [[1, 'Mn^2+'], [4, 'H2O'], [5, 'Fe^3+']])}</b>`, '> à l\'équivalence, on aura donc a = 1 (MnO<sub>4</sub><sup>−</sup>) et b = 5 (Fe<sup>2+</sup>)'])}`)}`);
+      ${demo([demi(C.MnO4), demi(C.Fe3, true, 5), '> 5 électrons captés, 5 × 1 électron cédé : on additionne', `<b>${equation([[1, 'MnO4^-'], [8, 'H^+'], [5, 'Fe^2+']], [[1, 'Mn^2+'], [4, 'H2O'], [5, 'Fe^3+']])}</b>`, '> à l\'équivalence, on aura donc a = 1 (MnO<sub>4</sub><sup>−</sup>) et b = 5 (Fe<sup>2+</sup>)'])}`)}`);
   const s = T1.situation(null, hasard(['mn-peroxyde', 'mn-oxalique'])), k = TI.coefs(s);
   c_.aToi(carte, [{ titre: 'Un titrage par le permanganate', enonce: `<p>On titre une solution ${TI.de(esp(s.bec.sol))} (bécher) par une solution de ${esp(s.bur.sol)} (burette). Couples : ${T1.couple(C[s.redox[0]])} et ${T1.couple(C[s.redox[1]])}.</p>`,
     parties: [guide(s), Object.assign(T1.parties(s, ['relation'])[0], { q: 'Quelle relation écris-tu alors à l\'équivalence ?' })].map((p, i) => (i ? TI.versCours(p) : p)) }]);

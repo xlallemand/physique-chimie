@@ -104,7 +104,7 @@ function observations(calcul) {
   const base = intro(S) + tab;
   if (!calcul) return { theme: 'Volume à l\'équivalence', enonce: base, parties: [{ type: 'nombre', q: 'Quel est le volume versé à l\'équivalence ?', label: 'V<sub>éq</sub> =', unite: 'mL', valeur: v, rel: .001, signe: false, affiche: fmt(v, 1),
     diag: x => (TI.proche(x, v + 1, .001) ? 'La couleur avait déjà changé avant : prends le premier volume pour lequel la nouvelle couleur persiste.' : x < v ? 'À ce volume, la couleur n\'a pas encore changé.' : 'Cherche dans le tableau le premier volume pour lequel la couleur a changé.'),
-    solution: `<p>La solution reste ${c.avant} jusqu'à ${fmt(v - .1, 1)} mL et change de couleur à ${fmt(v, 1)} mL : V<sub>éq</sub> = ${fmt(v, 1)} mL.</p>` }] };
+    solution: `<p>La solution reste ${c.avant} jusqu'à ${fmt(v - .1, 1)} mL et change de couleur à ${fmt(v, 1)} mL : V<sub>éq</sub> = ${fmt(v, 1)} mL.</p>` }] };
   return { theme: 'Du changement de couleur à la concentration', enonce: base + `<p>${S.bur.c.s} = ${S.bur.c.t} (${nom}) ; volume prélevé V<sub>0</sub> = ${S.bec.V.t}.</p>`,
     parties: [Object.assign(T1.parties(S, ['valeur'])[0], { q: `Lis V<sub>éq</sub> dans le tableau, puis calcule la concentration ${S.bec.c.s} ${TI.de(F(S.bec.esp))}.` })] };
 }

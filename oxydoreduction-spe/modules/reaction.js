@@ -89,7 +89,7 @@
   // jusqua : 0 (les demi-équations seules), 1 (multipliées), 2 (puis l'équation, par défaut)
   function solutionHTML(r, jusqua) {
     const j = jusqua == null ? 2 : jusqua;
-    const ligne = (T, m) => (j > 0 && m > 1 ? `${m} × ( ${ecrire(T, '=')} )` : ecrire(T, '='));
+    const ligne = (T, m) => (j > 0 && m > 1 ? `${m} × ( ${ecrire(T, '=')} )` : ecrire(T, '='));
     const demis = `<p class="ox-eqn">${ligne(r.A, r.mA)} &nbsp;(réduction)<br>${ligne(inverser(r.B), r.mB)} &nbsp;(oxydation)</p>`;
     if (j === 0) return demis;
     if (j === 1) return `${demis}<p>Les deux demi-équations échangent ${elec(r.L)}.</p>`;
@@ -873,7 +873,7 @@
     const r = reaction(o.a, o.b);
     const p = {
       type: 'perso', outil: 'reaction', o, aide: !!o.guide,
-      q: o.q || 'Écris les deux demi-équations dans le sens de la réaction (le réactif à gauche du signe =), multiplie-les pour égaliser les électrons, puis écris l\'équation de la réaction.',
+      q: o.q || 'Écris les deux demi-équations dans le sens de la réaction (le réactif à gauche du signe =), multiplie-les pour égaliser les électrons, puis écris l\'équation de la réaction.',
       solution: o.solution != null ? o.solution : solutionHTML(r, o.guide && o.jusqua != null ? o.jusqua : 2),
     };
     p.monter = (zone, api) => outil(zone, Object.assign({}, o, { api }));

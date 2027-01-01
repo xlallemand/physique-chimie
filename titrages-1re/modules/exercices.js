@@ -42,24 +42,24 @@
       parties: () => parties(S3, ['schema', 'equation', 'couleur', 'phrase', 'relation', 'cv', 'isoler', 'valeur']) },
     { id: '4', groupe: 'complexe', titre: 'Aspirine 500 ou 1000 ?', desc: 'Question complexe : un titrage pour identifier un sachet d\'aspirine.',
       contexte: `<p class="er-contexte">Un sachet d'aspirine a perdu son étiquette : on ne sait plus s'il s'agit d'aspirine <b>500</b> ou d'aspirine <b>1000</b> (masse d'aspirine dans le sachet, en mg).</p>
-        <p class="er-contexte">On dissout tout le contenu du sachet dans une fiole jaugée de 500,0 mL : on obtient la solution S. On prélève V<sub>A</sub> = 10,0 mL de S, qu'on titre par une solution d'${esp('hydroxyde de sodium')} de concentration c<sub>B</sub> = 1,00 × 10<sup>−2</sup> ${MOLL}, en présence de phénolphtaléine. Le volume versé à l'équivalence est V<sub>E</sub> = 10,7 mL.</p>
-        <p class="er-contexte">Réaction de titrage (l'aspirine est notée HA) : ${equation(S4.r, S4.p)}<br>Masse molaire de l'aspirine : M = 180 g·mol<sup>−1</sup>.</p>
+        <p class="er-contexte">On dissout tout le contenu du sachet dans une fiole jaugée de 500,0 mL : on obtient la solution S. On prélève V<sub>A</sub> = 10,0 mL de S, qu'on titre par une solution d'${esp('hydroxyde de sodium')} de concentration c<sub>B</sub> = 1,00 × 10<sup>−2</sup> ${MOLL}, en présence de phénolphtaléine. Le volume versé à l'équivalence est V<sub>E</sub> = 10,7 mL.</p>
+        <p class="er-contexte">Réaction de titrage (l'aspirine est notée HA) : ${equation(S4.r, S4.p)}<br>Masse molaire de l'aspirine : M = 180 g·mol<sup>−1</sup>.</p>
         <div class="callout t1-papier">${PAPIER}<p><b>Question complexe : cherche d'abord sur papier.</b> Prends une feuille et rédige toute la résolution, sans regarder les aides. Écris ensuite ton résultat ici. Si tu es bloqué, « Je ne sais pas par où commencer » te donne le réflexe à avoir, puis les étapes.</p></div>`,
       parties: () => [
         T1.complexe({ q: 'Quelle masse m d\'aspirine le sachet contient-il ?', label: 'm =', unite: 'g', valeur: m, rel: .02, affiche: cs(m, 3), reflexe: REFLEXE,
           etapes: () => parties(S4, ['schema', 'relation', 'cv', 'valeur', 'masse']),
-          diag: v => (TI.proche(v, m * 1000, .03) ? `La réponse est attendue en g : 1 g = 1${NB}000 mg.`
-            : TI.proche(v, m / 50, .03) ? 'C\'est la masse dans les 10,0 mL prélevés : l\'aspirine du sachet est dans toute la fiole (500,0 mL).'
-            : TI.proche(v, cm, .03) ? 'C\'est la masse dans 1 L de solution S : la fiole ne contient que 500,0 mL.'
+          diag: v => (TI.proche(v, m * 1000, .03) ? `La réponse est attendue en g : 1 g = 1${NB}000 mg.`
+            : TI.proche(v, m / 50, .03) ? 'C\'est la masse dans les 10,0 mL prélevés : l\'aspirine du sachet est dans toute la fiole (500,0 mL).'
+            : TI.proche(v, cm, .03) ? 'C\'est la masse dans 1 L de solution S : la fiole ne contient que 500,0 mL.'
             : TI.proche(v, cA * .5, .03) ? 'C\'est une quantité de matière : multiplie par M.'
             : TI.proche(v, cA, .03) ? 'C\'est la concentration c<sub>A</sub> : bon début. Cherche maintenant la masse dans toute la fiole.' : null),
           correction: demo(['> la concentration d\'abord ; à l\'équivalence, les réactifs ont été introduits dans les proportions stœchiométriques :', `${fr(`c<sub>B</sub>${NB}×${NB}V<sub>E</sub>`, '1')} = ${fr(`c<sub>A</sub>${NB}×${NB}V<sub>A</sub>`, '1')}`,
-            `⟺ c<sub>A</sub> = ${fr(`c<sub>B</sub>${NB}×${NB}V<sub>E</sub>`, 'V<sub>A</sub>')}`, `= ${fr('1,00 × 10<sup>−2</sup> × 10,7', '10,0')}`, `= ${sci(cA, 3)} ${MOLL}`,
-            '> ensuite, la concentration en masse :', `c<sub>m</sub> = c<sub>A</sub>${NB}×${NB}M`, `= ${sci(cA, 3)} × 180`, `≈ ${fmt(cm, 3)} ${GL}`,
-            '> enfin, la masse dans toute la fiole :', `m = c<sub>m</sub>${NB}×${NB}V<sub>fiole</sub>`, `= ${fmt(cm, 3)} × 0,5000`, `≈ <span class="c">${cs(m, 3)} g</span>`]) }),
+            `⟺ c<sub>A</sub> = ${fr(`c<sub>B</sub>${NB}×${NB}V<sub>E</sub>`, 'V<sub>A</sub>')}`, `= ${fr('1,00 × 10<sup>−2</sup> × 10,7', '10,0')}`, `= ${sci(cA, 3)} ${MOLL}`,
+            '> ensuite, la concentration en masse :', `c<sub>m</sub> = c<sub>A</sub>${NB}×${NB}M`, `= ${sci(cA, 3)} × 180`, `≈ ${fmt(cm, 3)} ${GL}`,
+            '> enfin, la masse dans toute la fiole :', `m = c<sub>m</sub>${NB}×${NB}V<sub>fiole</sub>`, `= ${fmt(cm, 3)} × 0,5000`, `≈ <span class="c">${cs(m, 3)} g</span>`]) }),
         { type: 'choix', q: 'S\'agit-il d\'un sachet d\'aspirine 500 ou d\'aspirine 1000 ?', options: [o('500', 'aspirine 500'), o('1000', 'aspirine 1000')], bonne: '1000', melanger: false,
-          indices: { 500: `Convertis la masse trouvée en mg (1 g = 1${NB}000 mg), puis compare-la à 500 mg et à 1${NB}000 mg.` },
-          correction: demo([`m ≈ ${cs(m, 3)} g`, `= ${Math.round(m * 1000)} mg`, `> c'est proche de 1${NB}000 mg, et très loin de 500 mg : <span class="c">aspirine 1000</span>`]) },
+          indices: { 500: `Convertis la masse trouvée en mg (1 g = 1${NB}000 mg), puis compare-la à 500 mg et à 1${NB}000 mg.` },
+          correction: demo([`m ≈ ${cs(m, 3)} g`, `= ${Math.round(m * 1000)} mg`, `> c'est proche de 1${NB}000 mg, et très loin de 500 mg : <span class="c">aspirine 1000</span>`]) },
       ] },
   ];
   const GROUPES_EX = [

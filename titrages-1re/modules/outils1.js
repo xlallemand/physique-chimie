@@ -67,11 +67,11 @@
   const modele = k => MODELES.find(m => m.k === k);
   // valeurs : { c, V, VB } nombres ; txt : textes de l'énoncé
   function construire(m, v, o) {
-    const ecr = x => `${sci(x, v.cs || 2)} ${MOLL}`;
+    const ecr = x => `${sci(x, v.cs || 2)} ${MOLL}`;
     const S = {
       id: m.k, k: m.k, nature: m.nature, redox: m.redox, cs: v.cs || 2,
-      bur: { sol: m.bur[0], esp: m.bur[1], c: C(m.bur[2], v.c, ecr(v.c)), V: C('V<sub>éq</sub>', v.V, `${fmt(v.V, 1)} mL`) },
-      bec: { sol: m.bec[0], esp: m.bec[1], c: C(m.bec[2], null, `${m.bec[2]} inconnue`), V: C('V<sub>0</sub>', v.VB, `${fmt(v.VB, 1)} mL`) },
+      bur: { sol: m.bur[0], esp: m.bur[1], c: C(m.bur[2], v.c, ecr(v.c)), V: C('V<sub>éq</sub>', v.V, `${fmt(v.V, 1)} mL`) },
+      bec: { sol: m.bec[0], esp: m.bec[1], c: C(m.bec[2], null, `${m.bec[2]} inconnue`), V: C('V<sub>0</sub>', v.VB, `${fmt(v.VB, 1)} mL`) },
       pieges: m.pieges, r: m.r, p: m.p, autres: [],
     };
     S.enonce = `On prélève à la pipette jaugée {bec.V} d'une solution ${de(esp(m.bec[0]))} de concentration {bec.c}. On la titre par une solution ${de(esp(m.bur[0]))} de concentration {bur.c}. Le volume versé à l'équivalence est {bur.V}.${fin(m)}`;
@@ -232,7 +232,7 @@
     };
     const jT = Object.keys(J).map(id => ({ id, h: J[id], ou: id, diag: diagCase(id) }));
     // pièges : volumes croisés, coefficient oublié ou pris à l'autre réactif
-    jT.push({ id: 'x', h: `${S.bur.c.s}${NB}×${NB}${S.bec.V.s}`, ou: null, diag: `n = c × V avec c et V de la <b>même</b> solution : ${S.bur.c.s} (burette) va avec ${S.bur.V.s}, pas avec ${S.bec.V.s}.` });
+    jT.push({ id: 'x', h: `${S.bur.c.s}${NB}×${NB}${S.bec.V.s}`, ou: null, diag: `n = c × V avec c et V de la <b>même</b> solution : ${S.bur.c.s} (burette) va avec ${S.bur.V.s}, pas avec ${S.bec.V.s}.` });
     if (a !== b) {
       const [n, bon, f, nom] = a > b ? [cvT(S), a, b, T] : [cvB(S), b, a, B];
       jT.push({ id: 'y', h: `${n} − ${kx(f, X)}`, ou: null, diag: `Le coefficient de ${nom} dans l'équation est ${bon} : quand l'avancement vaut ${X}, il en disparaît ${bon}${NB}${X}.` });
@@ -258,7 +258,7 @@
         correction: '<p>À l\'équivalence, les réactifs ont été introduits dans les proportions stœchiométriques : les deux ont entièrement disparu, leurs quantités finales sont nulles.</p>' },
       { type: 'perso', q: `Complète le tableau d'avancement : à l'état initial, ce qui a été introduit à l'équivalence ; à l'état final, ce qui reste quand l'avancement vaut ${X}.`,
         monter: (z, api) => etiquettes(z, api, { html: tableau(S, trous), jetons: jT }),
-        correction: `<p>État initial : n = c × V pour chaque solution. État final : chaque réactif perd son coefficient × ${X}.</p>` },
+        correction: `<p>État initial : n = c × V pour chaque solution. État final : chaque réactif perd son coefficient × ${X}.</p>` },
       { type: 'perso', q: `Les deux quantités finales sont nulles. Isole ${X} dans chaque égalité.`,
         monter: (z, api) => etiquettes(z, api, { html: `<div class="t1-lignes">${ligneX(J.fT, 'T')}${ligneX(J.fB, 'B')}</div>`, jetons: jX }),
         correction: `<p>On divise chaque quantité par le coefficient de l'espèce.</p>` },
@@ -273,7 +273,7 @@
   // demi-équation écrite dans le sens de la réaction (oxydation : couple lu de droite à gauche), multipliée par m
   function demi(couple, oxydation, m) {
     const T = window.REAC.reaction(couple, couple).A, t = window.REAC.ecrire(oxydation ? window.REAC.inverser(T) : T, '=').replace(/\s=\s/, `${NB}=${NB}`);
-    return m > 1 ? `${m} × ( ${t} )` : t;
+    return m > 1 ? `${m}${NB}×${NB}(${NB}${t}${NB})` : t;
   }
   const partieRedox = (S, o) => window.REAC.partie(Object.assign(couples(S), { niveau: 1 }, o));
 
