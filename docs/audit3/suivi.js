@@ -12,7 +12,8 @@ window.SUIVI = {
    "groupe": "Document unique",
    "etape": "a-appliquer",
    "prefixe": "GE3",
-   "note": "Premier tour : 16 validées, 0 à modifier, 1 refusées"
+   "note": "16 validées, GE3-10 refusée",
+   "depart": "192ae71"
   },
   {
    "dossier": "titrages-1re",
