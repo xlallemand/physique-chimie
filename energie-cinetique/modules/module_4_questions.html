@@ -33,7 +33,7 @@ const calc = h => `<p class="ph-calc">${h}</p>`;
 const c = h => `<span class="c">${h}</span>`;
 const vA = 'v<sub>A</sub>', vB = 'v<sub>B</sub>', EC_ = 'E<sub>c</sub>', ECA = 'E<sub>c</sub>(A)', ECB = 'E<sub>c</sub>(B)';
 const v2 = x => `${x}<sup>2</sup>`;
-const r3 = v => +v.toPrecision(3), r4 = v => +v.toPrecision(4);   // r4 : valeurs intermédiaires des corrections
+const r3 = v => +v.toPrecision(3), r5 = v => +v.toPrecision(5);   // r5 : valeurs intermédiaires des corrections
 const CHUTE = { sens: 'bas', objet: 'pomme', forces: ['P'], d: 'h' }, LANCER = { sens: 'haut', objet: 'balle', forces: ['P'], d: 'h' };
 const FREIN = { sens: 'droite', objet: 'voiture', forces: ['P', 'RN', 'f'] }, DEMAR = { sens: 'droite', objet: 'voiture', forces: ['P', 'RN', 'Fm', 'f'] };
 const g = 9.81, gTxt = 'g = 9,81 N·kg<sup>−1</sup>';
@@ -59,7 +59,7 @@ const ENONCE = [
 function qChute(avecEq) {
   const [qui, m, mkg] = hasard([['Une pomme', '100 g', .1], ['Une bille', '20 g', .02], ['Un pot de fleurs', '1,5 kg', 1.5], ['Une balle', '60 g', .06]]);
   const h = hasard([1.5, 2, 3, 4, 6, 10, 15, 20]), v = Math.sqrt(2 * g * h), Wp = mkg * g * h;
-  const egal = Math.abs(r4(Wp) - Wp) < 1e-9 ? '=' : '≈';
+  const egal = Math.abs(r5(Wp) - Wp) < 1e-9 ? '=' : '≈';
   const ps = [];
   if (avecEq) ps.push(partieEquation(CHUTE, { solution: `<p>Le poids, seule force qui travaille, est dans le sens du déplacement : ${W('P')} = m g h.</p>` }));
   ps.push(fq.nombre(`Calcule ${vB}, la vitesse en arrivant au sol (3 chiffres significatifs).`, `${vB} =`, v, 'm/s', { calc: true, signe: false, rel: .01, affiche: fmt(r3(v)),
@@ -67,9 +67,9 @@ function qChute(avecEq) {
     solution: resolution({
       ecA: ['> En A, lâché sans vitesse :', `${ECA} = 0 J`],
       ecB: ['> En B :', `${ECB} = ½ m ${v2(vB)}`],
-      travaux: [[`${W('P')} = m × g × h`, `= ${fmt(mkg)} × ${fmt(g)} × ${fmt(h)}`, `${egal} ${fmt(r4(Wp))} J`]],
-      theoreme: [`${ECB} − ${ECA} = ${W('P')}`, `½ m ${v2(vB)} − 0 = ${fmt(r4(Wp))}`, `⟺ ${vB} = ${rac(fr('2 × ' + fmt(r4(Wp)), 'm'))}`,
-        `= ${rac(fr('2 × ' + fmt(r4(Wp)), fmt(mkg)))}`, `≈ ${c(fmt(r3(v)) + ' m/s')}`],
+      travaux: [[`${W('P')} = m × g × h`, `= ${fmt(mkg)} × ${fmt(g)} × ${fmt(h)}`, `${egal} ${fmt(r5(Wp))} J`]],
+      theoreme: [`${ECB} − ${ECA} = ${W('P')}`, `½ m ${v2(vB)} − 0 = ${fmt(r5(Wp))}`, `⟺ ${vB} = ${rac(fr('2 × ' + fmt(r5(Wp)), 'm'))}`,
+        `= ${rac(fr('2 × ' + fmt(r5(Wp)), fmt(mkg)))}`, `≈ ${c(fmt(r3(v)) + ' m/s')}`],
       apres: `<p>La masse se simplifie : ${vB} = ${rac('2 g h')}.</p>`,
     }) }));
   return { theme: 'Vitesse après une chute', enonce: `<p>${qui} de ${m} tombe sans vitesse initiale d'une hauteur de ${fmt(h)} m (${gTxt} ; on néglige l'air).</p>`,

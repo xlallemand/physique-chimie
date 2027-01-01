@@ -59,7 +59,7 @@ function conversion() {
 
 /* ---------- 3 et 4. fréquence et longueur d'onde seuils ---------- */
 function seuilNu() {
-  const m = met(), wj = m.w * EV, nus = wj / H;
+  const m = met(), wj = +(m.w * EV).toPrecision(3), nus = wj / H;   // valeur écrite dans l'énoncé
   return { theme: 'Fréquence seuil', enonce: `<p>Le travail d'extraction du ${m.nom} vaut ${WEXT} = ${fmt(m.w)} eV = ${sci(wj, 3)} J (h = ${HT} J·s).</p>`,
     parties: [sc(`Calcule la fréquence seuil ${NUS} du ${m.nom}.`, `${NUS} =`, nus, 'Hz', {
       diag: v => (proche(v, m.w / H, .05) ? `${WEXT} doit être en joules.` : proche(v, H / wj, .05) ? `${NUS} = ${fr(WEXT, 'h')}, pas l'inverse.` : `${WEXT} = h${NUS}.`),
@@ -87,7 +87,7 @@ function observable() {
 /* ---------- 6 et 7. énergie cinétique et vitesse ---------- */
 const CAS = [[1.94, 300], [2.29, 350], [2.36, 250], [4.31, 200], [4.71, 220], [1.94, 420], [2.29, 280]];
 function cinetique() {
-  const [w, l] = hasard(CAS), wj = w * EV, Ej = H * C / (l * 1e-9), ec = Ej - wj;
+  const [w, l] = hasard(CAS), wj = w * EV, Ej = H * C / (l * 1e-9), ec = +Ej.toPrecision(3) - +wj.toPrecision(3);   // avec les valeurs écrites dans l'énoncé
   return { theme: 'Énergie cinétique des électrons', enonce: `<p>Un métal de travail d'extraction ${WEXT} = ${sci(wj, 3)} J est éclairé à λ = ${l} nm : chaque photon a une énergie hν = ${sci(Ej, 3)} J.</p>`,
     parties: [sc(`Calcule l'énergie cinétique ${EC} des électrons arrachés.`, `${EC} =`, ec, 'J', {
       diag: v => (proche(v, Ej + wj, .03) ? `${EC} = hν − ${WEXT} : on soustrait.` : proche(v, -ec, .03) ? 'hν > W<sub>ext</sub> : E<sub>c</sub> est positive.' : `hν = ${WEXT} + ${EC}.`),

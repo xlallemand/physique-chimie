@@ -345,8 +345,8 @@ function questionMethode(def, titre, enonce) {
       const m = mesures(), nT = m.mD * m.eV / m.eD;
       if (Ar.base) return `<p class="crs-calc">Écart = ${fr(`${fmt(m.mD)} × ${fmt(m.eV)}`, fmt(m.eD))} ≈ ${LG.fmtSig(nT, 3)} ${u}<br>${sym} = ${fmt(Ar.base)} + ${LG.fmtSig(nT, 3)} ≈ <span class="c">${LG.fmtSig(resultat(m), 3)} ${u}</span></p>`;
       if (!periode) return `<p class="crs-calc">${sym} = ${fr(`${fmt(m.mD)} × ${fmt(m.eV)}`, fmt(m.eD))} ≈ <span class="c">${LG.fmtSig(nT, 3)} ${u}</span></p>`;
-      const ligne1 = m.n > 1 ? `${m.n}${sym} = ${fr(`${fmt(m.mD)} × ${fmt(m.eV)}`, fmt(m.eD))} ≈ ${LG.fmtSig(nT, 3)} ${u}` : '';
-      return `<p class="crs-calc">${ligne1 ? ligne1 + '<br>' : ''}${sym} = ${m.n > 1 ? fr(LG.fmtSig(nT, 3), m.n) : fr(`${fmt(m.mD)} × ${fmt(m.eV)}`, fmt(m.eD))} ≈ <span class="c">${LG.fmtSig(resultat(m), 3)} ${u}</span></p>
+      const ligne1 = m.n > 1 ? `${m.n}${sym} = ${fr(`${fmt(m.mD)} × ${fmt(m.eV)}`, fmt(m.eD))} ≈ ${LG.fmtSig(nT, 4)} ${u}` : '';
+      return `<p class="crs-calc">${ligne1 ? ligne1 + '<br>' : ''}${sym} = ${m.n > 1 ? fr(LG.fmtSig(nT, 4), m.n) : fr(`${fmt(m.mD)} × ${fmt(m.eV)}`, fmt(m.eD))} ≈ <span class="c">${LG.fmtSig(resultat(m), 3)} ${u}</span></p>
         <p>Valeur utilisée pour tracer le graphique : ${LG.fmtSig(Ar.exact, 3)} ${u}.</p>`;
     },
   };

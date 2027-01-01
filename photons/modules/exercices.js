@@ -142,10 +142,10 @@
           `<p>λ = 0,44 µm < ${LS} = 0,64 µm : l'énergie hc / λ du photon est plus grande que ${WEXT} = hc / ${LS}. Le photon peut arracher un électron.</p>`,
           { indice: 'E = hc / λ : plus λ est petite, plus le photon est énergétique.' }),
         scient(`3. Calcule l'énergie cinétique maximale ${EC}<sub>max</sub> de chaque électron éjecté.`, `${EC}<sub>max</sub> =`, E3.ec, 'J',
-          demo([`${EC}<sub>max</sub> = ${fr('hc', 'λ')} − ${WEXT}`, `= ${fr(`${HT} × ${CT}`, '0,44 × 10<sup>−6</sup>')} − ${sci(E3.w, 3)}`, `= ${sci(E3.E, 3)} − ${sci(E3.w, 3)}`, `≈ ${c(sci(E3.ec, 2) + ' J')}`]),
+          demo([`${EC}<sub>max</sub> = ${fr('hc', 'λ')} − ${WEXT}`, `= ${fr(`${HT} × ${CT}`, '0,44 × 10<sup>−6</sup>')} − ${sci(E3.w, 3)}`, `= ${sci(E3.E, 3)} − ${sci(E3.w, 3)}`, `≈ ${sci(E3.ec, 3)} J ≈ ${c(sci(E3.ec, 2) + ' J')}`]),
           { cs: 2, diag: v => (proche(v, E3.E, .02) ? `C'est l'énergie du photon : retranche ${WEXT}.` : `${EC}<sub>max</sub> = ${fr('hc', 'λ')} − ${WEXT}.`) }),
         scient('4. Calcule la valeur maximale v<sub>max</sub> de la vitesse de chaque électron éjecté.', 'v<sub>max</sub> =', E3.v, MS,
-          demo([`v<sub>max</sub> = ${rac(fr(`2 ${EC}<sub>max</sub>`, 'm<sub>e</sub>'))}`, `= ${rac(fr(`2 × ${sci(E3.ec, 2)}`, MT))}`, `≈ ${c(sci(E3.v, 2) + ' ' + MS)}`]),
+          demo([`v<sub>max</sub> = ${rac(fr(`2 ${EC}<sub>max</sub>`, 'm<sub>e</sub>'))}`, `= ${rac(fr(`2 × ${sci(E3.ec, 3)}`, MT))}`, `≈ ${c(sci(E3.v, 2) + ' ' + MS)}`]),
           { cs: 2, diag: v => (proche(v, E3.v * E3.v, .05) ? 'Tu as v² : prends la racine carrée.' : `v = ${rac(fr(`2 ${EC}`, 'm'))}.`) }),
       ] },
 

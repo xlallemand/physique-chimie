@@ -61,13 +61,13 @@ function etape1(c_) {
   const m = hasard(METS), wj = m.w * EV, nus = wj / H, ls = C / nus;
   const l = hasard([250, 350, 450, 550, 650]), oui = l < ls * 1e9;
   c_.aToi(carte, [
-    { titre: 'Fréquence seuil', enonce: `<p>Le travail d'extraction du ${m.nom} vaut ${WEXT} = ${fmt(m.w)} eV, soit ${sci(wj, 3)} J.</p>`, parties: [
+    { titre: 'Fréquence seuil', enonce: `<p>Le travail d'extraction du ${m.nom} vaut ${WEXT} = ${fmt(m.w)} eV, soit ${sci(wj, 4)} J.</p>`, parties: [
       versCours({ type: 'sci', q: `Calcule sa fréquence seuil ${NUS}.`, label: `${NUS} =`, valeur: nus, unite: 'Hz', calc: true, cs: 3,
         diag: v => (proche(v, m.w / H, .05) ? `${WEXT} doit être en joules.` : proche(v, H / wj, .05) ? `${NUS} = ${fr(WEXT, 'h')}, pas l'inverse.` : `${WEXT} = h${NUS}, donc ${NUS} = ${fr(WEXT, 'h')}.`),
-        solution: demo([`${NUS} = ${fr(WEXT, 'h')}`, `= ${fr(sci(wj, 3), '6,63 × 10<sup>−34</sup>')}`, `≈ ${sci(nus, 3)} Hz`]) }),
+        solution: demo([`${NUS} = ${fr(WEXT, 'h')}`, `= ${fr(sci(wj, 4), '6,63 × 10<sup>−34</sup>')}`, `≈ ${sci(nus, 4)} Hz`]) }),
       versCours({ type: 'nombre', q: `Calcule la longueur d'onde seuil ${LS}, en nanomètres.`, label: `${LS} =`, valeur: ls * 1e9, unite: 'nm', calc: true, rel: .01, signe: false, affiche: fmt(Math.round(ls * 1e9)),
         diag: v => (proche(v, ls, .02) ? 'Tu as la valeur en mètres : 1 m = 10<sup>9</sup> nm.' : `${LS} = ${fr('c', NUS)}.`),
-        solution: demo([`${LS} = ${fr('c', NUS)}`, `= ${fr('3,00 × 10<sup>8</sup>', sci(nus, 3))}`, `≈ ${sci(ls, 3)} m ≈ ${Math.round(ls * 1e9)} nm`]) }),
+        solution: demo([`${LS} = ${fr('c', NUS)}`, `= ${fr('3,00 × 10<sup>8</sup>', sci(nus, 4))}`, `≈ ${sci(ls, 3)} m ≈ ${Math.round(ls * 1e9)} nm`]) }),
       versCours({ type: 'choix', q: `On éclaire le ${m.nom} avec une radiation de longueur d'onde λ = ${l} nm. L'effet photoélectrique a-t-il lieu ?`, melanger: false,
         options: [o('oui', 'oui'), o('non', 'non')], bonne: oui ? 'oui' : 'non',
         indice: `Compare λ à ${LS} : l'effet a lieu si λ < ${LS} (photons plus énergétiques).`,

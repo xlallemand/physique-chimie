@@ -63,11 +63,11 @@ function dakin() {
 }
 function serum() {
   const cr = hasard([.150, .154, .160, .170]), f = 20, k = 12.6, sd = k * cr * 1e3 / f, cd = sd / k, cc = cd * f / 1e3, cm = cc * 58.5;
-  return { theme: 'Sérum physiologique', enonce: `<p>Un sérum physiologique est annoncé à 0,90 % en masse de chlorure de sodium, soit 9,0 g·L<sup>−1</sup>. On le dilue 20 fois, puis on mesure la conductivité de la solution diluée : σ = ${cs(sd, 3)} mS·m<sup>−1</sup>. Droite d'étalonnage : σ = 12,6 × c (σ en mS·m<sup>−1</sup>, c en mmol·L<sup>−1</sup>). M(NaCl) = 58,5 g·mol<sup>−1</sup>.</p><p><b>Le sérum est-il conforme (à 5 % près) ?</b></p>`,
+  return { theme: 'Sérum physiologique', enonce: `<p>Un sérum physiologique est annoncé à 0,90 % en masse de chlorure de sodium, soit 9,0 g·L<sup>−1</sup>. On le dilue 20 fois, puis on mesure la conductivité de la solution diluée : σ = ${fmt(+sd.toPrecision(4))} mS·m<sup>−1</sup>. Droite d'étalonnage : σ = 12,6 × c (σ en mS·m<sup>−1</sup>, c en mmol·L<sup>−1</sup>). M(NaCl) = 58,5 g·mol<sup>−1</sup>.</p><p><b>Le sérum est-il conforme (à 5 % près) ?</b></p>`,
     parties: [
       nb('a) Calcule la concentration massique en NaCl du sérum (3 chiffres significatifs).', 'c<sub>m</sub> =', cm, 'g·L<sup>−1</sup>', {
         diag: v => (proche(v, cm / f, .03) ? 'Le sérum a été dilué 20 fois : multiplie par f = 20.' : proche(v, cm * 1e3, .03) ? 'c est en mmol·L<sup>−1</sup> : convertis en mol·L<sup>−1</sup> avant c<sub>m</sub> = c × M.' : 'c<sub>diluée</sub> = σ / k ; c = 20 × c<sub>diluée</sub> ; c<sub>m</sub> = c × M.'),
-        solution: demo(['> la concentration d\'abord :', `c<sub>diluée</sub> = ${fr('σ', 'k')}`, `= ${fr(cs(sd, 3), '12,6')}`, `≈ ${cs(cd, 3)} mmol·L<sup>−1</sup>`, 'c = 20 × c<sub>diluée</sub>', `≈ ${cs(cd * f, 3)} mmol·L<sup>−1</sup>`, `= ${cs(cc, 3)} ${MOLL}`, '> ensuite, la concentration massique :', 'c<sub>m</sub> = c × M', `= ${cs(cc, 3)} × 58,5`, `≈ ${cs(cm, 3)} g·L<sup>−1</sup>`]) })].concat(conforme(cm, cs(cm, 3), 9, '9,0', 5, 'la concentration calculée', ['b', 'c'])) };
+        solution: demo(['> la concentration d\'abord :', `c<sub>diluée</sub> = ${fr('σ', 'k')}`, `= ${fr(fmt(+sd.toPrecision(4)), '12,6')}`, `≈ ${cs(cd, 3)} mmol·L<sup>−1</sup>`, 'c = 20 × c<sub>diluée</sub>', `≈ ${cs(cd * f, 3)} mmol·L<sup>−1</sup>`, `= ${cs(cc, 3)} ${MOLL}`, '> ensuite, la concentration massique :', 'c<sub>m</sub> = c × M', `= ${cs(cc, 3)} × 58,5`, `≈ ${cs(cm, 3)} g·L<sup>−1</sup>`]) })].concat(conforme(cm, cs(cm, 3), 9, '9,0', 5, 'la concentration calculée', ['b', 'c'])) };
 }
 function nitrates() {
   const A = hasard([.58, .72, .86, .94]), k = 1.6e-2, cm = A / k;

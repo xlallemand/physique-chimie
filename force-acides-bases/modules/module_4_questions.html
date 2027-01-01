@@ -83,7 +83,7 @@ function tauPH() {
   const { A, c, ph, h } = faibleAvecPH(), tau = h / c;
   return { theme: 'Taux d\'avancement à partir du pH', parties: [{ type: 'nombre', q: `Solution d'${A.nom} de concentration c = ${sci(c, 2)} ${UNITE}, pH = ${fmt(ph, 1)}. Calcule τ = ${H3O} / c (deux chiffres significatifs).`,
     label: 'τ =', valeur: tau, rel: .04, unite: CALC, affiche: cs(tau, 2), diag: v => (TAB.proche(v, 1 / tau, .05) ? 'C\'est l\'inverse : τ = x<sub>f</sub> / x<sub>max</sub> = [H<sub>3</sub>O<sup>+</sup>] / c.' : null),
-    solution: demo([`τ = <span class="som-fr"><span>x<sub>f</sub></span><span>x<sub>max</sub></span></span> = <span class="som-fr"><span>${H3O} × V</span><span>c × V</span></span>`, `= ${sci(h, 2)} / (${sci(c, 2)})`, `= <span class="c">${cs(tau, 2)}</span>`, '> τ < 1 : acide faible']) }] };
+    solution: demo([`τ = <span class="som-fr"><span>x<sub>f</sub></span><span>x<sub>max</sub></span></span> = <span class="som-fr"><span>${H3O} × V</span><span>c × V</span></span>`, `= ${sci(h, 3)} / (${sci(c, 2)})`, `= <span class="c">${cs(tau, 2)}</span>`, '> τ < 1 : acide faible']) }] };
 }
 function kaPH() {
   const { A, c, ph, h } = faibleAvecPH(), Ka = h * h / (c - h);

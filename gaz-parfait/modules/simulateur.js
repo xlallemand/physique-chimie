@@ -1047,7 +1047,7 @@
         <p>P et n constantes${NB}: V proportionnel à T.</p>
         <p>Chauffer de 20${NB}°C à 40${NB}°C ne double pas P${NB}: 293${NB}K → 313${NB}K.</p></div>
       <div class="cle"><p><b class="cle-titre">Volume molaire (loi d'Avogadro-Ampère).</b> Dans les mêmes conditions de température et de pression, tous les gaz ont le même volume molaire.</p>
-        ${GP.demo([`V<sub>m</sub> = ${fr('V', 'n')}`, `= ${fr('R T', 'P')}`, '> car PV = nRT ; à 20 °C et 1 bar :'.replace(/ ;/, NB + ';').replace(/ :$/, NB + ':').replace('20 °C', '20' + NB + '°C').replace('1 bar', '1' + NB + 'bar'), `= ${fr('8,31 × 293', '10<sup>5</sup>')}`, `≈ 0,0244${NB}m<sup>3</sup>·mol<sup>−1</sup>`, `= <span class="c">24,4${NB}L·mol<sup>−1</sup></span>`])}</div>
+        ${GP.demo([`V<sub>m</sub> = ${fr('V', 'n')}`, `= ${fr('R T', 'P')}`, '> car PV = nRT ; à 20 °C et 1 bar :'.replace(/ ;/, NB + ';').replace(/ :$/, NB + ':').replace('20 °C', '20' + NB + '°C').replace('1 bar', '1' + NB + 'bar'), `= ${fr('8,31 × 293', '10<sup>5</sup>')}`, `≈ 0,0243${NB}m<sup>3</sup>·mol<sup>−1</sup>`, `= <span class="c">24,3${NB}L·mol<sup>−1</sup></span>`])}</div>
       <div class="cle"><p><b class="cle-titre">Masse volumique d'un gaz parfait</b> (à savoir refaire).</p>
         ${GP.demo([`ρ<sub>gaz</sub> = ${fr('m<sub>gaz</sub>', 'V<sub>gaz</sub>')}`, `= ${fr('n<sub>gaz</sub> M<sub>gaz</sub>', 'V<sub>gaz</sub>')}`, `> car m = n × M, et n / V = P / (RT) d'après PV = nRT :`, `= <span class="c">${fr('P M<sub>gaz</sub>', 'R T')}</span>`])}
         <p>Air (M ≈ 29${NB}g·mol<sup>−1</sup>) à 20${NB}°C et 1${NB}bar${NB}: ρ ≈ 1,2${NB}kg·m<sup>−3</sup>. L'air chaud est moins dense${NB}: la montgolfière monte.</p></div>
