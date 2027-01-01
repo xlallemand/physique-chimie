@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit3",
  "titre": "Troisième audit : nouvelles applications et contrôle général",
  "date": "31 décembre 2026, branche TSpe",
- "resume": "<p>Les quatre nouvelles applications sont justes sur le fond ; sur téléphone, un schéma et un tableau du titrage sont à reprendre. Sur le reste du dépôt, il reste surtout des arrondis dans les corrections et quelques réponses justes refusées.</p><p><b>17 propositions</b> : 4 de priorité haute, 6 moyennes, 7 basses. Rien n'a été modifié dans les applications.</p>",
+ "resume": "<p><b>16 propositions appliquées</b>, GE3-10 refusée et laissée telle quelle. Regarde surtout GE3-15 (nouveau graphique du titrage) et GE3-09 (fiches imprimées).</p><p>Réalisé autrement que prévu : GE3-02, GE3-15 et GE3-17, l'écart est écrit dans chaque carte.</p><p>Contrôles refaits à la fin : toutes les pages à 1280 et 390 px, égalités recalculées, réponses des corrections tapées dans les séries modifiées. Aucun défaut restant. <b>Non testé</b> : Safari sur iPhone et iPad, import réel dans Moodle ou Éléa.</p><p>12 lignes à reporter sur les feuilles papier : <code>docs/corrections-papier-audit3.html</code>.</p>",
  "verifie": [
   "Titrage (1re), Couleurs, Image par une lentille convergente, Répéter une mesure : code lu en entier, toutes les pages parcourues à 390 px, contenu comparé au programme, fiches imprimées quand il y en a.",
   "Code et textes modifiés depuis le 25 décembre 2026 (22 commits), sauf la liste ci-dessous.",
@@ -27,11 +27,12 @@ window.AUDIT = {
    "prop": "Exercice 15 : tolérance de 3 %. Série 3 : correction avec 3 chiffres (« 1,06 × 10<sup>4</sup> Bq ») et tout arrondi correct à 2 chiffres accepté.",
    "ou": "diffraction-interferences/modules/exercices.js (l. 297) et transformations-nucleaires/modules/module_3_questions.html (l. 135 à 143)",
    "page": "../transformations-nucleaires/modules/module_3_questions.html",
-   "commit": "",
+   "commit": "22ffca1",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercice 15 c : 1,2 est accepté. Série 3, question 10 : la correction donne 3 chiffres et tout arrondi correct à 2 chiffres est accepté."
   },
   {
    "id": "GE3-02",
@@ -43,11 +44,12 @@ window.AUDIT = {
    "prop": "Accepter aussi l'incertitude-type obtenue avec les valeurs affichées. Dans les corrections, un chiffre de plus au facteur : « 0,0284 × 9,79 = 0,28 », « 0,02715 × 9,77 = 0,27 ». Série 3, question 7 : u calculée avec les valeurs de l'énoncé.",
    "ou": "pResultat dans incertitudes/modules/inc.js (l. 383 à 422), module_3_questions.html (l. 57), exercices.js des deux applications",
    "page": "../incertitudes/modules/module_3_questions.html",
-   "commit": "",
+   "commit": "378a614",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "L'incertitude-type calculée avec les valeurs affichées est acceptée. Série 3, question 7 : u calculée avec les valeurs de l'énoncé.<br>Écart : dans l'exercice 2, le facteur est 0,0282 ; le rapport disait 0,0284, c'était une erreur de ma part."
   },
   {
    "id": "GE3-03",
@@ -59,11 +61,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur avec la même dernière décimale que l'incertitude-type à trois chiffres (« 21,500 °C » et « 0,289 °C ») : il ne reste qu'une erreur.",
    "ou": "incertitudes/modules/questions.js (l. 23 à 27)",
    "page": "../incertitudes-1re/modules/module_2_questions.html",
-   "commit": "",
+   "commit": "3404741",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une seule erreur reste dans la phrase : la valeur et l'incertitude-type à trois chiffres ont la même dernière décimale."
   },
   {
    "id": "GE3-04",
@@ -75,11 +78,12 @@ window.AUDIT = {
    "prop": "Corriger la fonction d'arrondi <code>cs</code> du moteur, la même dans une trentaine d'applications (défaut vu seulement ici sur les tirages faits). Dans cette question, donner la masse en g avec un chiffre de plus : « 1,003 g = 1 003 mg ».",
    "ou": "titrages/modules/ti.js (l. 75) et titrages-1re/modules/module_1_questions.html (l. 117 à 123)",
    "page": "../titrages-1re/modules/module_1_questions.html",
-   "commit": "",
+   "commit": "b6e63c8",
    "avant": "captures/04.jpg",
-   "apres": "",
+   "apres": "captures/04-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Plus aucune écriture « e+3 ». La masse en g a un chiffre de plus que le résultat en mg."
   },
   {
    "id": "GE3-05",
@@ -91,11 +95,12 @@ window.AUDIT = {
    "prop": "Garder 3 chiffres pour OA′ (22,5 cm ; 25,3 cm) dans toute la question.",
    "ou": "images-couleurs/modules/relations.js",
    "page": "../images-couleurs/modules/module_3_questions.html",
-   "commit": "",
+   "commit": "8488207",
    "avant": "captures/05.jpg",
-   "apres": "",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "3 chiffres pour OA′ dans toute la question, calcul de f′ refait avec cette valeur."
   },
   {
    "id": "GE3-06",
@@ -107,11 +112,12 @@ window.AUDIT = {
    "prop": "Un chiffre de plus dans les valeurs intermédiaires affichées, ou calcul refait à partir des valeurs affichées. Contrôle de toutes les égalités des pages citées après correction. <b>Exercice 13 de thermodynamique</b> : à reporter sur le papier si la feuille porte la même égalité.",
    "ou": "Corrections des pages citées",
    "page": "../champ-uniforme/modules/module_3_questions.html",
-   "commit": "",
+   "commit": "58f851c",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Toutes les égalités citées sont justes quand on les retape.<br>Trouvé en plus dans champ-uniforme, « Nombre d'étages » : avec 130 et 10, le calcul écrit donnait 13 alors que 14 était attendu. La tension totale s'affiche maintenant avec 4 chiffres, le calcul écrit donne donc bien 14."
   },
   {
    "id": "GE3-07",
@@ -123,11 +129,12 @@ window.AUDIT = {
    "prop": "Hauteur du schéma selon le contenu des cadres : le cadre du bas descend, et le texte qui suit aussi. Contrôle à 320, 360 et 390 px sur tous les schémas des deux applications.",
    "ou": "TI.schema dans titrages/modules/ti.js (l. 877) et ti.css (l. 546 à 550)",
    "page": "../titrages-1re/modules/module_1a_cours.html",
-   "commit": "",
+   "commit": "c14f3cc",
    "avant": "captures/07.jpg",
-   "apres": "",
+   "apres": "captures/07-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sous 600 px, les deux cadres sont l'un sous l'autre et le schéma prend la hauteur qu'il lui faut, en 1re et en Tle."
   },
   {
    "id": "GE3-08",
@@ -139,11 +146,12 @@ window.AUDIT = {
    "prop": "Sur téléphone, tableau vertical : une ligne par volume versé, tout est visible sans défiler. Tableau d'avancement : bord droit estompé pour montrer qu'il défile.",
    "ou": "titrages-1re/modules/module_2_questions.html",
    "page": "../titrages-1re/modules/module_2_questions.html",
-   "commit": "",
+   "commit": "0934df2",
    "avant": "captures/08.jpg",
-   "apres": "",
+   "apres": "captures/08-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sous 700 px, une ligne par volume versé. Le tableau d'avancement a son bord droit estompé tant qu'il reste des colonnes à voir."
   },
   {
    "id": "GE3-09",
@@ -155,11 +163,12 @@ window.AUDIT = {
    "prop": "À l'impression seulement, pour ces 45 fiches : cadres un peu plus serrés et contenu réduit de 5 %. Essai fait : 38 fiches gagnent une page (41 avec une réduction de 10 %). Les autres sont reprises une par une. L'écran ne change pas.",
    "ou": "assets/theme.css, partie impression",
    "page": "../acides-bases/modules/fiche_4.html",
-   "commit": "",
+   "commit": "76723a4",
    "avant": "captures/09.jpg",
-   "apres": "",
+   "apres": "captures/09-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les 45 fiches gagnent une page. Réduction de 5 % pour la plupart, 10 % pour cinq, 16 % pour deux : force-acides-bases 1 et transport-electricite 4. Toutes les pages ont été regardées : rien de coupé. L'écran ne change pas."
   },
   {
    "id": "GE3-10",
@@ -187,11 +196,12 @@ window.AUDIT = {
    "prop": "Même traitement que GE3-06. À reporter sur le papier pour les exercices dont la feuille porte la même égalité.",
    "ou": "Corrections des pages citées",
    "page": "",
-   "commit": "",
+   "commit": "70a1676 78804f7",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Arrondis repris dans une vingtaine d'applications. Recalcul automatique de toutes les égalités à la fin : aucune fausse."
   },
   {
    "id": "GE3-12",
@@ -203,11 +213,12 @@ window.AUDIT = {
    "prop": "Sans texte de correction, ne plus afficher l'encadré : la réponse est déjà en place dans le tableau ou la figure.",
    "ou": "Fonction terminer des moteurs de séries (titrages/modules/ti.js l. 487 et équivalents)",
    "page": "../couleurs/modules/module_2_questions.html",
-   "commit": "",
+   "commit": "8076044",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Plus d'encadré vide, dans les 53 moteurs de séries qui avaient ce défaut. Le bouton pour continuer s'affiche toujours."
   },
   {
    "id": "GE3-13",
@@ -219,11 +230,12 @@ window.AUDIT = {
    "prop": "Espaces insécables entre valeur et unité et autour de × ; égalités et |γ| jamais coupés.",
    "ou": "titrages-1re/modules (cours et séries), images-couleurs/modules/module_2b_cours.html",
    "page": "../titrages-1re/modules/module_1a_cours.html",
-   "commit": "",
+   "commit": "1ae75d1",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Aucune coupure mal placée à 390 px et à 320 px dans Titrage (1re) ; |γ| n'est plus coupé dans le cours 2b des lentilles."
   },
   {
    "id": "GE3-14",
@@ -235,11 +247,12 @@ window.AUDIT = {
    "prop": "Texte plus petit et décalé vers l'extérieur pour « magenta » ; marge à gauche des figures à rayons.",
    "ou": "couleurs/modules/figures.js",
    "page": "../couleurs/modules/module_1_questions.html",
-   "commit": "",
+   "commit": "b2e3682",
    "avant": "captures/14.jpg",
-   "apres": "",
+   "apres": "captures/14-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les noms des couleurs tiennent dans leur zone, et « rouge » ne touche plus le bord, de 320 à 1280 px."
   },
   {
    "id": "GE3-15",
@@ -251,11 +264,12 @@ window.AUDIT = {
    "prop": "Dans le cours 1, un petit graphique à curseur : quantités restantes de A et de B dans le bécher en fonction du volume versé, avec le réactif limitant écrit avant, à, et après l'équivalence. Une question de lecture en plus dans la série 2.",
    "ou": "titrages-1re/modules/module_1a_cours.html",
    "page": "../titrages-1re/modules/module_1a_cours.html",
-   "commit": "",
+   "commit": "e917b83",
    "avant": "",
-   "apres": "",
+   "apres": "captures/15-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Graphique à curseur dans le cours 1, avec le réactif limitant écrit avant, à et après l'équivalence.<br>Écart : les deux lectures de ce graphique sont ajoutées à la question 6 de la série 2, pour garder 10 questions notées sur 20."
   },
   {
    "id": "GE3-16",
@@ -267,11 +281,12 @@ window.AUDIT = {
    "prop": "Une phrase d'explication pour chacun des six choix.",
    "ou": "energie-puissance/modules/module_1_cours.html (l. 88 à 97)",
    "page": "../energie-puissance/modules/module_1_cours.html",
-   "commit": "",
+   "commit": "446d865",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une explication pour chacun des six choix."
   },
   {
    "id": "GE3-17",
@@ -283,11 +298,13 @@ window.AUDIT = {
    "prop": "Liens à la couleur du thème, cartes ajustées au texte, même notation u(T̄) partout, calcul en fraction avec une étape par ligne.",
    "ou": "Pages citées",
    "page": "../titrages-1re/modules/fiche_1.html",
-   "commit": "",
+   "commit": "bebf13c",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les quatre défauts sont corrigés.<br>Écart : dans Répéter une mesure, u(T) pour une mesure et u(T̄) pour la moyenne sont deux grandeurs différentes ; les deux notations restent, avec la même phrase de légende.<br>Trouvé en plus : des liens en bleu brut dans huit autres applications, corrigés aussi."
   }
- ]
+ ],
+ "phase": "resultat"
 };
