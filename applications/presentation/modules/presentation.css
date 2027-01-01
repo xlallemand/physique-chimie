@@ -227,41 +227,52 @@ html.pe-actif .diapo[data-cle="accueil"] { padding-bottom: calc(56px + 1.6rem); 
 .compo > span { display: flex; align-items: center; gap: .45rem; }
 .compo i { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--accent); color: var(--sheet); font-style: normal; font-size: .9rem; font-weight: 800; }
 
-/* ---------- Incertitudes : escalier des niveaux ---------- */
-.escalier { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; align-items: end; }
-.marche { display: flex; flex-direction: column; gap: .7rem; padding: 1.4rem 1.4rem 1.3rem; border-radius: 1.5rem; background: var(--sheet); border: 1px solid var(--line-strong); transition: transform .15s; }
-.marche:hover { border-color: var(--accent); transform: translateY(-.2rem); }
-.marche b { font-size: 2.5rem; line-height: 1; font-weight: 800; letter-spacing: -.04em; }
-.marche li { padding-left: 1.3rem; text-indent: -1.3rem; font-size: 1.3rem; line-height: 1.25; }
-.marche li + li { margin-top: .45rem; }
-.marche li::before { content: '+'; display: inline-block; width: 1.3rem; text-indent: 0; font-weight: 800; color: var(--accent); }
-.marche em { margin-top: auto; font-style: normal; font-weight: 800; color: var(--accent-ink); }
-.m1 { min-height: 46%; } .m2 { min-height: 62%; } .m3 { min-height: 80%; } .m4 { min-height: 98%; }
+/* ---------- Incertitudes : extraits des programmes ---------- */
+.bos { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.08fr .95fr 1.3fr 1.05fr; gap: 1rem; }
+.bo { display: flex; flex-direction: column; padding: 1rem 1.1rem; border-radius: 1.3rem; background: var(--sheet); border: 1px solid var(--line-strong); }
+a.bo:hover { border-color: var(--accent); }
+.bo-t { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+.bo-t b { font-size: 1.9rem; line-height: 1; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
+.bo-t em { font-style: normal; font-size: 1rem; font-weight: 800; color: var(--accent-ink); white-space: nowrap; }
+.bo-avec { margin-top: .8rem; padding: .4rem .7rem; border-radius: .7rem; background: var(--paper-2); font-size: 1.05rem; font-weight: 700; }
+.bo h3 { margin-top: .75rem; font-size: 1.05rem; line-height: 1.2; letter-spacing: -.01em; color: var(--accent-ink); }
+.bo li { position: relative; margin-top: .32rem; padding-left: .9rem; font-size: 1.04rem; line-height: 1.24; }
+.bo li::before { content: ''; position: absolute; left: 0; top: .5rem; width: .36rem; height: .36rem; border-radius: 50%; background: var(--accent); }
+.bo .fr { vertical-align: middle; font-size: .95em; }
+.bos + .source { margin-top: .6rem; }
+/* sur la diapo : phrases choisies, plus grandes */
+.diapo .bo li { margin-top: .6rem; padding-left: 1.1rem; font-size: 1.2rem; line-height: 1.26; }
+.diapo .bo li::before { top: .62rem; }
+.tete .boutons { margin: 0; padding: 0; }
+.ouvrir.fen-bo::after { content: '+'; }
+/* fenêtre : tous les extraits */
+.fenetre.large { width: min(78rem, calc(100vw - 2rem)); }
+.fenetre .bos { grid-template-columns: 1fr .82fr 1.5fr 1.12fr; }
+.fenetre .bo { background: var(--paper); }
+.bo .fr i { font-style: normal; }
 
-q { quotes: '«\a0' '\a0»'; }
-.ensemble { white-space: nowrap; }
 mark { padding: 0; background: var(--cle-bg); color: var(--accent-ink); font-weight: 700; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .source { font-size: .9rem; color: var(--ink-2); }
 
 /* ce que chaque niveau apporte : une illustration du niveau précédent, une du niveau */
-.corps:has(> .paires) { gap: .7rem; }
+.corps:has(> .paires) { gap: 1.1rem; }
 .paires { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
 .paire { display: flex; flex-direction: column; padding: .8rem 1.2rem; }
 .paire h3 { margin-bottom: .5rem; }
 .avant, .apres { position: relative; display: block; border-radius: 1rem; }
 .avant .pastille, .apres .pastille { position: absolute; z-index: 1; left: .6rem; top: .6rem; }
 .avant { padding: .6rem .6rem .6rem 7rem; background: var(--paper-2); }
-.avant .fig { height: 5.2rem; opacity: .62; filter: grayscale(1); }
+.avant .fig { height: 6.4rem; opacity: .62; filter: grayscale(1); }
 .apres { margin-top: 1.4rem; padding: 2.5rem .8rem .5rem; background: var(--sheet); box-shadow: inset 0 0 0 .18rem var(--accent); }
 .apres .pastille { background: var(--accent); color: var(--sheet); font-size: 1rem; }
-.apres .fig { height: 8.6rem; }
+.apres .fig { height: 11rem; }
 .apres:hover { background: var(--cle-bg); }
 /* flèche du niveau précédent vers le niveau de la diapo */
 .apres::before { content: ''; position: absolute; left: 50%; top: -1.2rem; width: 2.2rem; height: .95rem; margin-left: -1.1rem; background: var(--accent); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-.avant .rien { display: grid; place-items: center; height: 5.2rem; font-size: 1.15rem; color: var(--ink-3); }
+.avant .rien { display: grid; place-items: center; height: 6.4rem; font-size: 1.15rem; color: var(--ink-3); }
 /* une nouveauté, et quatre acquis du niveau précédent */
 .nouveau { grid-template-columns: 1fr 2fr; }
-.nouveau > :first-child .apres .fig { height: 9.6rem; }
+.nouveau > :first-child .apres .fig { height: 11rem; }
 .acquis-l { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 .acquis { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: .7rem .8rem .8rem; border-radius: 1rem; background: var(--sheet); text-align: center; font-size: 1.15rem; line-height: 1.2; letter-spacing: -.01em; }
 .acquis .fig { height: 8.1rem; }
@@ -270,13 +281,14 @@ mark { padding: 0; background: var(--cle-bg); color: var(--accent-ink); font-wei
 .seules .paire { padding: 1.2rem; }
 .seules .apres { margin-top: .3rem; }
 .seules .apres::before { display: none; }
-.seules .apres .fig { height: 11rem; }
+.par4.seules .apres .fig { height: 11rem; }
 /* quatre notions */
 .par4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
 .par4 .paire { padding: .8rem .9rem; }
-.par4 .avant { padding: 2.3rem .6rem .5rem; }
+.par4 .avant { padding: 2.1rem .6rem .5rem; }
+.par4 .avant .fig, .par4 .avant .rien { height: 5.4rem; }
+.par4 .apres .fig { height: 8.6rem; }
 .paire-t { margin-top: .7rem; font-size: 1.2rem; font-weight: 800; letter-spacing: -.01em; }
-.paire q { margin-top: .3rem; font-size: 1rem; line-height: 1.3; color: var(--ink-2); }
 .bilan { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
 .bilan p { display: flex; align-items: center; gap: .8rem; padding: .6rem 1.1rem; border-radius: 1rem; background: var(--paper); font-size: 1.12rem; }
 .bilan i { display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--sheet); font-style: normal; font-size: 1.3rem; font-weight: 800; color: var(--accent-ink); }
@@ -416,7 +428,7 @@ a.pastille:hover { background: var(--accent); color: var(--sheet); }
   .mode-t { flex-wrap: wrap; gap: .4rem .8rem; }
   .tete { flex-direction: column; align-items: flex-start; gap: .9rem; margin-bottom: 1.2rem; }
   .tete h2 { font-size: 1.9rem; }
-  .accueil, .trois, .facons, .escalier, .reglages, .regles, .gestes, .lectures, .paires, .bilan { display: flex; flex-direction: column; align-items: stretch; gap: 1.2rem; }
+  .accueil, .trois, .facons, .bos, .reglages, .regles, .gestes, .lectures, .paires, .bilan { display: flex; flex-direction: column; align-items: stretch; gap: 1.2rem; }
   .accueil { gap: 1.8rem; }
   .accueil h1 { font-size: 2.9rem; }
   .adresse { font-size: 1.5rem; }
@@ -435,7 +447,8 @@ a.pastille:hover { background: var(--accent); color: var(--sheet); }
   .regle-img { height: auto; }
   .regle .regle-t { min-height: 0; }
   .lecture { grid-template-columns: 1fr 9.5rem; }
-  .apres .fig, .seules .apres .fig, .nouveau > :first-child .apres .fig, .acquis .fig { height: auto; }
+  .apres .fig, .par4 .apres .fig, .par4.seules .apres .fig, .nouveau > :first-child .apres .fig, .acquis .fig { height: auto; }
+  .fenetre .bos { display: flex; }
   .acquis-l { grid-template-columns: 1fr; }
   .facon-img .ecran figcaption { flex-direction: column; align-items: center; justify-content: flex-end; min-height: 5.4rem; font-size: .95rem; text-align: center; }
   .fenetre { padding: 1.2rem 1rem 1.4rem; }
@@ -457,10 +470,9 @@ a.pastille:hover { background: var(--accent); color: var(--sheet); }
   .fil { flex-wrap: wrap; gap: .5rem; font-size: 1rem; }
   .fil span { padding: .5rem .9rem; }
   .compo { flex-direction: column; align-items: flex-start; gap: .6rem; }
-  .marche { min-height: 0; }
   .usages, .supports { grid-template-columns: 1fr; }
   .jauge { grid-template-columns: 9rem 1fr 2.6rem; font-size: 1rem; }
   .carnet { font-size: .95rem; }
   .carnet th, .carnet td { padding: .5rem .3rem; }
 }
-@media (prefers-reduced-motion: reduce) { .diapo.ici { animation: none; } .pr-barre, .pr-avance, .bandeau, .marche { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .diapo.ici { animation: none; } .pr-barre, .pr-avance, .bandeau { transition: none; } }

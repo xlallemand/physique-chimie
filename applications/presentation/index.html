@@ -194,14 +194,15 @@
 </section>
 
 <!-- ======================= INCERTITUDES ======================= -->
-<section class="diapo diapo-papier" data-cle="incertitudes" data-groupe="Incertitudes" data-titre="Quatre niveaux">
-  <header class="tete"><div><p class="sur">Incertitudes de mesure</p><h2>Une application par année</h2></div><a class="ouvrir clair" href="../repeter-mesure/index.html" target="_blank" rel="noopener">Simulateur commun</a></header>
-  <div class="escalier">
-    <a class="marche m1" href="../incertitudes-2de/index.html" target="_blank" rel="noopener"><b>2de</b><ul><li>La mesure varie</li><li>Histogramme, moyenne, écart-type</li><li>Sens de u(x)</li><li>Comparaison graphique</li></ul><em>Ouvrir ↗</em></a>
-    <a class="marche m2" href="../incertitudes-1re/index.html" target="_blank" rel="noopener"><b>1re spé</b><ul><li>Évaluation de type A</li><li>Évaluation de type B, formules fournies</li></ul><em>Ouvrir ↗</em></a>
-    <a class="marche m3" href="../incertitudes-TSTI2D/index.html" target="_blank" rel="noopener"><b>Tle STI2D</b><ul><li>Notice d'un appareil</li><li>Incertitude composée avec un outil numérique</li><li>Écart en nombre d'incertitudes-types</li><li>Améliorer un protocole</li></ul><em>Ouvrir ↗</em></a>
-    <a class="marche m4" href="../incertitudes-TSpe/index.html" target="_blank" rel="noopener"><b>Tle spé</b><ul><li>Notice d'un appareil</li><li>Incertitude composée par une formule</li><li>Simulation de Monte-Carlo en Python</li><li>z-score</li><li>Améliorer un protocole</li></ul><em>Ouvrir ↗</em></a>
+<section class="diapo diapo-papier" data-cle="incertitudes" data-groupe="Incertitudes" data-titre="Programmes officiels">
+  <header class="tete"><div><p class="sur">Incertitudes de mesure</p><h2>Une application par année</h2></div><div class="boutons"><button type="button" class="ouvrir fen-bo" data-fenetre="fenetre-bo" aria-haspopup="dialog">Textes complets</button><a class="ouvrir clair" href="../repeter-mesure/index.html" target="_blank" rel="noopener">Simulateur commun</a></div></header>
+  <div class="bos">
+    <a class="bo" href="../incertitudes-2de/index.html" target="_blank" rel="noopener"><p class="bo-t"><b>2de</b><em>Ouvrir ↗</em></p><ul><li>Exploiter une série de mesures […] : <mark>histogramme, moyenne et écart-type</mark>.</li><li>Discuter de l'influence de l'instrument de mesure et du protocole.</li><li>Expliquer qualitativement la signification d'une incertitude-type et l'évaluer par une <mark>approche statistique</mark>.</li><li>Comparer <mark>qualitativement</mark> un résultat à une valeur de référence.</li></ul></a>
+    <a class="bo" href="../incertitudes-1re/index.html" target="_blank" rel="noopener"><p class="bo-t"><b>1re spé</b><em>Ouvrir ↗</em></p><p class="bo-avec">Programme de 2de, avec :</p><ul><li>Procéder à l'évaluation […] par une approche statistique (<mark>évaluation de type A</mark>).</li><li>Procéder à l'évaluation […] par une autre approche que statistique (<mark>évaluation de type B</mark>).</li></ul></a>
+    <a class="bo" href="../incertitudes-TSTI2D/index.html" target="_blank" rel="noopener"><p class="bo-t"><b>Tle STI2D</b><em>Ouvrir ↗</em></p><ul><li>Procéder à l'évaluation d'une incertitude-type associée à une <mark>mesure unique</mark> en exploitant une <mark>relation fournie</mark>.</li><li>Comparer le <mark>poids des différentes sources d'erreur</mark> […]</li><li><i>Utiliser un <mark>outil numérique</mark> pour évaluer l'incertitude-type composée […]</i></li><li>Faire des propositions pour améliorer un protocole de mesure.</li><li>Évaluer le <mark>nombre d'incertitudes-types</mark> séparant le résultat d'une mesure de la valeur de référence.</li></ul></a>
+    <a class="bo" href="../incertitudes-TSpe/index.html" target="_blank" rel="noopener"><p class="bo-t"><b>Tle spé</b><em>Ouvrir ↗</em></p><p class="bo-avec">Programme de 1re, avec :</p><ul><li>Évaluer, à l'aide d'une <mark>formule fournie</mark>, l'incertitude-type d'une grandeur […]</li><li><b>Capacité numérique :</b> <mark>Simuler</mark>, à l'aide d'un langage de programmation, un processus aléatoire […]</li><li>Comparer […] à une valeur de référence <i>m<sub>ref</sub></i> en utilisant le <mark>quotient</mark> <span class="fr"><i>|m<sub>mes</sub> − m<sub>ref</sub>|</i><i>u(m)</i></span> […]</li></ul></a>
   </div>
+  <p class="source">Programmes de physique-chimie : BO spécial n° 1 du 22 janvier 2019 (2de, 1re spé) et n° 8 du 25 juillet 2019 (terminales).</p>
 </section>
 
 <section class="diapo" data-cle="incertitudes-2de" data-groupe="Incertitudes" data-titre="2de">
@@ -210,19 +211,18 @@
     <div class="paires par4 seules">
       <article class="carte paire"><h3>Série de mesures</h3>
         <a class="apres" href="../incertitudes-2de/modules/module_1_cours.html" target="_blank" rel="noopener"><span class="pastille">2de</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Mesures étalées au bécher, resserrées à la fiole jaugée"><use href="#f-dispersion"/></svg></a>
-        <p class="paire-t">Voir la dispersion avant de calculer.</p><q>Discuter de l'influence de l'<mark>instrument de mesure</mark> et du <mark>protocole</mark>.</q></article>
+        <p class="paire-t">Voir la dispersion avant de calculer.</p></article>
       <article class="carte paire"><h3>Calculatrice</h3>
         <a class="apres" href="../incertitudes-2de/modules/module_2_calculatrice.html" target="_blank" rel="noopener"><span class="pastille">2de</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Une série de mesures entrée dans la calculatrice, qui affiche la moyenne et l'écart-type"><use href="#f-calculatrice"/></svg></a>
-        <p class="paire-t">Obtenir σ sans calcul à la main.</p><q>Exploiter une série de mesures […] : histogramme, <mark>moyenne et écart-type</mark>.</q></article>
+        <p class="paire-t">Obtenir σ sans calcul à la main.</p></article>
       <article class="carte paire"><h3>Incertitude-type</h3>
         <a class="apres" href="../incertitudes-2de/modules/module_3_cours.html" target="_blank" rel="noopener"><span class="pastille">2de</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Courbe étroite : u petite ; courbe large : u grande"><use href="#f-largeur"/></svg></a>
-        <p class="paire-t">Donner du sens à u(x).</p><q>Expliquer <mark>qualitativement</mark> la signification d'une incertitude-type […]</q></article>
+        <p class="paire-t">Donner du sens à u(x).</p></article>
       <article class="carte paire"><h3>Valeur de référence</h3>
         <a class="apres" href="../incertitudes-2de/modules/module_4_cours.html" target="_blank" rel="noopener"><span class="pastille">2de</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Barre de 2 u de chaque côté de la mesure : la référence est dedans"><use href="#f-graphique"/></svg></a>
-        <p class="paire-t">Comparer sur un graphique.</p><q>Comparer <mark>qualitativement</mark> un résultat à une valeur de référence.</q></article>
+        <p class="paire-t">Comparer sur un graphique.</p></article>
     </div>
     <div class="bilan"><p class="plus"><i>+</i><span><b>Aussi :</b> tableur, formule de u(x) fournie, écriture du résultat</span></p><p class="moins"><i>−</i><span><b>Attendre la 1re :</b> mesure unique, mots « type A » et « type B »</span></p></div>
-    <p class="source">Citations : physique-chimie de seconde générale et technologique, BO spécial n° 1 du 22 janvier 2019.</p>
   </div>
 </section>
 
@@ -233,7 +233,7 @@
       <article class="carte paire"><h3>Type B</h3>
         <div class="avant"><span class="pastille gris">2de</span><b class="rien">Pas encore vu</b></div>
         <a class="apres" href="../incertitudes-1re/modules/module_3_cours.html" target="_blank" rel="noopener"><span class="pastille">1re spé</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Graduation, et u(V) = graduation sur racine de 3"><use href="#f-graduation"/></svg></a>
-        <p class="paire-t">Lire une graduation, formule fournie.</p><q>[…] <mark>évaluation de type B</mark> […] dans le cas d'une <mark>mesure unique</mark></q></article>
+        <p class="paire-t">Lire une graduation, formule fournie.</p></article>
       <article class="carte paire"><h3>Comme en 2de</h3>
         <ul class="acquis-l">
           <li><a class="acquis" href="../incertitudes-1re/modules/module_1_calculatrice.html" target="_blank" rel="noopener"><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Une série de mesures entrée dans la calculatrice, qui affiche la moyenne et l'écart-type"><use href="#f-calculatrice"/></svg><b>Moyenne et σ à la calculatrice</b></a></li>
@@ -243,55 +243,52 @@
         </ul></article>
     </div>
     <div class="bilan"><p class="plus"><i>+</i><span><b>Aussi :</b> tolérance, précision donnée par l'énoncé</span></p><p class="moins"><i>−</i><span><b>Attendre la terminale :</b> grandeur calculée, z-score</span></p></div>
-    <p class="source">Citations : spécialité physique-chimie de première générale, BO spécial n° 1 du 22 janvier 2019.</p>
   </div>
 </section>
 
 <section class="diapo" data-cle="incertitudes-sti2d" data-groupe="Incertitudes" data-titre="Tle STI2D">
   <header class="tete"><div><p class="sur">Incertitudes · Terminale STI2D</p><h2>Confier le calcul à l'outil numérique</h2></div><a class="ouvrir" href="../incertitudes-TSTI2D/index.html" target="_blank" rel="noopener">Ouvrir l'application</a></header>
   <div class="corps">
-    <div class="paires">
+    <div class="paires par4">
+      <article class="carte paire"><h3>Type B</h3>
+        <div class="avant"><span class="pastille gris">1re spé</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Graduation, et u(V) = graduation sur racine de 3"><use href="#f-graduation"/></svg></div>
+        <a class="apres" href="../incertitudes-TSTI2D/modules/module_3b2_cours.html" target="_blank" rel="noopener"><span class="pastille">Tle STI2D</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Voltmètre : précision avec des digits"><use href="#f-notice"/></svg></a>
+        <p class="paire-t">Lire la notice, avec les digits.</p></article>
       <article class="carte paire"><h3>Grandeur calculée</h3>
         <div class="avant"><span class="pastille gris">1re spé</span><b class="rien">Pas encore vu</b></div>
         <a class="apres" href="../incertitudes-TSTI2D/modules/module_4_outil.html" target="_blank" rel="noopener"><span class="pastille">Tle STI2D</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Valeurs et incertitudes-types de U et I, puis résultat de l'outil"><use href="#f-outil"/></svg></a>
-        <p class="paire-t">Entrer les valeurs, sans formule.</p><q>Utiliser un <mark>outil numérique</mark> pour évaluer l'incertitude-type composée […]</q></article>
+        <p class="paire-t">Entrer les valeurs, sans formule.</p></article>
       <article class="carte paire"><h3>Sources d'erreur</h3>
         <div class="avant"><span class="pastille gris">1re spé</span><b class="rien">Pas encore vu</b></div>
         <a class="apres" href="../incertitudes-TSTI2D/modules/module_4b_cours.html" target="_blank" rel="noopener"><span class="pastille">Tle STI2D</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="u(P) avec tout, sans u(U), sans u(I)"><use href="#f-retirer"/></svg></a>
-        <p class="paire-t">Retirer une source, voir l'effet.</p><q>Comparer le <mark>poids des différentes sources d'erreur</mark> […]</q></article>
+        <p class="paire-t">Retirer une source, voir l'effet.</p></article>
       <article class="carte paire"><h3>Valeur de référence</h3>
         <div class="avant"><span class="pastille gris">1re spé</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Barre de 2 u de chaque côté de la mesure : la référence est dedans"><use href="#f-graphique"/></svg></div>
         <a class="apres" href="../incertitudes-TSTI2D/modules/module_5a_cours.html" target="_blank" rel="noopener"><span class="pastille">Tle STI2D</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="La référence est à 2,6 incertitudes-types de la mesure"><use href="#f-nombre-u"/></svg></a>
-        <p class="paire-t">Compter les incertitudes-types.</p><q>Évaluer le <mark>nombre d'incertitudes-types</mark> séparant le résultat […] de la valeur de référence.</q></article>
+        <p class="paire-t">Compter les incertitudes-types.</p></article>
     </div>
-    <div class="bilan"><p class=""><i>=</i><span><b>Comme en 1re spé :</b> type A, type B</span></p><p class="plus"><i>+</i><span><b>Aussi :</b> notice d'un appareil, protocole, énoncés du bac</span></p></div>
-    <p class="source">Citations : spécialité physique-chimie et mathématiques de terminale STI2D, BO spécial n° 8 du 25 juillet 2019.</p>
+    <div class="bilan"><p class=""><i>=</i><span><b>Comme en 1re spé :</b> type A, écriture du résultat</span></p><p class="plus"><i>+</i><span><b>Aussi :</b> améliorer un protocole, énoncés du bac</span></p></div>
   </div>
 </section>
 
 <section class="diapo" data-cle="incertitudes-tspe" data-groupe="Incertitudes" data-titre="Tle spé">
   <header class="tete"><div><p class="sur">Incertitudes · Terminale spécialité</p><h2>Passer aux formules et à Python</h2></div><a class="ouvrir" href="../incertitudes-TSpe/index.html" target="_blank" rel="noopener">Ouvrir l'application</a></header>
   <div class="corps">
-    <div class="paires par4">
-      <article class="carte paire"><h3>Type B</h3>
-        <div class="avant"><span class="pastille gris">1re spé</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Graduation, et u(V) = graduation sur racine de 3"><use href="#f-graduation"/></svg></div>
-        <a class="apres" href="../incertitudes-TSpe/modules/module_3b_cours.html" target="_blank" rel="noopener"><span class="pastille">Tle spé</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Voltmètre : précision avec des digits"><use href="#f-notice"/></svg></a>
-        <p class="paire-t">Lire aussi une notice.</p><q>[…] par une <mark>autre approche que statistique</mark>.</q></article>
+    <div class="paires">
       <article class="carte paire"><h3>Grandeur calculée</h3>
         <div class="avant"><span class="pastille gris">1re spé</span><b class="rien">Pas encore vu</b></div>
         <a class="apres" href="../incertitudes-TSpe/modules/module_3c_cours.html" target="_blank" rel="noopener"><span class="pastille">Tle spé</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Formule de composition des incertitudes relatives"><use href="#f-compose"/></svg></a>
-        <p class="paire-t">Calculer ligne par ligne.</p><q>[…] à l'aide d'une <mark>formule fournie</mark> […]</q></article>
+        <p class="paire-t">Calculer ligne par ligne.</p></article>
       <article class="carte paire"><h3>Capacité numérique</h3>
         <div class="avant"><span class="pastille gris">1re spé</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Colonne de mesures et histogramme"><use href="#f-tableur"/></svg></div>
         <a class="apres" href="../incertitudes-TSpe/modules/module_3_simulation.html" target="_blank" rel="noopener"><span class="pastille">Tle spé</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Histogramme en cloche de 100 000 tirages, en Python"><use href="#f-monte-carlo"/></svg></a>
-        <p class="paire-t">Simuler avec Monte-Carlo.</p><q>[…] à l'aide d'un <mark>langage de programmation</mark> […]</q></article>
+        <p class="paire-t">Simuler avec Monte-Carlo.</p></article>
       <article class="carte paire"><h3>Valeur de référence</h3>
         <div class="avant"><span class="pastille gris">1re spé</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Barre de 2 u de chaque côté de la mesure : la référence est dedans"><use href="#f-graphique"/></svg></div>
         <a class="apres" href="../incertitudes-TSpe/modules/module_4a_cours.html" target="_blank" rel="noopener"><span class="pastille">Tle spé</span><svg class="fig" viewBox="0 0 260 120" role="img" aria-label="Courbe de Gauss : écart entre la mesure et la référence, z = 2,1"><use href="#f-z-score"/></svg></a>
-        <p class="paire-t">Calculer un z-score.</p><q>[…] en utilisant le <mark>quotient <span class="ensemble">|m<sub>mes</sub> − m<sub>ref</sub>| / u(m)</span></mark>.</q></article>
+        <p class="paire-t">Calculer un z-score.</p></article>
     </div>
-    <div class="bilan"><p class=""><i>=</i><span><b>Comme en 1re spé :</b> type A, écriture du résultat</span></p><p class="plus"><i>+</i><span><b>Différences avec la STI2D :</b> formule fournie, Python, z-score</span></p></div>
-    <p class="source">Citations : spécialité physique-chimie de terminale générale, BO spécial n° 8 du 25 juillet 2019.</p>
+    <div class="bilan"><p class=""><i>=</i><span><b>Comme en 1re spé :</b> type A, type B, écriture du résultat</span></p><p class="plus"><i>+</i><span><b>Différences avec la STI2D :</b> formule fournie, Python, z-score</span></p></div>
   </div>
 </section>
 
@@ -427,6 +424,18 @@
   </div>
 </section>
 </main>
+
+<!-- extraits complets des programmes sur les incertitudes (bouton « Textes complets » de la diapo « Programmes officiels ») -->
+<dialog class="fenetre large" id="fenetre-bo" aria-labelledby="fenetre-bo-t">
+  <header class="tete"><h2 id="fenetre-bo-t">Incertitudes dans les programmes</h2><button type="button" class="fermer" aria-label="Fermer"><svg class="ic" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="bos">
+    <div class="bo"><p class="bo-t"><b>2de</b></p><h3>Variabilité de la mesure d'une grandeur physique</h3><ul><li>Exploiter une série de mesures indépendantes d'une grandeur physique : <mark>histogramme, moyenne et écart-type</mark>.</li><li>Discuter de l'influence de l'instrument de mesure et du protocole.</li><li>Évaluer qualitativement la dispersion d'une série de mesures indépendantes.</li><li><b>Capacité numérique :</b> Représenter l'histogramme associé à une série de mesures à l'aide d'un <mark>tableur</mark>.</li></ul><h3>Incertitude-type</h3><ul><li>Expliquer qualitativement la signification d'une incertitude-type et l'évaluer par une <mark>approche statistique</mark>.</li></ul><h3>Écriture du résultat. Valeur de référence</h3><ul><li>Écrire, avec un nombre adapté de chiffres significatifs, le résultat d'une mesure.</li><li>Comparer <mark>qualitativement</mark> un résultat à une valeur de référence.</li></ul></div>
+    <div class="bo"><p class="bo-t"><b>1re spé</b></p><p class="bo-avec">Programme de 2de, avec :</p><h3>Incertitude-type</h3><ul><li>Définir qualitativement une incertitude-type.</li><li>Procéder à l'évaluation d'une incertitude-type par une approche statistique (<mark>évaluation de type A</mark>).</li><li>Procéder à l'évaluation d'une incertitude-type par une autre approche que statistique (<mark>évaluation de type B</mark>).</li></ul></div>
+    <div class="bo"><p class="bo-t"><b>Tle STI2D</b></p><h3>Dispersion des mesures. Incertitude-type sur une série de mesures ou une mesure unique</h3><ul><li>Procéder à l'évaluation d'une incertitude-type par une approche statistique (type A).</li><li><i>Utiliser un outil numérique pour évaluer une incertitude-type</i> par une approche statistique (type A).</li><li>Procéder à l'évaluation d'une incertitude-type associée à une <mark>mesure unique</mark> en exploitant une <mark>relation fournie</mark>.</li></ul><h3>Incertitude-type composée</h3><ul><li>Comparer le <mark>poids des différentes sources d'erreur</mark>, à partir de l'incertitude-type associée à chacune d'elles.</li><li><i>Utiliser un <mark>outil numérique</mark> pour évaluer l'incertitude-type composée associée à une mesure obtenue lors de la réalisation d'un protocole dans lequel interviennent plusieurs incertitudes.</i></li><li>Faire des propositions pour améliorer un protocole de mesure.</li></ul><h3>Valeur de référence. Validité d'un résultat</h3><ul><li>Évaluer le <mark>nombre d'incertitudes-types</mark> séparant le résultat d'une mesure de la valeur de référence.</li><li>Discuter selon le contexte de la validité d'un résultat de mesure en fonction du nombre d'incertitudes-types le séparant d'une valeur de référence.</li></ul><h3>Écriture d'un résultat</h3><ul><li>Maîtriser l'usage des chiffres significatifs et l'écriture scientifique pour écrire un résultat avec l'incertitude associée et l'unité correspondante.</li><li>Arrondir un résultat d'une mesure en cohérence avec l'incertitude associée.</li></ul></div>
+    <div class="bo"><p class="bo-t"><b>Tle spé</b></p><p class="bo-avec">Programme de 1re, avec :</p><h3>Variabilité de la mesure d'une grandeur physique</h3><ul><li><b>Capacité numérique :</b> Représenter l'histogramme associé à une série de mesures à l'aide d'un tableur ou d'un <mark>langage de programmation</mark>.</li></ul><h3>Incertitudes-types composées</h3><ul><li>Évaluer, à l'aide d'une <mark>formule fournie</mark>, l'incertitude-type d'une grandeur s'exprimant en fonction d'autres grandeurs dont les incertitudes-types associées sont connues.</li><li><b>Capacité numérique :</b> <mark>Simuler</mark>, à l'aide d'un langage de programmation, un processus aléatoire illustrant la détermination de la valeur d'une grandeur avec incertitudes-types composées.</li></ul><h3>Valeur de référence</h3><ul><li>Comparer, le cas échéant, le résultat d'une mesure <i>m<sub>mes</sub></i> à une valeur de référence <i>m<sub>ref</sub></i> en utilisant le <mark>quotient</mark> <span class="fr"><i>|m<sub>mes</sub> − m<sub>ref</sub>|</i><i>u(m)</i></span> où <i>u(m)</i> est l'incertitude-type associée au résultat.</li></ul></div>
+  </div>
+  <p class="source">Programmes de physique-chimie : BO spécial n° 1 du 22 janvier 2019 (2de, 1re spé) et n° 8 du 25 juillet 2019 (terminales).</p>
+</dialog>
 
 <!-- fenêtre volante ouverte par « Télécharger » (diapo « Modes de diffusion ») : un bouton data-fenetre="<id>" ouvre le <dialog> du même id
      zips fabriqués par docs/outils/zips-presentation.py (à relancer quand une de ces applications change) ; il écrit aussi les tailles -->
