@@ -72,9 +72,14 @@ html.pe-actif.repos { cursor: none; }
 html.menu-dessus .pr-menu { display: block; width: min(320px, 86vw); }
 
 /* ---------- Éléments communs des diapos ---------- */
-.tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: 1.2rem; }
-/* rubrique de la diapo (« Incertitudes · Seconde ») : lisible du fond de la salle */
-.sur { display: table; margin-bottom: .6rem; padding: .32rem 1.15rem .38rem; border-radius: 999px; background: var(--accent); color: var(--sheet); font-size: 1.5rem; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; }
+.tete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .5rem 2rem; margin-bottom: 1.2rem; }
+/* rubrique de la diapo (« Incertitudes · Seconde ») : lisible du fond de la salle, prolongée par un filet jusqu'au bord droit */
+.sur { display: flex; align-items: center; gap: 1.1rem; margin-bottom: .5rem; color: var(--accent); font-size: 1.75rem; line-height: 1.15; font-weight: 800; letter-spacing: -.025em; }
+.sur::after { content: ''; flex: 1; height: .2rem; border-radius: 999px; background: var(--accent); }
+/* la rubrique prend toute la largeur ; le titre et le bouton sont sur la ligne du dessous */
+.tete > div:first-child { display: contents; }
+.tete .sur { flex: 0 0 100%; margin-bottom: 0; }
+.tete h2 { flex: 1; min-width: 0; }
 .tete h2 { font-size: 2.7rem; line-height: 1.02; font-weight: 800; letter-spacing: -.045em; }
 .corps { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.3rem; }
 .ouvrir { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.3rem; border-radius: 999px; background: var(--ink); color: var(--sheet); font-size: 1.05rem; font-weight: 700; line-height: 1.1; white-space: nowrap; touch-action: manipulation; }
@@ -426,14 +431,15 @@ a.pastille:hover { background: var(--accent); color: var(--sheet); }
   .diapo-bulles { background-size: auto 100%; }
   .corps { justify-content: flex-start; min-width: 0; }
   .mode-t { flex-wrap: wrap; gap: .4rem .8rem; }
-  .tete { flex-direction: column; align-items: flex-start; gap: .9rem; margin-bottom: 1.2rem; }
-  .tete h2 { font-size: 1.9rem; }
+  .tete { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: .9rem; margin-bottom: 1.2rem; }
+  .tete .sur { flex: none; width: 100%; margin-bottom: -.4rem; }   /* en colonne : filet sur toute la largeur, titre juste en dessous */
+  .tete h2 { flex: none; font-size: 1.9rem; }
   .accueil, .trois, .facons, .bos, .reglages, .regles, .gestes, .lectures, .paires, .bilan { display: flex; flex-direction: column; align-items: stretch; gap: 1.2rem; }
   .accueil { gap: 1.8rem; }
   .accueil h1 { font-size: 2.9rem; }
   .adresse { font-size: 1.5rem; }
   html.pe-actif .diapo[data-cle="accueil"] { padding-bottom: calc(58px + 1.5rem); }
-  .sur { font-size: 1.1rem; }
+  .sur { font-size: 1.25rem; }
   .prog-img { height: 15.5rem; }
   .prog-img .fen { width: calc(100% - 4.5rem); }
   .prog-img .tel { width: 6.4rem; }
@@ -453,7 +459,7 @@ a.pastille:hover { background: var(--accent); color: var(--sheet); }
   .facon-img .ecran figcaption { flex-direction: column; align-items: center; justify-content: flex-end; min-height: 5.4rem; font-size: .95rem; text-align: center; }
   .fenetre { padding: 1.2rem 1rem 1.4rem; }
   .fenetre .tete { flex-direction: row; }
-  .fenetre .tete h2 { font-size: 1.4rem; }
+  .fenetre .tete h2 { flex: 1; font-size: 1.4rem; }
   .bandeau-haut b { font-size: 2.3rem; }
   .bandeau-bas { padding: 1rem; }
   .onglets span { padding: .45rem .5rem; font-size: .8rem; }
